@@ -1,0 +1,9 @@
+[
+ "enterprise_admin.billing.add_a_payment_method",
+ "enterprise_admin.sharing_across_sub_organizations.accept_a_shared_template_update_as_a_detached_local_version",
+ "enterprise_admin.sharing_across_sub_organizations.accept_a_shared_template_update_and_overwrite",
+ "account_settings.security.enable_two_factor_authentication",
+ "account_settings.security.add_a_2fa_recovery_option_backup_codes_fallback_sms_number",
+ "loyalty.programs.configure_membership",
+ "loyalty.balances.add_balance_earn_rule"
+]

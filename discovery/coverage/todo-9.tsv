@@ -1,0 +1,172 @@
+push_pop_ups.pop_up_and_in_app_campaigns.reset_a_pop_up_design	Reset a pop-up design	three-dot icon next to Edit > Reset design	
+push_pop_ups.pop_up_and_in_app_campaigns.set_pop_up_audience	Set pop-up audience	Configure > Everyone / in lists / not in lists > Save	
+push_pop_ups.pop_up_and_in_app_campaigns.set_pop_up_platforms_and_pages	Set pop-up platforms and pages	Configure > platform and pages > Save	
+push_pop_ups.pop_up_and_in_app_campaigns.set_pop_up_trigger_and_display_frequency	Set pop-up trigger and display frequency	Configure > when, visits, repetitions, delay > Save	
+push_pop_ups.pop_up_and_in_app_campaigns.activate_or_schedule_a_pop_up	Activate or schedule a pop-up	Activate now or later > Activate now / Schedule pop-up	
+billing_plans.plan_management.view_current_plan_add_ons_and_usage	View current plan, add-ons and usage	Account name > My plan	getAccount
+billing_plans.plan_management.view_remaining_sms_and_whatsapp_credits	View remaining SMS and WhatsApp credits	Usage and plan (top-right)	getAccount
+billing_plans.plan_management.upgrade_to_a_higher_plan	Upgrade to a higher plan	My plan > Upgrade plan tab > choose plan > Proceed to checkout	
+billing_plans.plan_management.switch_to_annual_billing	Switch to annual billing	My plan > Switch to annual billing	
+billing_plans.plan_management.add_or_remove_monthly_emails_from_the_plan	Add or remove monthly emails from the plan	My plan > Manage email credits > slider > Update your subscription	
+billing_plans.plan_management.pause_a_monthly_subscription	Pause a monthly subscription	My plan > Pause subscription > 1, 2 or 3 months > Pause my subscription	
+billing_plans.plan_management.resume_a_paused_subscription	Resume a paused subscription	My plan > Resume my plan	
+billing_plans.plan_management.cancel_a_subscription_downgrade_to_free	Cancel a subscription (downgrade to Free)	My plan (https://app.brevo.com/billing/my-plan) > Cancel subscription > No, cancel > reason > Yes, I want to cancel my subscription	
+billing_plans.plan_management.downgrade_to_a_lower_paid_plan	Downgrade to a lower paid plan	Cancel subscription, then purchase a new plan (https://app.brevo.com/billing/account/plans/marketing)	
+billing_plans.add_ons_and_credits.buy_prepaid_email_credits	Buy prepaid email credits	My plan > prepaid email credits > Proceed to checkout	
+billing_plans.add_ons_and_credits.buy_prepaid_sms_or_whatsapp_credits	Buy prepaid SMS or WhatsApp credits	My plan > SMS & WhatsApp messages (https://app.brevo.com/billing/account/customize/message-credits) > type, destination > Proceed to checkout	
+billing_plans.add_ons_and_credits.buy_additional_push_subscribers	Buy additional push subscribers	My plan > push subscribers > Update your subscription	
+billing_plans.add_ons_and_credits.buy_additional_marketing_seats	Buy additional marketing seats	My plan > marketing seats > Update your subscription	
+billing_plans.add_ons_and_credits.add_a_sales_package_or_sales_seats	Add a Sales package or sales seats	My plan > Sales package > Update your subscription	
+billing_plans.add_ons_and_credits.buy_the_remove_brevo_logo_add_on	Buy the Remove Brevo logo add-on	My plan > Remove Brevo logo > Update your subscription	
+billing_plans.add_ons_and_credits.buy_additional_landing_pages	Buy additional landing pages	My plan > Additional landing pages > - / +	
+billing_plans.add_ons_and_credits.buy_a_dedicated_ip	Buy a dedicated IP	My plan > Dedicated IPs > Proceed to checkout	
+billing_plans.add_ons_and_credits.buy_multi_language_packages	Buy Multi-language packages	My plan > Multi-language package > - / + > Update your subscription	
+billing_plans.payment_methods.add_a_payment_method	Add a payment method	Payment methods > Add a new payment method > billing information > Confirm	
+billing_plans.payment_methods.set_the_default_payment_method	Set the default payment method	Payment methods > select method > Set default	
+billing_plans.payment_methods.remove_a_payment_method	Remove a payment method	Payment methods > select method > Delete > Delete	
+billing_plans.invoices.list_invoices_billing_history	List invoices (billing history)	Account name > My plan > Invoices (https://app.brevo.com/billing/account/plans/billing-history)	
+billing_plans.invoices.download_an_invoice_pdf_or_e_invoice	Download an invoice (PDF or e-invoice)	Invoices > three-dot icon > Download PDF invoice / Download e-invoice	
+billing_plans.invoices.export_the_account_statement_as_csv	Export the account statement as CSV	Invoices > Export account statement > date range > Export CSV (download from Notifications)	
+billing_plans.invoices.add_a_purchase_order_number_to_an_invoice	Add a purchase order number to an invoice	Invoices > three-dot icon > Add PO number > Add PO number	
+billing_plans.invoices.view_credit_notes	View credit notes	app routes /billing/credit-notes and /billing/account/plans/credit-notes; the account-statement CSV also lists credit notes	
+billing_plans.billing_information.update_billing_details	Update billing details	Billing information > name, company, address, country > Confirm billing information	
+billing_plans.billing_information.add_or_change_the_tax_number_vat_gst_sst	Add or change the tax number (VAT, GST, SST)	Billing information > I have a VAT number > Confirm billing information	
+billing_plans.billing_information.set_the_invoice_recipient_email_and_enable_invoices_by_email	Set the invoice recipient email and enable invoices by email	Billing information > Billing notifications > Invoice recipient email, receive invoices by email > Confirm billing information	
+billing_plans.billing_information.fill_in_french_e_invoicing_compliance_details_siren_siret_e_invoicing_address	Fill in French e-invoicing compliance details (SIREN, SIRET, e-invoicing address)	Billing information > E-invoicing compliance > Confirm billing information	
+billing_plans.billing_information.switch_billing_entity_to_brevo_india	Switch billing entity to Brevo India	Billing information > Country: India > State > accept > GSTIN > Confirm billing information	
+whatsapp.whatsapp_account.link_a_whatsapp_business_account_to_brevo	Link a WhatsApp Business account to Brevo	Settings > Campaigns > WhatsApp > Configure > Login with Facebook > embedded signup	
+whatsapp.whatsapp_account.connect_a_whatsapp_account_to_the_conversations_inbox	Connect a WhatsApp account to the Conversations inbox	Settings > Inbox > WhatsApp (https://conversations-app.brevo.com/settings/integrations/whatsapp) > + Connect an account	
+whatsapp.whatsapp_account.view_whatsapp_phone_number_status_quality_rating_and_messaging_limit	View WhatsApp phone number status, quality rating and messaging limit	Settings > Campaigns > WhatsApp	getWhatsAppConfig
+whatsapp.whatsapp_account.view_whatsapp_phone_number_notifications	View WhatsApp phone number notifications	Settings > Campaigns > WhatsApp > notification number	
+whatsapp.whatsapp_account.add_a_phone_number_to_the_whatsapp_business_account	Add a phone number to the WhatsApp Business Account	Settings > Campaigns > WhatsApp tile > Configure > Add a phone number	
+whatsapp.whatsapp_account.set_the_default_whatsapp_sender_phone_number	Set the default WhatsApp sender phone number	Settings > Campaigns > WhatsApp > star icon next to phone number	
+whatsapp.whatsapp_account.disconnect_a_whatsapp_phone_number	Disconnect a WhatsApp phone number	Settings > Campaigns > WhatsApp > X (Disconnect phone number)	
+whatsapp.whatsapp_account.migrate_a_whatsapp_phone_number_from_another_business_solution_provider	Migrate a WhatsApp phone number from another Business Solution Provider	Settings > WhatsApp > Configure > Log in With Facebook > Migrate phone number > migration form > Verify	
+whatsapp.whatsapp_templates.list_whatsapp_templates_and_their_approval_status	List WhatsApp templates and their approval status	Marketing > Templates > WhatsApp (https://app.brevo.com/templates/listing/whatsapp)	getWhatsAppTemplates
+whatsapp.whatsapp_templates.create_a_whatsapp_template	Create a WhatsApp template	Templates > WhatsApp > Create a template > name, type, language, WhatsApp Business account > Start	createWhatsAppTemplate
+whatsapp.whatsapp_templates.design_whatsapp_template_content_header_body_footer	Design WhatsApp template content (header, body, footer)	Template editor > Text or Media header, Body, Footer	
+whatsapp.whatsapp_templates.insert_contact_attribute_variables_in_a_whatsapp_template	Insert contact attribute variables in a WhatsApp template	Template editor > Variable > Contact attribute > Value if empty > Save	
+whatsapp.whatsapp_templates.insert_transactional_parameters_in_a_whatsapp_template	Insert transactional parameters in a WhatsApp template	Template editor > Body > Variable > Attribute: params.NAME > Create > Save	
+whatsapp.whatsapp_templates.add_buttons_to_a_whatsapp_template_marketing_opt_out_custom_reply_link_call	Add buttons to a WhatsApp template (marketing opt-out, custom reply, link, call)	Template editor > Buttons	
+whatsapp.whatsapp_templates.submit_a_whatsapp_template_for_approval	Submit a WhatsApp template for approval	Template editor > Save > Submit for approval	sendWhatsAppTemplateApproval
+whatsapp.whatsapp_templates.edit_a_whatsapp_template	Edit a WhatsApp template	Templates > WhatsApp > edit icon > Save > Submit for approval	
+whatsapp.whatsapp_templates.duplicate_a_whatsapp_template	Duplicate a WhatsApp template	Templates > WhatsApp > three-dot icon > Duplicate	
+whatsapp.whatsapp_templates.delete_a_whatsapp_template	Delete a WhatsApp template	Templates > WhatsApp > three-dot icon > Delete	
+whatsapp.whatsapp_campaigns.list_whatsapp_campaigns_with_quick_statistics	List WhatsApp campaigns with quick statistics	Marketing > Campaigns > WhatsApp (https://app.brevo.com/campaigns/listing/whatsapp)	getWhatsAppCampaigns
+whatsapp.whatsapp_campaigns.create_a_whatsapp_campaign	Create a WhatsApp campaign	Marketing > Campaigns > Create campaign > WhatsApp > name > Start	createWhatsAppCampaign
+whatsapp.whatsapp_campaigns.select_the_whatsapp_campaign_sender_number	Select the WhatsApp campaign sender number	From > Edit > phone number > Save	
+whatsapp.whatsapp_campaigns.select_whatsapp_campaign_recipients	Select WhatsApp campaign recipients	To > Edit > lists or segments, Exclude lists > Save	
+whatsapp.whatsapp_campaigns.design_whatsapp_campaign_message_from_scratch_or_a_saved_template	Design WhatsApp campaign message from scratch or a saved template	Message content > Start creating > Create from scratch / Saved templates	
+whatsapp.whatsapp_campaigns.schedule_a_whatsapp_campaign	Schedule a WhatsApp campaign	Schedule > date and time > Save the date	createWhatsAppCampaign
+whatsapp.whatsapp_campaigns.download_a_whatsapp_campaign_report	Download a WhatsApp campaign report	WhatsApp campaign > More actions > Download Report > Notifications bell > download link	
+whatsapp.whatsapp_campaigns.api_get_whats_app_campaign	Get a WhatsApp campaign	(no help-center article; public API only: GET /whatsappCampaigns/{campaignId})	getWhatsAppCampaign
+whatsapp.whatsapp_campaigns.api_update_whats_app_campaign	Update a WhatsApp campaign	(no help-center article; public API only: PUT /whatsappCampaigns/{campaignId})	updateWhatsAppCampaign
+whatsapp.whatsapp_campaigns.api_delete_whats_app_campaign	Delete a WhatsApp campaign	(no help-center article; public API only: DELETE /whatsappCampaigns/{campaignId})	deleteWhatsAppCampaign
+whatsapp.transactional_whatsapp.api_send_whatsapp_message	Send a WhatsApp message	(no help-center article; public API only: POST /whatsapp/sendMessage)	sendWhatsappMessage
+whatsapp.transactional_whatsapp.api_get_whatsapp_event_report	Get all your WhatsApp activity (unaggregated events)	(no help-center article; public API only: GET /whatsapp/statistics/events)	getWhatsappEventReport
+wallet.wallet_credentials.list_wallet_credentials	List wallet credentials	Account drop-down > Settings > Marketing > Wallet credentials (https://app.brevo.com/wallet-settings)	
+wallet.wallet_credentials.add_an_apple_wallet_certificate	Add an Apple Wallet certificate	Wallet credentials > Add credentials > Apple Wallet > name, file, password > Save credentials	
+wallet.wallet_credentials.extend_an_apple_wallet_certificate	Extend an Apple Wallet certificate	Wallet credentials > three-dot icon > Extend validity > upload PKCS#12 file > Extend validity	
+wallet.wallet_credentials.add_google_wallet_credentials	Add Google Wallet credentials	Wallet credentials > Add credentials > Google Wallet > name, Issuer ID, JSON key > Save credentials	
+wallet.wallet_passes.list_wallet_passes	List wallet passes	Marketing > Wallet (https://app.brevo.com/wallet/passes)	
+wallet.wallet_passes.create_a_wallet_pass	Create a wallet pass	Wallet > Create pass > name, type (loyalty card, coupon, ticket) > Create pass	
+wallet.wallet_passes.set_wallet_pass_style_brand_colors_logo	Set wallet pass style (brand colors, logo)	Wallet pass editor > Save & quit	
+wallet.wallet_passes.add_or_reorder_wallet_pass_fields	Add or reorder wallet pass fields	Wallet pass editor > + Add field > Save / drag icon	
+wallet.wallet_passes.add_a_barcode_or_qr_code_to_a_wallet_pass	Add a barcode or QR code to a wallet pass	Wallet pass editor > barcode section > Show barcode	
+wallet.wallet_passes.insert_personalization_variables_or_if_statements_in_a_wallet_pass	Insert personalization variables or if statements in a wallet pass	Wallet pass editor > Insert variable { } > Contact attributes / Loyalty / Expression	
+wallet.wallet_passes.customize_the_wallet_pass_enrollment_page	Customize the wallet pass enrollment page	Wallet pass editor > Advanced > Enrollment page settings	
+wallet.wallet_passes.customize_wallet_pass_notification_name_and_icon	Customize wallet pass notification name and icon	Wallet pass editor > Advanced > Notification settings	
+wallet.wallet_passes.enable_wallet_pass_sharing_across_devices	Enable wallet pass sharing across devices	Wallet pass editor > Advanced > Sharing > Enable pass sharing	
+wallet.wallet_passes.add_languages_to_a_wallet_pass	Add languages to a wallet pass	Wallet pass editor > Content > Add languages > Activate multi-language > Save	
+wallet.wallet_passes.translate_a_wallet_pass_language_version	Translate a wallet pass language version	Content > language selector > edit manually or Generate translation (Aura)	
+wallet.wallet_passes.remove_a_wallet_pass_translation_or_deactivate_multi_language	Remove a wallet pass translation or deactivate multi-language	Content > language selector > Manage languages > deselect / toggle off > Save	
+wallet.wallet_passes.get_a_wallet_pass_installation_link_for_a_contact	Get a wallet pass installation link for a contact	Wallet > three-dot icon > Share pass > Contact > Share pass	getWalletPassInstallUrl
+wallet.wallet_passes.insert_a_wallet_pass_installation_link_in_an_email	Insert a wallet pass installation link in an email	Email editor > button, image or text link > Type: Brevo links > Wallet Pass	
+wallet.wallet_passes.api_redeem_wallet_pass	Redeem a wallet pass	(no help-center article; public API only: POST /wallet/passes/{installationId}/redeem)	redeemWalletPass
+wallet.wallet_geofencing.list_store_locations	List store locations	Settings > Marketing > Locations (https://app.brevo.com/wallet-settings/locations)	
+wallet.wallet_geofencing.add_a_store_location	Add a store location	Settings > Marketing > Locations > Add a location > Continue	
+wallet.wallet_geofencing.edit_a_store_location	Edit a store location	Settings > Marketing > Locations	
+wallet.wallet_geofencing.delete_a_store_location	Delete a store location	Settings > Marketing > Locations	
+wallet.wallet_geofencing.connect_store_locations_to_a_wallet_pass	Connect store locations to a wallet pass	Marketing > Wallet > pass > Geofence tab > Connect locations > Connect [X] locations	
+wallet.wallet_geofencing.customize_the_proximity_message_for_a_location	Customize the proximity message for a location	Wallet pass > Geofence tab > edit icon > Save changes	
+wallet.wallet_campaigns.create_a_wallet_campaign	Create a wallet campaign	Create campaign > Wallet > name > Create campaign	
+wallet.wallet_campaigns.edit_wallet_notification_content	Edit wallet notification content	Message content > Create > title, content > Save & exit	
+wallet.wallet_campaigns.select_wallet_campaign_recipients	Select wallet campaign recipients	Recipients > Wallet Pass, Lists and segments > Save	
+wallet.wallet_campaigns.send_a_wallet_campaign_now	Send a wallet campaign now	Send now > Send now	
+wallet.wallet_campaigns.schedule_a_wallet_campaign	Schedule a wallet campaign	Send later > Date and Time > Send later	
+ad_studio.setup.add_a_product	Add a product	Ad Studio account dropdown > Your products > Create product > Fetch details or manual > Save	
+ad_studio.setup.create_a_brand_kit	Create a brand kit	Ad Studio > Brand kits > Create brand kit > Save	
+ad_studio.setup.generate_an_avatar	Generate an avatar	Ad Studio > Avatars > New avatar	
+ad_studio.setup.rename_an_avatar	Rename an avatar	https://app.brevo.com/ads	
+ad_studio.setup.attach_a_voice_to_an_avatar	Attach a voice to an avatar	https://app.brevo.com/ads	
+ad_studio.setup.clone_a_voice	Clone a voice	Ad Studio > Voice cloning > Clone new voice > Clone voice	
+ad_studio.ad_radar.browse_search_and_filter_ad_radar_ads	Browse, search and filter Ad Radar ads	https://app.brevo.com/ads	
+ad_studio.ad_radar.view_an_ad_radar_ad	View an Ad Radar ad	https://app.brevo.com/ads	
+ad_studio.ad_radar.bookmark_an_ad	Bookmark an ad	https://app.brevo.com/ads	
+ad_studio.ad_radar.view_bookmarked_ads	View bookmarked ads	https://app.brevo.com/ads	
+ad_studio.ads.create_a_static_ad_from_scratch	Create a static ad from scratch	Ad Studio > New ad > Static ad > products > format > Create ad	
+ad_studio.ads.create_a_static_ad_from_a_reference_ad	Create a static ad from a reference ad	Ad Radar ad > Clone for my product	
+ad_studio.ads.create_a_video_ad_from_your_own_idea	Create a video ad from your own idea	https://app.brevo.com/ads	
+ad_studio.ads.create_a_video_ad_from_a_shortcut	Create a video ad from a shortcut	https://app.brevo.com/ads	
+ad_studio.ads.turn_a_static_ad_into_a_video_ad	Turn a static ad into a video ad	Ad > More options > Make video	
+ad_studio.ads.view_your_ad_library	View your ad library	Ad Studio > Your library	
+ad_studio.ads.generate_ad_copy	Generate ad copy	https://app.brevo.com/ads	
+ad_studio.ads.copy_an_ad_link	Copy an ad link	https://app.brevo.com/ads	
+ad_studio.ads.clone_an_ad	Clone an ad	https://app.brevo.com/ads	
+ad_studio.ads.edit_a_static_ad_image	Edit a static ad image	https://app.brevo.com/ads	
+ad_studio.ads.upscale_an_ad	Upscale an ad	https://app.brevo.com/ads	
+ad_studio.ads.translate_a_video_ad	Translate a video ad	https://app.brevo.com/ads	
+ad_studio.ads.delete_an_ad	Delete an ad	https://app.brevo.com/ads	
+ad_studio.ads.download_an_ad	Download an ad	https://app.brevo.com/ads	
+ad_studio.ads.share_feedback_on_a_generated_ad	Share feedback on a generated ad	https://app.brevo.com/ads	
+ad_studio.ad_studio_billing.purchase_an_ad_studio_credit_top_up_pack	Purchase an Ad Studio credit top-up pack	https://app.brevo.com/ads	
+ad_studio.ad_studio_billing.upgrade_the_ad_studio_plan	Upgrade the Ad Studio plan	https://app.brevo.com/ads	
+ad_studio.ad_studio_billing.cancel_the_ad_studio_plan	Cancel the Ad Studio plan	https://app.brevo.com/ads	
+phone.phone_lines.get_phone_number	Get a phone number during Phone onboarding or add a new line (country, digits, regulatory info for FR/DE/UK)	Conversations > Phone (https://app.brevo.com/phone) onboarding, or Phone > Phone lines (https://app.brevo.com/phone/lines) > Get a new line	
+phone.phone_lines.submit_number_regulatory_info	Provide business information and identity/address documents to activate a French, German or UK number	Phone > Phone lines > Get a new line > country verification form	
+phone.phone_lines.list_phone_lines	View phone lines	Conversations > Phone > Phone lines (https://app.brevo.com/phone/lines)	
+phone.phone_lines.rename_phone_line	Name a phone line	Phone > Phone lines > line > Phone line name > Save settings	
+phone.phone_lines.configure_phone_line	Configure a phone line (language and voice, welcome greeting, voicemail, assigned user, call recording, working hours)	Phone > Phone lines > line settings > Save settings	
+phone.phone_lines.set_call_routing	Set up call routing (forward to a number, to team members sequentially or simultaneously, or a phone menu)	Phone > Phone lines > line > Set up call routing	
+phone.phone_lines.port_number_in	Submit a request to port an existing US, German or French landline number to Brevo	Phone > Phone lines > Port your existing number > Submit porting request	
+phone.phone_lines.delete_phone_line	Permanently delete a phone line	Phone > Phone lines > line > Delete phone line > type "delete permanently"	
+phone.calls.select_audio_devices	Select dialer input and output audio devices	Conversations > Phone (https://app.brevo.com/phone/dashboard) > Open your phone > gear icon	
+phone.calls.make_outbound_call	Make an outbound call from the dialer or a contact, deal or company page	Conversations > Phone > Open your phone, or details page > Call	
+phone.calls.answer_inbound_call	Answer an inbound call in the browser dialer	browser dialer notification > green button	
+phone.calls.transfer_call	Transfer an active call to a teammate	dialer > Transfer call	
+phone.calls.toggle_call_recording	Pause or resume recording during a call	dialer > Pause/resume recording	
+phone.calls.add_contact_from_call	Create a contact from a call (during or after it)	dialer > Add contact > Save contact, or Call history > number > Save	createContact
+phone.calls.set_call_outcome	Set an outcome and comment on a call in the contact timeline	CRM > Contacts > contact > Call card > Select an outcome	
+phone.calls.manage_call_outcomes	Add, edit or delete call outcome options	Call card > Select an outcome > Manage outcomes	
+phone.calls.download_phone_desktop_app	Download the Phone desktop app (Mac or Windows)	Conversations > Phone (https://app.brevo.com/phone/dashboard) > Desktop app	
+phone.calls.call_from_phone_mobile_app	Make and receive calls from the Phone mobile app	Brevo Phone mobile app (not the web app)	
+phone.calls.draft_follow_up_email_from_call	Draft a follow-up email from a call transcript with Aura	pricing matrix 'AI follow-up emails' (Sales Advanced); screen not observed	
+phone.call_history.view_call_history	View, search and filter call history (type, user, line, date)	Conversations > Phone > Call history (https://app.brevo.com/phone/call-history)	
+phone.call_history.listen_call_recording	Listen to a voicemail or call recording, read its transcript and download it	Call history > Listen	
+phone.call_history.export_call_history	Export a month of call history as CSV	Call history > Export call history > Continue	
+phone.call_history.view_call_reports	View and filter team call reports	Conversations > Phone > Call reports (https://app.brevo.com/phone/reports)	
+phone.call_history.export_call_reports	Export call reports as CSV (filtered or last 30 days)	Call reports > export icon > Export call report	
+customer_data_platform.legacy_cdp_setup.create_a_data_connection	Create a data connection	Connections (https://brevo.partner.octolis.cloud/connections)	
+customer_data_platform.legacy_cdp_setup.add_a_source_to_the_source_catalog	Add a source to the source catalog	Sources (https://brevo.partner.octolis.cloud/source-catalog) > Add a source	
+customer_data_platform.legacy_cdp_setup.configure_source_settings	Configure source settings	Source > record keys, relationships, columns, computed columns	
+customer_data_platform.legacy_cdp_setup.create_a_dataset	Create a dataset	Datasets (https://brevo.partner.octolis.cloud/datasets)	
+customer_data_platform.legacy_cdp_setup.configure_dataset_deduplication	Configure dataset deduplication	Datasets > Configuration (https://brevo.partner.octolis.cloud/datasets#configuration)	
+customer_data_platform.legacy_cdp_setup.map_dataset_columns_to_sources	Map dataset columns to sources	https://brevo.partner.octolis.cloud/datasets#sources	
+customer_data_platform.legacy_cdp_setup.apply_normalization_rules_to_a_dataset	Apply normalization rules to a dataset		
+customer_data_platform.legacy_cdp_setup.add_computed_columns_to_a_dataset	Add computed columns to a dataset		
+customer_data_platform.legacy_cdp_setup.create_a_sync_from_a_dataset_to_a_destination	Create a sync from a dataset to a destination		
+customer_data_platform.legacy_cdp_setup.create_a_custom_entity	Create a custom entity	Settings > Entities > Add a custom entity > Save	
+customer_data_platform.legacy_cdp_setup.delete_contacts_manually_from_the_cdp	Delete contacts manually from the CDP	Settings > Contact deletion > Delete contacts manually > upload CSV > Next > Request deletion	
+customer_data_platform.data_import_connectors.set_up_a_data_source_integration	Set up a data source integration	Integrations (https://app.brevo.com/app-store) > Setup integration > name > credentials > Add integration (FTP, PostgreSQL, MongoDB, BigQuery, Snowflake) || Integrations > FTP Server, PostgreSQL, MongoDB, BigQuery or Snowflake > Setup integration > name > Continue > Test integration > Add integration	
+customer_data_platform.data_import_connectors.test_an_integration_connection	Test an integration connection	Integration setup > Test integration	
+customer_data_platform.data_import_connectors.create_an_import_source	Create an import source	https://app.brevo.com/app-store/manage-integrations > Create source > object, file, update field, frequency > fields, formulas, mapping || My integrations (https://app.brevo.com/app-store/manage-integrations) > Create source > File to sync, Field to check for updates > Fields to sync > Add formula or Add field > attribute mapping > Continue	
+customer_data_platform.data_import_connectors.list_import_sources_and_their_status	List import sources and their status	https://app.brevo.com/app-store/manage-integrations	
+customer_data_platform.data_import_connectors.trigger_an_import_manually	Trigger an import manually	https://app.brevo.com/app-store/manage-integrations || Account name > Integrations (https://app.brevo.com/app-store)	
+customer_data_platform.data_import_connectors.view_import_alerts_and_download_error_reports	View import alerts and download error reports	https://app.brevo.com/app-store/manage-integrations || Account name > Integrations (https://app.brevo.com/app-store)	
+customer_data_platform.data_import_connectors.edit_an_import_source	Edit an import source	https://app.brevo.com/app-store/manage-integrations	
+customer_data_platform.data_import_connectors.delete_an_import_source	Delete an import source	https://app.brevo.com/app-store/manage-integrations || Account name > Integrations (https://app.brevo.com/app-store)	
+customer_data_platform.scores_and_visible_attributes.choose_attributes_visible_on_contact_details_pages	Choose attributes visible on contact details pages	https://app.brevo.com/contact/settings/visible-attributes	
+agency_partner_program.client_accounts.invite_a_client_account_as_an_agency_partner	Invite a client account as an agency partner	My clients > Invite a client > existing account: client email; new account: client details	
+agency_partner_program.client_accounts.list_partner_clients_with_status	List partner clients with status	My clients (Pending, Lead, Customer, First payment date)	
+agency_partner_program.client_accounts.view_a_client_s_commission_eligibility	View a client's commission eligibility	My clients > Eligibility tab	
+agency_partner_program.client_accounts.switch_to_a_client_account	Switch to a client account	Account name > Switch account (https://account-app.brevo.com/account/session/organization) > select client account	

@@ -1,0 +1,144 @@
+[
+ {
+  "id": "inferred.lists_segments.list_saved_filters",
+  "area": "Lists, folders and segments",
+  "name": "List saved (archived) contact filters",
+  "description": "Lists the saved/archived filters of the contact segmentation engine page by page, optionally filtered by type and searched by name. Use it to find a filter id.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string",
+     "description": "filter type; the UI sends an empty string for all types (accepted values not visible in the code)"
+    },
+    "page": {
+     "type": "integer",
+     "description": "1-based page (UI default 1)"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size (UI default 20)"
+    },
+    "search_text": {
+     "type": "string",
+     "description": "optional search on the filter name"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/filter/list",
+   "query": {
+    "type": "{{type}}",
+    "page": "{{page}}",
+    "limit": "{{limit}}",
+    "search_text": "{{search_text}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "getArchivedFilterList:e.query({query:({page:e=1,limit:t=20,search_key:a,type:n=\"\"})=>({url:`/filter/list?type=${n}`+(e?`&page=${e}`:\"\")+(t?`&limit=${t}`:\"\")+(a?`&search_text=..."
+  },
+  "notes": "Host from the RTK baseQuery key SEGMENTS_API_URL (https://segments-api.brevo.com/segment), whose sibling endpoints were seen live. The UI always sends type (possibly empty); the valid type values and the response shape ({data, metadata}) are guessed from the transformResponse."
+ },
+ {
+  "id": "inferred.email_campaigns.search_contacts_by_email",
+  "area": "Email campaigns",
+  "name": "Search contacts by email in the campaign editor",
+  "description": "Looks up contacts whose email matches a typed pattern, as the email campaign preview / send-test screen does to pick a contact to preview the campaign as.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "email_pattern": {
+     "type": "string",
+     "description": "text to match against contact emails"
+    },
+    "per_page_records": {
+     "type": "integer",
+     "description": "page size (UI always sends 10)"
+    },
+    "page": {
+     "type": "integer",
+     "description": "1-based page (UI always sends 1)"
+    }
+   },
+   "required": [
+    "email_pattern"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/contacts/search",
+   "query": {
+    "email_pattern": "{{email_pattern}}",
+    "per_page_records": "{{per_page_records}}",
+    "page": "{{page}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/ae3b83444bb5547e.js",
+   "snippet": "let t=`/contacts/search?email_pattern=${encodeURIComponent(e)}&per_page_records=10&page=1`;n(Z());try{const e=await i.z.get(t);n(Y()),n(ge(e.data?.contacts))}"
+  },
+  "notes": "Host from the shared axios instance (baseURL MARKETING_CAMPAIGN_API_URL + /marketing-campaign/api, defined in f3184733ec6bd3c7.js). The UI hard-codes per_page_records=10 and page=1; send them. Response is read as data.contacts."
+ },
+ {
+  "id": "inferred.automations.set_email_step_unsubscribe_form",
+  "area": "Automations",
+  "name": "Set the unsubscribe page of an automation email",
+  "description": "Attaches a chosen unsubscribe form (unsubscribe page) to the email template used by a send-email step of an automation.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "id of the email template behind the automation step"
+    },
+    "unsubscribe_form_id": {
+     "type": "string",
+     "description": "id of the unsubscribe form (from the list of unsubscribe forms)"
+    }
+   },
+   "required": [
+    "template_id",
+    "unsubscribe_form_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://editor-api.brevo.com/editor-api/campaign/{template_id}/unsubscribe-form",
+   "body": {
+    "unsubscribeFormId": "{{unsubscribe_form_id}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/13968b318de7592d.js",
+   "snippet": "P=\"\".concat((0,T.c)(\"editorApiUrl\"),\"/editor-api/campaign/\").concat(l,\"/unsubscribe-form\") ... (0,h.S)(P,{method:\"PUT\",data:{unsubscribeFormId:k}})"
+  },
+  "notes": "Host is a runtime config value (editorApiUrl), assumed to be https://editor-api.brevo.com because the sibling call built from the same value (/editor-api/campaign/{id}/clone) was seen live on that host. The UI calls it right after saving the step's email template (PUT unified-templates /email/templates/{id}) and only when an unsubscribe form is selected; the id type of unsubscribeFormId is guessed."
+ }
+]

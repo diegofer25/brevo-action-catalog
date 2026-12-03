@@ -1,0 +1,252 @@
+{
+ "enterprise_admin.billing.add_a_payment_method": [
+  "inferred.pricing.add_enterprise_card",
+  "inferred.plans_billing.add_enterprise_direct_debit",
+  "inferred.pricing.start_enterprise_paypal_payment_method"
+ ],
+ "enterprise_admin.billing.view_billing_history_and_download_invoices": [
+  "inferred.plans_billing.list_enterprise_invoices"
+ ],
+ "enterprise_admin.billing.add_a_po_number_to_a_pending_invoice": [
+  "inferred.plans_billing.update_enterprise_invoice_po_number"
+ ],
+ "enterprise_admin.sharing_across_sub_organizations.review_a_shared_template_update": [
+  "inferred.asset_sharing.preview_shared_asset_update"
+ ],
+ "enterprise_admin.sharing_across_sub_organizations.accept_a_shared_template_update_as_a_detached_local_version": [
+  "inferred.asset_sharing.apply_shared_asset_update"
+ ],
+ "enterprise_admin.sharing_across_sub_organizations.accept_a_shared_template_update_and_overwrite": [
+  "inferred.asset_sharing.apply_shared_asset_update"
+ ],
+ "enterprise_admin.sharing_across_sub_organizations.review_and_apply_a_saved_section_update": [
+  "inferred.asset_sharing.preview_shared_asset_update",
+  "inferred.asset_sharing.apply_shared_asset_update"
+ ],
+ "account_settings.users_and_permissions.list_users_invitation_status_and_roles": [
+  "account_settings.list_users"
+ ],
+ "account_settings.users_and_permissions.invite_users_and_assign_permissions": [
+  "account_settings.invite_users",
+  "inferred.users.invite_users"
+ ],
+ "account_settings.users_and_permissions.cancel_a_user_invitation": [
+  "inferred.users.cancel_invitation"
+ ],
+ "account_settings.users_and_permissions.resend_a_user_invitation": [
+  "inferred.users.resend_invitation"
+ ],
+ "account_settings.users_and_permissions.view_a_user_s_permissions": [
+  "inferred.users.get_user_permissions"
+ ],
+ "account_settings.users_and_permissions.edit_a_user_s_permissions": [
+  "inferred.users.update_user_permissions"
+ ],
+ "account_settings.users_and_permissions.revoke_an_active_user_s_access": [
+  "inferred.users.revoke_user_access"
+ ],
+ "account_settings.users_and_permissions.delete_a_rejected_user": [
+  "inferred.users.delete_invitation"
+ ],
+ "users_keys_security.users_and_permissions.request_app_access_from_admin": [
+  "inferred.account.request_app_permission"
+ ],
+ "account_settings.user_roles.list_user_roles": [
+  "inferred.users.list_roles"
+ ],
+ "account_settings.user_roles.create_a_user_role": [
+  "inferred.users.create_role"
+ ],
+ "account_settings.user_roles.edit_a_user_role": [
+  "inferred.users.update_role"
+ ],
+ "account_settings.user_roles.delete_a_user_role": [
+  "inferred.users.delete_role"
+ ],
+ "users_keys_security.user_roles.api_get_custom_role": [
+  "inferred.users.get_role"
+ ],
+ "account_settings.security.enable_two_factor_authentication": [
+  "account_settings.enable_two_factor_sms",
+  "inferred.security.confirm_2fa_sms_code",
+  "inferred.security.enable_2fa_sms"
+ ],
+ "account_settings.security.enforce_two_factor_authentication_for_all_users": [
+  "inferred.security.set_2fa_for_members"
+ ],
+ "account_settings.security.add_a_2fa_recovery_option_backup_codes_fallback_sms_number": [
+  "inferred.security.regenerate_2fa_backup_codes",
+  "inferred.security.request_2fa_recovery_phone_code",
+  "inferred.security.confirm_2fa_recovery_phone_code"
+ ],
+ "account_settings.security.disable_two_factor_authentication": [
+  "inferred.security.disable_2fa"
+ ],
+ "account_settings.security.verify_your_identity_for_a_sensitive_action": [
+  "inferred.account_security.request_step_up_challenge",
+  "inferred.account_security.verify_step_up_code"
+ ],
+ "account_settings.security.activate_saml_sso": [
+  "inferred.security.toggle_saml"
+ ],
+ "account_settings.security.configure_the_saml_identity_provider_settings": [
+  "inferred.security.update_saml_config"
+ ],
+ "account_settings.security.download_brevo_s_saml_certificate_or_metadata": [
+  "inferred.security.download_saml_file"
+ ],
+ "account_settings.security.exempt_users_from_saml_sso": [
+  "inferred.security.update_saml_bypass_users"
+ ],
+ "account_settings.security.verify_the_saml_configuration": [
+  "inferred.security.verify_saml_config"
+ ],
+ "account_settings.security.view_authorized_and_unauthorized_ip_addresses": [
+  "account_settings.list_authorized_ips"
+ ],
+ "account_settings.security.activate_blocking_of_unknown_ip_addresses_for_api_or_smtp_keys": [
+  "account_settings.update_ip_protection_settings"
+ ],
+ "account_settings.security.deactivate_blocking_of_unknown_ip_addresses_for_api_or_smtp_keys": [
+  "account_settings.update_ip_protection_settings"
+ ],
+ "account_settings.security.authorize_ip_addresses": [
+  "account_settings.add_authorized_ips",
+  "inferred.account_security.authorise_detected_ips"
+ ],
+ "account_settings.security.remove_an_authorized_ip_address": [
+  "account_settings.delete_authorized_ips"
+ ],
+ "account_settings.security.regenerate_the_smtp_master_password": [
+  "transactional_dev.regenerate_smtp_credentials"
+ ],
+ "account_settings.security.view_account_activity_logs": [
+  "account_settings.search_activity_logs"
+ ],
+ "account_settings.security.filter_account_activity_logs": [
+  "account_settings.search_activity_logs"
+ ],
+ "account_settings.api_keys.create_an_api_key": [
+  "transactional_dev.create_api_key"
+ ],
+ "account_settings.api_keys.list_api_keys": [
+  "transactional_dev.list_api_keys"
+ ],
+ "account_settings.api_keys.edit_an_api_key": [
+  "transactional_dev.update_api_key_details"
+ ],
+ "account_settings.api_keys.deactivate_an_api_key": [
+  "transactional_dev.set_api_key_status"
+ ],
+ "account_settings.api_keys.reactivate_an_api_key": [
+  "transactional_dev.set_api_key_status"
+ ],
+ "account_settings.api_keys.delete_an_api_key": [
+  "transactional_dev.delete_api_key"
+ ],
+ "account_settings.smtp_keys.view_smtp_login_and_smtp_keys": [
+  "transactional_dev.list_smtp_keys"
+ ],
+ "account_settings.smtp_keys.generate_an_smtp_key": [
+  "transactional_dev.create_smtp_key"
+ ],
+ "account_settings.smtp_keys.deactivate_an_smtp_key": [
+  "transactional_dev.set_smtp_key_status"
+ ],
+ "account_settings.smtp_keys.reactivate_an_smtp_key": [
+  "transactional_dev.set_smtp_key_status"
+ ],
+ "account_settings.smtp_keys.delete_an_smtp_key": [
+  "transactional_dev.delete_smtp_key"
+ ],
+ "account_settings.authorized_ips.authorize_a_new_ip_address_for_api_and_smtp_calls": [
+  "inferred.account_security.authorise_detected_ips"
+ ],
+ "account_settings.partner_user_access.enable_account_access_for_the_partner_s_team_members": [
+  "inferred.users.set_agency_member_access"
+ ],
+ "account_settings.partner_user_access.disable_account_access_for_the_partner_s_team_members": [
+  "inferred.users.set_agency_member_access"
+ ],
+ "users_keys_security.sign_in_and_sign_up.log_in": [
+  "inferred.security.sign_in"
+ ],
+ "loyalty.programs.create_loyalty_program": [
+  "commerce_analytics.create_loyalty_program",
+  "inferred.loyalty.create_program"
+ ],
+ "loyalty.programs.list_loyalty_programs": [
+  "commerce_analytics.list_loyalty_programs"
+ ],
+ "loyalty.programs.configure_membership": [
+  "inferred.loyalty.update_program",
+  "inferred.loyalty.create_reminders"
+ ],
+ "loyalty.programs.publish_loyalty_program": [
+  "inferred.loyalty.publish_program"
+ ],
+ "loyalty.programs.update_loyalty_program": [
+  "inferred.loyalty.update_program"
+ ],
+ "loyalty.loyalty_programs.api_get_loyalty_program_info": [
+  "inferred.loyalty.get_program"
+ ],
+ "loyalty.loyalty_programs.api_delete_loyalty_program": [
+  "inferred.loyalty.delete_program"
+ ],
+ "loyalty.loyalty_programs.api_partially_update_loyalty_program": [
+  "inferred.loyalty.update_program"
+ ],
+ "loyalty.balances.create_balance": [
+  "inferred.loyalty.create_balance_definition"
+ ],
+ "loyalty.balances.add_balance_earn_rule": [
+  "inferred.loyalty.create_rule"
+ ],
+ "loyalty.balances.set_balance_merge_strategy": [
+  "inferred.loyalty.update_contact_merge_rules"
+ ],
+ "loyalty.balances.api_get_balance_definition_list": [
+  "inferred.loyalty.list_balance_definitions"
+ ],
+ "loyalty.balances.api_get_balance_definition": [
+  "inferred.loyalty.get_balance_definition"
+ ],
+ "loyalty.balances.api_update_balance_definition": [
+  "inferred.loyalty.update_balance_definition"
+ ],
+ "loyalty.balances.api_delete_balance_definition": [
+  "inferred.loyalty.delete_balance_definition"
+ ],
+ "loyalty.tiers.create_tier_group": [
+  "inferred.loyalty.create_tier_group",
+  "inferred.loyalty.create_tier"
+ ],
+ "loyalty.tiers.api_get_list_of_tier_groups": [
+  "inferred.loyalty.list_tier_groups"
+ ],
+ "loyalty.tiers.api_get_tier_group": [
+  "inferred.loyalty.get_tier_group"
+ ],
+ "loyalty.tiers.api_update_tier_group": [
+  "inferred.loyalty.update_tier_group"
+ ],
+ "loyalty.tiers.api_delete_tier_group": [
+  "inferred.loyalty.delete_tier_group"
+ ],
+ "loyalty.tiers.api_get_loyalty_program_tier": [
+  "inferred.loyalty.list_tiers"
+ ],
+ "loyalty.tiers.api_update_tier": [
+  "inferred.loyalty.update_tier"
+ ],
+ "loyalty.tiers.api_delete_tier": [
+  "inferred.loyalty.delete_tier"
+ ],
+ "loyalty.rewards.create_reward": [
+  "inferred.loyalty.create_reward"
+ ],
+ "loyalty.rewards.api_get_reward_page_api": [
+  "inferred.loyalty.list_rewards"
+ ]
+}

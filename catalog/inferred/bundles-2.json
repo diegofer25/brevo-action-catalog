@@ -1,0 +1,339 @@
+[
+ {
+  "id": "inferred.push.list_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "List push campaigns",
+  "description": "Lists the account's web/mobile push notification campaigns page by page, with optional search, status, folder and tag filters.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pageNumber": {
+     "type": "integer",
+     "description": "1-based page"
+    },
+    "pagingLimit": {
+     "type": "integer",
+     "description": "page size"
+    },
+    "searchText": {
+     "type": "string",
+     "description": "campaign name search (URL-encoded by the UI)"
+    },
+    "status": {
+     "type": "string",
+     "description": "status filter as the listing tabs send it"
+    },
+    "folderPath": {
+     "type": "string",
+     "description": "folder path filter"
+    },
+    "tagIds": {
+     "type": "string",
+     "description": "tag ids filter"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-push-campaign.brevo.com/backend/api/campaigns",
+   "query": {
+    "pageNumber": "{{pageNumber}}",
+    "searchText": "{{searchText}}",
+    "status": "{{status}}",
+    "pagingLimit": "{{pagingLimit}}",
+    "folderPath": "{{folderPath}}",
+    "tagIds": "{{tagIds}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "r=e=>({url:`/campaigns?${(0,s.eA)(e.query,o.go.PUSH)}`}) ... reducerPath:\"pushAPI\",baseQuery:(0,i.Ay)(\"MARKETING_API_PUSH\")"
+  },
+  "notes": "Host is the production value of config key MARKETING_API_PUSH; the RTK base query sends cookies (credentials: include) and JSON. Query names come from the shared listing query builder; empty values are omitted. Status values and tagIds format (probably comma-separated) are guessed."
+ },
+ {
+  "id": "inferred.push.send_campaign_now",
+  "area": "SMS, WhatsApp and push",
+  "name": "Send a push campaign now",
+  "description": "Sends a push notification campaign immediately to its audience.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": [
+      "integer",
+      "string"
+     ],
+     "description": "push campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-push-campaign.brevo.com/backend/api/schedule",
+   "body": {
+    "campaign_id": "{{campaign_id}}",
+    "send_now": true
+   },
+   "bodyType": "json"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "c=e=>({url:\"/schedule\",method:\"POST\",body:{campaign_id:e,send_now:!0}}) ... sendnowMarketingPushCampaign:e.mutation({query:c"
+  },
+  "notes": "Host is the production value of config key MARKETING_API_PUSH; the RTK base query sends cookies (credentials: include) and JSON. Only the send-now body is visible in this bundle; scheduling for a later date probably uses the same path with other fields not seen here."
+ },
+ {
+  "id": "inferred.push.delete_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete push campaigns",
+  "description": "Deletes one or more push notification campaigns.",
+  "kind": "destructive",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": [
+       "integer",
+       "string"
+      ]
+     },
+     "description": "ids of the push campaigns to delete"
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://marketing-push-campaign.brevo.com/backend/api/delete-campaigns",
+   "body": {
+    "ids": "{{ids}}"
+   },
+   "bodyType": "json"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "l=e=>({url:\"/delete-campaigns\",method:\"DELETE\",body:{ids:e}}) ... deletePushCampaign:e.mutation({query:l})"
+  },
+  "notes": "Host is the production value of config key MARKETING_API_PUSH; the RTK base query sends cookies (credentials: include) and JSON. DELETE with a JSON body; whether ids is always an array is guessed from the plural name."
+ },
+ {
+  "id": "inferred.push.duplicate_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Duplicate a push campaign",
+  "description": "Creates a copy of an existing push notification campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": [
+      "integer",
+      "string"
+     ],
+     "description": "push campaign id"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-push-campaign.brevo.com/backend/api/duplicate-campaign",
+   "body": {
+    "id": "{{id}}"
+   },
+   "bodyType": "json"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "d=e=>({url:\"/duplicate-campaign\",body:{id:e},method:\"POST\"}) ... duplicatePushCampaigns:e.mutation({query:d})"
+  },
+  "notes": "Host is the production value of config key MARKETING_API_PUSH; the RTK base query sends cookies (credentials: include) and JSON. Response shape (id of the copy) not visible in the code."
+ },
+ {
+  "id": "inferred.push.activate_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Activate a push campaign",
+  "description": "Activates (resumes) a suspended or inactive push notification campaign so it can send again.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": [
+      "integer",
+      "string"
+     ],
+     "description": "push campaign id"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://marketing-push-campaign.brevo.com/backend/api/activate-campaign",
+   "body": {
+    "id": "{{id}}"
+   },
+   "bodyType": "json"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "m=e=>({url:\"/activate-campaign\",method:\"PATCH\",body:{id:e}}) ... activateMarketingPushCampaign:e.mutation({query:m"
+  },
+  "notes": "Host is the production value of config key MARKETING_API_PUSH; the RTK base query sends cookies (credentials: include) and JSON. Kind is sends_messages as a precaution: activating may start deliveries. Which campaign states allow it is not visible."
+ },
+ {
+  "id": "inferred.push.suspend_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Suspend a push campaign",
+  "description": "Suspends (deactivates) a running or scheduled push notification campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": [
+      "integer",
+      "string"
+     ],
+     "description": "push campaign id"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://marketing-push-campaign.brevo.com/backend/api/{id}/suspend-campaign"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "u=e=>({url:`/${e}/suspend-campaign`,method:\"PATCH\"}) ... deactivateMarketingPushCampaign:e.mutation({query:u"
+  },
+  "notes": "Host is the production value of config key MARKETING_API_PUSH; the RTK base query sends cookies (credentials: include) and JSON. No request body is sent."
+ },
+ {
+  "id": "inferred.push.update_campaign_languages",
+  "area": "SMS, WhatsApp and push",
+  "name": "Set the languages of a push campaign",
+  "description": "Saves the multi-language settings of a push campaign: whether it is multilingual, which language variants it has and which notification is the default-language one.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": [
+      "integer",
+      "string"
+     ],
+     "description": "push campaign id"
+    },
+    "is_multilingual": {
+     "type": "boolean",
+     "description": "multi-language enabled"
+    },
+    "variants": {
+     "type": "array",
+     "items": {
+      "type": [
+       "integer",
+       "string"
+      ]
+     },
+     "description": "ids of the selected languages"
+    },
+    "notification": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     },
+     "description": "optional, [{id: notification id, language_id: default language id, default_notification: true}]"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://marketing-push-campaign.brevo.com/backend/api/update-campaign",
+   "body": {
+    "campaign_id": "{{campaign_id}}",
+    "is_multilingual": "{{is_multilingual}}",
+    "variants": "{{variants}}",
+    "notification": "{{notification}}"
+   },
+   "bodyType": "json"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/42793fed929efd6d.js",
+   "snippet": "push:async(e,t,n)=>{...o={campaign_id:t,is_multilingual:n.multiLanguageEnabled,variants:...};...apiClient)(r,\"update-campaign\",{method:\"PATCH\",body:JSON.stringify(o)})"
+  },
+  "notes": "Host is MARKETING_API_PUSH; the shared apiClient fetches `${base}/${path}` with cookies. Only the language-settings fields are seen here; the same endpoint probably accepts other campaign fields (name, content) from the push editor, not seen in this bundle. Multi-language may be plan-gated."
+ }
+]

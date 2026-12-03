@@ -1,0 +1,4844 @@
+[
+ {
+  "area": "Sales CRM",
+  "capabilities": [
+   {
+    "capability": "Companies",
+    "actions": [
+     {
+      "id": "sales_crm.companies.list_companies",
+      "name": "List companies",
+      "kind": "read",
+      "public_api": [
+       "getAllCompanies"
+      ],
+      "ui_hint": "CRM > Companies (https://app.brevo.com/companies)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4406754397970"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.filter_companies_by_attributes",
+      "name": "Filter companies by attributes",
+      "kind": "read",
+      "public_api": [
+       "getAllCompanies"
+      ],
+      "ui_hint": "CRM > Companies > Filter > Attributes",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4406754397970",
+       "hc:8083674981010",
+       "hc:4406786352018",
+       "hc:360019091500"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.view_company_details_page",
+      "name": "View a company details page",
+      "kind": "read",
+      "public_api": [
+       "getACompany"
+      ],
+      "ui_hint": "CRM > Companies > click the company name",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4406754397970",
+       "hc:360019094640"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.create_company",
+      "name": "Create a company",
+      "kind": "write",
+      "public_api": [
+       "createACompany"
+      ],
+      "ui_hint": "CRM > Companies > Create company (https://app.brevo.com/companies)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4406754397970",
+       "hc:8739140281234"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.enable_or_disable_automatic_company_creation_and_association_with_contacts",
+      "name": "Enable or disable automatic company creation and association with contacts",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Companies > Automated company management (https://app.brevo.com/companies/settings/company-automation)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4406754397970"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.enable_or_disable_automatic_company_data_enrichment",
+      "name": "Enable or disable automatic company data enrichment",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Companies > Automated company management (https://app.brevo.com/companies/settings/company-automation)",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:4406754397970"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.enrich_company_s_information_with_aura",
+      "name": "Enrich a company's information with Aura",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Company details page",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4406754397970",
+       "hc:4406786352018"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.merge_duplicate_companies",
+      "name": "Merge duplicate companies",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "CRM > Companies > company details > three-dot icon > Merge",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4406754397970"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.export_companies_to_csv",
+      "name": "Export companies to CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Companies > select companies > Export",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8083674981010",
+       "hc:4406786352018",
+       "hc:8694983060754"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.import_companies_from_file_create_or_update",
+      "name": "Import companies from a file (create or update)",
+      "kind": "write",
+      "public_api": [
+       "importCompaniesCreationAndUpdation"
+      ],
+      "ui_hint": "CRM > Companies > Import companies (https://app.brevo.com/import-export?type=companies)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8739196699154",
+       "hc:4406786352018",
+       "hc:8694983060754",
+       "hc:8739140281234",
+       "hc:8384673933970"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.view_company_import_report",
+      "name": "View a company import report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Import confirmation banner > View import report; Notifications (https://app.brevo.com/notifications)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8739196699154",
+       "hc:4406786352018",
+       "hc:8694983060754"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.download_company_import_error_report",
+      "name": "Download a company import error report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Company import report",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8739196699154",
+       "hc:4406786352018"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.assign_multiple_companies_to_owner",
+      "name": "Assign multiple companies to an owner",
+      "kind": "write",
+      "public_api": [
+       "updateACompany"
+      ],
+      "ui_hint": "CRM > Companies > select companies > Assign",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4406786352018"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.edit_one_attribute_for_multiple_companies",
+      "name": "Edit one attribute for multiple companies",
+      "kind": "write",
+      "public_api": [
+       "updateACompany"
+      ],
+      "ui_hint": "CRM > Companies > select companies > Edit",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4406786352018"
+      ]
+     },
+     {
+      "id": "sales_crm.companies.erase_existing_company_attribute_data_by_importing_empty_fields",
+      "name": "Erase existing company attribute data by importing empty fields",
+      "kind": "destructive",
+      "public_api": [
+       "importCompaniesCreationAndUpdation"
+      ],
+      "ui_hint": "CRM > Companies > Import companies > Import empty fields to erase existing attribute data",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4406786352018",
+       "hc:8739196699154"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Deals",
+    "actions": [
+     {
+      "id": "sales_crm.deals.list_deals_in_cards_view_or_list_view",
+      "name": "List deals in Cards view or List view",
+      "kind": "read",
+      "public_api": [
+       "getAllDeals"
+      ],
+      "ui_hint": "CRM > Deals (https://app.brevo.com/crm/deals/kanban); List view (https://app.brevo.com/crm/deals/list)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019023880",
+       "hc:360018942140"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.sort_deals",
+      "name": "Sort deals",
+      "kind": "read",
+      "public_api": [
+       "getAllDeals"
+      ],
+      "ui_hint": "CRM > Deals > List view column headers; Cards view sorting",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019023880",
+       "hc:25889576395922"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.filter_deals_by_attributes_or_activities",
+      "name": "Filter deals by attributes or activities",
+      "kind": "read",
+      "public_api": [
+       "getAllDeals"
+      ],
+      "ui_hint": "CRM > Deals > Filter > Add filter",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019091500",
+       "hc:360019059939",
+       "hc:9444082470546",
+       "hc:360019023880"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.view_deal_details_page",
+      "name": "View a deal details page",
+      "kind": "read",
+      "public_api": [
+       "getADeal"
+      ],
+      "ui_hint": "CRM > Deals > click the deal",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360018942140",
+       "hc:360019094640"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.create_deal",
+      "name": "Create a deal",
+      "kind": "write",
+      "public_api": [
+       "createADeal"
+      ],
+      "ui_hint": "CRM > Deals > Create Deal (https://app.brevo.com/crm/deals/kanban); contact details > More > Deal; company details > Deal icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360018942140",
+       "hc:8739140281234"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.create_deal_with_aura",
+      "name": "Create a deal with Aura",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Deals > Work with Aura",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360018942140"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.move_deal_to_another_stage",
+      "name": "Move a deal to another stage",
+      "kind": "write",
+      "public_api": [
+       "updateADeal"
+      ],
+      "ui_hint": "CRM > Deals > Cards view > drag and drop the deal card",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019023880",
+       "hc:360019003659"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.mark_deal_as_won",
+      "name": "Mark a deal as won",
+      "kind": "write",
+      "public_api": [
+       "updateADeal"
+      ],
+      "ui_hint": "CRM > Deals > Cards view > Choose action > Mark as won; deal details > Change > Won",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019007759"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.mark_deal_as_lost",
+      "name": "Mark a deal as lost",
+      "kind": "write",
+      "public_api": [
+       "updateADeal"
+      ],
+      "ui_hint": "CRM > Deals > Cards view > Choose action > Mark as lost; deal details > Change > Lost",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019007759"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.reopen_closed_deal",
+      "name": "Reopen a closed deal",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Deals > closed deal > Re-open",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019059939"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.delete_deal_permanently",
+      "name": "Delete a deal permanently",
+      "kind": "destructive",
+      "public_api": [
+       "deleteADeal"
+      ],
+      "ui_hint": "CRM > Deals > deal > three dots above More > Delete permanently",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019002539"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.delete_multiple_deals",
+      "name": "Delete multiple deals",
+      "kind": "destructive",
+      "public_api": [
+       "deleteADeal"
+      ],
+      "ui_hint": "CRM > Deals > List view > select deals",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019023880"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.assign_multiple_deals_to_owner",
+      "name": "Assign multiple deals to an owner",
+      "kind": "write",
+      "public_api": [
+       "updateADeal"
+      ],
+      "ui_hint": "CRM > Deals > List view > select deals > Assign",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9957696710034",
+       "hc:360019023880"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.edit_one_attribute_for_multiple_deals",
+      "name": "Edit one attribute for multiple deals",
+      "kind": "write",
+      "public_api": [
+       "updateADeal"
+      ],
+      "ui_hint": "CRM > Deals > List view > select deals > Edit",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9957696710034",
+       "hc:360019023880"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.move_deals_to_another_pipeline_and_stage",
+      "name": "Move deals to another pipeline and stage",
+      "kind": "write",
+      "public_api": [
+       "updateADeal"
+      ],
+      "ui_hint": "CRM > Deals > Cards view > Choose action > Change pipeline; List view > Edit > Pipeline; deal details > Pipeline attribute",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:9604348489618",
+       "hc:9957696710034",
+       "hc:360019023880"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.export_deals_to_csv",
+      "name": "Export deals to CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Deals > List view > select deals > Export",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4415092745362",
+       "hc:9957696710034",
+       "hc:360019023880",
+       "hc:8694983060754"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.import_deals_from_file_create_or_update",
+      "name": "Import deals from a file (create or update)",
+      "kind": "write",
+      "public_api": [
+       "importDealsCreationAndUpdation"
+      ],
+      "ui_hint": "CRM > Deals > arrow next to Create a deal > Import deals",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8739207130514",
+       "hc:9957696710034",
+       "hc:8739140281234",
+       "hc:8384673933970"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.view_deal_import_report",
+      "name": "View a deal import report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Import confirmation banner > See import report",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8739207130514",
+       "hc:9957696710034"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.download_deal_import_error_report",
+      "name": "Download a deal import error report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Deal import report",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8739207130514",
+       "hc:9957696710034"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.erase_existing_deal_attribute_data_by_importing_empty_fields",
+      "name": "Erase existing deal attribute data by importing empty fields",
+      "kind": "destructive",
+      "public_api": [
+       "importDealsCreationAndUpdation"
+      ],
+      "ui_hint": "CRM > Deals > Import deals > Import empty fields to erase existing attribute data",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8739207130514",
+       "hc:9957696710034"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Associations",
+    "actions": [
+     {
+      "id": "sales_crm.associations.associate_company_with_deals_in_company_creation_form",
+      "name": "Associate a company with deals in the company creation form",
+      "kind": "write",
+      "public_api": [
+       "createACompany",
+       "linkAndUnlinkCompanyWithContactAndDeal"
+      ],
+      "ui_hint": "CRM > Companies > Create company > Associate company to deals",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4406754397970"
+      ]
+     },
+     {
+      "id": "sales_crm.associations.associate_deal_with_contacts_or_companies_in_deal_creation_form",
+      "name": "Associate a deal with contacts or companies in the deal creation form",
+      "kind": "write",
+      "public_api": [
+       "createADeal",
+       "linkAndUnlinkADealWithContactsAndCompanies"
+      ],
+      "ui_hint": "CRM > Deals > Create Deal > Associate deal to contacts / companies",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360018942140"
+      ]
+     },
+     {
+      "id": "sales_crm.associations.bulk_associate_companies_with_deals_and_contacts_via_companies_import",
+      "name": "Bulk associate companies with deals and contacts via a companies import",
+      "kind": "write",
+      "public_api": [
+       "linkAndUnlinkCompanyWithContactAndDeal"
+      ],
+      "ui_hint": "CRM > Companies > Import companies (https://app.brevo.com/import-export?type=companies) > Associate companies to the corresponding objects",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8694983060754",
+       "hc:8739196699154",
+       "hc:4406786352018"
+      ]
+     },
+     {
+      "id": "sales_crm.associations.bulk_dissociate_companies_from_deals_and_contacts_via_companies_import",
+      "name": "Bulk dissociate companies from deals and contacts via a companies import",
+      "kind": "write",
+      "public_api": [
+       "linkAndUnlinkCompanyWithContactAndDeal"
+      ],
+      "ui_hint": "CRM > Companies > Import companies > Dissociate companies from the corresponding objects",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8694983060754",
+       "hc:4406786352018"
+      ]
+     },
+     {
+      "id": "sales_crm.associations.bulk_associate_or_dissociate_deals_with_contacts_and_companies_via_deals_import",
+      "name": "Bulk associate or dissociate deals with contacts and companies via a deals import",
+      "kind": "write",
+      "public_api": [
+       "linkAndUnlinkADealWithContactsAndCompanies"
+      ],
+      "ui_hint": "CRM > Deals > Import deals > Associate objects",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8694983060754",
+       "hc:8739207130514",
+       "hc:9957696710034"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Pipelines and stages",
+    "actions": [
+     {
+      "id": "sales_crm.pipelines_and_stages.view_pipelines_and_their_stages",
+      "name": "View pipelines and their stages",
+      "kind": "read",
+      "public_api": [
+       "getAllPipelines",
+       "getAPipeline"
+      ],
+      "ui_hint": "Settings > Deals > Pipelines settings > Pipelines tab (https://app.brevo.com/crm/settings/deals/pipeline)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9388306270226",
+       "hc:360019003659"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.switch_pipeline_shown_on_deals_page",
+      "name": "Switch the pipeline shown on the Deals page",
+      "kind": "read",
+      "public_api": [
+       "getAllDeals"
+      ],
+      "ui_hint": "CRM > Deals > Change next to the pipeline name",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9388306270226"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.create_pipeline",
+      "name": "Create a pipeline",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Pipelines settings > Pipelines tab > Create a pipeline (https://app.brevo.com/crm/settings/deals/pipeline)",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:9388306270226"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.edit_pipeline_s_name_and_deal_stages_add_rename_reorder",
+      "name": "Edit a pipeline's name and deal stages (add, rename, reorder)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Pipelines settings > Pipelines tab > pen icon > Save (https://app.brevo.com/crm/settings/deals/pipeline)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9388306270226",
+       "hc:360019003659"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.set_pipeline_as_default_pipeline",
+      "name": "Set a pipeline as the default pipeline",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Pipelines settings > Pipelines tab > pen icon > Set as default pipeline",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9388306270226"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.delete_deal_stage_from_pipeline",
+      "name": "Delete a deal stage from a pipeline",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Pipelines settings > pen icon > Stages > bin icon > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019003659"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.set_win_probability_of_deal_stages",
+      "name": "Set the win probability of deal stages",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Pipelines settings > Pipelines tab > pen icon > Stages > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019089760",
+       "hc:9388306270226",
+       "hc:360019003659"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.delete_pipeline_and_its_deals",
+      "name": "Delete a pipeline and its deals",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Pipelines settings > Pipelines tab > pen icon > Delete pipeline > Yes, delete it",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9388306270226"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.add_or_edit_stage_rules_important_or_required_attributes_per_deal_stage",
+      "name": "Add or edit stage rules (important or required attributes per deal stage)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Pipelines settings > Stage rules tab > Add stage rule > Save rules (https://app.brevo.com/crm/settings/deals/pipeline)",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:360019003659"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.show_or_hide_estimated_revenue_for_each_stage",
+      "name": "Show or hide estimated revenue for each stage",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Pipelines settings > Estimated Revenue tab (https://app.brevo.com/crm/settings/deals/pipeline)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019089760"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.view_estimated_and_total_revenue_per_deal_stage",
+      "name": "View estimated and total revenue per deal stage",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Deals > Cards view > information icon in the column header",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019089760",
+       "hc:9664360658962",
+       "hc:360019023880"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.set_default_currency_of_deals",
+      "name": "Set the default currency of deals",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Deals currency (https://app.brevo.com/crm/settings/deals/currency)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7740534702098"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.add_deal_currency_with_exchange_rate",
+      "name": "Add a deal currency with an exchange rate",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Currencies > Add currency (https://app.brevo.com/crm/settings/deals/currency)",
+      "plan_gated": "Sales Advanced",
+      "sources": [
+       "hc:7740534702098"
+      ]
+     },
+     {
+      "id": "sales_crm.pipelines_and_stages.make_attribute_required_before_deal_can_enter_stage",
+      "name": "Make an attribute required before a deal can enter a stage",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Pipelines settings > Stage rules tab > Select attributes > Required toggle",
+      "plan_gated": "Sales Advanced",
+      "sources": [
+       "hc:360019003659"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Deal reports",
+    "actions": [
+     {
+      "id": "sales_crm.deal_reports.view_revenue_report",
+      "name": "View the revenue report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Deals > Reports > Revenue report (https://app.brevo.com/crm/dashboard/reports)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9664360658962"
+      ]
+     },
+     {
+      "id": "sales_crm.deal_reports.view_sales_cycle_report",
+      "name": "View the sales cycle report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Deals > Reports > Sales cycle report (https://app.brevo.com/crm/dashboard/reports)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9664360658962"
+      ]
+     },
+     {
+      "id": "sales_crm.deal_reports.view_team_report",
+      "name": "View the team report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Deals > Reports > Team report (https://app.brevo.com/crm/dashboard/reports)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9664360658962"
+      ]
+     },
+     {
+      "id": "sales_crm.deal_reports.filter_deal_reports_by_pipeline_and_date_range",
+      "name": "Filter deal reports by pipeline and date range",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Deals > Reports > Change",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9664360658962"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Tasks",
+    "actions": [
+     {
+      "id": "sales_crm.tasks.list_tasks_due_today_this_week_overdue_or_chosen_period",
+      "name": "List tasks (due today, this week, overdue, or a chosen period)",
+      "kind": "read",
+      "public_api": [
+       "getAllTasks"
+      ],
+      "ui_hint": "CRM > Tasks (https://app.brevo.com/crm/tasks)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9444082470546"
+      ]
+     },
+     {
+      "id": "sales_crm.tasks.filter_and_sort_tasks",
+      "name": "Filter and sort tasks",
+      "kind": "read",
+      "public_api": [
+       "getAllTasks"
+      ],
+      "ui_hint": "CRM > Tasks > Add filters",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9444082470546",
+       "hc:360019727819"
+      ]
+     },
+     {
+      "id": "sales_crm.tasks.create_task",
+      "name": "Create a task",
+      "kind": "write",
+      "public_api": [
+       "createATask"
+      ],
+      "ui_hint": "CRM > Tasks > Create a task (https://app.brevo.com/crm/tasks); CRM > Deals > Cards view > Choose action > Add a task; details page > Task icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019727819",
+       "hc:360018942140"
+      ]
+     },
+     {
+      "id": "sales_crm.tasks.work_through_tasks_with_task_navigator",
+      "name": "Work through tasks with the task navigator",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Tasks > Start ## tasks",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:9444082470546"
+      ]
+     },
+     {
+      "id": "sales_crm.tasks.mark_task_as_done",
+      "name": "Mark a task as done",
+      "kind": "write",
+      "public_api": [
+       "updateATask"
+      ],
+      "ui_hint": "Task navigator > Mark as done",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9444082470546"
+      ]
+     },
+     {
+      "id": "sales_crm.tasks.mark_multiple_tasks_as_done",
+      "name": "Mark multiple tasks as done",
+      "kind": "write",
+      "public_api": [
+       "updateATask"
+      ],
+      "ui_hint": "CRM > Tasks > select tasks",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9444082470546"
+      ]
+     },
+     {
+      "id": "sales_crm.tasks.assign_multiple_tasks_to_user",
+      "name": "Assign multiple tasks to a user",
+      "kind": "write",
+      "public_api": [
+       "updateATask"
+      ],
+      "ui_hint": "CRM > Tasks > select tasks",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9444082470546"
+      ]
+     },
+     {
+      "id": "sales_crm.tasks.reschedule_multiple_tasks",
+      "name": "Reschedule multiple tasks",
+      "kind": "write",
+      "public_api": [
+       "updateATask"
+      ],
+      "ui_hint": "CRM > Tasks > select tasks",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9444082470546"
+      ]
+     },
+     {
+      "id": "sales_crm.tasks.delete_multiple_tasks",
+      "name": "Delete multiple tasks",
+      "kind": "destructive",
+      "public_api": [
+       "deleteATask"
+      ],
+      "ui_hint": "CRM > Tasks > select tasks",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9444082470546"
+      ]
+     },
+     {
+      "id": "sales_crm.tasks.set_up_sales_notifications_task_reminders_assignments_daily_and_weekly_task_reports",
+      "name": "Set up sales notifications (task reminders, assignments, daily and weekly task reports)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > My notifications (https://app.brevo.com/crm/settings/notifications)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360001192499",
+       "hc:360019727819"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Notes",
+    "actions": [
+     {
+      "id": "sales_crm.notes.add_note_to_contact_company_or_deal",
+      "name": "Add a note to a contact, company, or deal",
+      "kind": "write",
+      "public_api": [
+       "createANote"
+      ],
+      "ui_hint": "Details page > Note icon > Save note; CRM > Deals > Cards view > Choose action > Add a note",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360001193239",
+       "hc:8739140281234"
+      ]
+     },
+     {
+      "id": "sales_crm.notes.view_notes_in_contact_company_or_deal_history",
+      "name": "View notes in a contact, company, or deal history",
+      "kind": "read",
+      "public_api": [
+       "getAllNotes"
+      ],
+      "ui_hint": "Details page > History tab > Notes chip; Overview tab > Pinned notes > Show all notes",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360001193239"
+      ]
+     },
+     {
+      "id": "sales_crm.notes.edit_note",
+      "name": "Edit a note",
+      "kind": "write",
+      "public_api": [
+       "updateANote"
+      ],
+      "ui_hint": "Details page > History > three-dot icon on the note",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360001193239"
+      ]
+     },
+     {
+      "id": "sales_crm.notes.pin_or_unpin_note",
+      "name": "Pin or unpin a note",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Details page > History > three-dot icon on the note; Pin note toggle",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360001193239"
+      ]
+     },
+     {
+      "id": "sales_crm.notes.delete_note",
+      "name": "Delete a note",
+      "kind": "destructive",
+      "public_api": [
+       "deleteANote"
+      ],
+      "ui_hint": "Details page > History > three-dot icon on the note",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360001193239"
+      ]
+     },
+     {
+      "id": "sales_crm.notes.import_notes_from_file",
+      "name": "Import notes from a file",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Deals > arrow next to Create a deal > Import notes",
+      "plan_gated": "no",
+      "sources": [
+       "hc:19361019365906",
+       "hc:8739140281234",
+       "hc:8384673933970"
+      ]
+     },
+     {
+      "id": "sales_crm.notes.view_note_import_report",
+      "name": "View a note import report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Import confirmation banner > View import report",
+      "plan_gated": "no",
+      "sources": [
+       "hc:19361019365906"
+      ]
+     },
+     {
+      "id": "sales_crm.notes.download_note_import_error_report",
+      "name": "Download a note import error report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Note import report",
+      "plan_gated": "no",
+      "sources": [
+       "hc:19361019365906"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Files",
+    "actions": [
+     {
+      "id": "sales_crm.files.upload_file_to_contact_company_or_deal_history",
+      "name": "Upload a file to a contact, company, or deal history",
+      "kind": "write",
+      "public_api": [
+       "uploadAFile"
+      ],
+      "ui_hint": "Details page > three dots above More > File",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019157699"
+      ]
+     },
+     {
+      "id": "sales_crm.files.view_files_in_contact_company_or_deal_history",
+      "name": "View files in a contact, company, or deal history",
+      "kind": "read",
+      "public_api": [
+       "getAllFiles"
+      ],
+      "ui_hint": "Contact history > 1-to-1 Interactions tab; company or deal history > All activities filter > Files",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019157699"
+      ]
+     },
+     {
+      "id": "sales_crm.files.download_file_from_history",
+      "name": "Download a file from a history",
+      "kind": "read",
+      "public_api": [
+       "downloadAFile"
+      ],
+      "ui_hint": "Details page > History > file > Download",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019157699"
+      ]
+     },
+     {
+      "id": "sales_crm.files.delete_file_from_history",
+      "name": "Delete a file from a history",
+      "kind": "destructive",
+      "public_api": [
+       "deleteAFile"
+      ],
+      "ui_hint": "Details page > History > file > Delete",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019157699"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Sales data customization",
+    "actions": [
+     {
+      "id": "sales_crm.sales_data_customization.add_remove_or_reorder_columns_on_companies_deals_or_tasks_page",
+      "name": "Add, remove, or reorder columns on the Companies, Deals, or Tasks page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Companies / Deals (List view) / Tasks > Customize columns > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019154299",
+       "hc:25889576395922"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.view_deal_and_company_attributes",
+      "name": "View deal and company attributes",
+      "kind": "read",
+      "public_api": [
+       "getDealAttributes",
+       "getCompanyAttributes"
+      ],
+      "ui_hint": "Settings > Deals > Deals attributes (https://app.brevo.com/crm/settings/deals/all-attributes); Settings > Companies (https://app.brevo.com/settings/companies)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4415093924370"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.create_custom_deal_or_company_attribute",
+      "name": "Create a custom deal or company attribute",
+      "kind": "write",
+      "public_api": [
+       "createACompanyDealAttribute"
+      ],
+      "ui_hint": "Settings > Deals > Deals attributes > Create an attribute (https://app.brevo.com/crm/settings/deals/all-attributes); Settings > Companies (https://app.brevo.com/settings/companies)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4415093924370",
+       "hc:8739196699154",
+       "hc:8739207130514"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.edit_custom_deal_or_company_attribute",
+      "name": "Edit a custom deal or company attribute",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Attributes settings page > Created attributes",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4415093924370"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.delete_custom_deal_or_company_attribute",
+      "name": "Delete a custom deal or company attribute",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Attributes settings page > Created attributes",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4415093924370"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.edit_lost_reason_attribute_categories_add_rename_delete",
+      "name": "Edit the Lost reason attribute categories (add, rename, delete)",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Deals attributes settings page > Lost reason > Edit > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4415093924370",
+       "hc:360019007759"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.customize_deal_creation_form_shown_required_order_of_attributes",
+      "name": "Customize the deal creation form (shown, required, order of attributes)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Deals attributes > Manage form attributes (https://app.brevo.com/crm/settings/deals/create-attributes)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4416402139154",
+       "hc:360018942140",
+       "hc:8384673933970"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.customize_company_creation_form_shown_required_order_of_attributes",
+      "name": "Customize the company creation form (shown, required, order of attributes)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Companies > Manage form attributes (https://app.brevo.com/crm/settings/companies/form-attributes)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4416402139154",
+       "hc:4406754397970",
+       "hc:8384673933970"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.customize_attributes_shown_on_deal_cards",
+      "name": "Customize the attributes shown on deal cards",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Deals > Pipelines settings > Deal Card tab > Customize deal cards (https://app.brevo.com/crm/settings/deals/pipeline)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:12186244621458"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.show_hide_or_reorder_attributes_on_contact_deal_or_company_details_page",
+      "name": "Show, hide, or reorder attributes on a contact, deal, or company details page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Details page > attributes section > gear icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019094640"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.apply_details_page_attribute_layout_to_all_users",
+      "name": "Apply the details page attribute layout to all users",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Details page > attributes section > gear icon > Apply to everyone (account owner only)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019094640"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.create_attribute_group_on_details_page",
+      "name": "Create an attribute group on a details page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Details page > attributes section > gear icon > plus icon > Create group",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019094640"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.reorder_attribute_groups_on_details_page",
+      "name": "Reorder attribute groups on a details page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Details page > attributes section > gear icon > Save order",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019094640"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.rename_attribute_group",
+      "name": "Rename an attribute group",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Details page > attributes section > three-dot icon next to the group",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019094640"
+      ]
+     },
+     {
+      "id": "sales_crm.sales_data_customization.delete_attribute_group",
+      "name": "Delete an attribute group",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Details page > attributes section > three-dot icon next to the group",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019094640"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Views",
+    "actions": [
+     {
+      "id": "sales_crm.views.create_view_for_contacts_deals_or_companies",
+      "name": "Create a view for contacts, deals, or companies",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts / Deals / Companies > plus icon next to the Views tabs > Create view",
+      "plan_gated": "no",
+      "sources": [
+       "hc:25889576395922"
+      ]
+     },
+     {
+      "id": "sales_crm.views.save_changes_to_view_filters_columns_sorting",
+      "name": "Save changes to a view (filters, columns, sorting)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "View tab > save icon > Save changes",
+      "plan_gated": "no",
+      "sources": [
+       "hc:25889576395922"
+      ]
+     },
+     {
+      "id": "sales_crm.views.save_customized_view_as_new_view",
+      "name": "Save a customized view as a new view",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "View tab > save icon > Save as new view",
+      "plan_gated": "no",
+      "sources": [
+       "hc:25889576395922"
+      ]
+     },
+     {
+      "id": "sales_crm.views.open_or_close_view_tab",
+      "name": "Open or close a view tab",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Views tabs > plus icon / cross icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:25889576395922"
+      ]
+     },
+     {
+      "id": "sales_crm.views.rename_view",
+      "name": "Rename a view",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Views tabs > gear icon > Actions > Rename",
+      "plan_gated": "no",
+      "sources": [
+       "hc:25889576395922"
+      ]
+     },
+     {
+      "id": "sales_crm.views.delete_view",
+      "name": "Delete a view",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Views tabs > gear icon > Actions > Delete",
+      "plan_gated": "no",
+      "sources": [
+       "hc:25889576395922"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Missions",
+    "actions": [
+     {
+      "id": "sales_crm.missions.activate_brevo_missions",
+      "name": "Activate Brevo Missions",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Missions > Give it a try (https://app.brevo.com/missions)",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.list_missions_with_their_enrolled_active_completed_and_positive_outcome_counts",
+      "name": "List missions with their enrolled, active, completed, and positive-outcome counts",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Missions (https://app.brevo.com/missions)",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.view_mission_s_details_overview_metrics_enrolled_companies_enrolled_contacts_brief",
+      "name": "View a mission's details (Overview metrics, Enrolled companies, Enrolled contacts, Brief)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Missions > click the mission name",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.create_mission",
+      "name": "Create a mission",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Missions > Create a mission (https://app.brevo.com/missions)",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.edit_mission_brief",
+      "name": "Edit a mission brief",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Missions > mission > Brief tab > Edit brief",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.enroll_companies_in_mission",
+      "name": "Enroll companies in a mission",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Missions > mission > Enrolled companies tab > + Enroll companies; company details > More > Enroll company in a mission",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.enroll_contacts_in_mission",
+      "name": "Enroll contacts in a mission",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Missions > mission > Enrolled contacts tab > + Enroll contacts; contact details > More > Enroll contact in a mission",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.save_company_context_for_missions",
+      "name": "Save the company context for Missions",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Missions > Manage assets > Save",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.request_access_to_missions_data_sources",
+      "name": "Request access to Missions data sources",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Missions > Manage assets > Add data sources > request access",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.add_knowledge_source_upload_document_write_article_sync_website",
+      "name": "Add a knowledge source (upload a document, write an article, sync a website)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Missions > Manage assets > Add data sources > Knowledge sources > Add content",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.sync_notion_pages_as_knowledge_source",
+      "name": "Sync Notion pages as a knowledge source",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Missions > Manage assets > Add data sources > Knowledge sources > Add content > Sync Notion",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.preview_or_download_knowledge_source",
+      "name": "Preview or download a knowledge source",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Knowledge sources page",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.delete_knowledge_source",
+      "name": "Delete a knowledge source",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Knowledge sources page",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.preview_missions_agent_s_answer_to_question",
+      "name": "Preview the Missions agent's answer to a question",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Knowledge sources page > Preview Agent",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.review_ai_generated_mission_actions",
+      "name": "Review AI-generated mission actions",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Missions > mission > Review actions; Enrolled companies / contacts tab > three-dot icon > Review actions",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.edit_sending_time_of_mission_email_action",
+      "name": "Edit the sending time of a mission email action",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Missions > mission > Review actions > Edit sending time",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.validate_mission_action_to_send_drafted_email",
+      "name": "Validate a mission action to send the drafted email",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Missions > mission > Review actions > Validate action",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.mark_enrolled_company_or_contact_as_complete_with_positive_or_negative_outcome",
+      "name": "Mark an enrolled company or contact as complete with a positive or negative outcome",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Missions > mission > Enrolled companies / Enrolled contacts tab > three-dot menu > Mark as complete",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.rename_mission",
+      "name": "Rename a mission",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Missions > three-dot menu next to the mission > Rename > Save",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.pause_or_resume_mission",
+      "name": "Pause or resume a mission",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Missions > pause / play icon next to the mission",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     },
+     {
+      "id": "sales_crm.missions.delete_mission",
+      "name": "Delete a mission",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Missions > three-dot menu next to the mission > Delete mission",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Conversations",
+  "capabilities": [
+   {
+    "capability": "Team mailbox",
+    "actions": [
+     {
+      "id": "conversations.team_mailbox.connect_team_mailbox_google_or_microsoft",
+      "name": "Connect a team mailbox (Google or Microsoft)",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email > Connect a mailbox (https://conversations-app.brevo.com/settings/integrations/email)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35330841686546"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Account & settings",
+  "capabilities": [
+   {
+    "capability": "Notifications",
+    "actions": [
+     {
+      "id": "account_and_settings.notifications.download_export_file_from_notifications",
+      "name": "Download an export file from Notifications",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Notifications (https://app.brevo.com/notifications)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8083674981010",
+       "hc:4415092745362",
+       "hc:4406786352018",
+       "hc:9957696710034"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Contacts",
+  "capabilities": [
+   {
+    "capability": "Contact directory",
+    "actions": [
+     {
+      "id": "contacts.contact_directory.list_contacts",
+      "name": "List contacts",
+      "kind": "read",
+      "public_api": [
+       "getContacts"
+      ],
+      "ui_hint": "CRM > Contacts (https://app.brevo.com/contact/list)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5896080323602",
+       "hc:8490441637778"
+      ]
+     },
+     {
+      "id": "contacts.contact_directory.search_contacts_by_keyword",
+      "name": "Search contacts by keyword",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > search box",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5981839739538"
+      ]
+     },
+     {
+      "id": "contacts.contact_directory.filter_contacts_with_segment_conditions",
+      "name": "Filter contacts with segment conditions",
+      "kind": "read",
+      "public_api": [
+       "getContacts"
+      ],
+      "ui_hint": "CRM > Contacts > Add filter",
+      "plan_gated": "no",
+      "sources": [
+       "hc:208771609",
+       "hc:360001163880",
+       "hc:5981839739538",
+       "hc:5311015528594",
+       "hc:9787985972498",
+       "hc:26961489274770",
+       "hc:28016496737682",
+       "hc:31940539754514"
+      ]
+     },
+     {
+      "id": "contacts.contact_directory.load_list_or_segment_on_contacts_page",
+      "name": "Load a list or a segment on the Contacts page",
+      "kind": "read",
+      "public_api": [
+       "getContactsFromList",
+       "getContacts"
+      ],
+      "ui_hint": "CRM > Contacts > Load a list or a segment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:208771609",
+       "hc:360001163880"
+      ]
+     },
+     {
+      "id": "contacts.contact_directory.save_contact_filter_as_segment",
+      "name": "Save a contact filter as a segment",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Add filter > Save as segment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:208771609",
+       "hc:26961489274770",
+       "hc:8454574386578",
+       "hc:28016496737682"
+      ]
+     },
+     {
+      "id": "contacts.contact_directory.view_contact_details_page",
+      "name": "View a contact details page",
+      "kind": "read",
+      "public_api": [
+       "getContactInfo"
+      ],
+      "ui_hint": "CRM > Contacts > click the contact",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5317448358034",
+       "hc:360019094640",
+       "hc:8490441637778"
+      ]
+     },
+     {
+      "id": "contacts.contact_directory.view_contact_s_subscription_status_per_channel",
+      "name": "View a contact's subscription status per channel",
+      "kind": "read",
+      "public_api": [
+       "getContactInfo"
+      ],
+      "ui_hint": "CRM > Contacts > Blocklisted column; contact details > Preferences tab",
+      "plan_gated": "no",
+      "sources": [
+       "hc:213405965",
+       "hc:5317448358034",
+       "hc:5317230365074"
+      ]
+     },
+     {
+      "id": "contacts.contact_directory.create_contact",
+      "name": "Create a contact",
+      "kind": "write",
+      "public_api": [
+       "createContact"
+      ],
+      "ui_hint": "CRM > Contacts > Create a contact (https://app.brevo.com/contact/list)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5317734720018",
+       "hc:360020794600",
+       "hc:8739140281234"
+      ]
+     },
+     {
+      "id": "contacts.contact_directory.create_transaction_for_contact_manually",
+      "name": "Create a transaction for a contact manually",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > contact > Transactions section > Manage transactions > Create new transaction",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10635272261010"
+      ]
+     },
+     {
+      "id": "contacts.contact_directory.customize_and_reorder_attribute_columns_on_contacts_page",
+      "name": "Customize and reorder the attribute columns on the Contacts page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Customize columns > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5896080323602"
+      ]
+     },
+     {
+      "id": "contacts.contact_directory.edit_definition_of_unengaged_contacts_segment",
+      "name": "Edit the definition of the unengaged contacts segment",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Unengaged Contacts setting (https://my.brevo.com/users/list/q/unengaged-segment)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5981839739538"
+      ]
+     },
+     {
+      "id": "contacts.contact_directory.create_segment_from_pre_made_ecommerce_segment",
+      "name": "Create a segment from a pre-made ecommerce segment",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Contacts > Segments (https://app.brevo.com/contact/segment) > Create a segment > Ecommerce tab",
+      "plan_gated": "no",
+      "sources": [
+       "hc:28016496737682"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Contact import",
+    "actions": [
+     {
+      "id": "contacts.contact_import.import_contacts_from_file_or_by_copy_paste",
+      "name": "Import contacts from a file or by copy/paste",
+      "kind": "write",
+      "public_api": [
+       "importContacts"
+      ],
+      "ui_hint": "CRM > Contacts > Import contacts; Lists > three-dot menu > Import contacts to the list",
+      "plan_gated": "no",
+      "sources": [
+       "hc:115000719584",
+       "hc:360020794600",
+       "hc:208729849",
+       "hc:8739140281234",
+       "hc:5526943347858"
+      ]
+     },
+     {
+      "id": "contacts.contact_import.erase_existing_contact_attribute_data_by_importing_empty_fields",
+      "name": "Erase existing contact attribute data by importing empty fields",
+      "kind": "destructive",
+      "public_api": [
+       "importContacts"
+      ],
+      "ui_hint": "CRM > Contacts > Import contacts > Finalize your import > Import empty fields to erase existing attribute data",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360002247340",
+       "hc:115000719584",
+       "hc:208729849"
+      ]
+     },
+     {
+      "id": "contacts.contact_import.import_list_of_blocklisted_contacts",
+      "name": "Import a list of blocklisted contacts",
+      "kind": "write",
+      "public_api": [
+       "importContacts"
+      ],
+      "ui_hint": "CRM > Contacts > Import contacts > Finalize your import > Blocklist the imported Email / SMS / WhatsApp contacts",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5317230365074",
+       "hc:115000719584",
+       "hc:5981839739538"
+      ]
+     },
+     {
+      "id": "contacts.contact_import.view_contact_import_report",
+      "name": "View a contact import report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Import confirmation banner > See import report; bell icon > last notification",
+      "plan_gated": "no",
+      "sources": [
+       "hc:115000719584",
+       "hc:5317230365074"
+      ]
+     },
+     {
+      "id": "contacts.contact_import.download_contact_import_report_pdf_or_its_error_table",
+      "name": "Download a contact import report (PDF) or its error table",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Contact import report > printer icon > Save as PDF",
+      "plan_gated": "no",
+      "sources": [
+       "hc:115000719584",
+       "hc:5317230365074"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Subscription status and blocklist",
+    "actions": [
+     {
+      "id": "contacts.subscription_status_and_blocklist.blocklist_contact_from_email_sms_or_whatsapp_campaigns_or_push_notifications",
+      "name": "Blocklist a contact from email, SMS, or WhatsApp campaigns or push notifications",
+      "kind": "write",
+      "public_api": [
+       "updateContact"
+      ],
+      "ui_hint": "CRM > Contacts > contact > Preferences tab > Campaigns and automations > Blocklisted",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5317448358034"
+      ]
+     },
+     {
+      "id": "contacts.subscription_status_and_blocklist.resubscribe_blocklisted_contact_to_email_sms_or_whatsapp_campaigns_or_push_notifications",
+      "name": "Resubscribe a blocklisted contact to email, SMS, or WhatsApp campaigns or push notifications",
+      "kind": "write",
+      "public_api": [
+       "updateContact"
+      ],
+      "ui_hint": "CRM > Contacts > contact > Preferences tab > Campaigns and automations > Subscribed",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5317448358034"
+      ]
+     },
+     {
+      "id": "contacts.subscription_status_and_blocklist.edit_contact_s_consent_groups",
+      "name": "Edit a contact's consent groups",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > contact > Preferences tab > edit icon",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:5317448358034",
+       "hc:33595674951314"
+      ]
+     },
+     {
+      "id": "contacts.subscription_status_and_blocklist.block_transactional_emails_to_contact_all_or_selected_senders",
+      "name": "Block transactional emails to a contact (all or selected senders)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > contact > Preferences tab > Transactional > Transactional emails > Blocklisted; pen icon next to Senders",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5317448358034"
+      ]
+     },
+     {
+      "id": "contacts.subscription_status_and_blocklist.approve_transactional_emails_to_blocked_contact_all_or_selected_senders",
+      "name": "Approve transactional emails to a blocked contact (all or selected senders)",
+      "kind": "write",
+      "public_api": [
+       "unblockOrResubscribeATransactionalContact"
+      ],
+      "ui_hint": "CRM > Contacts > contact > Preferences tab > Transactional > Transactional emails > Subscribed",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5317448358034"
+      ]
+     },
+     {
+      "id": "contacts.subscription_status_and_blocklist.block_or_approve_transactional_sms_to_contact",
+      "name": "Block or approve transactional SMS to a contact",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > contact > Preferences tab > Transactional > Transactional SMS",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5317448358034"
+      ]
+     },
+     {
+      "id": "contacts.subscription_status_and_blocklist.blocklist_multiple_contacts_from_email_campaigns",
+      "name": "Blocklist multiple contacts from email campaigns",
+      "kind": "write",
+      "public_api": [
+       "updateBatchContacts"
+      ],
+      "ui_hint": "CRM > Contacts > select contacts > Blocklist",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5317448358034",
+       "hc:5981839739538"
+      ]
+     },
+     {
+      "id": "contacts.subscription_status_and_blocklist.view_contacts_blocklisted_from_email_sms_or_whatsapp_campaigns",
+      "name": "View contacts blocklisted from email, SMS, or WhatsApp campaigns",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Add filter > Email / SMS / WhatsApp campaigns subscriptions > Blocklisted",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5311015528594"
+      ]
+     },
+     {
+      "id": "contacts.subscription_status_and_blocklist.view_contacts_who_unsubscribed_from_campaigns_or_transactional_emails",
+      "name": "View contacts who unsubscribed from campaigns or transactional emails",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Add a filter > Email / SMS / WhatsApp > Unsubscribed",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9787985972498"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Lists and folders",
+    "actions": [
+     {
+      "id": "contacts.lists_and_folders.list_sort_and_search_contact_lists",
+      "name": "List, sort, and search contact lists",
+      "kind": "read",
+      "public_api": [
+       "getLists",
+       "getFolderLists"
+      ],
+      "ui_hint": "CRM > Contacts > Lists (https://app.brevo.com/contact/list-listing)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5526943347858",
+       "hc:208771609"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.create_folder",
+      "name": "Create a folder",
+      "kind": "write",
+      "public_api": [
+       "createFolder"
+      ],
+      "ui_hint": "CRM > Contacts > Lists > folder dropdown > Create a new folder",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5526943347858",
+       "hc:115000719584"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.rename_folder",
+      "name": "Rename a folder",
+      "kind": "write",
+      "public_api": [
+       "updateFolder"
+      ],
+      "ui_hint": "CRM > Contacts > Lists > folder dropdown > select folder > Edit folder",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5526943347858"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.delete_folder_and_its_lists",
+      "name": "Delete a folder and its lists",
+      "kind": "destructive",
+      "public_api": [
+       "deleteFolder"
+      ],
+      "ui_hint": "CRM > Contacts > Lists > folder dropdown > select folder > Delete folder",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5526943347858"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.create_list",
+      "name": "Create a list",
+      "kind": "write",
+      "public_api": [
+       "createList"
+      ],
+      "ui_hint": "CRM > Contacts > Lists > Create a list",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5526943347858",
+       "hc:115000719584",
+       "hc:5317734720018"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.duplicate_list",
+      "name": "Duplicate a list",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Lists > three-dot menu > Duplicate",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5526943347858"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.rename_list",
+      "name": "Rename a list",
+      "kind": "write",
+      "public_api": [
+       "updateList"
+      ],
+      "ui_hint": "CRM > Contacts > Lists > three-dot menu > Rename",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5526943347858"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.move_list_to_another_folder",
+      "name": "Move a list to another folder",
+      "kind": "write",
+      "public_api": [
+       "updateList"
+      ],
+      "ui_hint": "CRM > Contacts > Lists > three-dot menu > Move",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5526943347858"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.delete_list",
+      "name": "Delete a list",
+      "kind": "destructive",
+      "public_api": [
+       "deleteList"
+      ],
+      "ui_hint": "CRM > Contacts > Lists > three-dot menu > Delete list",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5526943347858"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.configure_list_s_custom_campaign_settings_from_name_from_email_reply_to_header_footer_description",
+      "name": "Configure a list's custom campaign settings (From name, From email, Reply-to, header, footer, description)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Lists > three-dot menu > List settings",
+      "plan_gated": "no",
+      "sources": [
+       "hc:17470494783890",
+       "hc:5526943347858"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.remove_list_s_contacts_from_all_other_lists",
+      "name": "Remove a list's contacts from all other lists",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Lists > three-dot menu > List settings > Delete contacts that are in this list from other lists",
+      "plan_gated": "no",
+      "sources": [
+       "hc:17470494783890"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.remove_from_list_contacts_that_exist_in_other_lists",
+      "name": "Remove from a list the contacts that exist in other lists",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Lists > three-dot menu > List settings > Delete contacts that exist in other lists from this list",
+      "plan_gated": "no",
+      "sources": [
+       "hc:17470494783890"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.add_existing_contacts_to_one_or_several_lists",
+      "name": "Add existing contacts to one or several lists",
+      "kind": "write",
+      "public_api": [
+       "addContactToList"
+      ],
+      "ui_hint": "CRM > Contacts > select contacts > Add to a list(s)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360001163880",
+       "hc:360020794600"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.move_contacts_from_one_list_to_another",
+      "name": "Move contacts from one list to another",
+      "kind": "write",
+      "public_api": [
+       "addContactToList",
+       "removeContactFromList"
+      ],
+      "ui_hint": "CRM > Contacts > load a list > select contacts > Add to a list(s) > Remove also the contacts from this list",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360001163880"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.remove_contacts_from_one_list_or_from_all_lists",
+      "name": "Remove contacts from one list or from all lists",
+      "kind": "write",
+      "public_api": [
+       "removeContactFromList"
+      ],
+      "ui_hint": "CRM > Contacts > load a list > select contacts > More actions > Remove from list(s)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360001163880"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.create_new_list_from_segment_of_contacts",
+      "name": "Create a new list from a segment of contacts",
+      "kind": "write",
+      "public_api": [
+       "createList",
+       "addContactToList"
+      ],
+      "ui_hint": "CRM > Contacts > load a segment > select all contacts > Add to a list(s) > Add a new list",
+      "plan_gated": "no",
+      "sources": [
+       "hc:208771609"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.split_segment_into_lists",
+      "name": "Split a segment into lists",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments (https://app.brevo.com/contact/segment) > three-dot icon > Split into lists",
+      "plan_gated": "no",
+      "sources": [
+       "hc:23792398811538"
+      ]
+     },
+     {
+      "id": "contacts.lists_and_folders.set_up_test_list_for_test_emails",
+      "name": "Set up the test list for test emails",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns (https://my.brevo.com/users/settings) > Test List > Set up",
+      "plan_gated": "no",
+      "sources": [
+       "hc:209499565"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Consent groups",
+    "actions": [
+     {
+      "id": "contacts.consent_groups.activate_consent_groups_feature",
+      "name": "Activate the consent groups feature",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Consent groups (https://app.brevo.com/contact/settings/consent-groups)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:33595674951314",
+       "hc:5317448358034"
+      ]
+     },
+     {
+      "id": "contacts.consent_groups.list_consent_groups",
+      "name": "List consent groups",
+      "kind": "read",
+      "public_api": [
+       "getConsentGroups"
+      ],
+      "ui_hint": "CRM > Contacts > Consent groups (https://app.brevo.com/contact/consent-groups)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:33595674951314"
+      ]
+     },
+     {
+      "id": "contacts.consent_groups.view_contacts_of_consent_group",
+      "name": "View the contacts of a consent group",
+      "kind": "read",
+      "public_api": [
+       "getConsentGroup"
+      ],
+      "ui_hint": "CRM > Contacts > Consent groups > click the consent group name",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:33595674951314"
+      ]
+     },
+     {
+      "id": "contacts.consent_groups.create_consent_group",
+      "name": "Create a consent group",
+      "kind": "write",
+      "public_api": [
+       "createConsentGroup"
+      ],
+      "ui_hint": "CRM > Contacts > Consent groups > + Create consent groups",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:33595674951314"
+      ]
+     },
+     {
+      "id": "contacts.consent_groups.add_contacts_to_consent_group",
+      "name": "Add contacts to a consent group",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > select contacts > More actions > Add to consent group",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:33595674951314"
+      ]
+     },
+     {
+      "id": "contacts.consent_groups.edit_consent_group",
+      "name": "Edit a consent group",
+      "kind": "write",
+      "public_api": [
+       "updateConsentGroup"
+      ],
+      "ui_hint": "CRM > Contacts > Consent groups > three-dot icon > edit",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:33595674951314"
+      ]
+     },
+     {
+      "id": "contacts.consent_groups.delete_consent_group",
+      "name": "Delete a consent group",
+      "kind": "destructive",
+      "public_api": [
+       "deleteConsentGroup"
+      ],
+      "ui_hint": "CRM > Contacts > Consent groups > three-dot icon > delete",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:33595674951314"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Contact attributes",
+    "actions": [
+     {
+      "id": "contacts.contact_attributes.view_contact_attributes_and_their_category_value_ids",
+      "name": "View contact attributes and their category value IDs",
+      "kind": "read",
+      "public_api": [
+       "getAttributes"
+      ],
+      "ui_hint": "Settings > Contacts > Contact attributes (https://my.brevo.com/lists/add-attributes)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10617359589906",
+       "hc:208729849",
+       "hc:5317734720018"
+      ]
+     },
+     {
+      "id": "contacts.contact_attributes.create_custom_contact_attribute",
+      "name": "Create a custom contact attribute",
+      "kind": "write",
+      "public_api": [
+       "createAttribute"
+      ],
+      "ui_hint": "Settings > Contacts > Contact attributes > Normal Attributes tab > + Add a new attribute",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10617359589906",
+       "hc:115000719584",
+       "hc:5896080323602",
+       "hc:25723707326738",
+       "hc:209132129",
+       "hc:115001468849"
+      ]
+     },
+     {
+      "id": "contacts.contact_attributes.edit_categories_of_category_or_multiple_choice_contact_attribute",
+      "name": "Edit the categories of a category or multiple-choice contact attribute",
+      "kind": "write",
+      "public_api": [
+       "updateAttribute"
+      ],
+      "ui_hint": "Settings > Contacts > Contact attributes > Normal Attributes tab > three-dot icon > Edit > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10617359589906"
+      ]
+     },
+     {
+      "id": "contacts.contact_attributes.delete_custom_contact_attribute",
+      "name": "Delete a custom contact attribute",
+      "kind": "destructive",
+      "public_api": [
+       "deleteAttribute"
+      ],
+      "ui_hint": "Settings > Contacts > Contact attributes > Normal Attributes tab > three-dot icon > Delete",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10617359589906"
+      ]
+     },
+     {
+      "id": "contacts.contact_attributes.create_transactional_attribute",
+      "name": "Create a transactional attribute",
+      "kind": "write",
+      "public_api": [
+       "createAttribute"
+      ],
+      "ui_hint": "Settings > Contacts > Contact attributes > Transactional Attributes tab > + Add a new attribute > OK",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10635646979218"
+      ]
+     },
+     {
+      "id": "contacts.contact_attributes.delete_transactional_attribute",
+      "name": "Delete a transactional attribute",
+      "kind": "destructive",
+      "public_api": [
+       "deleteAttribute"
+      ],
+      "ui_hint": "Settings > Contacts > Contact attributes > Transactional Attributes tab > cross icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10635646979218"
+      ]
+     },
+     {
+      "id": "contacts.contact_attributes.list_calculated_values",
+      "name": "List calculated values",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Calculated values (https://app.brevo.com/contact/settings/calculated-values)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:37476930336786"
+      ]
+     },
+     {
+      "id": "contacts.contact_attributes.create_calculated_value_with_ai_or_from_template",
+      "name": "Create a calculated value with AI or from a template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Calculated values > Create calculated value",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:37476930336786"
+      ]
+     },
+     {
+      "id": "contacts.contact_attributes.delete_calculated_value",
+      "name": "Delete a calculated value",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Calculated values > list",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:37476930336786"
+      ]
+     },
+     {
+      "id": "contacts.contact_attributes.view_available_contact_scores",
+      "name": "View the available contact scores",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Scores (https://app.brevo.com/contact/settings/scores)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:30822459476114",
+       "url:https://www.brevo.com/pricing/see-all-features/"
+      ]
+     },
+     {
+      "id": "contacts.contact_attributes.choose_scores_shown_on_contact_details_pages",
+      "name": "Choose the scores shown on contact details pages",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Attributes visible on contact details pages (https://app.brevo.com/contact/settings/visible-attributes)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:30822459476114",
+       "url:https://www.brevo.com/pricing/see-all-features/"
+      ]
+     },
+     {
+      "id": "contacts.contact_attributes.change_calculation_window_of_score",
+      "name": "Change the calculation window of a score",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Scores (https://app.brevo.com/contact/settings/scores)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:30822459476114",
+       "url:https://www.brevo.com/pricing/see-all-features/"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Custom objects",
+    "actions": [
+     {
+      "id": "contacts.custom_objects.list_custom_objects_with_their_record_counts",
+      "name": "List custom objects with their record counts",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Custom objects (https://app.brevo.com/objects/list)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:25588365458066",
+       "hc:26961489274770"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.create_custom_object_names_primary_attribute_associations",
+      "name": "Create a custom object (names, primary attribute, associations)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Custom objects settings (https://app.brevo.com/objects/settings) > Create custom objects",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:25588365458066"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.create_attribute_for_custom_object",
+      "name": "Create an attribute for a custom object",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Custom objects (https://app.brevo.com/objects/settings) > object > Attributes tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:25588365458066"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.rename_custom_object_attribute",
+      "name": "Rename a custom object attribute",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Custom objects > object > Attributes tab > three-dot icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:25588365458066"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.set_custom_object_attribute_as_primary_attribute",
+      "name": "Set a custom object attribute as the primary attribute",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Custom objects > object > Attributes tab > three-dot icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:25588365458066"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.delete_custom_object_attribute",
+      "name": "Delete a custom object attribute",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Custom objects > object > Attributes tab > three-dot icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:25588365458066"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.create_association_between_custom_object_and_contacts_or_another_object",
+      "name": "Create an association between a custom object and contacts or another object",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Custom objects > object > Associations tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:25588365458066"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.list_records_of_custom_object",
+      "name": "List the records of a custom object",
+      "kind": "read",
+      "public_api": [
+       "getrecords"
+      ],
+      "ui_hint": "CRM > Custom objects (https://app.brevo.com/objects/list) > click the object name",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:25588365458066",
+       "hc:35550635201170"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.view_custom_object_record_details_page",
+      "name": "View a custom object record details page",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Custom objects > object > click the record name",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:25588365458066",
+       "hc:35550635201170"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.customize_columns_of_custom_object_s_records_page",
+      "name": "Customize the columns of a custom object's records page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Custom objects > object > Customize columns",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:25588365458066"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.create_custom_object_record",
+      "name": "Create a custom object record",
+      "kind": "write",
+      "public_api": [
+       "upsertrecords"
+      ],
+      "ui_hint": "CRM > Custom objects > object > Create record",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35550635201170",
+       "hc:25588365458066"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.edit_custom_object_record",
+      "name": "Edit a custom object record",
+      "kind": "write",
+      "public_api": [
+       "upsertrecords"
+      ],
+      "ui_hint": "CRM > Custom objects > object > record > Information section > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35550635201170"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.associate_contacts_with_custom_object_record",
+      "name": "Associate contacts with a custom object record",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Custom objects > object > record > Associations section",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35550635201170"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.edit_or_remove_association_of_custom_object_record",
+      "name": "Edit or remove an association of a custom object record",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Custom objects > object > record > Associations section > pen icon / three-dot icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35550635201170"
+      ]
+     },
+     {
+      "id": "contacts.custom_objects.delete_custom_object_records",
+      "name": "Delete custom object records",
+      "kind": "destructive",
+      "public_api": [
+       "batchDeleteObjectRecords"
+      ],
+      "ui_hint": "CRM > Custom objects > object > select records > Delete",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35550635201170"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Transactional",
+  "capabilities": [
+   {
+    "capability": "Blocked contacts and unsubscriptions",
+    "actions": [
+     {
+      "id": "transactional.blocked_contacts_and_unsubscriptions.view_contacts_blocked_or_unsubscribed_from_transactional_emails",
+      "name": "View contacts blocked or unsubscribed from transactional emails",
+      "kind": "read",
+      "public_api": [
+       "getTransacBlockedContacts"
+      ],
+      "ui_hint": "Settings > Transactional emails > Blocked or Unsubscribed contacts (https://app-smtp.sendinblue.com/block)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5311015528594",
+       "hc:9787985972498"
+      ]
+     },
+     {
+      "id": "transactional.blocked_contacts_and_unsubscriptions.view_contacts_blocked_from_transactional_sms",
+      "name": "View contacts blocked from transactional SMS",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Transactional SMS > Blocked contacts (https://app-sms.sendinblue.com/block)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5311015528594"
+      ]
+     },
+     {
+      "id": "transactional.blocked_contacts_and_unsubscriptions.filter_transactional_email_logs_by_unsubscribed_event",
+      "name": "Filter transactional email logs by the Unsubscribed event",
+      "kind": "read",
+      "public_api": [
+       "getEmailEventReport"
+      ],
+      "ui_hint": "Transactional > Email > Logs (https://app-smtp.sendinblue.com/log) > More filters > Events > Unsubscribed",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9787985972498"
+      ]
+     },
+     {
+      "id": "transactional.blocked_contacts_and_unsubscriptions.filter_transactional_sms_logs_by_unsubscribed_event",
+      "name": "Filter transactional SMS logs by the Unsubscribed event",
+      "kind": "read",
+      "public_api": [
+       "getSmsEvents"
+      ],
+      "ui_hint": "Transactional > SMS > Logs > All events > Unsubscribed",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9787985972498"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Email campaigns",
+  "capabilities": [
+   {
+    "capability": "Recipients",
+    "actions": [
+     {
+      "id": "email_campaigns.recipients.exclude_lists_or_unengaged_contacts_from_email_campaign_s_recipients",
+      "name": "Exclude lists or unengaged contacts from an email campaign's recipients",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Email campaign > Recipients / To step > Advanced options > Don't send to; Filter recipients",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5981839739538",
+       "hc:23792398811538"
+      ]
+     },
+     {
+      "id": "email_campaigns.recipients.target_consent_groups_in_email_campaign_s_recipients",
+      "name": "Target consent groups in an email campaign's recipients",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Email campaign > Recipients section > consent groups",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:33595674951314"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Automations",
+  "capabilities": [
+   {
+    "capability": "Workflows",
+    "actions": [
+     {
+      "id": "automations.workflows.list_automations_with_their_quick_statistics",
+      "name": "List automations with their quick statistics",
+      "kind": "read",
+      "public_api": [
+       "listWorkflows"
+      ],
+      "ui_hint": "Automations > Workflows (https://app.brevo.com/automation/automations)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330",
+       "hc:22724507709714",
+       "hc:209466325",
+       "hc:25702571156882"
+      ]
+     },
+     {
+      "id": "automations.workflows.filter_automations_list_by_conversion_metric_to_see_attributed_revenue",
+      "name": "Filter the automations list by a conversion metric to see attributed revenue",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > Select a conversion",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:22724507709714"
+      ]
+     },
+     {
+      "id": "automations.workflows.view_automation_contact_usage_against_plan_limit",
+      "name": "View automation contact usage against the plan limit",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > Usage and plan",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360020660760"
+      ]
+     },
+     {
+      "id": "automations.workflows.create_automation_from_scratch_with_new_editor",
+      "name": "Create an automation from scratch with the new editor",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow"
+      ],
+      "ui_hint": "Automations > Workflows > Create an automation > Create from scratch",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330",
+       "hc:21969731734546",
+       "hc:14048831051282",
+       "hc:10443056273554",
+       "hc:360005695200",
+       "hc:19313227820178",
+       "hc:25723707326738",
+       "hc:22185549752978",
+       "hc:24050385135122",
+       "hc:27353832123026",
+       "hc:30753333041042",
+       "hc:33745344376978",
+       "hc:30063614808978",
+       "hc:360021388899"
+      ]
+     },
+     {
+      "id": "automations.workflows.create_object_based_automation_for_custom_object",
+      "name": "Create an object-based automation for a custom object",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > Create an automation > Create from scratch > select the custom object > Continue",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:34676182667922",
+       "hc:15445989568402",
+       "hc:25702571156882"
+      ]
+     },
+     {
+      "id": "automations.workflows.create_automation_with_aura",
+      "name": "Create an automation with Aura",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > Create an automation > Aura",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:34804478408850"
+      ]
+     },
+     {
+      "id": "automations.workflows.create_automation_from_pre_built_automation",
+      "name": "Create an automation from a pre-built automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > Create an automation > select a pre-built automation > Email template language > Create automation",
+      "plan_gated": "no",
+      "sources": [
+       "hc:208776449",
+       "hc:21969731734546",
+       "hc:10443056273554",
+       "hc:360005695200",
+       "hc:360002368860",
+       "hc:22284425140754",
+       "hc:360021436620",
+       "hc:360021545820",
+       "hc:36029695437202",
+       "hc:28016496737682",
+       "hc:209506925",
+       "hc:360021728699",
+       "hc:360021575279",
+       "hc:15476926804370",
+       "hc:360021388899",
+       "hc:25702571156882"
+      ]
+     },
+     {
+      "id": "automations.workflows.rename_automation",
+      "name": "Rename an automation",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > top bar > click the automation name",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330",
+       "hc:25723707326738",
+       "hc:22185549752978",
+       "hc:24050385135122",
+       "hc:27353832123026"
+      ]
+     },
+     {
+      "id": "automations.workflows.view_automation_s_details_and_status",
+      "name": "View an automation's details and status",
+      "kind": "read",
+      "public_api": [
+       "getWorkflow"
+      ],
+      "ui_hint": "Automation editor > top bar > down arrow next to the title > See automation details",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330"
+      ]
+     },
+     {
+      "id": "automations.workflows.delete_automation",
+      "name": "Delete an automation",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Automation editor > top bar > down arrow next to the title > Delete",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330"
+      ]
+     },
+     {
+      "id": "automations.workflows.undo_or_redo_change_in_automation_editor",
+      "name": "Undo or redo a change in the automation editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Undo / Redo icons",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330"
+      ]
+     },
+     {
+      "id": "automations.workflows.activate_automation",
+      "name": "Activate an automation",
+      "kind": "sends_messages",
+      "public_api": [
+       "updateWorkflowStatus"
+      ],
+      "ui_hint": "Automation editor > top bar > Activate automation > Activate automation",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330",
+       "hc:21969731734546",
+       "hc:34804478408850",
+       "hc:14048831051282",
+       "hc:10443056273554",
+       "hc:360005695200",
+       "hc:40832363241362",
+       "hc:360002368860",
+       "hc:22284425140754",
+       "hc:19313227820178",
+       "hc:25723707326738",
+       "hc:360021436620",
+       "hc:360021545820",
+       "hc:36029695437202",
+       "hc:28016496737682",
+       "hc:209506925",
+       "hc:30753333041042",
+       "hc:22185549752978",
+       "hc:24050385135122",
+       "hc:33745344376978",
+       "hc:27353832123026",
+       "hc:360021728699",
+       "hc:360021575279",
+       "hc:15476926804370",
+       "hc:360021388899",
+       "hc:209505325",
+       "hc:115000275844",
+       "hc:19337914255890",
+       "hc:209132129",
+       "hc:360021096900",
+       "hc:9003696590738",
+       "hc:360003140799"
+      ]
+     },
+     {
+      "id": "automations.workflows.pause_automation",
+      "name": "Pause an automation",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflowStatus"
+      ],
+      "ui_hint": "Automation editor > top bar > status menu > Pause",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330"
+      ]
+     },
+     {
+      "id": "automations.workflows.deactivate_automation",
+      "name": "Deactivate an automation",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflowStatus"
+      ],
+      "ui_hint": "Automation editor > top bar > status menu > Deactivate",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330"
+      ]
+     },
+     {
+      "id": "automations.workflows.move_step_on_canvas",
+      "name": "Move a step on the canvas",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > drag and drop the step",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330"
+      ]
+     },
+     {
+      "id": "automations.workflows.deactivate_or_reactivate_action_step",
+      "name": "Deactivate or reactivate an action step",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > step > three dots icon > Deactivate",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330"
+      ]
+     },
+     {
+      "id": "automations.workflows.duplicate_step",
+      "name": "Duplicate a step",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > step > three dots icon > Duplicate",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330"
+      ]
+     },
+     {
+      "id": "automations.workflows.delete_step",
+      "name": "Delete a step",
+      "kind": "destructive",
+      "public_api": [
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > step > three dots icon > Delete",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445936637330",
+       "hc:27840105357714"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Tags",
+    "actions": [
+     {
+      "id": "automations.tags.create_tag",
+      "name": "Create a tag",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Manage tags (https://app.brevo.com/global/tags) > + Create tag > Save tag",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31940539754514"
+      ]
+     },
+     {
+      "id": "automations.tags.edit_tag_name_group_color",
+      "name": "Edit a tag (name, group, color)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Manage tags (https://app.brevo.com/global/tags) > three dots icon > Edit > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31940539754514"
+      ]
+     },
+     {
+      "id": "automations.tags.delete_tag",
+      "name": "Delete a tag",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Manage tags (https://app.brevo.com/global/tags) > three dots icon > Delete > Delete tag",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31940539754514"
+      ]
+     },
+     {
+      "id": "automations.tags.reorder_tags_or_move_tag_into_tag_group",
+      "name": "Reorder tags or move a tag into a tag group",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Manage tags (https://app.brevo.com/global/tags) > drag and drop",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31940539754514"
+      ]
+     },
+     {
+      "id": "automations.tags.create_tag_group",
+      "name": "Create a tag group",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Manage tags (https://app.brevo.com/global/tags) > Tags groups column > Create group",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31940539754514"
+      ]
+     },
+     {
+      "id": "automations.tags.delete_tag_group_with_or_without_its_tags",
+      "name": "Delete a tag group (with or without its tags)",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Manage tags (https://app.brevo.com/global/tags) > group > three dots icon > Delete > Delete tag group",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31940539754514"
+      ]
+     },
+     {
+      "id": "automations.tags.assign_tags_to_automation",
+      "name": "Assign tags to an automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > three dots icon > Assign tag; or automation editor > down arrow next to the title > Assign tag",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31940539754514",
+       "hc:15445936637330"
+      ]
+     },
+     {
+      "id": "automations.tags.remove_tag_from_automation",
+      "name": "Remove a tag from an automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > cross icon on the tag",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31940539754514"
+      ]
+     },
+     {
+      "id": "automations.tags.filter_automations_by_tags",
+      "name": "Filter automations by tags",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > Tags dropdown",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31940539754514"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Entry and exit settings",
+    "actions": [
+     {
+      "id": "automations.entry_and_exit_settings.allow_or_prevent_contact_re_entry_after_exit_with_optional_wait_time",
+      "name": "Allow or prevent contact re-entry after exit (with optional wait time)",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Settings tab > Contact re-entry after exit; also offered in the Activate automation dialog",
+      "plan_gated": "no",
+      "sources": [
+       "hc:19649907878546",
+       "hc:14048831051282",
+       "hc:10443056273554",
+       "hc:360005695200",
+       "hc:360002368860",
+       "hc:22284425140754",
+       "hc:19313227820178",
+       "hc:25723707326738",
+       "hc:36029695437202",
+       "hc:28016496737682",
+       "hc:209506925",
+       "hc:30753333041042",
+       "hc:22185549752978",
+       "hc:24050385135122",
+       "hc:33745344376978",
+       "hc:27353832123026",
+       "hc:15476926804370",
+       "hc:209505325",
+       "hc:19337914255890",
+       "hc:211244629",
+       "hc:360021096900",
+       "hc:115000046585"
+      ]
+     },
+     {
+      "id": "automations.entry_and_exit_settings.add_exit_condition",
+      "name": "Add an exit condition",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Settings tab > Exit conditions > Add exit condition > Save conditions",
+      "plan_gated": "no",
+      "sources": [
+       "hc:19649907878546",
+       "hc:22185549752978",
+       "hc:30753333041042",
+       "hc:360001942220",
+       "hc:209505325",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.entry_and_exit_settings.add_restart_condition",
+      "name": "Add a restart condition",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Settings tab > Restart conditions",
+      "plan_gated": "no",
+      "sources": [
+       "hc:19649907878546",
+       "hc:30753333041042",
+       "hc:360001942220",
+       "hc:209505325",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.entry_and_exit_settings.edit_or_delete_exit_or_restart_condition",
+      "name": "Edit or delete an exit or restart condition",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > exit and restart conditions",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360001942220"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Triggers",
+    "actions": [
+     {
+      "id": "automations.triggers.add_trigger_contact_added_to_list",
+      "name": "Add trigger: Contact added to list",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Triggers tab > Contacts - Contact added to list",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:21203352470034",
+       "hc:27353832123026",
+       "hc:15476926804370",
+       "hc:30063614808978",
+       "hc:360020994839",
+       "hc:211244629"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_contact_removed_from_list",
+      "name": "Add trigger: Contact removed from list",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Triggers tab > Contacts - Contact removed from list",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_contact_matches_custom_filters",
+      "name": "Add trigger: Contact matches custom filters",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Contacts - Contact matches custom filter",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:22185549752978",
+       "hc:360020994839",
+       "hc:115000275844",
+       "hc:115001468849"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_contact_is_in_segment",
+      "name": "Add trigger: Contact is in a segment",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Triggers tab > Contacts - Contact is in a segment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360020994839",
+       "hc:115000046585"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_anniversary",
+      "name": "Add trigger: Anniversary",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Triggers tab > Contacts - Anniversary",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:22284425140754",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_contact_added_manually",
+      "name": "Add trigger: Contact added manually",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Triggers tab > Contacts - Contact added manually",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:21969731734546"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_form_submitted",
+      "name": "Add trigger: Form submitted",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Forms - Form submitted",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_email_opened",
+      "name": "Add trigger: Email opened",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Email - Email opened",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:25723707326738",
+       "hc:360021436620",
+       "hc:360021728699",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_link_clicked_in_email",
+      "name": "Add trigger: Link clicked in an email",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Email - Link clicked in an email",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360020994839",
+       "hc:360021096900"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_unsubscribed_from_email_list",
+      "name": "Add trigger: Unsubscribed from email list",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Email - Unsubscribed from emails",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:19313227820178",
+       "hc:360020994839",
+       "hc:19337914255890"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_cart_updated",
+      "name": "Add trigger: Cart updated",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Triggers tab > Ecommerce - Cart updated",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360002368860",
+       "hc:30753333041042",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_cart_deleted",
+      "name": "Add trigger: Cart deleted",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Ecommerce - Cart deleted",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_order_created",
+      "name": "Add trigger: Order created",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Triggers tab > Ecommerce - Order created",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:209506925",
+       "hc:360021388899",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.triggers.configure_price_drop_trigger_minimum_price_drop_audience_product_filters",
+      "name": "Configure the Price drop trigger (minimum price drop, audience, product filters)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > Create an automation > Price drop alert > Step 1/3",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36029695437202"
+      ]
+     },
+     {
+      "id": "automations.triggers.configure_product_is_back_in_stock_trigger_product_filters_contact_filters_restock_minimum",
+      "name": "Configure the Product is back in stock trigger (product filters, contact filters, restock minimum)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > Create an automation > Product is back in stock > Step 1/3",
+      "plan_gated": "no",
+      "sources": [
+       "hc:28016496737682"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_sales_email_clicked",
+      "name": "Add trigger: Sales email clicked",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Conversations",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_sales_email_opened",
+      "name": "Add trigger: Sales email opened",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Conversations",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_conversation_started",
+      "name": "Add trigger: Conversation started",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Conversations",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_conversation_ended",
+      "name": "Add trigger: Conversation ended",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Conversations",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_message_received",
+      "name": "Add trigger: Message received",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Conversations - Message received",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402",
+       "hc:24050385135122"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_deal_created",
+      "name": "Add trigger: Deal created",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Deals - Deal created",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_deal_stage_updated",
+      "name": "Add trigger: Deal stage updated",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Deals - Deal stage updated",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402",
+       "hc:14048831051282",
+       "hc:17288494587922"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_task_completed",
+      "name": "Add trigger: Task completed",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Deals - Task completed",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_meeting_booked",
+      "name": "Add trigger: Meeting booked",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Meetings - Meeting booked",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360005695200",
+       "hc:10443056273554"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_meeting_started",
+      "name": "Add trigger: Meeting started",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Meetings",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_meeting_canceled",
+      "name": "Add trigger: Meeting canceled",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Meetings",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_call_finished",
+      "name": "Add trigger: Call finished",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Phone - Call finished",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_loyalty_trigger_balance_minimum_or_maximum_reached_balance_updated_or_expired_voucher_created_redeemed_expired_or_revoked_membership_created_anniversary_or_revoked_tier_association_updated",
+      "name": "Add a Loyalty trigger (balance minimum or maximum reached, balance updated or expired, voucher created, redeemed, expired or revoked, membership created, anniversary or revoked, tier association updated)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Loyalty",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_payment_request_created",
+      "name": "Add trigger: Payment request created",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Payment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_payment_request_reminder_sent",
+      "name": "Add trigger: Payment request reminder sent",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Payment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_payment_done",
+      "name": "Add trigger: Payment done",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Payment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_push_notifications_trigger_session_started_push_notification_clicked_subscribed_to_or_unsubscribed_from_push_notifications",
+      "name": "Add a Push notifications trigger (session started, push notification clicked, subscribed to or unsubscribed from push notifications)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Push notifications",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_wallet_trigger_pass_installed_or_downloaded_optin_updated_status_changed_enrolled_pass_status_changed_anonymized_redeem_failed_or_success_counter_value_changed",
+      "name": "Add a Wallet trigger (pass installed or downloaded, optin updated, status changed, enrolled, pass status changed, anonymized, redeem failed or success, counter value changed)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Wallet",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_web_push_trigger_subscriber_added_deactivated_or_refreshed_webpush_delivered_clicked_or_closed",
+      "name": "Add a Web Push trigger (subscriber added, deactivated or refreshed, webpush delivered, clicked or closed)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > Web Push",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_webpage_visited",
+      "name": "Add trigger: Webpage visited",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Triggers tab > Website - Webpage visited",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360021545820",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_whatsapp_reply_received",
+      "name": "Add trigger: WhatsApp reply received",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers tab > WhatsApp - WhatsApp reply received",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:15445989568402",
+       "hc:33745344376978"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_trigger_custom_event",
+      "name": "Add trigger: Custom event",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Triggers tab > Custom - Custom event",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360021575279",
+       "hc:30063614808978",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.triggers.add_custom_object_record_trigger_record_created_record_updated_based_on_date_attribute_custom_event",
+      "name": "Add a custom object record trigger (record created, record updated, based on a date attribute, custom event)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Object-based automation editor > Triggers tab",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:15445989568402",
+       "hc:34676182667922"
+      ]
+     },
+     {
+      "id": "automations.triggers.refine_trigger_with_event_filters_or_contact_filters",
+      "name": "Refine a trigger with event filters or contact filters",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Trigger panel > event filters / Contact filters > Add filter > Add filters",
+      "plan_gated": "no",
+      "sources": [
+       "hc:21203352470034",
+       "hc:360021388899",
+       "hc:360002368860",
+       "hc:22284425140754",
+       "hc:19313227820178",
+       "hc:25723707326738",
+       "hc:360021436620",
+       "hc:360021545820",
+       "hc:209506925",
+       "hc:24050385135122",
+       "hc:33745344376978",
+       "hc:360021728699",
+       "hc:360021575279"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Action steps",
+    "actions": [
+     {
+      "id": "automations.action_steps.add_action_add_contact_to_list",
+      "name": "Add action: Add contact to a list",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Actions tab > Contacts - Add contact to a list",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:27353832123026",
+       "hc:360020994839",
+       "hc:115000275844",
+       "hc:211244629",
+       "hc:209132129"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_remove_contact_from_list",
+      "name": "Add action: Remove contact from a list",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Actions tab > Contacts - Remove contact from a list",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:27353832123026",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_update_contact_attribute",
+      "name": "Add action: Update contact attribute",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Actions tab > Contacts - Update contact attribute",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:25723707326738",
+       "hc:360020994839",
+       "hc:209132129",
+       "hc:115001468849"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_blocklist_contact",
+      "name": "Add action: Blocklist contact",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Actions tab > Contacts - Blocklist contact (Transactional emails, Marketing campaigns, or All emails and senders)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:19313227820178",
+       "hc:22185549752978",
+       "hc:27353832123026",
+       "hc:360020994839",
+       "hc:19337914255890",
+       "hc:211244629",
+       "hc:25702571156882"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_assign_user_to_contact",
+      "name": "Add action: Assign a user to a contact",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Contacts - Assign a user to the contact",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:10443056273554",
+       "hc:25723707326738",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_delete_contact",
+      "name": "Add action: Delete a contact",
+      "kind": "destructive",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Actions tab > Contacts - Delete a contact",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:25702571156882"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_update_company_attribute",
+      "name": "Add action: Update company attribute",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Contacts",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_send_email",
+      "name": "Add action: Send an email",
+      "kind": "sends_messages",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Actions tab > Messaging - Send an email > select or create a message > configure settings > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:24257124386066",
+       "hc:33595674951314",
+       "hc:360002368860",
+       "hc:22284425140754",
+       "hc:360021436620",
+       "hc:360021545820",
+       "hc:36029695437202",
+       "hc:28016496737682",
+       "hc:209506925",
+       "hc:30063614808978",
+       "hc:30753333041042",
+       "hc:22185549752978",
+       "hc:24050385135122",
+       "hc:27353832123026",
+       "hc:360021728699",
+       "hc:360021575279",
+       "hc:15476926804370",
+       "hc:360021388899",
+       "hc:34676182667922",
+       "hc:360020994839",
+       "hc:211244629",
+       "hc:214392765"
+      ]
+     },
+     {
+      "id": "automations.action_steps.restrict_automation_email_to_selected_consent_groups",
+      "name": "Restrict an automation email to selected consent groups",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Send an email step > Recipient filtering for promotional messages",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:24257124386066",
+       "hc:33595674951314"
+      ]
+     },
+     {
+      "id": "automations.action_steps.apply_frequency_cap_to_automation_email",
+      "name": "Apply the frequency cap to an automation email",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Send an email step > Additional settings > Edit > Frequency cap",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:24257124386066"
+      ]
+     },
+     {
+      "id": "automations.action_steps.insert_custom_object_attribute_variables_in_automation_email",
+      "name": "Insert custom object attribute variables in an automation email",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Object-based automation > Send email step > Create new message > Drag and drop editor > Add variable > Object attributes",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:34676182667922"
+      ]
+     },
+     {
+      "id": "automations.action_steps.preview_automation_email_with_event_data",
+      "name": "Preview an automation email with event data",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > open automation > Send an email step > Preview > Preview event",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36029695437202",
+       "hc:28016496737682"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_send_sms",
+      "name": "Add action: Send an SMS",
+      "kind": "sends_messages",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Actions tab > Messaging - Send an SMS",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:30753333041042",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_send_push_notification",
+      "name": "Add action: Send a push notification",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Messaging - Send a push notification",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:15445989568402",
+       "hc:30753333041042"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_send_one_to_one_email_from_mailbox",
+      "name": "Add action: Send a one-to-one email from a mailbox",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Messaging - Send a one-to-one email from a mailbox",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_send_whatsapp_message",
+      "name": "Add action: Send a WhatsApp message",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Messaging - Send a WhatsApp message > WhatsApp Business account > Select template > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:15445989568402",
+       "hc:33745344376978",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_notify_by_email",
+      "name": "Add action: Notify by email",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Messaging - Notify by email",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_call_webhook",
+      "name": "Add action: Call a webhook",
+      "kind": "integration",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Actions tab > Webhooks - Call a webhook",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_create_task",
+      "name": "Add action: Create a task",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Deals - Create a task",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360005695200",
+       "hc:17288494587922",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_update_deal_attribute",
+      "name": "Add action: Update deal attribute",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Deals",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_duplicate_deal",
+      "name": "Add action: Duplicate a deal",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Deals",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_create_deal",
+      "name": "Add action: Create a deal",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Deals - Create a deal",
+      "plan_gated": "Sales Essentials",
+      "sources": [
+       "hc:15445989568402",
+       "hc:10443056273554",
+       "hc:17288494587922",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_start_another_automation",
+      "name": "Add action: Start another automation",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Actions tab > Automations - Start another automation",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_redirect_contact_to_another_step",
+      "name": "Add action: Redirect contact to another step",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Actions tab > Automations - Redirect contact to another step",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:360020994839"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_send_wallet_notification",
+      "name": "Add action: Send a wallet notification",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Wallet",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_move_to_wallet_campaign",
+      "name": "Add action: Move to a wallet campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Wallet",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     },
+     {
+      "id": "automations.action_steps.add_action_move_to_wallet_campaign_and_notify",
+      "name": "Add action: Move to a wallet campaign and notify",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions tab > Wallet",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:15445989568402"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Rules",
+    "actions": [
+     {
+      "id": "automations.rules.add_rule_time_delay",
+      "name": "Add rule: Time delay",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Rules tab > Time delay",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:27438224109074",
+       "hc:14048831051282",
+       "hc:360002368860",
+       "hc:360021545820",
+       "hc:36029695437202",
+       "hc:209506925",
+       "hc:30753333041042",
+       "hc:360021575279",
+       "hc:15476926804370",
+       "hc:360020994839",
+       "hc:360021229039",
+       "hc:209505325"
+      ]
+     },
+     {
+      "id": "automations.rules.add_rule_wait_until_event_happens",
+      "name": "Add rule: Wait until an event happens",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Rules tab > Wait until an event happens > Event > filters > Wait time > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:27438224109074",
+       "hc:22185549752978",
+       "hc:27353832123026",
+       "hc:360020994839",
+       "hc:360021229039",
+       "hc:211244629",
+       "hc:360021096900"
+      ]
+     },
+     {
+      "id": "automations.rules.add_rule_conditional_split",
+      "name": "Add rule: Conditional split",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Rules tab > Conditional split > Split conditions > Add > Save conditions > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:19725335370002",
+       "hc:25723707326738",
+       "hc:30753333041042",
+       "hc:360020994839",
+       "hc:208737229",
+       "hc:8454574386578"
+      ]
+     },
+     {
+      "id": "automations.rules.add_more_than_two_branches_to_conditional_or_percentage_split",
+      "name": "Add more than two branches to a conditional or percentage split",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conditional split or Percentage split step > add branch (up to 10)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:19725335370002",
+       "hc:25155893623314",
+       "hc:30753333041042"
+      ]
+     },
+     {
+      "id": "automations.rules.delete_conditional_split",
+      "name": "Delete a conditional split",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Automation editor > Conditional split step > three dots icon > Delete",
+      "plan_gated": "no",
+      "sources": [
+       "hc:19725335370002"
+      ]
+     },
+     {
+      "id": "automations.rules.add_rule_percentage_split",
+      "name": "Add rule: Percentage split",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow",
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automation editor > Rules tab > Percentage split",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15445989568402",
+       "hc:25155893623314",
+       "hc:360020994839",
+       "hc:360003140799"
+      ]
+     },
+     {
+      "id": "automations.rules.pause_or_resume_branch_of_percentage_split",
+      "name": "Pause or resume a branch of a percentage split",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Percentage split step > branch",
+      "plan_gated": "no",
+      "sources": [
+       "hc:25155893623314"
+      ]
+     },
+     {
+      "id": "automations.rules.view_performance_report_of_percentage_split",
+      "name": "View the performance report of a percentage split",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Percentage split step > report",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:25155893623314",
+       "hc:25702571156882"
+      ]
+     },
+     {
+      "id": "automations.rules.delete_percentage_split_or_one_of_its_branches",
+      "name": "Delete a percentage split or one of its branches",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Automation editor > Percentage split step > Delete (choose which path to keep)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:25155893623314",
+       "hc:360003140799"
+      ]
+     },
+     {
+      "id": "automations.rules.add_rule_best_channel",
+      "name": "Add rule: Best channel",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Rules tab > Best channel",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:15445989568402",
+       "hc:40832363241362"
+      ]
+     },
+     {
+      "id": "automations.rules.view_performance_of_each_channel_of_best_channel_rule",
+      "name": "View the performance of each channel of a Best channel rule",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Best channel step",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:40832363241362"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Messages",
+    "actions": [
+     {
+      "id": "automations.messages.list_search_filter_and_sort_automation_messages",
+      "name": "List, search, filter, and sort automation messages",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Messages (https://app.brevo.com/automation/messages)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:26810016492946"
+      ]
+     },
+     {
+      "id": "automations.messages.edit_automation_message_synced_across_steps_that_use_it",
+      "name": "Edit an automation message (synced across the steps that use it)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Messages (https://app.brevo.com/automation/messages) > message > Edit",
+      "plan_gated": "no",
+      "sources": [
+       "hc:26810016492946"
+      ]
+     },
+     {
+      "id": "automations.messages.copy_share_link_to_automation_message",
+      "name": "Copy a share link to an automation message",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Messages (https://app.brevo.com/automation/messages) > message > Share",
+      "plan_gated": "no",
+      "sources": [
+       "hc:26810016492946"
+      ]
+     },
+     {
+      "id": "automations.messages.create_email_template_for_automations",
+      "name": "Create an email template for automations",
+      "kind": "write",
+      "public_api": [
+       "createSmtpTemplate"
+      ],
+      "ui_hint": "Automations > Email templates (https://app.brevo.com/templates/listing/email) > Create template > Email template > Save and activate",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021388899",
+       "hc:211244629",
+       "hc:30063614808978"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Manual enrollment and removal",
+    "actions": [
+     {
+      "id": "automations.manual_enrollment_and_removal.manually_add_contacts_to_active_automation",
+      "name": "Manually add contacts to an active automation",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > select contacts (up to 500) > More actions > Add to automation; or contact details > three dots icon > Add to automation",
+      "plan_gated": "no",
+      "sources": [
+       "hc:21969731734546",
+       "hc:25702571156882"
+      ]
+     },
+     {
+      "id": "automations.manual_enrollment_and_removal.remove_contact_from_automation_from_their_details_page",
+      "name": "Remove a contact from an automation from their details page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > contact details > Active automations section",
+      "plan_gated": "no",
+      "sources": [
+       "hc:21969731734546"
+      ]
+     },
+     {
+      "id": "automations.manual_enrollment_and_removal.remove_contacts_from_automation_from_contacts_in_workflows_page",
+      "name": "Remove contacts from an automation from the Contacts in workflows page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Logs > Contacts in workflows (https://automation.brevo.com/log/activecontacts) > select up to 30 contacts > Remove selected contacts from automations > OK",
+      "plan_gated": "no",
+      "sources": [
+       "hc:115000263710"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Testing",
+    "actions": [
+     {
+      "id": "automations.testing.test_messages_of_automation_with_test_contact",
+      "name": "Test the messages of an automation with a test contact",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Automation editor > top bar > Test > Test messages",
+      "plan_gated": "no",
+      "sources": [
+       "hc:25318176966290",
+       "hc:15445936637330",
+       "hc:33745344376978",
+       "hc:25702571156882"
+      ]
+     },
+     {
+      "id": "automations.testing.test_classic_editor_workflow_with_email_address",
+      "name": "Test a classic-editor workflow with an email address",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Classic editor > Test your workflow icon > enter the email address > optionally Skip 'Wait For' steps > DONE",
+      "plan_gated": "no",
+      "sources": [
+       "hc:209505845",
+       "hc:209132129",
+       "hc:209505325"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Statistics and reports",
+    "actions": [
+     {
+      "id": "automations.statistics_and_reports.view_activity_overview_of_automation_contacts_per_stage_and_per_step_message_statistics_date_range",
+      "name": "View the Activity overview of an automation (contacts per stage and per step, message statistics, date range)",
+      "kind": "read",
+      "public_api": [
+       "getWorkflowMetrics"
+      ],
+      "ui_hint": "Automations > Workflows > open the automation > Activity tab; classic: three dots icon > See all statistics > View more statistics",
+      "plan_gated": "no",
+      "sources": [
+       "hc:22724507709714",
+       "hc:209466325",
+       "hc:360021509040",
+       "hc:360003140799",
+       "hc:360021096900"
+      ]
+     },
+     {
+      "id": "automations.statistics_and_reports.open_email_report_of_send_email_step",
+      "name": "Open the email report of a Send an email step",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automation > Activity tab > Send an email step > Access email report",
+      "plan_gated": "no",
+      "sources": [
+       "hc:22724507709714"
+      ]
+     },
+     {
+      "id": "automations.statistics_and_reports.view_domain_breakdowns_and_clicks_heatmap_in_automation_email_report",
+      "name": "View domain breakdowns and the clicks heatmap in an automation email report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automation email report > Deliverability / Opens / Clicks tabs",
+      "plan_gated": "Standard",
+      "sources": [
+       "hc:22724507709714"
+      ]
+     },
+     {
+      "id": "automations.statistics_and_reports.download_sms_report_of_send_sms_step",
+      "name": "Download the SMS report of a Send an SMS step",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automation > Activity tab > Send an SMS step > Download SMS report; then Notifications (https://app.brevo.com/notifications) > Download the file",
+      "plan_gated": "no",
+      "sources": [
+       "hc:22724507709714"
+      ]
+     },
+     {
+      "id": "automations.statistics_and_reports.view_full_report_of_automation_filter_by_date_range_and_channels",
+      "name": "View the full report of an automation (filter by date range and channels)",
+      "kind": "read",
+      "public_api": [
+       "getWorkflowMetrics"
+      ],
+      "ui_hint": "Automations > Workflows > three dots icon > View report",
+      "plan_gated": "no",
+      "sources": [
+       "hc:22724507709714"
+      ]
+     },
+     {
+      "id": "automations.statistics_and_reports.retry_failed_email_step_for_affected_contacts",
+      "name": "Retry a failed email step for the affected contacts",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > three dots icon > View report > Retry tab > step > Retry these contacts / Retry all replayable",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:22724507709714"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Logs",
+    "actions": [
+     {
+      "id": "automations.logs.view_and_filter_workflow_logs",
+      "name": "View and filter workflow logs",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Logs > Workflow logs (https://automation.brevo.com/log/scenarios)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:115000263710",
+       "hc:208737609",
+       "hc:21969731734546",
+       "hc:209466325",
+       "hc:214392765",
+       "hc:209505845",
+       "hc:25318176966290",
+       "hc:22724507709714"
+      ]
+     },
+     {
+      "id": "automations.logs.download_workflow_logs_as_csv",
+      "name": "Download workflow logs as CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Logs > Workflow logs > Download csv",
+      "plan_gated": "no",
+      "sources": [
+       "hc:115000263710"
+      ]
+     },
+     {
+      "id": "automations.logs.view_contacts_currently_in_workflows",
+      "name": "View contacts currently in workflows",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Logs > Contacts in workflows (https://automation.brevo.com/log/activecontacts)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:115000263710",
+       "hc:209466325"
+      ]
+     },
+     {
+      "id": "automations.logs.download_contacts_in_workflows_as_csv",
+      "name": "Download the contacts in workflows as CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Logs > Contacts in workflows > Download csv",
+      "plan_gated": "no",
+      "sources": [
+       "hc:115000263710"
+      ]
+     },
+     {
+      "id": "automations.logs.view_and_filter_event_logs",
+      "name": "View and filter event logs",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Logs > Event logs (https://app.brevo.com/automation/logs/events) > Custom Events / Tracking / Commerce / Marketing tabs",
+      "plan_gated": "no",
+      "sources": [
+       "hc:35699922048146",
+       "hc:209466325"
+      ]
+     },
+     {
+      "id": "automations.logs.view_details_of_event_log_and_copy_its_json_payload",
+      "name": "View the details of an event log and copy its JSON payload",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Logs > Event logs > expand icon > Copy JSON",
+      "plan_gated": "no",
+      "sources": [
+       "hc:35699922048146"
+      ]
+     },
+     {
+      "id": "automations.logs.export_event_logs_as_csv",
+      "name": "Export event logs as CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Logs > Event logs > Export as CSV; file delivered in the notification center",
+      "plan_gated": "no",
+      "sources": [
+       "hc:35699922048146"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Sharing",
+    "actions": [
+     {
+      "id": "automations.sharing.share_automation_with_other_sub_organizations",
+      "name": "Share an automation with other sub-organizations",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > three dots icon > Share",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:36419344618642"
+      ]
+     },
+     {
+      "id": "automations.sharing.complete_incomplete_steps_of_shared_imported_or_migrated_automation",
+      "name": "Complete the incomplete steps of a shared, imported, or migrated automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > steps marked with a warning sign",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36419344618642",
+       "hc:9003696590738",
+       "hc:27840105357714"
+      ]
+     },
+     {
+      "id": "automations.sharing.copy_share_link_of_classic_editor_workflow",
+      "name": "Copy the share link of a classic-editor workflow",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > three dots icon > Share > Copy link",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9003696590738",
+       "hc:25702571156882"
+      ]
+     },
+     {
+      "id": "automations.sharing.import_shared_workflow_into_account",
+      "name": "Import a shared workflow into the account",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Open the share link > Import a copy of this workflow",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9003696590738"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Classic editor",
+    "actions": [
+     {
+      "id": "automations.classic_editor.create_custom_automation_with_classic_editor",
+      "name": "Create a custom automation with the classic editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > + Create an automation > Use the classic editor > name, description, multiple entries option > Create automation",
+      "plan_gated": "no",
+      "sources": [
+       "hc:209505325",
+       "hc:115000275844",
+       "hc:19337914255890",
+       "hc:8454574386578",
+       "hc:115000046585",
+       "hc:211244629",
+       "hc:209132129",
+       "hc:360021096900",
+       "hc:360003140799"
+      ]
+     },
+     {
+      "id": "automations.classic_editor.add_entry_point_contact_clicks_external_link_classic_editor_only",
+      "name": "Add entry point: A contact clicks an external link (classic editor only)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Classic editor > Add an entry point > Website activity > A contact clicks an external link",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360020994839",
+       "hc:25702571156882"
+      ]
+     },
+     {
+      "id": "automations.classic_editor.add_action_record_conversion_classic_editor_only",
+      "name": "Add action: Record a conversion (classic editor only)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Classic editor > + > Record a conversion",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360020994839",
+       "hc:360021096900"
+      ]
+     },
+     {
+      "id": "automations.classic_editor.create_legacy_conversion_tracked_via_automation_workflow",
+      "name": "Create a legacy conversion tracked via an automation workflow",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns (https://my.brevo.com/users/settings) > Conversions > Configure > Create a conversion",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021096900"
+      ]
+     },
+     {
+      "id": "automations.classic_editor.view_legacy_conversion_statistics",
+      "name": "View legacy conversion statistics",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Campaigns > Statistics > Conversions (https://app.brevo.com/conversions/statistics)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021096900"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Campaigns",
+  "capabilities": [
+   {
+    "capability": "Tags",
+    "actions": [
+     {
+      "id": "campaigns.tags.assign_tags_to_campaign_email_sms_whatsapp_or_push",
+      "name": "Assign tags to a campaign (email, SMS, WhatsApp, or push)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns (https://app.brevo.com/campaigns/listing) > three dots icon > Assign tag; or campaign settings while creating it",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31940539754514"
+      ]
+     },
+     {
+      "id": "campaigns.tags.remove_tag_from_campaign",
+      "name": "Remove a tag from a campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns (https://app.brevo.com/campaigns/listing) > cross icon on the tag",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31940539754514"
+      ]
+     },
+     {
+      "id": "campaigns.tags.filter_campaigns_by_tags",
+      "name": "Filter campaigns by tags",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns (https://app.brevo.com/campaigns/listing) > Select tags dropdown",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31940539754514"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Analytics",
+  "capabilities": [
+   {
+    "capability": "Conversions",
+    "actions": [
+     {
+      "id": "analytics.conversions.configure_conversion_attribution_model_and_revenue_currency",
+      "name": "Configure the conversion attribution model and revenue currency",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Account drop-down > Settings > Marketing > Conversions > Save settings",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:360006093519"
+      ]
+     },
+     {
+      "id": "analytics.conversions.set_custom_attribution_windows_per_channel",
+      "name": "Set custom attribution windows per channel",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Account drop-down > Settings > Marketing > Conversions > attribution windows > Save settings",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:360006093519"
+      ]
+     },
+     {
+      "id": "analytics.conversions.create_conversion_metric",
+      "name": "Create a conversion metric",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Analytics > Conversions (https://app.brevo.com/conversions/listing) > Create metric",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:360006093519"
+      ]
+     },
+     {
+      "id": "analytics.conversions.list_conversion_metrics_with_their_counts_and_revenue",
+      "name": "List conversion metrics with their counts and revenue",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Analytics > Conversions (https://app.brevo.com/conversions/listing)",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:360006093519"
+      ]
+     },
+     {
+      "id": "analytics.conversions.view_advanced_statistics_of_conversion_metric",
+      "name": "View the advanced statistics of a conversion metric",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Analytics > Conversions > click the metric name",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:360006093519"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Commerce",
+  "capabilities": [
+   {
+    "capability": "Product demand",
+    "actions": [
+     {
+      "id": "commerce.product_demand.view_product_demand_report_for_back_in_stock_alerts",
+      "name": "View the product demand report for back-in-stock alerts",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > E-commerce > Product demand (https://app.brevo.com/ecommerce/back-in-stock)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:28016496737682"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

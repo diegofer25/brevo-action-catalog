@@ -1,0 +1,19 @@
+[
+ "contacts.contact_import.erase_existing_contact_attribute_data_by_importing_empty_fields",
+ "contacts.contact_import.import_list_of_blocklisted_contacts",
+ "contacts.import_updates.reimport_contacts_to_update",
+ "contacts.import_updates.import_blocklisted_contacts",
+ "contacts.subscription_status_and_blocklist.blocklist_contact_from_email_sms_or_whatsapp_campaigns_or_push_notifications",
+ "contacts.subscription_status_and_blocklist.resubscribe_blocklisted_contact_to_email_sms_or_whatsapp_campaigns_or_push_notifications",
+ "contacts.subscription_status_and_blocklist.view_contacts_blocklisted_from_email_sms_or_whatsapp_campaigns",
+ "contacts.contact_directory.view_contact_s_subscription_status_per_channel",
+ "contacts.custom_objects.rename_custom_object_attribute",
+ "contacts.contact_details.update_contact_subscriptions",
+ "contacts.views.rename_view",
+ "contacts.whatsapp_and_sms_contact_data.create_a_contact_with_a_whatsapp_number",
+ "contacts.whatsapp_and_sms_contact_data.add_a_whatsapp_number_to_an_existing_contact",
+ "sales_crm.companies.filter_companies_by_attributes",
+ "sales_crm.companies.erase_existing_company_attribute_data_by_importing_empty_fields",
+ "sales_crm.deals.sort_deals",
+ "sales_crm.deals.filter_deals_by_attributes_or_activities"
+]

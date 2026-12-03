@@ -1,0 +1,2141 @@
+[
+ {
+  "area": "Account & settings",
+  "capabilities": [
+   {
+    "capability": "API keys",
+    "actions": [
+     {
+      "id": "account_settings.api_keys.create_an_api_key",
+      "name": "Create an API key",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > SMTP & API > API Keys & MCP > Generate API key > verification code > Verify > Key name, Expiry (7 days to 1 year or none), Access Restricted (per-resource None/Read/Read-write/All) or Full > copy key > I've saved my key",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209467485",
+       "hc:40159485019794",
+       "hc:40158285046930",
+       "hc:40158277171474",
+       "hc:115000764784",
+       "hc:209580465",
+       "hc:360001406919",
+       "hc:19856665029906",
+       "hc:360001320100",
+       "hc:360000056090",
+       "hc:115000217184",
+       "hc:212560045",
+       "hc:212559965",
+       "hc:360002266539",
+       "hc:360002273540",
+       "hc:360002277440",
+       "hc:360001670179",
+       "hc:360001375220",
+       "hc:115000433809",
+       "hc:360000452880",
+       "hc:208849249",
+       "hc:9065554084754",
+       "hc:360003414459",
+       "hc:31152397119890"
+      ]
+     },
+     {
+      "id": "account_settings.api_keys.create_an_mcp_server_api_key",
+      "name": "Create an MCP server API key",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "API Keys & MCP > Generate API key > (Copy your key now page) activate Create MCP server API key > copy MCP key > I've saved my key",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209467485",
+       "hc:40159485019794",
+       "hc:35030003354130"
+      ]
+     },
+     {
+      "id": "account_settings.api_keys.list_api_keys",
+      "name": "List API keys",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "API Keys & MCP page (name + last digits, MCP label, permissions, status, expires on, last used on)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209467485",
+       "hc:40159485019794",
+       "hc:40154654965778",
+       "hc:40154686262546"
+      ]
+     },
+     {
+      "id": "account_settings.api_keys.edit_an_api_key",
+      "name": "Edit an API key",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "API Keys & MCP > three-dots > Edit API key > verification code > Verify > change name, expiry, access/permissions > Save changes",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209467485",
+       "hc:40159485019794",
+       "hc:40158285046930",
+       "hc:40158277171474",
+       "hc:40154654965778",
+       "hc:40154686262546"
+      ]
+     },
+     {
+      "id": "account_settings.api_keys.deactivate_an_api_key",
+      "name": "Deactivate an API key",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "API Keys & MCP > three-dots > Deactivate API key",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209467485",
+       "hc:40159485019794"
+      ]
+     },
+     {
+      "id": "account_settings.api_keys.reactivate_an_api_key",
+      "name": "Reactivate an API key",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "API Keys & MCP > three-dots > Activate API key",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209467485",
+       "hc:40159485019794",
+       "hc:40154654965778",
+       "hc:40154686262546"
+      ]
+     },
+     {
+      "id": "account_settings.api_keys.delete_an_api_key",
+      "name": "Delete an API key",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "API Keys & MCP > three-dots > Delete API key",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209467485",
+       "hc:40159485019794",
+       "hc:40154654965778",
+       "hc:40154686262546"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "SMTP keys",
+    "actions": [
+     {
+      "id": "account_settings.smtp_keys.view_smtp_login_and_smtp_keys",
+      "name": "View SMTP login and SMTP keys",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "SMTP & API > SMTP tab (Login field, last digits of each key)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7959631848850",
+       "hc:7924908994450",
+       "hc:115000188150",
+       "hc:211863865",
+       "hc:360001406919"
+      ]
+     },
+     {
+      "id": "account_settings.smtp_keys.generate_an_smtp_key",
+      "name": "Generate an SMTP key",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SMTP tab > Generate a new SMTP key > verification code > Verify > name, variant (Standard 64 chars or Short 15 chars), expiry > Generate > OK",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7959631848850"
+      ]
+     },
+     {
+      "id": "account_settings.smtp_keys.deactivate_an_smtp_key",
+      "name": "Deactivate an SMTP key",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SMTP tab > select key > Deactivate SMTP key > Deactivate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7959631848850"
+      ]
+     },
+     {
+      "id": "account_settings.smtp_keys.reactivate_an_smtp_key",
+      "name": "Reactivate an SMTP key",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SMTP tab > select key > Activate SMTP key > Activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7959631848850"
+      ]
+     },
+     {
+      "id": "account_settings.smtp_keys.delete_an_smtp_key",
+      "name": "Delete an SMTP key",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "SMTP tab > select key > Delete SMTP key > Delete",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7959631848850"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Authorized IPs",
+    "actions": [
+     {
+      "id": "account_settings.authorized_ips.authorize_a_new_ip_address_for_api_and_smtp_calls",
+      "name": "Authorize a new IP address for API and SMTP calls",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "\"Verify a new IP\" security email or Authorized IPs page",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:40154654965778",
+       "hc:40154686262546",
+       "hc:31152397119890"
+      ]
+     },
+     {
+      "id": "account_settings.authorized_ips.deny_an_unrecognized_ip_address",
+      "name": "Deny an unrecognized IP address",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "\"Verify a new IP\" security email > deny",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:40154654965778",
+       "hc:40154686262546"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Partner user access",
+    "actions": [
+     {
+      "id": "account_settings.partner_user_access.invite_a_partner_user_to_manage_the_account",
+      "name": "Invite a partner user to manage the account",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Users > Partner user tab > Add a user",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4402408941714"
+      ]
+     },
+     {
+      "id": "account_settings.partner_user_access.edit_a_partner_user_s_permissions",
+      "name": "Edit a partner user's permissions",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Partner user tab > partner email > Access to all features or Custom access > Confirm permissions",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4402408941714"
+      ]
+     },
+     {
+      "id": "account_settings.partner_user_access.enable_account_access_for_the_partner_s_team_members",
+      "name": "Enable account access for the partner's team members",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Clients & Users (https://app.brevo.com/user/client) > Partner user tab > Access for partner user's team members > Enable access > Enable access",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021519719"
+      ]
+     },
+     {
+      "id": "account_settings.partner_user_access.disable_account_access_for_the_partner_s_team_members",
+      "name": "Disable account access for the partner's team members",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Clients & Users > Partner user tab > Access for partner user's team members",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021519719"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Notifications",
+    "actions": [
+     {
+      "id": "account_settings.notifications.view_in_app_notifications",
+      "name": "View in-app notifications",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Notifications page (e.g. integration sync completed)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:13293291251730"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Agency partner program",
+  "capabilities": [
+   {
+    "capability": "Client accounts",
+    "actions": [
+     {
+      "id": "agency_partner_program.client_accounts.invite_a_client_account_as_an_agency_partner",
+      "name": "Invite a client account as an agency partner",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "My clients > Invite a client > existing account: client email; new account: client details",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021519719"
+      ]
+     },
+     {
+      "id": "agency_partner_program.client_accounts.list_partner_clients_with_status",
+      "name": "List partner clients with status",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "My clients (Pending, Lead, Customer, First payment date)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021519719",
+       "hc:360021519599"
+      ]
+     },
+     {
+      "id": "agency_partner_program.client_accounts.view_a_client_s_commission_eligibility",
+      "name": "View a client's commission eligibility",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "My clients > Eligibility tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021519719"
+      ]
+     },
+     {
+      "id": "agency_partner_program.client_accounts.switch_to_a_client_account",
+      "name": "Switch to a client account",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Account name > Switch account (https://account-app.brevo.com/account/session/organization) > select client account",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021519719"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Integrations",
+  "capabilities": [
+   {
+    "capability": "App Store",
+    "actions": [
+     {
+      "id": "integrations.app_store.browse_the_integrations_app_store",
+      "name": "Browse the integrations App Store",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Account name > Integrations > search",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:13293291251730",
+       "hc:33309724343698",
+       "hc:24645462216466",
+       "hc:32889079225234",
+       "hc:6450055635602"
+      ]
+     },
+     {
+      "id": "integrations.app_store.view_an_integration_s_app_store_page",
+      "name": "View an integration's App Store page",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/app-store/app-info?id=<id>",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209580465",
+       "hc:13293291251730",
+       "hc:9239781157010",
+       "hc:12053235015698",
+       "hc:10285672223378",
+       "hc:20300159834898",
+       "hc:20011845981970",
+       "hc:35609817973394",
+       "hc:36605414985874",
+       "hc:33309724343698"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "My integrations",
+    "actions": [
+     {
+      "id": "integrations.my_integrations.list_my_integrations",
+      "name": "List my integrations",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Account name > Integrations > My Integrations (https://app.brevo.com/app-store/manage-integrations)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:10526321707410",
+       "hc:360006902259",
+       "hc:9239781157010",
+       "hc:360013905799",
+       "hc:360013130059"
+      ]
+     },
+     {
+      "id": "integrations.my_integrations.rename_an_integration",
+      "name": "Rename an integration",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "My Integrations > three dots > Edit settings > Edit Name > Confirm",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:10526321707410"
+      ]
+     },
+     {
+      "id": "integrations.my_integrations.edit_an_integration_s_setup",
+      "name": "Edit an integration's setup",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "My Integrations > three dots > Edit settings > change steps > Update",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:10526321707410",
+       "hc:4416367769106"
+      ]
+     },
+     {
+      "id": "integrations.my_integrations.view_an_integration_s_sync_details",
+      "name": "View an integration's sync details",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "My Integrations > three dots > Sync details",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:10526321707410",
+       "hc:360013145780",
+       "hc:209579245",
+       "hc:39049954788754"
+      ]
+     },
+     {
+      "id": "integrations.my_integrations.sync_an_integration_now",
+      "name": "Sync an integration now",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "My Integrations > three dots > Sync details > Sync now",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:10526321707410",
+       "hc:13293291251730",
+       "hc:10285672223378",
+       "hc:209579245",
+       "hc:39049954788754"
+      ]
+     },
+     {
+      "id": "integrations.my_integrations.re_sync_one_data_type_of_a_store_integration",
+      "name": "Re-sync one data type of a store integration",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Sync details > reload icon next to Customers (or other data type) > optional Preserve contacts' existing subscription statuses > Sync now",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209579245",
+       "hc:39049954788754"
+      ]
+     },
+     {
+      "id": "integrations.my_integrations.download_an_integration_s_sync_error_report",
+      "name": "Download an integration's sync error report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Sync details > Download the error report",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209579245",
+       "hc:39049954788754"
+      ]
+     },
+     {
+      "id": "integrations.my_integrations.deactivate_an_integration",
+      "name": "Deactivate an integration",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "My Integrations > toggle > Yes, deactivate it",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:10526321707410",
+       "hc:13293291251730",
+       "hc:10285672223378",
+       "hc:33309724343698",
+       "hc:35609817973394"
+      ]
+     },
+     {
+      "id": "integrations.my_integrations.reactivate_an_integration",
+      "name": "Reactivate an integration",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "My Integrations > toggle on",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:10526321707410"
+      ]
+     },
+     {
+      "id": "integrations.my_integrations.delete_an_integration",
+      "name": "Delete an integration",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "My Integrations > three dots > Delete > Yes, delete",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:10526321707410",
+       "hc:13293291251730",
+       "hc:10285672223378",
+       "hc:33309724343698",
+       "hc:360000037219"
+      ]
+     },
+     {
+      "id": "integrations.my_integrations.save_an_integration_setup_as_a_draft",
+      "name": "Save an integration setup as a draft",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "last setup step > Save and keep inactive (or Save settings but activate app later)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360006902259",
+       "hc:9239781157010",
+       "hc:360013905799",
+       "hc:360013130059",
+       "hc:360006115039",
+       "hc:360006114579",
+       "hc:12603188661522",
+       "hc:12053235015698",
+       "hc:360006908480",
+       "hc:360006893520",
+       "hc:13293291251730"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Contact sync integrations",
+    "actions": [
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_hubspot_contact_sync",
+      "name": "Set up the HubSpot contact sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "HubSpot (https://app.brevo.com/app-store/app-info?id=72) > Set up integration > Contact synchronization > Log in to HubSpot Contacts > lists or all contacts > Map attributes > list > Set frequency > consent > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:13293291251730"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_hubspot_email_activity_sync",
+      "name": "Set up the HubSpot email activity sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "HubSpot integration > Email activity synchronization > turn on syncing of events and stats > Log in to HubSpot Bidirectional > Save and activate (creates a webhook)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:13293291251730"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_hubspot_company_sync",
+      "name": "Set up the HubSpot company sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "HubSpot integration > Company synchronization > turn on > Log in to HubSpot > Map attributes > Set frequency > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:13293291251730"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_hubspot_deal_sync",
+      "name": "Set up the HubSpot deal sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "HubSpot integration > Deal synchronization > turn on > Log in to HubSpot > Map pipelines and continue > Map attributes > Set frequency > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:13293291251730"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_pipedrive_contact_import",
+      "name": "Set up the Pipedrive contact import",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Integrations > Pipedrive > Create integration > Connect your account > consent > Map Attributes > list > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360006902259"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_google_contacts_sync",
+      "name": "Set up the Google Contacts sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Google Contacts (https://app.brevo.com/app-store/app-info?id=4) > Set up integration > Connect your account > Map Attributes > list > Set frequency > consent > Save settings and activate app",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:9239781157010"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_activecampaign_contact_import",
+      "name": "Set up the ActiveCampaign contact import",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Account name > Integrations (https://app.brevo.com/app-store) > app > Set up integration (or Create integration) > connect account > map attributes > select or create list > sync frequency > consent > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360006115039"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_constant_contact_contact_import",
+      "name": "Set up the Constant Contact contact import",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Account name > Integrations (https://app.brevo.com/app-store) > app > Set up integration (or Create integration) > connect account > map attributes > select or create list > sync frequency > consent > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360006114579"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_klaviyo_contact_sync",
+      "name": "Set up the Klaviyo contact sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Klaviyo (https://app.brevo.com/app-store/app-info?id=69) > Set up integration > ... > Save settings and activate app",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:12053235015698"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_mailchimp_contact_sync",
+      "name": "Set up the Mailchimp contact sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Mailchimp (https://app.brevo.com/app-store/app-info?id=5) > Set up integration > connect > Mailchimp list > map > list > Set frequency > consent > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:10285672223378"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_mailjet_contact_import",
+      "name": "Set up the Mailjet contact import",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Account name > Integrations (https://app.brevo.com/app-store) > app > Set up integration (or Create integration) > connect account > map attributes > select or create list > sync frequency > consent > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:12603188661522"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_typeform_contact_import",
+      "name": "Set up the Typeform contact import",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Account name > Integrations (https://app.brevo.com/app-store) > app > Set up integration (or Create integration) > connect account > map attributes > select or create list > sync frequency > consent > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360006908480"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_surveymonkey_contact_sync",
+      "name": "Set up the SurveyMonkey contact sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Integrations > SurveyMonkey Contacts > name > Create Integration > Connect Your Account > list > map > Brevo list > Save and Activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360006893520"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_yotpo_reviewers_sync",
+      "name": "Set up the Yotpo reviewers sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Integrations > Yotpo > Create integration > Add an account (App key, Secret key) > Proceed > map > list > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4978425320210"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_zendesk_contacts_integration",
+      "name": "Set up the Zendesk contacts integration",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Integrations > Zendesk contacts > Create integration > Connect your account > Proceed > list > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:6450055635602"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_mixpanel_cohort_sync",
+      "name": "Set up the Mixpanel cohort sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Integrations > Mixpanel > name > Create integration > Add an account (URL, service account username/secret) > Proceed > project ID > map > list > Save and activate > copy webhook URL > Finish",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4416367769106"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_linkedin_leads_sync",
+      "name": "Set up the LinkedIn Leads sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "LinkedIn Leads (https://app.brevo.com/app-store/app-info?id=278) > Set up integration > connect LinkedIn > Ads account > map Lead Gen form fields > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36605414985874"
+      ]
+     },
+     {
+      "id": "integrations.contact_sync_integrations.set_up_the_ftp_contacts_import",
+      "name": "Set up the FTP contacts import",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Integrations > FTP contacts > Create integration > Quick connect > folder and file > map (optional Contact Blocklisting) > list > import frequency > Save and Activate now",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360013905799"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Data import connectors",
+    "actions": [
+     {
+      "id": "integrations.data_import_connectors.connect_an_ftp_server_or_database_source",
+      "name": "Connect an FTP server or database source",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Integrations > FTP Server, PostgreSQL, MongoDB, BigQuery or Snowflake > Setup integration > name > Continue > Test integration > Add integration",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32889079225234"
+      ]
+     },
+     {
+      "id": "integrations.data_import_connectors.create_a_data_import_source",
+      "name": "Create a data import source",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "My integrations (https://app.brevo.com/app-store/manage-integrations) > Create source > File to sync, Field to check for updates > Fields to sync > Add formula or Add field > attribute mapping > Continue",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32889079225234"
+      ]
+     },
+     {
+      "id": "integrations.data_import_connectors.view_a_data_import_source_s_settings_and_last_import",
+      "name": "View a data import source's settings and last import",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Account name > Integrations (https://app.brevo.com/app-store)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32889079225234"
+      ]
+     },
+     {
+      "id": "integrations.data_import_connectors.trigger_a_manual_import_of_a_data_source",
+      "name": "Trigger a manual import of a data source",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Account name > Integrations (https://app.brevo.com/app-store)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32889079225234"
+      ]
+     },
+     {
+      "id": "integrations.data_import_connectors.view_data_import_alerts_and_download_error_reports",
+      "name": "View data import alerts and download error reports",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Account name > Integrations (https://app.brevo.com/app-store)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32889079225234"
+      ]
+     },
+     {
+      "id": "integrations.data_import_connectors.delete_a_data_import_source",
+      "name": "Delete a data import source",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Account name > Integrations (https://app.brevo.com/app-store)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32889079225234"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Ads audience integrations",
+    "actions": [
+     {
+      "id": "integrations.ads_audience_integrations.set_up_the_google_ads_segment_sync",
+      "name": "Set up the Google Ads segment sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Google Ads (https://app.brevo.com/app-store/app-info?id=85) > Set up integration > connect Google Ads account > Brevo segment to Google Ads audience (or Create new audience) > sync frequency > consent > sync",
+      "plan_gated": "no",
+      "sources": [
+       "hc:20300159834898"
+      ]
+     },
+     {
+      "id": "integrations.ads_audience_integrations.set_up_the_meta_ads_segment_sync",
+      "name": "Set up the Meta Ads segment sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Meta Ads (https://app.brevo.com/app-store/app-info?id=84) > Set up integration > connect Meta > Business Portfolio > segment to Meta audience (or Create new audience) > map properties > frequency > consent > begin synchronization",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:20011845981970"
+      ]
+     },
+     {
+      "id": "integrations.ads_audience_integrations.set_up_the_meta_lead_ads_sync",
+      "name": "Set up the Meta lead ads sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Meta Ads integration > connect Meta > Meta lead form to Brevo attributes (Add lead form) > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:20011845981970"
+      ]
+     },
+     {
+      "id": "integrations.ads_audience_integrations.set_up_the_tiktok_ads_segment_sync",
+      "name": "Set up the TikTok Ads segment sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "TikTok Ads (https://app.brevo.com/app-store/app-info?id=203) > Set up integration > name > connect TikTok Ads > business portfolio > Sync Brevo segments with TikTok audiences > map > frequency > activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35609817973394"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Content integrations",
+    "actions": [
+     {
+      "id": "integrations.content_integrations.set_up_the_canva_asset_sync",
+      "name": "Set up the Canva asset sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Integrations > Canva (https://app.brevo.com/app-store/app-info?id=87) > Set up integration > Asset synchronization > Log in to Canva > Authorize > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33309724343698"
+      ]
+     },
+     {
+      "id": "integrations.content_integrations.set_up_an_rss_campaign_integration",
+      "name": "Set up an RSS campaign integration",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Integrations > RSS campaign > Create Integration > Load RSS feed > email design (RSS Default Template or own template) > recipients list > campaign settings > schedule (daily, weekly, monthly) > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360013130059"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "AI assistant connectors",
+    "actions": [
+     {
+      "id": "integrations.ai_assistant_connectors.authorize_the_brevo_connector_for_claude",
+      "name": "Authorize the Brevo connector for Claude",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "started in Claude (Customize > Connectors > Brevo) > Brevo login > review permissions > Authorize",
+      "plan_gated": "no",
+      "sources": [
+       "hc:35030032898194"
+      ]
+     },
+     {
+      "id": "integrations.ai_assistant_connectors.authorize_the_brevo_plugin_for_chatgpt",
+      "name": "Authorize the Brevo plugin for ChatGPT",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "started in ChatGPT (Plugins > Browse plugins > Brevo > Install plugin > Sign in with Brevo) > Authorize",
+      "plan_gated": "no",
+      "sources": [
+       "hc:38787797249554"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Webhooks",
+    "actions": [
+     {
+      "id": "integrations.webhooks.list_webhooks",
+      "name": "List webhooks",
+      "kind": "read",
+      "public_api": [
+       "getWebhooks"
+      ],
+      "ui_hint": "Webhooks tab > Outbound webhooks or Inbound webhook option",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27824932835474",
+       "hc:24645462216466",
+       "hc:360007666479"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.create_an_outbound_webhook",
+      "name": "Create an outbound webhook",
+      "kind": "integration",
+      "public_api": [
+       "createWebhook"
+      ],
+      "ui_hint": "Webhooks > Add webhook > Outbound webhook > Add webhook > URL, authentication, + Add an object (headers) > sending strategy > event category and events > Activate webhook (classic: Settings > Webhooks https://my.brevo.com/advanced/webhook > Add a new webhook > events > Save)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27824932835474",
+       "hc:360007666479"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.send_a_test_request_for_an_outbound_webhook_event",
+      "name": "Send a test request for an outbound webhook event",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "outbound webhook setup > three dots next to event > Send test request (classic: Actions > Send a test)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27824932835474",
+       "hc:360007666479"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.view_outbound_webhook_delivery_statistics",
+      "name": "View outbound webhook delivery statistics",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Webhooks > Outbound webhooks tab > webhook",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27824932835474"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.configure_outbound_webhook_alerts",
+      "name": "Configure outbound webhook alerts",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "outbound webhook > Alert configuration > activate alerts > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27824932835474"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.deactivate_an_outbound_webhook",
+      "name": "Deactivate an outbound webhook",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Webhooks > Outbound webhook > toggle off",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27824932835474"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.reactivate_an_outbound_webhook",
+      "name": "Reactivate an outbound webhook",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Webhooks > Outbound webhook > toggle on",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27824932835474"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.delete_an_outbound_webhook",
+      "name": "Delete an outbound webhook",
+      "kind": "destructive",
+      "public_api": [
+       "deleteWebhook"
+      ],
+      "ui_hint": "Webhooks > Outbound webhook > bin icon > Delete webhook",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27824932835474"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.create_an_inbound_webhook",
+      "name": "Create an inbound webhook",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Webhooks > Add webhook > Inbound webhook > Add webhook > name > HTTP method (POST, GET, PUT, PATCH), Require authentication > send test request > Reload > select payload > + Add action (Create event or Create or update contact) > map attributes > Activate webhook > Activate webhook",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:24645462216466"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.regenerate_an_inbound_webhook_s_authentication_token",
+      "name": "Regenerate an inbound webhook's authentication token",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "inbound webhook setup > refresh icon next to token",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:24645462216466"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.view_inbound_webhook_logs",
+      "name": "View inbound webhook logs",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Webhooks > Inbound webhook > webhook name",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:24645462216466"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.deactivate_an_inbound_webhook",
+      "name": "Deactivate an inbound webhook",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Webhooks > Inbound webhook > toggle off",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:24645462216466"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.reactivate_an_inbound_webhook",
+      "name": "Reactivate an inbound webhook",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Webhooks > Inbound webhook > toggle on",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:24645462216466"
+      ]
+     },
+     {
+      "id": "integrations.webhooks.delete_an_inbound_webhook",
+      "name": "Delete an inbound webhook",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Webhooks > Inbound webhook > bin icon > Delete webhook",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:24645462216466"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Store plugin settings",
+    "actions": [
+     {
+      "id": "integrations.store_plugin_settings.authorize_a_store_or_cms_plugin_connection",
+      "name": "Authorize a store or CMS plugin connection",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "plugin admin > Connect > Brevo page Allow access > Activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360013145780",
+       "hc:115001123645",
+       "hc:39016979906578",
+       "hc:360016848499",
+       "hc:360013198139",
+       "hc:360000037219",
+       "hc:18528615685906",
+       "hc:5882652579858"
+      ]
+     },
+     {
+      "id": "integrations.store_plugin_settings.complete_the_woocommerce_guided_setup",
+      "name": "Complete the WooCommerce guided setup",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "after connecting: status for existing contacts > Continue > customer import mode > Start import > Set email permissions (or Skip for now) > Save and finish",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:39016979906578"
+      ]
+     },
+     {
+      "id": "integrations.store_plugin_settings.open_a_store_plugin_s_settings",
+      "name": "Open a store plugin's settings",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Account name > Integrations > My integrations (https://app.brevo.com/app-store/manage-integrations) > plugin > three-dot > Edit settings",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000037219",
+       "hc:360013145780",
+       "hc:115001123645",
+       "hc:209579245",
+       "hc:360016848499"
+      ]
+     },
+     {
+      "id": "integrations.store_plugin_settings.configure_store_contact_synchronization",
+      "name": "Configure store contact synchronization",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Plugin settings > Contact Synchronization > Sync your store contacts to Brevo > list or group assignment, Import contacts as subscribed, sync subscription state, auto-assign or Map attributes > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000037219",
+       "hc:360013145780",
+       "hc:115001123645",
+       "hc:209579245",
+       "hc:360016848499"
+      ]
+     },
+     {
+      "id": "integrations.store_plugin_settings.configure_the_opt_in_checkbox_at_checkout",
+      "name": "Configure the opt-in checkbox at checkout",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Plugin settings > Contact Synchronization > Display opt-in checkbox at checkout > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209579245",
+       "hc:115001123645"
+      ]
+     },
+     {
+      "id": "integrations.store_plugin_settings.configure_store_subscription_confirmation_emails",
+      "name": "Configure store subscription confirmation emails",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Plugin settings > Subscription Confirmation > Use Brevo subscription confirmation > double or simple > templates, confirmation page URL, final confirmation email > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000037219",
+       "hc:360013145780",
+       "hc:115001123645",
+       "hc:209579245",
+       "hc:360016848499"
+      ]
+     },
+     {
+      "id": "integrations.store_plugin_settings.enable_store_ecommerce_data_sync",
+      "name": "Enable store eCommerce data sync",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Plugin settings > Ecommerce Attribute Synchronization > enable > Confirm",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000037219",
+       "hc:360013145780",
+       "hc:115001123645",
+       "hc:209579245"
+      ]
+     },
+     {
+      "id": "integrations.store_plugin_settings.enable_store_behavior_tracking",
+      "name": "Enable store behavior tracking",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Plugin settings > Behavior tracking > Allow Brevo to track visitor actions (page visits, cart actions) > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000037219",
+       "hc:115001123645",
+       "hc:360016848499",
+       "hc:360013145780"
+      ]
+     },
+     {
+      "id": "integrations.store_plugin_settings.enable_brevo_smtp_for_store_transactional_emails",
+      "name": "Enable Brevo SMTP for store transactional emails",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Plugin settings > SMTP for transactional mailing > Use Brevo to send your store's transactional emails (WooCommerce: select events and Brevo templates) > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000037219",
+       "hc:360013145780",
+       "hc:115001123645",
+       "hc:209579245",
+       "hc:209840305"
+      ]
+     },
+     {
+      "id": "integrations.store_plugin_settings.configure_store_order_and_shipment_sms_notifications",
+      "name": "Configure store order and shipment SMS notifications",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Plugin settings > SMS Options > Use Brevo SMS Options > special characters, events, sender, message > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000037219",
+       "hc:209579245"
+      ]
+     },
+     {
+      "id": "integrations.store_plugin_settings.send_a_test_sms_from_store_sms_options",
+      "name": "Send a test SMS from store SMS options",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Plugin settings > SMS Options > phone number > Send",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209579245"
+      ]
+     },
+     {
+      "id": "integrations.store_plugin_settings.enable_back_in_stock_product_alerts_on_a_store",
+      "name": "Enable back-in-stock product alerts on a store",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Plugin settings > Product Alerts > Allow customers to subscribe to alerts for out-of-stock products > Save",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:360013145780",
+       "hc:115001123645",
+       "hc:209579245"
+      ]
+     },
+     {
+      "id": "integrations.store_plugin_settings.link_a_loyalty_program_to_a_prestashop_store",
+      "name": "Link a loyalty program to a PrestaShop store",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Plugin settings > Loyalty Program > select program > Save (cannot be changed later)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:115001123645"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Automations",
+  "capabilities": [
+   {
+    "capability": "Brevo tracker",
+    "actions": [
+     {
+      "id": "automations.brevo_tracker.enable_visitor_identification_and_tracking",
+      "name": "Enable visitor identification and tracking",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Brevo tracker > Enable Identify and track visitors > select first-party or third-party cookies",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021301540",
+       "hc:360021327119"
+      ]
+     },
+     {
+      "id": "automations.brevo_tracker.get_the_brevo_tracker_code",
+      "name": "Get the Brevo tracker code",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Brevo tracker > JS Tracker or Google Tag Manager option > copy code",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021301540",
+       "hc:360021327119",
+       "hc:209465705",
+       "hc:360000452880"
+      ]
+     },
+     {
+      "id": "automations.brevo_tracker.verify_the_brevo_tracker_installation",
+      "name": "Verify the Brevo tracker installation",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Brevo tracker > (Plugins) > Verify",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021327019",
+       "hc:360021301540",
+       "hc:360021327119",
+       "hc:18528615685906",
+       "hc:5882652579858"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Event logs",
+    "actions": [
+     {
+      "id": "automations.event_logs.view_event_logs",
+      "name": "View event logs",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Logs > Event logs (https://app.brevo.com/event-logs)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:17327042425746",
+       "hc:209465705",
+       "hc:19856665029906",
+       "hc:360003414459",
+       "hc:9065554084754",
+       "hc:360013145780",
+       "hc:115001123645",
+       "hc:39016979906578",
+       "hc:360001375220"
+      ]
+     },
+     {
+      "id": "automations.event_logs.filter_event_logs_by_event_type",
+      "name": "Filter event logs by event type",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Event logs > All events dropdown > select events (e.g. Track Events) > search (e.g. sf_ events)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19856665029906",
+       "hc:360003414459"
+      ]
+     },
+     {
+      "id": "automations.event_logs.view_an_event_s_details",
+      "name": "View an event's details",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Event logs > click log > Show all event details",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19856665029906"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Workflows",
+    "actions": [
+     {
+      "id": "automations.workflows.create_a_detailed_abandoned_cart_workflow_from_a_template",
+      "name": "Create a Detailed Abandoned Cart workflow from a template",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow"
+      ],
+      "ui_hint": "+ CREATE A NEW WORKFLOW > Detailed Abandoned Cart > Send an email step: select template > DONE",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360004172899"
+      ]
+     },
+     {
+      "id": "automations.workflows.create_a_product_purchase_workflow_from_a_template",
+      "name": "Create a Product Purchase workflow from a template",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow"
+      ],
+      "ui_hint": "+ CREATE A NEW WORKFLOW > Product Purchase > Custom Event (Track Event) > template > event data which triggered the workflow > FINISH > DONE",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360004172939"
+      ]
+     },
+     {
+      "id": "automations.workflows.create_a_custom_workflow",
+      "name": "Create a custom workflow",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow"
+      ],
+      "ui_hint": "+ CREATE A NEW WORKFLOW > Custom Workflow",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360002339980"
+      ]
+     },
+     {
+      "id": "automations.workflows.add_an_entry_point_to_a_workflow",
+      "name": "Add an entry point to a workflow",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "canvas > + > entry point (e.g. custom event) > OK",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360002339980",
+       "hc:27685521851538"
+      ]
+     },
+     {
+      "id": "automations.workflows.add_a_delay_step_to_a_workflow",
+      "name": "Add a delay step to a workflow",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "canvas > + > Conditions > Add a delay > OK",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360002339980"
+      ]
+     },
+     {
+      "id": "automations.workflows.add_a_send_email_step_to_a_workflow",
+      "name": "Add a Send email step to a workflow",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "canvas > + > Send email > select active template > OK",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360002339980",
+       "hc:360004172899",
+       "hc:360004172939"
+      ]
+     },
+     {
+      "id": "automations.workflows.add_exit_conditions_to_a_workflow",
+      "name": "Add exit conditions to a workflow",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Add new conditions > Exit the workflow > Website Activity > Another event happens > Custom Event (e.g. cart_deleted, order_completed)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360002339980"
+      ]
+     },
+     {
+      "id": "automations.workflows.add_a_call_a_webhook_step_to_an_automation",
+      "name": "Add a Call a webhook step to an automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "new editor: Call a webhook step > URL, authentication (None, Basic, Token), Add object (headers), Additional settings > Save; classic editor: + > Call a webhook > URL, send contact properties > OK",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27685521851538"
+      ]
+     },
+     {
+      "id": "automations.workflows.save_and_activate_a_workflow",
+      "name": "Save and activate a workflow",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflowStatus"
+      ],
+      "ui_hint": "DONE (classic) or Activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360002339980",
+       "hc:360004172899",
+       "hc:360004172939",
+       "hc:27685521851538"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Email templates",
+  "capabilities": [
+   {
+    "capability": "Templates",
+    "actions": [
+     {
+      "id": "email_templates.templates.create_an_email_template",
+      "name": "Create an email template",
+      "kind": "write",
+      "public_api": [
+       "createSmtpTemplate"
+      ],
+      "ui_hint": "Marketing > Templates > Create template (or New Template) > Email template > Add content",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209840305",
+       "hc:360004172899",
+       "hc:360004172939",
+       "hc:360001848379"
+      ]
+     },
+     {
+      "id": "email_templates.templates.edit_an_email_template",
+      "name": "Edit an email template",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Marketing > Templates > Email > template > edit (e.g. default double opt-in confirmation)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360013145780",
+       "hc:115001123645",
+       "hc:360016848499",
+       "hc:39049954788754"
+      ]
+     },
+     {
+      "id": "email_templates.templates.add_a_tag_to_an_email_template",
+      "name": "Add a tag to an email template",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "template setup > Show Advanced Options > Tag",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:11040843388818"
+      ]
+     },
+     {
+      "id": "email_templates.templates.add_an_attachment_to_an_email_template",
+      "name": "Add an attachment to an email template",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "template setup > Show Advanced Options > Select a file (max 4MB, max 99 recipients)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4402811730962"
+      ]
+     },
+     {
+      "id": "email_templates.templates.enable_a_dynamic_list_on_a_template_design_block",
+      "name": "Enable a dynamic list on a template design block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Drag & Drop Editor > block > pencil icon > Enable the dynamic list (or Repeatable content)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360004172899",
+       "hc:360004172939",
+       "hc:360001848379",
+       "hc:360016993299"
+      ]
+     },
+     {
+      "id": "email_templates.templates.insert_a_personalization_variable_with_filters",
+      "name": "Insert a personalization variable with filters",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "editor > select variable > Advanced settings tab (or type {{ variable and filters }})",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4405381108626",
+       "hc:4402386448530",
+       "hc:360004172899",
+       "hc:360004172939",
+       "hc:360001848379",
+       "hc:209840305"
+      ]
+     },
+     {
+      "id": "email_templates.templates.customize_the_rss_default_template",
+      "name": "Customize the RSS default template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Templates > RSS Default Template > edit design or key names (params.feed, item)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016993299"
+      ]
+     },
+     {
+      "id": "email_templates.templates.save_and_activate_an_email_template",
+      "name": "Save and activate an email template",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Save & Quit > Save > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209840305",
+       "hc:360004172899",
+       "hc:360004172939",
+       "hc:360001848379"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Email campaigns",
+  "capabilities": [
+   {
+    "capability": "Email editor",
+    "actions": [
+     {
+      "id": "email_campaigns.email_editor.insert_a_canva_design_from_the_content_library",
+      "name": "Insert a Canva design from the content library",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "email editor > Image block > Select an image (or Replace) > Canva folder > Use design > Convert to JPG/PNG and insert (or Edit in Canva > Refresh list)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33309724343698"
+      ]
+     },
+     {
+      "id": "email_campaigns.email_editor.insert_third_party_html_code_into_an_email_design",
+      "name": "Insert third-party HTML code into an email design",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "email editor > HTML block (or text block Source Code) > paste code (e.g. NiftyImages image tag, Nosto widget) > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:212559845",
+       "hc:211246409"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Contacts",
+  "capabilities": [
+   {
+    "capability": "Contacts and lists",
+    "actions": [
+     {
+      "id": "contacts.contacts_and_lists.import_contacts_from_a_csv_file",
+      "name": "Import contacts from a CSV file",
+      "kind": "write",
+      "public_api": [
+       "importContacts"
+      ],
+      "ui_hint": "CRM > Contacts > Import contacts",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:211247429"
+      ]
+     },
+     {
+      "id": "contacts.contacts_and_lists.view_the_contacts_of_a_list",
+      "name": "View the contacts of a list",
+      "kind": "read",
+      "public_api": [
+       "getContactsFromList"
+      ],
+      "ui_hint": "CRM > Contacts > Lists (https://app.brevo.com/contact/list-listing) > folder > list",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19856665029906",
+       "hc:13293291251730",
+       "hc:9239781157010",
+       "hc:360006902259",
+       "hc:6450055635602",
+       "hc:4978425320210",
+       "hc:360014912879",
+       "hc:360016848499"
+      ]
+     },
+     {
+      "id": "contacts.contacts_and_lists.filter_contacts_by_an_attribute_value",
+      "name": "Filter contacts by an attribute value",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Load a list or a segment > Add filter > Contact attributes > attribute (e.g. SF_ENTITY_TYPE)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19856665029906"
+      ]
+     },
+     {
+      "id": "contacts.contacts_and_lists.filter_contacts_by_a_loyalty_condition",
+      "name": "Filter contacts by a loyalty condition",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Add filters > Loyalty > condition (e.g. Balance value updated)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:360014912879"
+      ]
+     },
+     {
+      "id": "contacts.contacts_and_lists.view_a_contact_s_details_and_event_history",
+      "name": "View a contact's details and event history",
+      "kind": "read",
+      "public_api": [
+       "getContactInfo"
+      ],
+      "ui_hint": "CRM > Contacts > contact (Information, Overview, History)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19856665029906",
+       "hc:17327042425746",
+       "hc:360003414459"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Segments",
+    "actions": [
+     {
+      "id": "contacts.segments.create_a_segment_of_contacts_by_transactional_email_tag",
+      "name": "Create a segment of contacts by transactional email tag",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Segments > Create a segment > + Add a filter > Email > event > Transactional email > Email tag > Is exactly > tags > Save as segment",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:11040843388818"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Commerce",
+  "capabilities": [
+   {
+    "capability": "eCommerce dashboard",
+    "actions": [
+     {
+      "id": "commerce.ecommerce_dashboard.view_the_ecommerce_analytics_dashboard",
+      "name": "View the eCommerce analytics dashboard",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > E-commerce (or plugin settings > View Ecommerce Analytics)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003414459",
+       "hc:360000037219",
+       "hc:360013145780",
+       "hc:115001123645",
+       "hc:209579245",
+       "hc:39016979906578"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_dashboard.refresh_the_ecommerce_dashboard_data",
+      "name": "Refresh the eCommerce dashboard data",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "eCommerce dashboard > arrow icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003414459"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_dashboard.view_synced_products_categories_and_orders",
+      "name": "View synced products, categories and orders",
+      "kind": "read",
+      "public_api": [
+       "getProducts",
+       "getCategories",
+       "getOrders"
+      ],
+      "ui_hint": "Commerce > E-commerce (https://app.brevo.com/ecommerce)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003414459",
+       "hc:39016979906578"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Forms",
+  "capabilities": [
+   {
+    "capability": "Sign-up forms",
+    "actions": [
+     {
+      "id": "forms.sign_up_forms.get_a_sign_up_form_s_embed_code",
+      "name": "Get a sign-up form's embed code",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Sign-up forms > open form > Share step > copy Iframe or HTML code",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209580625",
+       "hc:209580945"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Sales CRM",
+  "capabilities": [
+   {
+    "capability": "PandaDoc documents",
+    "actions": [
+     {
+      "id": "sales_crm.pandadoc_documents.create_a_pandadoc_document_from_a_brevo_record",
+      "name": "Create a PandaDoc document from a Brevo record",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "record > PandaDoc widget > + Document > template > Brevo record > recipients (optional signing order) > Continue",
+      "plan_gated": "Sales Essential",
+      "sources": [
+       "hc:31152397119890"
+      ]
+     },
+     {
+      "id": "sales_crm.pandadoc_documents.send_a_pandadoc_document_for_signature",
+      "name": "Send a PandaDoc document for signature",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "PandaDoc document > review > Send document (or Share link > Create links) > Finish",
+      "plan_gated": "Sales Essential",
+      "sources": [
+       "hc:31152397119890"
+      ]
+     },
+     {
+      "id": "sales_crm.pandadoc_documents.view_pandadoc_document_statuses_on_a_record",
+      "name": "View PandaDoc document statuses on a record",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "record details > PandaDoc widget (Draft, Sent, Viewed, Completed)",
+      "plan_gated": "Sales Essential",
+      "sources": [
+       "hc:31152397119890"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Conversations",
+  "capabilities": [
+   {
+    "capability": "Chat widget",
+    "actions": [
+     {
+      "id": "conversations.chat_widget.install_the_chat_widget_on_a_website_with_the_brevo_tracker",
+      "name": "Install the chat widget on a website with the Brevo tracker",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chat widget (Set up > Install chat widget) > Add the chat widget to your website(s)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:18528615685906",
+       "hc:5882652579858",
+       "hc:208849249",
+       "hc:360013145780",
+       "hc:209579245"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Transactional",
+  "capabilities": [
+   {
+    "capability": "Real time and statistics",
+    "actions": [
+     {
+      "id": "transactional.real_time_and_statistics.view_real_time_transactional_activity",
+      "name": "View real-time transactional activity",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Transactional > Real time (https://app.brevo.com/transactional/email/real-time): last 30 minutes, per minute, per second",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208858829"
+      ]
+     },
+     {
+      "id": "transactional.real_time_and_statistics.view_transactional_email_statistics",
+      "name": "View transactional email statistics",
+      "kind": "read",
+      "public_api": [
+       "getAggregatedSmtpReport",
+       "getSmtpReport"
+      ],
+      "ui_hint": "Transactional > Statistics (https://app.brevo.com/transactional/email/statistics)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208858829",
+       "hc:360021509380",
+       "hc:7924908994450"
+      ]
+     },
+     {
+      "id": "transactional.real_time_and_statistics.filter_transactional_statistics_by_period_sender_and_tag",
+      "name": "Filter transactional statistics by period, sender and tag",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Transactional > Statistics > period, sender, tag",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208858829",
+       "hc:360021509380"
+      ]
+     },
+     {
+      "id": "transactional.real_time_and_statistics.show_transactional_metrics_on_the_homepage",
+      "name": "Show transactional metrics on the homepage",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Homepage > Show transactional emails on the home page",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208858829"
+      ]
+     },
+     {
+      "id": "transactional.real_time_and_statistics.view_email_credits_and_plan_usage",
+      "name": "View email credits and plan usage",
+      "kind": "read",
+      "public_api": [
+       "getAccount"
+      ],
+      "ui_hint": "Transactional > Real time > Usage and plan",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:115000188150",
+       "hc:360021917460"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Logs",
+    "actions": [
+     {
+      "id": "transactional.logs.view_transactional_logs",
+      "name": "View transactional logs",
+      "kind": "read",
+      "public_api": [
+       "getEmailEventReport"
+      ],
+      "ui_hint": "Transactional > Logs (https://app-smtp.brevo.com/log)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021533839",
+       "hc:208858829",
+       "hc:115000188150"
+      ]
+     },
+     {
+      "id": "transactional.logs.filter_transactional_logs",
+      "name": "Filter transactional logs",
+      "kind": "read",
+      "public_api": [
+       "getEmailEventReport"
+      ],
+      "ui_hint": "Logs > recipient, recipient domain, message ID, subject, keyword, period > More filters (event, sender, tag) > Apply",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021533839",
+       "hc:208858829",
+       "hc:11040843388818"
+      ]
+     },
+     {
+      "id": "transactional.logs.export_transactional_logs_as_csv",
+      "name": "Export transactional logs as CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Logs > optional filters > Download CSV (max 200,000 entries)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021533839",
+       "hc:19317424653586"
+      ]
+     },
+     {
+      "id": "transactional.logs.view_a_transactional_log_s_details_and_email_preview",
+      "name": "View a transactional log's details and email preview",
+      "kind": "read",
+      "public_api": [
+       "getTransacEmailContent"
+      ],
+      "ui_hint": "Logs > eye icon (Details, History, Clicked links, preview)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021533839",
+       "hc:208858829"
+      ]
+     },
+     {
+      "id": "transactional.logs.resend_a_transactional_email",
+      "name": "Resend a transactional email",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Logs > eye icon > resend",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021533839",
+       "hc:208858829"
+      ]
+     },
+     {
+      "id": "transactional.logs.delete_a_transactional_log",
+      "name": "Delete a transactional log",
+      "kind": "destructive",
+      "public_api": [
+       "deleteAnSmtpTransactionalLog"
+      ],
+      "ui_hint": "Logs > eye icon > delete (processed within 72 hours)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021533839",
+       "hc:208858829"
+      ]
+     },
+     {
+      "id": "transactional.logs.delete_a_transactional_email_preview",
+      "name": "Delete a transactional email preview",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Logs > eye icon > delete preview",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4415743225746"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Transactional settings",
+    "actions": [
+     {
+      "id": "transactional.transactional_settings.block_a_domain_from_receiving_transactional_emails",
+      "name": "Block a domain from receiving transactional emails",
+      "kind": "write",
+      "public_api": [
+       "blockNewDomain"
+      ],
+      "ui_hint": "Settings > Transactional emails > Blocked domains (https://app.brevo.com/transactional/email/settings/blocked-domains) > Add a new domain > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:9777425254674"
+      ]
+     },
+     {
+      "id": "transactional.transactional_settings.view_blocked_domains",
+      "name": "View blocked domains",
+      "kind": "read",
+      "public_api": [
+       "getBlockedDomains"
+      ],
+      "ui_hint": "Settings > Transactional emails > Blocked domains",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:9777425254674",
+       "hc:115000188150"
+      ]
+     },
+     {
+      "id": "transactional.transactional_settings.view_blocked_or_unsubscribed_transactional_contacts",
+      "name": "View blocked or unsubscribed transactional contacts",
+      "kind": "read",
+      "public_api": [
+       "getTransacBlockedContacts"
+      ],
+      "ui_hint": "Blocked or Unsubscribed contacts (https://app.brevo.com/transactional/email/settings/blocked-contacts)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208858829",
+       "hc:115000188150"
+      ]
+     },
+     {
+      "id": "transactional.transactional_settings.unblock_a_transactional_contact",
+      "name": "Unblock a transactional contact",
+      "kind": "write",
+      "public_api": [
+       "unblockOrResubscribeATransactionalContact"
+      ],
+      "ui_hint": "Blocked or Unsubscribed contacts > unblock",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208858829"
+      ]
+     },
+     {
+      "id": "transactional.transactional_settings.configure_transactional_log_and_preview_retention_rules",
+      "name": "Configure transactional log and preview retention rules",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Transactional emails > Retention rules (https://app-smtp.sendinblue.com/retention-logs) > all senders or selected senders + months (1-24) > keep previews or never store",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4415743225746",
+       "hc:19317424653586"
+      ]
+     },
+     {
+      "id": "transactional.transactional_settings.use_a_dedicated_ip_for_transactional_emails",
+      "name": "Use a dedicated IP for transactional emails",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Senders, Domains, IPs > Dedicated IPs (https://app.brevo.com/senders/ip/list) > three-dot (More) > Use this IP for transactional emails",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021917460",
+       "hc:115000188150"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

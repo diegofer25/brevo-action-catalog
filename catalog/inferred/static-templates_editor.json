@@ -1,0 +1,2175 @@
+[
+ {
+  "id": "inferred.templates.check_template_syntax",
+  "area": "Templates, media and brand",
+  "name": "Check the template syntax of a message",
+  "description": "Validates the templating syntax (personalization tags, conditions, loops) of a piece of message content, as the editors do before saving; returns the syntax error text if any.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "string",
+     "description": "message content (HTML or text with template tags) to validate"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/check-template-syntax",
+   "body": {
+    "body": "{{body}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "classic-editor.brevo.com",
+   "file": "discovery/bundles/raw/56b73a1fe4ec6846.js",
+   "snippet": "(0,o.uE)((0,r.E)(e).EDITOR_API_URL,\"editor-api/check-template-syntax\",{method:\"POST\",env:e,data:{body:t}})).err_body"
+  },
+  "notes": "Base = EDITOR_API_URL (https://editor-api.brevo.com) plus the 'editor-api/' prefix written in the code. The same helper ships in the SMS, wallet, campaign and external-feeds bundles. The code reads 'err_body' from the response."
+ },
+ {
+  "id": "inferred.templates.get_event_sample_data",
+  "area": "Templates, media and brand",
+  "name": "Get the latest data of an event for preview",
+  "description": "Fetches the most recent occurrence of a named event so that a message can be previewed with real event data ('Preview with events data' in the preview panel; the data-feeds app uses it as getEventTime).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "event": {
+     "type": "string",
+     "description": "event name"
+    },
+    "source": {
+     "type": "string",
+     "description": "event source the UI passes (value set not visible in the code)"
+    }
+   },
+   "required": [
+    "event",
+    "source"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/events/{event}",
+   "query": {
+    "source": "{{source}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "external-feeds.brevo.com",
+   "file": "discovery/bundles/raw/4285b112a186bea1.js",
+   "snippet": "reducerPath:\"editorAPI\",baseQuery:(0,r.A)(s.RW),endpoints:e=>({getEventTime:e.query({query:({event:e,source:t})=>`/editor-api/events/${e}?source=${t}`})})"
+  },
+  "notes": "Base is the EDITOR_API_URL export of the bundle config; path and query come from the RTK endpoint. What exactly the response holds (payload vs timestamp) is a guess from the names getEventTime / PREVIEW_WITH_EVENTS_DATA."
+ },
+ {
+  "id": "inferred.automations.create_automation_email_template",
+  "area": "Automations",
+  "name": "Create an email template for an automation step",
+  "description": "Creates a new email template of type automation_template from the automation editor's 'send an email' step (named '<automation>_step_#<n>'), and returns its id and thumbnail so that the step can point to it.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "template name"
+    },
+    "senderName": {
+     "type": "string",
+     "description": "sender name, or mailbox id for mailbox steps"
+    },
+    "subject": {
+     "type": "string",
+     "description": "email subject"
+    },
+    "previewText": {
+     "type": "string",
+     "description": "preview text (preheader)"
+    },
+    "type": {
+     "type": "string",
+     "description": "template type; the automation editor sends automation_template",
+     "default": "automation_template"
+    },
+    "senderId": {
+     "type": "integer",
+     "description": "sender id"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/user-templates",
+   "body": {
+    "name": "{{name}}",
+    "senderName": "{{senderName}}",
+    "subject": "{{subject}}",
+    "previewText": "{{previewText}}",
+    "type": "{{type}}",
+    "senderId": "{{senderId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "k=(0,A.buildUrl)(\"editorApiUrl\")+\"/editor-api/user-templates\"+(p?\"/is_prebuilt=true\":\"\"),M={name:`${u}_step_#${a}`,senderName:...,subject:S,previewText:v,type:d.AUTOMATION_TEMPLATE,senderId:+e?.from_e"
+  },
+  "notes": "editorApiUrl = EDITOR_API_URL in the workflow URL map. For prebuilt automations the code appends the literal '/is_prebuilt=true' to the path (a path segment, not a query): see inferred.automations.create_prebuilt_automation_email_template. Response fields used: id, thumbnailUrl."
+ },
+ {
+  "id": "inferred.automations.create_prebuilt_automation_email_template",
+  "area": "Automations",
+  "name": "Create an email template for a step of a prebuilt automation",
+  "description": "Creates the email template of a 'send an email' step when the automation comes from a prebuilt (ready-made) automation: same payload as the regular creation, sent to the prebuilt variant of the route. Returns the new template id and thumbnail.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "template name"
+    },
+    "senderName": {
+     "type": "string",
+     "description": "sender name, or mailbox id for mailbox steps"
+    },
+    "subject": {
+     "type": "string",
+     "description": "email subject"
+    },
+    "previewText": {
+     "type": "string",
+     "description": "preview text (preheader)"
+    },
+    "type": {
+     "type": "string",
+     "description": "template type; the automation editor sends automation_template",
+     "default": "automation_template"
+    },
+    "senderId": {
+     "type": "integer",
+     "description": "sender id"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/user-templates/is_prebuilt=true",
+   "body": {
+    "name": "{{name}}",
+    "senderName": "{{senderName}}",
+    "subject": "{{subject}}",
+    "previewText": "{{previewText}}",
+    "type": "{{type}}",
+    "senderId": "{{senderId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "k=(0,A.buildUrl)(\"editorApiUrl\")+\"/editor-api/user-templates\"+(p?\"/is_prebuilt=true\":\"\"),M={name:`${u}_step_#${a}`,...};...await(0,r.client)(k,{method:\"POST\",data:M})"
+  },
+  "notes": "editorApiUrl = EDITOR_API_URL in the workflow URL map. When prebuiltMode is true the code appends the literal '/is_prebuilt=true' as a path segment (not a query string); the URL is reproduced exactly as the code builds it, so the backend may treat it differently from what the name suggests. Response fields used: id, thumbnailUrl."
+ },
+ {
+  "id": "inferred.templates.get_template_preview_html",
+  "area": "Templates, media and brand",
+  "name": "Get the rendered preview of a basic layout template",
+  "description": "Returns the rendered HTML preview of one of Brevo's basic layout templates (the 'basic' / Brevo layouts tab of the template picker shown when creating an email campaign, a template or an automation email).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "string",
+     "description": "layout template id as returned by the layout-templates list (24-character hex string)"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/templates/{template_id}/preview"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/3d52d98df6e8d4a8.js",
+   "snippet": "switch(e){case bt.BASIC:a=`editor-api/templates/${r}/preview`,o=ba;break;case bt.CAMPAIGN:a=`marketing-campaign/api/campaign/${r}/html`;break;...}return o(n,a,{env:t})"
+  },
+  "notes": "The workflow bundle maps the same path as editorTemplatePreview on EDITOR_API_URL for its Brevo layouts tab. No body is passed, so the 'ba' fetch wrapper sends GET; it returns text when the response is text/html, JSON otherwise. The id format is taken from the captured sibling editor-api/templates/{id}."
+ },
+ {
+  "id": "inferred.templates.get_template_translation_status",
+  "area": "Templates, media and brand",
+  "name": "Get the translation status of an email template",
+  "description": "Returns which languages an email template has already been translated into and when the translations were last generated (shown in the 'Translate template' modal of the template list).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "email template (or campaign design) id"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/templates/{template_id}/translation-details"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/1f5e97cbefe382d5.js",
+   "snippet": "await(0,Xt.uE)(`${Zt[e].EDITOR_API_URL}`,`editor-api/templates/${t}/translation-details`,{method:\"GET\"});n({languagesGenerated:a?.translation_status?.languages_generated,...})"
+  },
+  "notes": "Base = EDITOR_API_URL (https://editor-api.brevo.com) plus the 'editor-api/' prefix written in the code. Response keys read by the code: translation_status.languages_generated, translation_status.last_generated_at. Multi-language content is a plan-gated feature (see localization settings)."
+ },
+ {
+  "id": "inferred.templates.translate_template_with_ai",
+  "area": "Templates, media and brand",
+  "name": "Translate an email template into other languages with AI",
+  "description": "Generates AI translations of an email template's design for the selected target languages ('Translate template' modal in the template list).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "integer",
+     "description": "email template id"
+    },
+    "target_languages": {
+     "type": "array",
+     "description": "language codes to translate into",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "target_languages"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/ai/translate-design",
+   "body": {
+    "id": "{{id}}",
+    "target_languages": "{{target_languages}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/1f5e97cbefe382d5.js",
+   "snippet": "await(0,Xt.uE)(`${Zt[e].EDITOR_API_URL}`,\"editor-api/ai/translate-design\",{method:\"POST\",data:{id:t,target_languages:c}})"
+  },
+  "notes": "Base = EDITOR_API_URL (https://editor-api.brevo.com) plus the 'editor-api/' prefix written in the code. Creates language variants on the template (state change) and probably consumes AI quota. Requires the multi-language feature to be configured (localization settings)."
+ },
+ {
+  "id": "inferred.email_campaigns.translate_campaign_variant_with_ai",
+  "area": "Email campaigns",
+  "name": "Translate a campaign language variant with AI",
+  "description": "Generates the AI translation of one language variant of a multi-language email campaign (translation modal of the campaign creation flow).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "variant_code": {
+     "type": "string",
+     "description": "language code of the variant to translate"
+    }
+   },
+   "required": [
+    "id",
+    "variant_code"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/ai/translate-campaign-variant",
+   "body": {
+    "id": "{{id}}",
+    "variant_code": "{{variant_code}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/115b25f6dbcbb27a.js",
+   "snippet": "const t={id:e,variant_code:a};try{return{success:!0,data:await(0,s.apiClient)(o.A.EDITOR_API_URL,\"editor-api/ai/translate-campaign-variant\",{data:t,method:\"POST\"})}}"
+  },
+  "notes": "Base = EDITOR_API_URL (https://editor-api.brevo.com) plus the 'editor-api/' prefix written in the code. Nothing else is sent by this function; resetting a variant to the default language is a separate function in the same module (save-campaign reset-design, then editor-api campaign clone). Multi-language campaigns are plan-gated; probably consumes AI quota."
+ },
+ {
+  "id": "inferred.templates.run_ai_text_action",
+  "area": "Templates, media and brand",
+  "name": "Generate or rewrite message text with the AI assistant",
+  "description": "Asks the AI writing assistant (Aura) to generate or transform text for a message: subject lines, email text, SMS, WhatsApp, push or RCS text. The action in the path selects the operation (free prompt, rephrase-type chips...).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "action": {
+     "type": "string",
+     "description": "action segment, e.g. low_level, generate_button, fix_grammar, formal, improve_writing, reduce_content, shorter, use-personalization"
+    },
+    "text": {
+     "type": "string",
+     "description": "selected / current text to transform (or the prompt for a free generation)"
+    },
+    "prompt": {
+     "type": "string",
+     "description": "user prompt"
+    },
+    "contentType": {
+     "type": "string",
+     "description": "what is being written, e.g. 'email subject', 'email text', 'sms text', 'push title'"
+    },
+    "emailBody": {
+     "type": "string",
+     "description": "body of the message, given as context"
+    }
+   },
+   "required": [
+    "action"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/ai/action/{action}",
+   "body": {
+    "text": "{{text}}",
+    "prompt": "{{prompt}}",
+    "contentType": "{{contentType}}",
+    "emailBody": "{{emailBody}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "sms-campaign.brevo.com",
+   "file": "discovery/bundles/raw/50744d38552db289.js",
+   "snippet": "o=`${(0,b.E)(e).EDITOR_API_URL}/editor-api/ai/action`;...const t=await(0,h.u)(o,e,{...f,...a}) ... const n={text:a,prompt:a,contentType:t,emailBody:r};...await u(o,{data:n})"
+  },
+  "notes": "The hook's base URL ends in /editor-api/ai/action and the trigger's first argument is appended as the last path segment; values seen in the code: low_level (free prompt), generate_button, fix_grammar, formal, improve_writing, reduce_content, shorter, use-personalization. Nothing is saved, but it probably consumes AI quota. Response has subject_lines / uuid for subjects."
+ },
+ {
+  "id": "inferred.email_campaigns.generate_email_content_with_ai",
+  "area": "Email campaigns",
+  "name": "Generate an email design with AI",
+  "description": "Asks the AI to generate a complete email design from a text brief, optionally starting from a gallery template (AI campaign generation flow). Synchronous variant.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "userRequest": {
+     "type": "string",
+     "description": "what the user asks the AI to create or change"
+    },
+    "userInformation": {
+     "type": "string",
+     "description": "extra context about the business (empty string by default)"
+    },
+    "language": {
+     "type": "string",
+     "description": "language name, default English"
+    },
+    "useSimple": {
+     "type": "boolean",
+     "description": "use the simple generation mode (default false)"
+    },
+    "domain": {
+     "type": "string",
+     "description": "brand website domain, optional"
+    },
+    "brandName": {
+     "type": "string",
+     "description": "brand name, optional"
+    },
+    "templateId": {
+     "type": "integer",
+     "description": "gallery template id to start from, optional"
+    }
+   },
+   "required": [
+    "userRequest"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/ai/generate-email-content",
+   "body": {
+    "userRequest": "{{userRequest}}",
+    "userInformation": "{{userInformation}}",
+    "language": "{{language}}",
+    "useSimple": "{{useSimple}}",
+    "domain": "{{domain}}",
+    "brandName": "{{brandName}}",
+    "templateId": "{{templateId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-localization.brevo.com",
+   "file": "discovery/bundles/raw/7f267d2d02244ed1.js",
+   "snippet": "generateEmailContent:e.mutation({query:e=>({url:\"ai/generate-email-content\",method:\"POST\",body:{userRequest:e.userRequest,userInformation:e.userInformation??\"\",...,language:e.language??\"English\""
+  },
+  "notes": "Base export H$ = `${EDITOR_API_URL}/editor-api/` in the same bundle (RTK slice generateCampaignApi). AI campaign generation is probably behind a feature flag / plan and consumes AI quota."
+ },
+ {
+  "id": "inferred.email_campaigns.start_ai_email_generation",
+  "area": "Email campaigns",
+  "name": "Start an asynchronous AI email generation",
+  "description": "Starts a background AI generation of an email design from a text brief (optionally based on past campaigns) and returns a job to poll.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "userRequest": {
+     "type": "string",
+     "description": "what the user asks the AI to create or change"
+    },
+    "userInformation": {
+     "type": "string",
+     "description": "extra context about the business (empty string by default)"
+    },
+    "language": {
+     "type": "string",
+     "description": "language name, default English"
+    },
+    "useSimple": {
+     "type": "boolean",
+     "description": "use the simple generation mode (default false)"
+    },
+    "domain": {
+     "type": "string",
+     "description": "brand website domain, optional"
+    },
+    "brandName": {
+     "type": "string",
+     "description": "brand name, optional"
+    },
+    "templateId": {
+     "type": "integer",
+     "description": "gallery template id to start from, optional"
+    },
+    "usePastCampaigns": {
+     "type": "boolean",
+     "description": "let the AI use past campaigns as reference (default true)"
+    }
+   },
+   "required": [
+    "userRequest"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/ai/generate-email-content-async",
+   "body": {
+    "userRequest": "{{userRequest}}",
+    "userInformation": "{{userInformation}}",
+    "language": "{{language}}",
+    "useSimple": "{{useSimple}}",
+    "domain": "{{domain}}",
+    "brandName": "{{brandName}}",
+    "templateId": "{{templateId}}",
+    "usePastCampaigns": "{{usePastCampaigns}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-localization.brevo.com",
+   "file": "discovery/bundles/raw/7f267d2d02244ed1.js",
+   "snippet": "generateEmailContentAsync:e.mutation({query:e=>({url:\"ai/generate-email-content-async\",method:\"POST\",body:{userRequest:e.userRequest,...,usePastCampaigns:e.usePastCampaigns??!0"
+  },
+  "notes": "Base export H$ = `${EDITOR_API_URL}/editor-api/` in the same bundle (RTK slice generateCampaignApi). AI campaign generation is probably behind a feature flag / plan and consumes AI quota. Poll with inferred.email_campaigns.get_ai_email_generation_status."
+ },
+ {
+  "id": "inferred.email_campaigns.get_ai_email_generation_status",
+  "area": "Email campaigns",
+  "name": "Get the status of an AI email generation",
+  "description": "Polls an asynchronous AI email generation job and returns its status / result.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "job_id": {
+     "type": "string",
+     "description": "id returned by the asynchronous generation start"
+    }
+   },
+   "required": [
+    "job_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/ai/generate-email-content-async/{job_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-localization.brevo.com",
+   "file": "discovery/bundles/raw/7f267d2d02244ed1.js",
+   "snippet": "getEmailContentAsyncStatus:e.query({query:e=>`ai/generate-email-content-async/${e}`})"
+  },
+  "notes": "Base export H$ = `${EDITOR_API_URL}/editor-api/` in the same bundle (RTK slice generateCampaignApi). AI campaign generation is probably behind a feature flag / plan and consumes AI quota. The id is whatever the start call returns (field name not visible)."
+ },
+ {
+  "id": "inferred.email_campaigns.apply_ai_design_modifications",
+  "area": "Email campaigns",
+  "name": "Modify an email design with AI",
+  "description": "Asks the AI to change an existing email design (or a single block of it) according to a text request.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "userRequest": {
+     "type": "string",
+     "description": "what the user asks the AI to create or change"
+    },
+    "userInformation": {
+     "type": "string",
+     "description": "extra context about the business (empty string by default)"
+    },
+    "language": {
+     "type": "string",
+     "description": "language name, default English"
+    },
+    "useSimple": {
+     "type": "boolean",
+     "description": "use the simple generation mode (default false)"
+    },
+    "domain": {
+     "type": "string",
+     "description": "brand website domain, optional"
+    },
+    "brandName": {
+     "type": "string",
+     "description": "brand name, optional"
+    },
+    "newsletterId": {
+     "type": "integer",
+     "description": "id of the design (campaign or template) to modify"
+    },
+    "blockId": {
+     "type": "string",
+     "description": "restrict the change to this block, optional"
+    }
+   },
+   "required": [
+    "newsletterId",
+    "userRequest"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/ai/apply-modifications",
+   "body": {
+    "userRequest": "{{userRequest}}",
+    "userInformation": "{{userInformation}}",
+    "language": "{{language}}",
+    "useSimple": "{{useSimple}}",
+    "domain": "{{domain}}",
+    "brandName": "{{brandName}}",
+    "newsletterId": "{{newsletterId}}",
+    "blockId": "{{blockId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-localization.brevo.com",
+   "file": "discovery/bundles/raw/7f267d2d02244ed1.js",
+   "snippet": "applyModifications:e.mutation({query:e=>({url:\"ai/apply-modifications\",method:\"POST\",body:{newsletterId:e.newsletterId,userRequest:e.userRequest,...e.blockId?{blockId:e.blockId}:{}}})})"
+  },
+  "notes": "Base export H$ = `${EDITOR_API_URL}/editor-api/` in the same bundle (RTK slice generateCampaignApi). AI campaign generation is probably behind a feature flag / plan and consumes AI quota."
+ },
+ {
+  "id": "inferred.email_campaigns.generate_ai_design_images",
+  "area": "Email campaigns",
+  "name": "Generate the images of an AI-generated email design",
+  "description": "Triggers the AI generation of the images used in a design produced by the AI email generator.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "designId": {
+     "type": "integer",
+     "description": "id of the generated design"
+    }
+   },
+   "required": [
+    "designId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/ai/generate-design-images",
+   "body": {
+    "designId": "{{designId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-localization.brevo.com",
+   "file": "discovery/bundles/raw/7f267d2d02244ed1.js",
+   "snippet": "generateDesignImages:e.mutation({query:e=>({url:\"ai/generate-design-images\",method:\"POST\",body:{designId:e.designId}})})"
+  },
+  "notes": "Base export H$ = `${EDITOR_API_URL}/editor-api/` in the same bundle (RTK slice generateCampaignApi). AI campaign generation is probably behind a feature flag / plan and consumes AI quota."
+ },
+ {
+  "id": "inferred.email_campaigns.save_language_settings",
+  "area": "Email campaigns",
+  "name": "Save the multi-language (localization) settings",
+  "description": "Saves the account's multi-language content configuration: default language, the contact attribute holding each contact's language, and the mapping of languages to attribute values (Settings > Languages / localization setup).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "defaultLanguage": {
+     "type": "string",
+     "description": "default language code"
+    },
+    "contactAttribute": {
+     "type": "string",
+     "description": "contact attribute that stores the contact's language"
+    },
+    "languagesMapping": {
+     "type": "object",
+     "description": "map of language code -> attribute value"
+    }
+   },
+   "required": [
+    "defaultLanguage"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://editor-api.brevo.com/editor-api/localization/settings",
+   "body": {
+    "defaultLanguage": "{{defaultLanguage}}",
+    "contactAttribute": "{{contactAttribute}}",
+    "languagesMapping": "{{languagesMapping}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-localization.brevo.com",
+   "file": "discovery/bundles/raw/b0ddeba731fab846.js",
+   "snippet": "addConfiguration:e.mutation({query:e=>({url:\"localization/settings\",method:\"PUT\",body:e}),invalidatesTags:[\"Configuration\"]})"
+  },
+  "notes": "Base export H$ = `${EDITOR_API_URL}/editor-api/`. Body fields come from the helper that builds the payload ({defaultLanguage, contactAttribute, languagesMapping}). The number of languages is capped by plan (maxLanguages, pricingVersion v4/v5 in the GET response)."
+ },
+ {
+  "id": "inferred.email_campaigns.rename_design_in_classic_editor",
+  "area": "Email campaigns",
+  "name": "Rename a campaign or template from the classic editor",
+  "description": "Renames the email campaign / template currently open in the rich-text or HTML (classic) editor, from the editable title in the editor header.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "id of the email campaign or template opened in the editor"
+    },
+    "name": {
+     "type": "string",
+     "description": "new name"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/campaign/{campaign_id}/setup",
+   "body": {
+    "name": "{{name}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "classic-editor.brevo.com",
+   "file": "discovery/bundles/raw/74d29732c6640b5a.js",
+   "snippet": "reducerPath:\"renameAPI\",baseQuery:(0,V.Su)(V.oO),endpoints:e=>({RenameAPI:e.mutation({query:({id:e,name:t})=>({url:`campaign/${e}/setup`,method:\"POST\",body:{name:t}})"
+  },
+  "notes": "Base V.oO = `${EDITOR_API_URL}/editor-api/` in the same bundle. The UI treats HTTP 200 as success."
+ },
+ {
+  "id": "inferred.email_campaigns.get_design_editor_details",
+  "area": "Email campaigns",
+  "name": "Get the editor details of a campaign design",
+  "description": "Returns per-language details of an email campaign / template design, notably which editor type each language variant uses (the classic editor reads editorTypes to list the languages it can edit).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "id of the email campaign or template opened in the editor"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/campaign/{campaign_id}/details"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "classic-editor.brevo.com",
+   "file": "discovery/bundles/raw/74d29732c6640b5a.js",
+   "snippet": "reducerPath:\"languagesAPI\",baseQuery:(0,V.Su)(V.oO),endpoints:e=>({getLanguages:e.query({query:()=>\"localization/languages\"}),getLanguagesByType:e.query({query:({id:e})=>`campaign/${e}/details`})})"
+  },
+  "notes": "Base V.oO = `${EDITOR_API_URL}/editor-api/`. Only the editorTypes key of the response is read by the code."
+ },
+ {
+  "id": "inferred.email_campaigns.get_classic_editor_ab_content",
+  "area": "Email campaigns",
+  "name": "Get the classic editor content of an A/B version",
+  "description": "Loads the content (HTML, subject...) of one A/B test version of an email campaign in the rich-text / HTML editor, optionally for a given language variant.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "id of the email campaign or template opened in the editor"
+    },
+    "ab_version": {
+     "type": "string",
+     "description": "A/B version segment from the editor URL (e.g. a or b)"
+    },
+    "language": {
+     "type": "string",
+     "description": "language code of the variant, optional"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "ab_version"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/classic/content/{campaign_id}/{ab_version}",
+   "query": {
+    "language": "{{language}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "classic-editor.brevo.com",
+   "file": "discovery/bundles/raw/74d29732c6640b5a.js",
+   "snippet": "EditorContentAPI:e.query({query:({id:e,ab:t,language:a})=>{const n=a?`?language=${a}`:\"\";return t?`content/${e}/${t}${n}`:`content/${e}${n}`}})"
+  },
+  "notes": "Base V.Ay = `${EDITOR_API_URL}/editor-api/classic`. The variant without the A/B segment is already catalogued from live captures; ab_version comes from the editor route parameter (a / b assumed)."
+ },
+ {
+  "id": "inferred.email_campaigns.save_classic_editor_content_legacy",
+  "area": "Email campaigns",
+  "name": "Save classic editor content (legacy endpoint)",
+  "description": "Saves the content of an email campaign / template from the rich-text or HTML editor through the legacy 'editor/api' route, used when the account does not have the v2 save or multi-language flags.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "id of the email campaign or template opened in the editor"
+    },
+    "body": {
+     "type": "object",
+     "description": "store payload as built by the editor (see the captured store action for the field set)"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor/api/campaign/{campaign_id}/store",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "classic-editor.brevo.com",
+   "file": "discovery/bundles/raw/74d29732c6640b5a.js",
+   "snippet": "u=`${i}/editor/api/`,...m=`${i}/editor-api/`,...g=(e={})=>e[\"editor-classic-v2-save\"]||e.multiLanguageCampaign?m:u ... url:`${(0,V.QW)(a)}campaign/${e}/store`,method:\"POST\",body:t"
+  },
+  "notes": "Same host as the captured editor-api/campaign/{id}/store but under the 'editor/api/' prefix; chosen when feature flags 'editor-classic-v2-save' and multiLanguageCampaign are both off. Body is built by the editor and not visible at the call site (expected to match the captured store body: html, editorType, userHash...), so it is passed through."
+ },
+ {
+  "id": "inferred.templates.get_remote_image_size",
+  "area": "Templates, media and brand",
+  "name": "Get the file size of a remote image",
+  "description": "Returns the size of an image given its URL, used before importing an image by URL into the media library or setting a brand logo.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string",
+     "description": "public URL of the image"
+    }
+   },
+   "required": [
+    "url"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://content-library.brevo.com",
+   "method": "POST",
+   "url": "https://content-library-api.brevo.com/content-library-v2/files/size",
+   "body": {
+    "url": "{{url}}"
+   },
+   "headers": {
+    "application-name": "Content Hub"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "editor-email.brevo.com",
+   "file": "discovery/bundles/raw/782c2bb4b1e93b00.js",
+   "snippet": "fetchImageFileSize(e){const t={url:e};return this.http.post(`${i.b.getApiBaseUri()}/files/size`,t,{withCredentials:!0,headers:this.headersService.getHeaders()})}"
+  },
+  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). The brand library and challenge/loyalty apps call the same path through CONTENT_LIBRARY_URL and read data.size. The application-name header value is the one seen on captured sibling calls."
+ },
+ {
+  "id": "inferred.templates.proxy_remote_image",
+  "area": "Templates, media and brand",
+  "name": "Fetch a remote image through the media library proxy",
+  "description": "Downloads an image by URL through the content library backend (returns the binary), used by the email editor to capture thumbnails when the image host blocks cross-origin reads.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string",
+     "description": "URL of the image to fetch"
+    }
+   },
+   "required": [
+    "url"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://content-library-api.brevo.com/content-library-v2/files/get-image",
+   "query": {
+    "url": "{{url}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "editor-email.brevo.com",
+   "file": "discovery/bundles/raw/d8633e4857bcc094.js",
+   "snippet": "t.open(\"GET\",`${A.Ay.CONTENT_LIBRARY_URL}/content-library-v2/files/get-image?url=${e.src}`),t.withCredentials=!0,t.responseType=\"blob\",t.send()"
+  },
+  "notes": "Sent with XMLHttpRequest and credentials; the response is a binary blob, not JSON."
+ },
+ {
+  "id": "inferred.templates.search_giphy_gifs",
+  "area": "Templates, media and brand",
+  "name": "Search GIFs (Giphy) for the media library",
+  "description": "Lists trending GIFs or searches GIFs from Giphy in the media library's GIF tab.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "search text; omit for trending GIFs"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size, UI uses 40"
+    },
+    "offset": {
+     "type": "integer",
+     "description": "offset = (page-1)*limit"
+    },
+    "lang": {
+     "type": "string",
+     "description": "UI language, e.g. en or pt-BR"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://content-library.brevo.com",
+   "method": "GET",
+   "url": "https://content-library-api.brevo.com/content-library-v2/giphy/files",
+   "query": {
+    "query": "{{query}}",
+    "limit": "{{limit}}",
+    "offset": "{{offset}}",
+    "lang": "{{lang}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "editor-email.brevo.com",
+   "file": "discovery/bundles/raw/782c2bb4b1e93b00.js",
+   "snippet": "o=`query=${e}&limit=${n}&offset=${r}&lang=${i}`;return this.http.get(`${Pt.b.getApiBaseUri()}/giphy/files?${o}`,{withCredentials:!0})"
+  },
+  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). Without query the UI lists random/trending GIFs (limit and offset only). Response follows Giphy's shape (data[], pagination.total_count); the UI caps results at 1980."
+ },
+ {
+  "id": "inferred.templates.register_giphy_download",
+  "area": "Templates, media and brand",
+  "name": "Register the use of a Giphy GIF",
+  "description": "Called when a GIF from Giphy is picked in the media library (triggerDownload), so that the backend fetches / registers that GIF.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "gif_id": {
+     "type": "string",
+     "description": "Giphy GIF id"
+    }
+   },
+   "required": [
+    "gif_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://content-library.brevo.com",
+   "method": "GET",
+   "url": "https://content-library-api.brevo.com/content-library-v2/giphy/files/photos/{gif_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "editor-email.brevo.com",
+   "file": "discovery/bundles/raw/782c2bb4b1e93b00.js",
+   "snippet": "triggerDownload(e){let t=new ne.Lr;return t=t.set(\"Authorization\",...),this.http.get(`${Pt.b.getApiBaseUri()}/giphy/files/photos/${e}`,{headers:t,withCredentials:!0})}"
+  },
+  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). The front end also sets an Authorization header from its own Giphy configuration, which is not reproduced here; the call may fail without it. Side effects on the account are not visible in the code."
+ },
+ {
+  "id": "inferred.templates.register_pexels_download",
+  "area": "Templates, media and brand",
+  "name": "Register the use of a Pexels stock photo",
+  "description": "Called when a stock photo from Pexels is picked in the media library or the image editor (triggerDownload), so that the backend fetches / registers that photo.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "photo_id": {
+     "type": "string",
+     "description": "Pexels photo id (from the stock image search)"
+    }
+   },
+   "required": [
+    "photo_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://content-library.brevo.com",
+   "method": "GET",
+   "url": "https://content-library-api.brevo.com/content-library-v2/pexels/files/photos/{photo_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "editor-email.brevo.com",
+   "file": "discovery/bundles/raw/782c2bb4b1e93b00.js",
+   "snippet": "triggerDownload(e){const t=this.getPexelHeader();return this.http.get(`${s.b.getApiBaseUri()}/pexels/files/photos/${e}`,{headers:t,withCredentials:!0})}"
+  },
+  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). The front end adds a Pexels header from its own configuration (getPexelHeader), not reproduced here; the call may fail without it."
+ },
+ {
+  "id": "inferred.templates.get_canva_integration",
+  "area": "Templates, media and brand",
+  "name": "Get the Canva integration of the media library",
+  "description": "Returns the Canva account connected to the media library, if any (Canva tab of the media library).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://content-library.brevo.com",
+   "method": "GET",
+   "url": "https://content-library-api.brevo.com/content-library-v2/canva/integration",
+   "headers": {
+    "application-name": "Content Hub"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "editor-email.brevo.com",
+   "file": "discovery/bundles/raw/782c2bb4b1e93b00.js",
+   "snippet": "getCanvaAccount(){return this.http.get(`${Pt.b.getApiBaseUri()}/canva/integration`,{withCredentials:!0,headers:{\"Application-Name\":this.userService.integrationName}})}"
+  },
+  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). The Application-Name header carries the embedding app's integration name; 'Content Hub' is the value seen on captured sibling calls. The Canva connection itself is made in the app store (integration id 87 in the React content hub)."
+ },
+ {
+  "id": "inferred.templates.list_canva_designs",
+  "area": "Templates, media and brand",
+  "name": "List Canva designs",
+  "description": "Lists or searches the designs of the connected Canva account, to import one into the media library.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "id of the Canva integration (from the Canva integration lookup)"
+    },
+    "query": {
+     "type": "string",
+     "description": "search text"
+    },
+    "sortField": {
+     "type": "string",
+     "description": "sort field"
+    },
+    "orderDir": {
+     "type": "string",
+     "description": "sort direction (asc / desc)"
+    },
+    "pageKey": {
+     "type": "string",
+     "description": "continuation key of the previous page, empty for the first"
+    }
+   },
+   "required": [
+    "integration_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://content-library.brevo.com",
+   "method": "GET",
+   "url": "https://content-library-api.brevo.com/content-library-v2/thirdparty/canva/{integration_id}/designs",
+   "query": {
+    "query": "{{query}}",
+    "sortField": "{{sortField}}",
+    "orderDir": "{{orderDir}}",
+    "pageKey": "{{pageKey}}"
+   },
+   "headers": {
+    "application-name": "Content Hub"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "editor-email.brevo.com",
+   "file": "discovery/bundles/raw/782c2bb4b1e93b00.js",
+   "snippet": "const i={query:t,sortField:n.sortField,orderDir:n.sort,pageKey:r||\"\"};return this.http.get(`${Pt.b.getApiBaseUri()}/thirdparty/canva/${e}/designs`,{params:i,withCredentials:!0,...})"
+  },
+  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). Requires a connected Canva account. Response: items[] and a continuation key to pass back as pageKey."
+ },
+ {
+  "id": "inferred.templates.list_canva_design_pages",
+  "area": "Templates, media and brand",
+  "name": "List the pages of a Canva design",
+  "description": "Lists the pages of one Canva design so that a single page can be imported into the media library.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "id of the Canva integration (from the Canva integration lookup)"
+    },
+    "design_id": {
+     "type": "string",
+     "description": "Canva design id"
+    },
+    "offset": {
+     "type": "integer",
+     "description": "offset, default 0"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size, default 10"
+    }
+   },
+   "required": [
+    "integration_id",
+    "design_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://content-library.brevo.com",
+   "method": "GET",
+   "url": "https://content-library-api.brevo.com/content-library-v2/thirdparty/canva/{integration_id}/design/{design_id}/pages",
+   "query": {
+    "offset": "{{offset}}",
+    "limit": "{{limit}}"
+   },
+   "headers": {
+    "application-name": "Content Hub"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "editor-email.brevo.com",
+   "file": "discovery/bundles/raw/782c2bb4b1e93b00.js",
+   "snippet": "getDesignPages(e,t,n=0,r=10){const i={offset:n.toString(),limit:r.toString()};return this.http.get(`${Pt.b.getApiBaseUri()}/thirdparty/canva/${e}/design/${t}/pages`,{params:i,...})"
+  },
+  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). Requires a connected Canva account."
+ },
+ {
+  "id": "inferred.templates.import_canva_design",
+  "area": "Templates, media and brand",
+  "name": "Import a Canva design into the media library",
+  "description": "Exports a Canva design (or one page of it) as an image and saves it into the media library ('Convert to PNG/JPG and insert').",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "id of the Canva integration (from the Canva integration lookup)"
+    },
+    "canvaId": {
+     "type": "string",
+     "description": "Canva design id"
+    },
+    "title": {
+     "type": "string",
+     "description": "name to give the imported file"
+    },
+    "extension": {
+     "type": "string",
+     "description": "image format, png or jpg"
+    },
+    "pageId": {
+     "type": "array",
+     "description": "array with the page number to export; empty array for the whole design",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "jobId": {
+     "type": "string",
+     "description": "job id of a previous call, to poll the export"
+    }
+   },
+   "required": [
+    "integration_id",
+    "canvaId",
+    "title",
+    "extension",
+    "pageId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://content-library.brevo.com",
+   "method": "POST",
+   "url": "https://content-library-api.brevo.com/content-library-v2/thirdparty/canva/{integration_id}/sync-design",
+   "body": {
+    "canvaId": "{{canvaId}}",
+    "title": "{{title}}",
+    "extension": "{{extension}}",
+    "pageId": "{{pageId}}",
+    "jobId": "{{jobId}}"
+   },
+   "headers": {
+    "application-name": "Content Hub"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "editor-email.brevo.com",
+   "file": "discovery/bundles/raw/782c2bb4b1e93b00.js",
+   "snippet": "const a={canvaId:t,title:n,extension:r,pageId:void 0!==i?[i]:[]};return o&&(a.jobId=o),this.http.post(`${Pt.b.getApiBaseUri()}/thirdparty/canva/${e}/sync-design`,{...a},...)"
+  },
+  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). Requires a connected Canva account. The export is asynchronous: the UI calls again with the jobId returned by the first call until the file is ready (polling shape not fully visible)."
+ },
+ {
+  "id": "inferred.templates.fetch_brand_from_website",
+  "area": "Templates, media and brand",
+  "name": "Fetch brand assets from a website",
+  "description": "Asks Brevo to detect a brand (logo, colors, fonts, social links) from a website URL, in the brand library setup; the result is returned for review and is saved separately.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website": {
+     "type": "string",
+     "description": "website URL or domain of the brand"
+    }
+   },
+   "required": [
+    "website"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://branding-api.brevo.com/branding-api/brand-fetch",
+   "body": {
+    "website": "{{website}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "branding-frontend.brevo.com",
+   "file": "discovery/bundles/raw/f81912ef1339ffa4.js",
+   "snippet": "const a={website:e},o=(await r.zG.post(\"/brand-fetch\",a)).data;return o&&o.branding&&Object.values(o.branding).length>0?(t({type:n.Mq,payload:o}),...)"
+  },
+  "notes": "Base = BRANDING_API_URL (https://branding-api.brevo.com/branding-api), set as axios baseURL in the brand library bundle. The ecommerce onboarding and the AI campaign flow call the same path. Response has a 'branding' object. Marked write because GET /brand returns a branding.fetched flag that the UI reads, which suggests the backend stores the fetched brand; the UI still saves the reviewed brand with POST /brand afterwards."
+ },
+ {
+  "id": "inferred.templates.delete_brand",
+  "area": "Templates, media and brand",
+  "name": "Delete the brand of the brand library",
+  "description": "Removes the saved brand (logo, colors, fonts, links) from the account's brand library.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://branding-api.brevo.com/branding-api/brand"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-localization.brevo.com",
+   "file": "discovery/bundles/raw/7f267d2d02244ed1.js",
+   "snippet": "reducerPath:\"brandingApi\",baseQuery:(0,r.A)(s.BB),...deleteBrand:e.mutation({query:()=>({url:\"brand\",method:\"DELETE\"}),invalidatesTags:[\"Brand\"]})"
+  },
+  "notes": "Base export BB = `${BRANDING_API_URL}/` in the same bundle. No body or parameter: it applies to the account's single brand."
+ },
+ {
+  "id": "inferred.templates.save_brand_social_icons",
+  "area": "Templates, media and brand",
+  "name": "Add or update a custom social media icon of the brand",
+  "description": "Adds a custom social media icon (name + image) to the brand library, or updates an existing one when its id is sent ('Add' / 'Update' button of the custom social icon form in the brand library). The icon image is uploaded to the media library first and its URL is passed here.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "type": "string",
+     "description": "name of the social network / icon"
+    },
+    "thumbnailUrl": {
+     "type": "string",
+     "description": "URL of the icon image (media library URL)"
+    },
+    "id": {
+     "type": "string",
+     "description": "id of the existing custom icon to update; omit to add a new one"
+    }
+   },
+   "required": [
+    "title",
+    "thumbnailUrl"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://branding-api.brevo.com/branding-api/social-icons",
+   "body": {
+    "id": "{{id}}",
+    "title": "{{title}}",
+    "thumbnailUrl": "{{thumbnailUrl}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "branding-frontend.brevo.com",
+   "file": "discovery/bundles/raw/f81912ef1339ffa4.js",
+   "snippet": "let o={id:t.id,title:f,thumbnailUrl:a};n=await A((0,h.Lj)(_,o,e))}else{...let t={title:f,thumbnailUrl:a};n=await A((0,h.Lj)(p,t,e))} ... Lj: r.zG.post(\"/social-icons\",t)"
+  },
+  "notes": "Base = BRANDING_API_URL (https://branding-api.brevo.com/branding-api), set as axios baseURL in the brand library bundle. Body fields come from the icon form in chunk 1dcee4ba210a8389.js, which dispatches this action with {title, thumbnailUrl} to add and {id, title, thumbnailUrl} to update. Response shape not seen."
+ },
+ {
+  "id": "inferred.templates.delete_brand_social_icon",
+  "area": "Templates, media and brand",
+  "name": "Delete a custom social media icon of the brand",
+  "description": "Deletes one custom social media icon from the brand library.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "id of the social icon (from the social icons list)"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://branding-api.brevo.com/branding-api/social-icons",
+   "body": {
+    "id": "{{id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "branding-frontend.brevo.com",
+   "file": "discovery/bundles/raw/f81912ef1339ffa4.js",
+   "snippet": "const n=await r.zG.del(\"/social-icons\",{data:{id:`${e}`}});n?.status===d&&void 0!==t&&a(ee(t))"
+  },
+  "notes": "Base = BRANDING_API_URL (https://branding-api.brevo.com/branding-api), set as axios baseURL in the brand library bundle. The id travels in the JSON body of the DELETE request (axios 'data'), not in the path."
+ },
+ {
+  "id": "inferred.templates.reset_template_design",
+  "area": "Templates, media and brand",
+  "name": "Reset the design of an email template",
+  "description": "Clears the design / content of an email template so that another editor or design can be chosen (template creation and edit page).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "email template (or campaign design) id"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-templates.brevo.com/email/templates/{template_id}/reset-design"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/24da8dd5c2398426.js",
+   "snippet": "u=async e=>{try{return(await s.Ay.patch(`${c.Ay.SMS_TEMPLATE_API_URL}/email/templates/${e}/reset-design`)).data}catch(e){throw new Error(...||\"Failed to reset template design\")}}"
+  },
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. No body is sent. The existing design is lost."
+ },
+ {
+  "id": "inferred.templates.upload_template_attachment",
+  "area": "Templates, media and brand",
+  "name": "Upload an attachment to an email template",
+  "description": "Uploads a file to attach to an email template (template settings, and the automation email step) and returns its attachment_url, to be saved in the template's attachment_url field.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "email template (or campaign design) id"
+    },
+    "attachment": {
+     "type": "string",
+     "description": "local path of the file to attach"
+    }
+   },
+   "required": [
+    "template_id",
+    "attachment"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-templates.brevo.com/email/templates/{template_id}/upload-attachment",
+   "body": {},
+   "bodyType": "multipart",
+   "files": {
+    "attachment": "attachment"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/24da8dd5c2398426.js",
+   "snippet": "a.append(\"attachment\",e);const n=(await s.Ay.post(`${c.Ay.SMS_TEMPLATE_API_URL}/email/templates/${t}/upload-attachment`,a,{headers:{\"Content-Type\":\"multipart/form-data\"}})).data"
+  },
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. Multipart form with a single file field 'attachment'. Response: attachment_url, file_name, file_size. The workflow bundle posts to the same URL for automation templates."
+ },
+ {
+  "id": "inferred.templates.get_template_version_preview",
+  "area": "Templates, media and brand",
+  "name": "Get the preview of an email template",
+  "description": "Returns the preview data of an email template, optionally for a specific version, for the template preview page (/templates/email/preview/{id}).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "email template (or campaign design) id"
+    },
+    "version": {
+     "type": "string",
+     "description": "template version to preview, optional"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-templates.brevo.com/email/templates/preview/{template_id}",
+   "query": {
+    "version": "{{version}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/0c6da82c81b2be4a.js",
+   "snippet": "const a=t?`?version=${t}`:\"\";return(await H.Ay.get(`${P.Ay.SMS_TEMPLATE_API_URL}/email/templates/preview/${e}${a}`)).data"
+  },
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. version is only sent when it is not the default one. Response shape not seen."
+ },
+ {
+  "id": "inferred.sms.list_sms_templates",
+  "area": "SMS, WhatsApp and push",
+  "name": "List SMS templates",
+  "description": "Lists the saved SMS templates (Templates > SMS listing, and the template picker of SMS campaigns / automations), with search, folder and tag filters.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_number": {
+     "type": "integer",
+     "description": "page, from 1"
+    },
+    "paging_limit": {
+     "type": "integer",
+     "description": "page size, default 25"
+    },
+    "search": {
+     "type": "string",
+     "description": "search text"
+    },
+    "folderPath": {
+     "type": "string",
+     "description": "folder path filter"
+    },
+    "tag_ids": {
+     "type": "string",
+     "description": "tag ids filter"
+    },
+    "sort_by": {
+     "type": "string",
+     "description": "sort field, e.g. modified or created"
+    },
+    "sort_order": {
+     "type": "string",
+     "description": "asc or desc"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-templates.brevo.com/sms/templates",
+   "query": {
+    "page_number": "{{page_number}}",
+    "paging_limit": "{{paging_limit}}",
+    "search": "{{search}}",
+    "folderPath": "{{folderPath}}",
+    "tag_ids": "{{tag_ids}}",
+    "sort_by": "{{sort_by}}",
+    "sort_order": "{{sort_order}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/e723f45c737123b3.js",
+   "snippet": "const a={page_number:e.page||1,paging_limit:e.limit||25,search:e.searchTerm,folderPath:e.folderPath,tag_ids:e.tag_ids};...const r=`sms/templates?${i}`,l=await(0,s.uE)(n.Ay.SMS_TEMPLATE_API_URL,r)"
+  },
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. The template picker also sends sort_by / sort_order (default modified / desc). Response: templates[], total_records, total_pages."
+ },
+ {
+  "id": "inferred.sms.get_sms_template",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get an SMS template",
+  "description": "Returns one saved SMS template (message, links, compliance settings) for preview or editing.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "SMS template id"
+    },
+    "type": {
+     "type": "string",
+     "description": "send 'automation' for a template that belongs to an automation, otherwise omit"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-templates.brevo.com/sms/templates/{template_id}",
+   "query": {
+    "type": "{{type}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/e723f45c737123b3.js",
+   "snippet": "w=e=>async t=>{try{t(L(!0));return await(0,s.uE)(n.Ay.SMS_TEMPLATE_API_URL,`sms/templates/${e}`)}catch(e){...}}"
+  },
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. GET is the client default. The workflow bundle maps the same path with ?type=automation for automation SMS templates."
+ },
+ {
+  "id": "inferred.sms.delete_sms_template",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete an SMS template",
+  "description": "Deletes a saved SMS template from the SMS templates listing.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "SMS template id"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://unified-templates.brevo.com/sms/templates/{template_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/e723f45c737123b3.js",
+   "snippet": "v=e=>async t=>{const a=`sms/templates/${e}`;try{return await(0,s.uE)(n.Ay.SMS_TEMPLATE_API_URL,a,{method:\"DELETE\"}),t(g({page:1,limit:25,searchTerm:\"\"})),..."
+  },
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. The UI handles a 400 answer with an error message (errorMsg), probably when the template is in use."
+ },
+ {
+  "id": "inferred.sms.duplicate_sms_template",
+  "area": "SMS, WhatsApp and push",
+  "name": "Duplicate an SMS template",
+  "description": "Creates a copy of a saved SMS template from the SMS templates listing and returns the new template's id.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "SMS template id"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-templates.brevo.com/sms/templates/{template_id}/duplicate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/e723f45c737123b3.js",
+   "snippet": "const a=await(0,s.uE)(n.Ay.SMS_TEMPLATE_API_URL,`sms/templates/${e.id}/duplicate`,{method:\"POST\"});a?.id&&(l(g({page:1,limit:25,searchTerm:\"\"})),..."
+  },
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. No body is sent. Response has the new id."
+ },
+ {
+  "id": "inferred.push.list_push_templates",
+  "area": "SMS, WhatsApp and push",
+  "name": "List push notification templates",
+  "description": "Lists the saved push notification templates (Templates > Push listing, and the template picker of push campaigns / automations).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_number": {
+     "type": "integer",
+     "description": "page, from 1"
+    },
+    "paging_limit": {
+     "type": "integer",
+     "description": "page size, default 25"
+    },
+    "search": {
+     "type": "string",
+     "description": "search text"
+    },
+    "folderPath": {
+     "type": "string",
+     "description": "folder path filter"
+    },
+    "sort": {
+     "type": "string",
+     "description": "asc or desc"
+    },
+    "type": {
+     "type": "string",
+     "description": "the picker sends 'automation'"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-templates.brevo.com/push/templates",
+   "query": {
+    "page_number": "{{page_number}}",
+    "paging_limit": "{{paging_limit}}",
+    "search": "{{search}}",
+    "folderPath": "{{folderPath}}",
+    "sort": "{{sort}}",
+    "type": "{{type}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/e723f45c737123b3.js",
+   "snippet": "const a={page_number:e.page||1,paging_limit:e.limit||25,search:e.searchTerm,folderPath:e.folderPath};...const r=`push/templates?${i}`,l=await(0,s.uE)(n.Ay.SMS_TEMPLATE_API_URL,r)"
+  },
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. The template picker sends sort=desc and type=automation in addition. Response: templates[], total_records, total_pages. Push is an add-on feature."
+ },
+ {
+  "id": "inferred.push.get_push_template",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get a push notification template",
+  "description": "Returns one saved push notification template; the automation editor loads it for a 'send a push notification' step.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "push notification template id"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-templates.brevo.com/push/templates/{template_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "getPushTemplate:`${i.A?.SMS_TEMPLATE_API_URL}/push/templates/:id`,createPushTemplate:`${i.A?.SMS_TEMPLATE_API_URL}/push/templates`"
+  },
+  "notes": "Host and path come from the workflow URL map; the call site is in a chunk that was not downloaded, so GET is inferred from the key name getPushTemplate (and from the SMS sibling, which is an explicit GET)."
+ },
+ {
+  "id": "inferred.push.delete_push_template",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete a push notification template",
+  "description": "Deletes a saved push notification template from the push templates listing.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "push notification template id"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://unified-templates.brevo.com/push/templates/{template_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/e723f45c737123b3.js",
+   "snippet": "v=e=>async t=>{const a=`push/templates/${e}`;try{return await(0,s.uE)(n.Ay.SMS_TEMPLATE_API_URL,a,{method:\"DELETE\"}),t(g({page:1,limit:25,searchTerm:\"\"})),..."
+  },
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. The UI handles a 400 answer with an error message (errorMsg)."
+ },
+ {
+  "id": "inferred.push.duplicate_push_template",
+  "area": "SMS, WhatsApp and push",
+  "name": "Duplicate a push notification template",
+  "description": "Creates a copy of a saved push notification template from the push templates listing and returns the new template's id.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "push notification template id"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-templates.brevo.com/push/templates/{template_id}/duplicate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/e723f45c737123b3.js",
+   "snippet": "const a=await(0,s.uE)(n.Ay.SMS_TEMPLATE_API_URL,`push/templates/${e.id}/duplicate`,{method:\"POST\"});a?.id&&(l(g({page:1,limit:25,searchTerm:\"\"})),..."
+  },
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. No body is sent. The workflow URL map has the same path as duplicatePushTemplate."
+ },
+ {
+  "id": "inferred.sales_crm.get_mailbox_email_template",
+  "area": "Sales CRM",
+  "name": "Get a sales mailbox email template",
+  "description": "Returns one sales (one-to-one) email template with its HTML content and subject; the automation editor loads it into a 'send email from mailbox' step.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "string",
+     "description": "sales email template id"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://mailbox-templates-api.brevo.com/templates/{template_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "t=`${(0,A.buildUrl)(\"salesMailboxTemplatesUrl\")}/templates/${s}`,o=await(0,r.client)(t,{method:\"GET\"}),{htmlContent:n,subject:i}=o.template"
+  },
+  "notes": "Base = SALES_MAILBOX_TEMPLATES_URL (https://mailbox-templates-api.brevo.com), no extra prefix. Response: {template: {htmlContent, subject, ...}}. Needs the Sales / connected-mailbox features."
+ },
+ {
+  "id": "inferred.sales_crm.list_default_mailboxes",
+  "area": "Sales CRM",
+  "name": "List default mailboxes",
+  "description": "Returns the default connected mailbox of each user, used by automations to send one-to-one emails from the contact owner's mailbox.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://mailbox-templates-api.brevo.com/defaultMailboxes"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "workflow.brevo.com",
+   "file": "discovery/bundles/raw/220c27af7d630021.js",
+   "snippet": "buildUrl)(\"salesMailboxTemplatesUrl\"),t=await(0,Et.client)(`${e}/defaultMailboxes`);let n=null;if(\"string\"==typeof d&&\"contact_owner_default_mailbox\"!==d){"
+  },
+  "notes": "Base = SALES_MAILBOX_TEMPLATES_URL (https://mailbox-templates-api.brevo.com), no extra prefix. GET is the client default (no options passed). Response shape not fully visible."
+ },
+ {
+  "id": "inferred.sales_crm.list_connected_mailboxes",
+  "area": "Sales CRM",
+  "name": "List connected mailboxes",
+  "description": "Lists the email mailboxes connected to the account (Gmail / Outlook / IMAP connections used for one-to-one sales emails) with their ids and addresses.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://mailbox-templates-api.brevo.com/mailboxes"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "workflow.brevo.com",
+   "file": "discovery/bundles/raw/220c27af7d630021.js",
+   "snippet": "if(\"string\"==typeof d&&\"contact_owner_default_mailbox\"!==d){const t=await(0,Et.client)(`${e}/mailboxes`),o=t."
+  },
+  "notes": "Base = SALES_MAILBOX_TEMPLATES_URL (https://mailbox-templates-api.brevo.com), no extra prefix. GET is the client default. Response: {mailboxes: [{id, email...}]}."
+ },
+ {
+  "id": "inferred.sales_crm.send_test_mailbox_email",
+  "area": "Sales CRM",
+  "name": "Send a test one-to-one email from a connected mailbox",
+  "description": "Sends a real email from a connected mailbox (or the contact owner's default mailbox) to a contact, as the 'send test' button of an automation's one-to-one email step does.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "html": {
+     "type": "string",
+     "description": "HTML body of the email"
+    },
+    "subject_line": {
+     "type": "string",
+     "description": "subject"
+    },
+    "mailbox_id": {
+     "type": "string",
+     "description": "id of the connected mailbox to send from; omit to use the contact owner's default mailbox"
+    },
+    "use_contact_owner_default_mailbox": {
+     "type": "boolean",
+     "description": "true when no mailbox_id is given"
+    },
+    "contact_id": {
+     "type": "integer",
+     "description": "id of the recipient contact"
+    }
+   },
+   "required": [
+    "html",
+    "subject_line",
+    "contact_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://mailbox-templates-api.brevo.com/sendEmail",
+   "body": {
+    "html": "{{html}}",
+    "subject_line": "{{subject_line}}",
+    "mailbox_id": "{{mailbox_id}}",
+    "use_contact_owner_default_mailbox": "{{use_contact_owner_default_mailbox}}",
+    "contact_id": "{{contact_id}}",
+    "options": {
+     "disable_tracking": true
+    }
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-reports.brevo.com",
+   "file": "discovery/bundles/raw/3bbbfcbf834b34c5.js",
+   "snippet": "const e=(0,d.gG)(c,u);await((e,t)=>{let{SALES_MAILBOX_TEMPLATES_URL:n}=(0,m.E)(e);return(0,y.u)(n,\"sendEmail\",{method:\"POST\",data:t})})(n,e)"
+  },
+  "notes": "Base = SALES_MAILBOX_TEMPLATES_URL (https://mailbox-templates-api.brevo.com), no extra prefix. Body from the payload builder in the same bundle: {html, subject_line, mailbox_id, use_contact_owner_default_mailbox, contact_id, options:{disable_tracking:true}}. A 403 means the mailbox is disconnected. This sends an actual email."
+ },
+ {
+  "id": "inferred.templates.get_data_feed_variable_schema",
+  "area": "Templates, media and brand",
+  "name": "Get the variable schema of data feeds",
+  "description": "Returns the fields exposed by the account's data feeds (external feeds) as a paginated tree, for the variable picker and the 'repeat a block over a feed' settings of the editors.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "offset": {
+     "type": "integer",
+     "description": "offset"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size, default 20"
+    },
+    "field": {
+     "type": "string",
+     "description": "expand this field path only"
+    },
+    "category": {
+     "type": "string",
+     "description": "'object' to return only object fields"
+    },
+    "excludeCategory": {
+     "type": "string",
+     "description": "'object' to leave object fields out"
+    },
+    "containsArray": {
+     "type": "boolean",
+     "description": "true to return only feeds / fields that contain arrays"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://external-feeds-api.brevo.com/feeds/schema",
+   "query": {
+    "offset": "{{offset}}",
+    "limit": "{{limit}}",
+    "field": "{{field}}",
+    "category": "{{category}}",
+    "excludeCategory": "{{excludeCategory}}",
+    "containsArray": "{{containsArray}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/242b9a2ad0926d0c.js",
+   "snippet": "const{EXTERNAL_FEEDS_API_URL:o}=(0,r.E)(e);try{return await s(o,`feeds/schema?containsArray=true&category=object&offset=${n}&limit=${t}`,{env:e})}"
+  },
+  "notes": "Base = EXTERNAL_FEEDS_API_URL (https://external-feeds-api.brevo.com). GET is the client default. Query flags are combined differently per caller (field=<name> to expand one field; category / excludeCategory=object; containsArray=true). The code hides feeds on Free/Starter plans (hideFeedsFreeStarterPlan)."
+ }
+]

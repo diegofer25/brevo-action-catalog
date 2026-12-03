@@ -1,0 +1,202 @@
+{
+ "sales_crm.deals.move_deal_to_another_stage": [
+  "crm.move_deal_stage"
+ ],
+ "sales_crm.deals.mark_deal_as_won": [
+  "crm.mark_deal_won"
+ ],
+ "sales_crm.deals.mark_deal_as_lost": [
+  "crm.mark_deal_lost"
+ ],
+ "sales_crm.deals.reopen_closed_deal": [
+  "crm.reopen_deal"
+ ],
+ "sales_crm.deals.delete_deal_permanently": [
+  "crm.delete_deal"
+ ],
+ "sales_crm.deals.import_deals_from_file_create_or_update": [
+  "inferred.crm.upload_import_file",
+  "inferred.crm.confirm_import"
+ ],
+ "sales_crm.deals.view_deal_import_report": [
+  "inferred.crm.get_import_report"
+ ],
+ "sales_crm.deals.download_deal_import_error_report": [
+  "inferred.crm.download_import_error_file"
+ ],
+ "sales_crm.deals.api_get_pipeline_stages": [
+  "crm.get_pipelines_and_deal_config"
+ ],
+ "sales_crm.associations.associate_deal_with_contacts_or_companies_in_deal_creation_form": [
+  "crm.create_deal"
+ ],
+ "sales_crm.associations.associate_company_with_deals_in_company_creation_form": [
+  "crm.create_company"
+ ],
+ "sales_crm.pipelines_and_stages.view_pipelines_and_their_stages": [
+  "crm.get_pipelines_and_deal_config"
+ ],
+ "sales_crm.pipelines_and_stages.create_pipeline": [
+  "crm.create_pipeline"
+ ],
+ "sales_crm.pipelines_and_stages.edit_pipeline_s_name_and_deal_stages_add_rename_reorder": [
+  "crm.update_pipeline"
+ ],
+ "sales_crm.pipelines_and_stages.delete_deal_stage_from_pipeline": [
+  "crm.update_pipeline"
+ ],
+ "sales_crm.pipelines_and_stages.set_win_probability_of_deal_stages": [
+  "crm.update_pipeline"
+ ],
+ "sales_crm.pipelines_and_stages.delete_pipeline_and_its_deals": [
+  "crm.delete_pipeline"
+ ],
+ "sales_crm.pipelines_and_stages.add_or_edit_stage_rules_important_or_required_attributes_per_deal_stage": [
+  "inferred.crm.create_deal_attribute_rules",
+  "inferred.crm.update_deal_attribute_rules"
+ ],
+ "sales_crm.pipelines_and_stages.make_attribute_required_before_deal_can_enter_stage": [
+  "inferred.crm.create_deal_attribute_rules",
+  "inferred.crm.update_deal_attribute_rules"
+ ],
+ "sales_crm.pipelines_and_stages.show_or_hide_estimated_revenue_for_each_stage": [
+  "inferred.crm.toggle_estimated_revenue"
+ ],
+ "sales_crm.pipelines_and_stages.set_default_currency_of_deals": [
+  "crm.set_deal_currency"
+ ],
+ "sales_crm.pipelines_and_stages.add_deal_currency_with_exchange_rate": [
+  "inferred.crm.add_deal_currency"
+ ],
+ "sales_crm.tasks.list_tasks_due_today_this_week_overdue_or_chosen_period": [
+  "crm.list_tasks"
+ ],
+ "sales_crm.tasks.filter_and_sort_tasks": [
+  "crm.list_tasks"
+ ],
+ "sales_crm.tasks.create_task": [
+  "crm.create_task"
+ ],
+ "sales_crm.tasks.mark_task_as_done": [
+  "crm.complete_task"
+ ],
+ "sales_crm.tasks.set_up_sales_notifications_task_reminders_assignments_daily_and_weekly_task_reports": [
+  "inferred.crm.update_my_notification_settings"
+ ],
+ "sales_crm.tasks.api_get_a_task": [
+  "crm.get_task"
+ ],
+ "sales_crm.tasks.api_get_all_task_types": [
+  "crm.list_task_types"
+ ],
+ "sales_crm.notes.add_note_to_contact_company_or_deal": [
+  "crm.add_note"
+ ],
+ "sales_crm.notes.edit_note": [
+  "crm.update_note"
+ ],
+ "sales_crm.notes.pin_or_unpin_note": [
+  "crm.update_note"
+ ],
+ "sales_crm.notes.delete_note": [
+  "crm.delete_note"
+ ],
+ "sales_crm.notes.import_notes_from_file": [
+  "inferred.crm.upload_import_file",
+  "inferred.crm.confirm_import"
+ ],
+ "sales_crm.notes.view_note_import_report": [
+  "inferred.crm.get_import_report"
+ ],
+ "sales_crm.notes.download_note_import_error_report": [
+  "inferred.crm.download_import_error_file"
+ ],
+ "sales_crm.files.upload_file_to_contact_company_or_deal_history": [
+  "inferred.contacts.upload_contact_file"
+ ],
+ "sales_crm.files.download_file_from_history": [
+  "inferred.crm.download_file"
+ ],
+ "sales_crm.files.delete_file_from_history": [
+  "inferred.crm.delete_file"
+ ],
+ "sales_crm.sales_data_customization.view_deal_and_company_attributes": [
+  "crm.list_crm_attributes",
+  "crm.list_deal_attributes"
+ ],
+ "sales_crm.sales_data_customization.create_custom_deal_or_company_attribute": [
+  "crm.create_attribute"
+ ],
+ "sales_crm.sales_data_customization.edit_custom_deal_or_company_attribute": [
+  "crm.update_attribute"
+ ],
+ "sales_crm.sales_data_customization.delete_custom_deal_or_company_attribute": [
+  "crm.delete_attribute"
+ ],
+ "sales_crm.sales_data_customization.customize_deal_creation_form_shown_required_order_of_attributes": [
+  "inferred.crm.update_deal_form_attributes"
+ ],
+ "sales_crm.sales_data_customization.customize_attributes_shown_on_deal_cards": [
+  "inferred.crm.save_deal_card_view"
+ ],
+ "sales_crm.sales_data_customization.api_delete_crm_attributes_id": [
+  "crm.delete_attribute"
+ ],
+ "sales_crm.sales_data_customization.api_patch_crm_attributes_id": [
+  "crm.update_attribute"
+ ],
+ "sales_crm.missions.list_missions_with_their_enrolled_active_completed_and_positive_outcome_counts": [
+  "inferred.crm.list_missions"
+ ],
+ "sales_crm.missions.enroll_contacts_in_mission": [
+  "inferred.crm.enroll_contacts_in_mission"
+ ],
+ "sales_crm.missions.mark_enrolled_company_or_contact_as_complete_with_positive_or_negative_outcome": [
+  "inferred.crm.complete_company_in_mission"
+ ],
+ "sales_crm.contact_activities.create_note": [
+  "crm.add_note"
+ ],
+ "sales_crm.contact_activities.create_task": [
+  "crm.create_task"
+ ],
+ "sales_crm.contact_activities.complete_task": [
+  "crm.complete_task"
+ ],
+ "sales_crm.contact_activities.edit_task": [
+  "crm.update_task"
+ ],
+ "sales_crm.contact_activities.delete_task": [
+  "crm.delete_task"
+ ],
+ "sales_crm.contact_activities.create_deal": [
+  "crm.create_deal"
+ ],
+ "sales_crm.contact_activities.add_file": [
+  "inferred.contacts.upload_contact_file"
+ ],
+ "conversations.inbox.view_conversation_visitor_info": [
+  "conversations.get_conversation"
+ ],
+ "conversations.inbox.search_conversations": [
+  "conversations.list_conversations"
+ ],
+ "conversations.inbox.browse_inbox_sections": [
+  "conversations.list_conversations"
+ ],
+ "conversations.inbox.filter_conversations_channel_status": [
+  "conversations.list_conversations"
+ ],
+ "conversations.chat_widget.set_support_languages": [
+  "conversations.update_support_languages"
+ ],
+ "conversations.chat_widget.customize_widget_appearance": [
+  "conversations.update_widget_color"
+ ],
+ "conversations.inbox_settings.set_reply_email_forwarding": [
+  "conversations.set_visitor_reply_emails"
+ ],
+ "conversations.agent.set_chat_profile": [
+  "conversations.update_agent_profile"
+ ]
+}

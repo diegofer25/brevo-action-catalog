@@ -1,0 +1,5289 @@
+[
+ {
+  "id": "templates_content.list_templates",
+  "name": "List email templates",
+  "kind": "read",
+  "description": "Lists the account's email templates (Marketing > Templates > Email), paginated, optionally filtered by active/inactive status. Use it to find a template id.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_number": {
+     "type": "integer",
+     "description": "1-based page number",
+     "example": 1
+    },
+    "paging_limit": {
+     "type": "integer",
+     "description": "templates per page (UI uses 25)",
+     "example": 25
+    },
+    "current_status": {
+     "type": "string",
+     "description": "empty string for all, or active / inactive",
+     "example": ""
+    },
+    "search": {
+     "type": "string",
+     "description": "optional text to match in template names (listing search box)",
+     "example": "zz-agent"
+    }
+   },
+   "required": [
+    "page_number",
+    "paging_limit"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates",
+   "query": {
+    "page_number": "{{page_number}}",
+    "current_status": "{{current_status}}",
+    "paging_limit": "{{paging_limit}}",
+    "search": "{{search}}"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "templates": "templates",
+   "total": "total_records",
+   "first_id": "templates.0.template_id"
+  },
+  "status": "verified",
+  "public_equivalent": "getSmtpTemplates",
+  "evidence": {
+   "captures": [
+    "c011577",
+    "c028207",
+    "c028431"
+   ],
+   "ui_path": "Marketing > Templates > Email (search box, status filter, pagination)",
+   "mark": "templates.list_templates",
+   "replay": "run {page_number:1,paging_limit:25,current_status:\"\"} -> 200, listed new template 8 (template_id, name, status, tag, is_content_available)"
+  },
+  "notes": "Items use template_id (not id). Includes the 4 built-in default templates (double opt-in / confirmation / unsubscribe follow-up), which the account creates lazily. page_number and paging_limit are required (400 without them). created_at and last_modified have no timezone and are not UTC (about 1 hour ahead of UTC, the Brevo server zone, observed against the transactional log): use them for ordering, not as absolute times.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1/25 all statuses, then search zz-verify-templates_content-a2",
+   "confirmed_by": "listed template 53 with template_id; empty after delete_templates",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_template_folders",
+  "name": "List template folders",
+  "kind": "read",
+  "description": "Lists the folder tree (layers) used to organise templates and other content. Returns HTTP 204 with an empty body when the account has no folders.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://folder-engine.brevo.com/folders/layers",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c011528"
+   ],
+   "ui_path": "Marketing > Templates (folder sidebar)",
+   "mark": "templates.list_templates",
+   "replay": "run {} -> 204 empty (no folders on this Free account)"
+  },
+  "notes": "Creating folders is plan-gated on the Free plan (see templates_content.create_template_folder). On this Free plan it can only return 204 (no folders can be created), so no outputs are mapped; the response shape with folders is unverified.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "run {}",
+   "confirmed_by": "204 empty body as documented for an account with no folders",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_template_folder_assignment",
+  "name": "Get the folder of templates",
+  "kind": "read",
+  "description": "Returns which folder each given template belongs to (empty array when none).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "string",
+     "description": "comma-separated template ids (from templates_content.list_templates)",
+     "example": "6"
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://folder-engine.brevo.com/folders/get-details",
+   "query": {
+    "service": "email",
+    "type": "template",
+    "ids": "{{ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c015153"
+   ],
+   "ui_path": "Marketing > Templates > open a template",
+   "mark": "templates.get_template",
+   "replay": "run {ids:\"6,8\"} -> 200 [] (templates not in any folder)"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "notes": "On this Free plan it can only return [] (folders are plan-gated), so no outputs are mapped; the item shape is unverified.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ids=53",
+   "confirmed_by": "200 [] (Free plan, no folders), as documented",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.create_template",
+  "name": "Create an email template",
+  "kind": "write",
+  "description": "Creates a new email template (inactive unless is_active true) with its sender, subject and settings; the body starts empty. Set the HTML afterwards with templates_content.save_template_html. Get from_email, from_name and sender_id from templates_content.list_senders.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "template name",
+     "example": "zz-agent-templates_content-2"
+    },
+    "from_email": {
+     "type": "string",
+     "description": "sender email; must be an active sender (templates_content.list_senders output first_email, or senders.N.from_email)",
+     "example": "account-owner@example.com"
+    },
+    "from_name": {
+     "type": "string",
+     "description": "sender display name (templates_content.list_senders senders.N.from_name)",
+     "example": "ACME"
+    },
+    "sender_id": {
+     "type": "integer",
+     "description": "sender id as a NUMBER: templates_content.list_senders output first_sender_id (or senders.N.unique_id) comes back as a string like \"1\"; pass it as 1",
+     "example": 1
+    },
+    "subject": {
+     "type": "string",
+     "description": "subject line (may contain {{ contact.X }} variables)",
+     "example": "Hello"
+    },
+    "preview": {
+     "type": "string",
+     "description": "preview text (preheader)",
+     "example": ""
+    },
+    "reply_to": {
+     "type": "string",
+     "description": "reply-to address",
+     "example": ""
+    },
+    "tag": {
+     "type": "string",
+     "description": "tag attached to emails sent with this template",
+     "example": ""
+    },
+    "to_field": {
+     "type": "string",
+     "description": "recipient personalization of the To field, e.g. {{contact.FIRSTNAME}}",
+     "example": ""
+    },
+    "is_active": {
+     "type": "boolean",
+     "description": "create as active (true) or inactive (false)",
+     "example": false
+    }
+   },
+   "required": [
+    "name",
+    "from_email",
+    "from_name",
+    "sender_id"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://unified-templates.brevo.com/email/templates",
+   "bodyType": "json",
+   "body": {
+    "id": null,
+    "type": "template",
+    "attachment_url": "",
+    "from_email": "{{from_email}}",
+    "from_name": "{{from_name}}",
+    "name": "{{name}}",
+    "preview": "{{preview}}",
+    "profile_update_form": "",
+    "reply_to": "{{reply_to}}",
+    "sender_id": "{{sender_id}}",
+    "subject": "{{subject}}",
+    "content": "",
+    "tag": "{{tag}}",
+    "to_field": "{{to_field}}",
+    "is_active": "{{is_active}}",
+    "tracking": {
+     "google_analytics_active": false,
+     "utm_campaign": "",
+     "utm_id_active": false,
+     "utm_settings": [
+      {
+       "name": "utm_source",
+       "value": "brevo",
+       "enabled": true
+      },
+      {
+       "name": "utm_medium",
+       "value": "email",
+       "enabled": true
+      },
+      {
+       "name": "utm_campaign",
+       "value": "[TEMPLATE_NAME]",
+       "enabled": true
+      }
+     ]
+    }
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": "createSmtpTemplate",
+  "evidence": {
+   "captures": [
+    "c014240"
+   ],
+   "ui_path": "Marketing > Templates > Create template > Email template > (rename) ",
+   "mark": "templates.create_template_start",
+   "replay": "run name zz-agent-templates_content-2 -> 201 {id:8}; templates_content.get_template 8 returned the name/subject/preview; repair 2026-12-03: run without content, sender_id 1 -> 201 id 48, get_template showed name/subject/sender_id 1/empty content; sender_id \"1\" (string) -> 400 cannot unmarshal string into sender_id int64; deleted with delete_templates"
+  },
+  "notes": "The UI creates the template as soon as the name is first confirmed on /templates/email/create, then navigates to /templates/email/edit/{id}. The body is always created empty (the UI sends content \"\" and the server ignores any other value): set it with templates_content.save_template_html. Optional text inputs left out are dropped from the body and stored empty. Response {id, message}.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "created zz-verify-templates_content-a2-t1 (sender_id 1 as number, subject, preview) -> id 53",
+   "confirmed_by": "get_template 53 returned the name/subject/preview/sender_id 1; list_templates search found it",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.update_template",
+  "name": "Update email template settings",
+  "kind": "write",
+  "description": "Saves a template's name, sender, subject, preview text, reply-to, tag, To-field personalization and active flag (Save on the template setup page). Also used to rename a template.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "template id (templates_content.create_template output id, or templates_content.list_templates)",
+     "example": 6
+    },
+    "name": {
+     "type": "string",
+     "description": "template name",
+     "example": "zz-agent-templates_content-2"
+    },
+    "from_email": {
+     "type": "string",
+     "description": "sender email (templates_content.list_senders output first_email, or senders.N.from_email)",
+     "example": "account-owner@example.com"
+    },
+    "from_name": {
+     "type": "string",
+     "description": "sender name",
+     "example": "ACME"
+    },
+    "sender_id": {
+     "type": "integer",
+     "description": "sender id as a NUMBER: templates_content.list_senders output first_sender_id (or senders.N.unique_id) comes back as a string like \"1\"; pass it as 1",
+     "example": 1
+    },
+    "subject": {
+     "type": "string",
+     "example": "zz-agent subject"
+    },
+    "preview": {
+     "type": "string",
+     "example": "zz-agent preview"
+    },
+    "reply_to": {
+     "type": "string",
+     "example": ""
+    },
+    "tag": {
+     "type": "string",
+     "example": "zz-agent-tag"
+    },
+    "to_field": {
+     "type": "string",
+     "example": ""
+    },
+    "profile_update_form": {
+     "type": "string",
+     "description": "id of a profile update form (templates_content.list_profile_forms output first_id, or N.id) or ''",
+     "example": ""
+    },
+    "is_active": {
+     "type": "boolean",
+     "description": "true = Save and activate",
+     "example": false
+    }
+   },
+   "required": [
+    "template_id",
+    "name",
+    "from_email",
+    "from_name",
+    "sender_id",
+    "subject"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://unified-templates.brevo.com/email/templates/{template_id}",
+   "bodyType": "json",
+   "body": {
+    "id": "{{template_id}}",
+    "type": "template",
+    "attachment_url": "",
+    "from_email": "{{from_email}}",
+    "from_name": "{{from_name}}",
+    "name": "{{name}}",
+    "preview": "{{preview}}",
+    "profile_update_form": "{{profile_update_form}}",
+    "reply_to": "{{reply_to}}",
+    "sender_id": "{{sender_id}}",
+    "subject": "{{subject}}",
+    "tag": "{{tag}}",
+    "to_field": "{{to_field}}",
+    "is_active": "{{is_active}}",
+    "tracking": {
+     "google_analytics_active": false,
+     "utm_campaign": "",
+     "utm_id_active": false,
+     "utm_settings": [
+      {
+       "name": "utm_source",
+       "value": "brevo",
+       "enabled": true
+      },
+      {
+       "name": "utm_medium",
+       "value": "email",
+       "enabled": true
+      },
+      {
+       "name": "utm_campaign",
+       "value": "[TEMPLATE_NAME]",
+       "enabled": true
+      }
+     ]
+    }
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "id",
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": "updateSmtpTemplate",
+  "evidence": {
+   "captures": [
+    "c014885"
+   ],
+   "ui_path": "Marketing > Templates > template > Save > Save",
+   "mark": "templates.update_template",
+   "replay": "run on template 8 renaming to zz-agent-templates_content-2-renamed with tag zz-agent-tag-2 -> 200; templates_content.get_template 8 showed new name, subject, preview and tag, content kept; repair 2026-12-03: renamed template 48 and set preview -> 200, get_template showed the new name/subject/preview"
+  },
+  "notes": "Full replace of the settings: send every field you want to keep (read them first with templates_content.get_template). The HTML body is not part of this call (templates_content.save_template_html).",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "renamed 53 to ...-a2-t1-renamed, new subject/preview, tag zz-verify-tag",
+   "confirmed_by": "get_template 53 showed new name, subject, preview and tag",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_template",
+  "name": "Get an email template",
+  "kind": "read",
+  "description": "Returns one template's settings: name, sender, subject, preview text/preheader, reply-to, tag, active flag, editor type, tracking (UTM) settings.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "template id (templates_content.list_templates)",
+     "example": 6
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://unified-templates.brevo.com/email/templates/{template_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "name": "name",
+   "subject": "subject",
+   "is_active": "is_active"
+  },
+  "status": "verified",
+  "public_equivalent": "getSmtpTemplate",
+  "evidence": {
+   "captures": [
+    "c015135"
+   ],
+   "ui_path": "Marketing > Templates > open a template",
+   "mark": "templates.get_template",
+   "replay": "run {template_id:8} -> 200 with name, subject, content, plain_text, editor_type, tracking"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "notes": "The response field preheader carries a multi-kilobyte padding string (invisible spacer characters appended to the preview text); read the preview text from field preview instead and filter preheader out (e.g. jq \"del(.data.preheader)\"). The HTML body is in content (also via templates_content.get_template_content).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get_template 53 before and after update_template",
+   "confirmed_by": "returned settings matching create and update inputs",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_template_content",
+  "name": "Get a template's HTML content",
+  "kind": "read",
+  "description": "Returns the HTML and plain-text body of a template as stored by the editor.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "template id",
+     "example": 6
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/classic/content/{template_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "html": "html",
+   "text": "text"
+  },
+  "status": "verified",
+  "public_equivalent": "getSmtpTemplate",
+  "evidence": {
+   "captures": [
+    "c016866"
+   ],
+   "ui_path": "Template > Add content > Custom HTML (editor load)",
+   "mark": "templates.choose_html_editor",
+   "replay": "run {template_id:8} -> 200, returned the HTML saved by templates_content.save_template_html"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {template_id:24} after save",
+   "confirmed_by": "html equals what save_template_html stored; title equals template name from get_template",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:26:02Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_editor_account",
+  "name": "Get editor account info (userHash)",
+  "kind": "read",
+  "description": "Returns the editor's view of the account: id, plan, locale, editor feature flags and the userHash that templates_content.save_template_html sends.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/classic/account",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "userHash": "userHash",
+   "plan": "plan"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c016867"
+   ],
+   "ui_path": "Template > Add content > Custom HTML (editor load)",
+   "mark": "templates.choose_html_editor",
+   "replay": "run {} -> 200 userHash, plan FREE"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 with userHash (32 chars), plan FREE, id 10000001 = organization mysql_id from account.get_header_info",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:25:28Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.save_template_html",
+  "name": "Save a template's HTML content",
+  "kind": "write",
+  "description": "Stores the HTML body of a template (custom HTML editor > Save & Exit). The server also derives the plain-text version and a thumbnail.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "template id",
+     "example": 8
+    },
+    "html": {
+     "type": "string",
+     "description": "full HTML document; Brevo template language variables like {{ contact.FIRSTNAME }} and {{ unsubscribe }} are allowed",
+     "example": "<html><body><h1>Hi</h1></body></html>"
+    },
+    "userHash": {
+     "type": "string",
+     "description": "optional, from templates_content.get_editor_account output userHash (the UI sends it; replay works without it)",
+     "example": "00000000000000000000000000000000"
+    }
+   },
+   "required": [
+    "template_id",
+    "html"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/campaign/{template_id}/store",
+   "bodyType": "json",
+   "body": {
+    "html": "{{html}}",
+    "storeOnlyText": false,
+    "abVersion": null,
+    "templateLanguageVersion": "2",
+    "makeScreenshot": true,
+    "editorType": "4",
+    "userHash": "{{userHash}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "success": "success",
+   "text": "text"
+  },
+  "status": "verified",
+  "public_equivalent": "updateSmtpTemplate",
+  "evidence": {
+   "captures": [
+    "c016822",
+    "c017173"
+   ],
+   "ui_path": "Template > Add content > Create from scratch > Custom HTML code > Save and Exit",
+   "mark": "templates.save_template_html",
+   "replay": "run on template 8 without userHash -> 200 success; templates_content.get_template_content 8 returned the new HTML"
+  },
+  "notes": "Before opening the HTML editor the UI PUTs the template with editor_type 0 (c016822). The /campaign/ path is shared by campaigns and templates (same id space in editor-api).",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "stored HTML with marker 7391 on template 24 (no userHash)",
+   "confirmed_by": "get_template_content 24 and get_template_summary 24 both returned the exact HTML and derived plain text",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:26:02Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.preview_template",
+  "name": "Preview a template",
+  "kind": "read",
+  "description": "Renders a template for preview (Preview & test). Without contactId returns raw HTML with variables; with a contact id (and optional transactional params) returns the personalised rendering.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "template id",
+     "example": 8
+    },
+    "contactId": {
+     "type": "integer",
+     "description": "optional contact id to personalise for (templates_content.search_preview_contacts output contacts.N.id)",
+     "example": 2
+    },
+    "params": {
+     "type": "object",
+     "description": "optional transactional params JSON used for {{ params.X }} variables",
+     "example": null
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/newsletters/{template_id}/preview",
+   "bodyType": "json",
+   "body": {
+    "abVersion": null,
+    "contactId": "{{contactId}}",
+    "params": "{{params}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "html": "html",
+   "subject": "subject",
+   "mode": "resultMode"
+  },
+  "status": "verified",
+  "public_equivalent": "postPreviewSmtpEmailTemplates",
+  "evidence": {
+   "captures": [
+    "c018273",
+    "c018761"
+   ],
+   "ui_path": "Template > Preview and test > Preview (as recipient)",
+   "mark": "templates.preview_template",
+   "replay": "run {template_id:8} -> resultMode raw; run {template_id:8, contactId:3} -> rendered HTML with the contact variables resolved"
+  },
+  "notes": "resultMode is raw without a contact, rendered with one. Opening the modal also PUTs the template settings (autosave) first.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "previewed template 24 raw, then with contactId 28 and params {ORDER:A-55}",
+   "confirmed_by": "raw mode returned the stored HTML (matches get_template_content); rendered mode resolved contact.NOME=ZzVerify, contact.EMAIL and params.ORDER=A-55 of my own fixture contact",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:27:29Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.search_preview_contacts",
+  "name": "Search contacts to preview as",
+  "kind": "read",
+  "description": "Searches contacts by email fragment for the 'Preview as recipient' picker.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "part of the contact email",
+     "example": "zz"
+    }
+   },
+   "required": [
+    "query"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/contacts",
+   "query": {
+    "query": "{{query}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "contacts": "contacts",
+   "first_contact_id": "contacts.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getContacts",
+  "evidence": {
+   "captures": [
+    "c018615"
+   ],
+   "ui_path": "Template > Preview and test > Preview as recipient > Select a contact",
+   "mark": "templates.search_preview_contacts",
+   "replay": "run {query:\"zz-agent\"} -> 200 contacts [{id,email}]"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "created contact zz-verify-templates_content-1@example.com (contacts.create_contact -> id 28), searched query zz-verify-templates_content",
+   "confirmed_by": "returned exactly contact id 28 with that email, same id contacts.create_contact returned",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:26:47Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_inbox_preview_status",
+  "name": "Get inbox preview availability",
+  "kind": "read",
+  "description": "Says whether email-client (inbox) previews are enabled for the account.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/inbox-preview/status",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "enabled": "clientPreviewEnabled"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c018272"
+   ],
+   "ui_path": "Template > Preview and test",
+   "mark": "templates.preview_template",
+   "replay": "run {} -> clientPreviewEnabled false"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "notes": "Not a reliable gate: on this Free account it says false while templates_content.generate_inbox_previews still works.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "clientPreviewEnabled false (documented as not a reliable gate)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.generate_inbox_previews",
+  "name": "Generate inbox (email client) previews",
+  "kind": "write",
+  "description": "Starts rendering screenshots of a template in web, mobile and desktop email clients. Returns a preview job id to poll with templates_content.get_inbox_previews.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "template id",
+     "example": 8
+    },
+    "refresh": {
+     "type": "boolean",
+     "description": "true to regenerate",
+     "example": true
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/inbox-preview",
+   "bodyType": "json",
+   "body": {
+    "newsletterId": "{{template_id}}",
+    "refresh": "{{refresh}}",
+    "selectedAXVersion": null
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "preview_id": "id",
+   "finished": "finished"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c019696"
+   ],
+   "ui_path": "Template > Preview and test > View in inbox > Generate previews",
+   "mark": "templates.generate_inbox_previews",
+   "replay": "run {template_id:8, refresh:true} -> job id; templates_content.get_inbox_previews 20 s later listed client screenshots (Yahoo, Outlook...)"
+  },
+  "notes": "Works on the Free plan even though templates_content.get_inbox_preview_status says clientPreviewEnabled false. Rendering takes ~20-60 s; poll templates_content.get_inbox_previews until completed. There is no clear done signal: see templates_content.get_inbox_previews notes.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "template 53 after save_design gave it content, refresh true -> preview_id 6b10c06b1677896198165f74",
+   "confirmed_by": "get_inbox_previews on that id returned client screenshots (41 clients)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_inbox_previews",
+  "name": "Get inbox preview results",
+  "kind": "read",
+  "description": "Polls an inbox preview job: completed flag and per-client screenshots.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "preview_id": {
+     "type": "string",
+     "description": "from templates_content.generate_inbox_previews output preview_id",
+     "example": "6b109cd41677896198165b84"
+    }
+   },
+   "required": [
+    "preview_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/inbox-preview/{preview_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "completed": "completed",
+   "clients": "clients"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c019838"
+   ],
+   "ui_path": "Template > Preview and test > View in inbox",
+   "mark": "templates.generate_inbox_previews",
+   "replay": "run with the job id from templates_content.generate_inbox_previews -> completed false and a growing clients[] list (name, type web/mobile/desktop, url, thumbnail_url)"
+  },
+  "notes": "The UI appends ?language=undefined (dropped here). completed may stay false for a long time (seen false after minutes with 39 clients rendered); treat the job as done when the clients list stops growing between two polls ~20 s apart, and use each client url / thumbnail_url.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "polled preview 6b10c06b1677896198165f74 twice",
+   "confirmed_by": "completed false but clients[] with name/type/url/thumbnail_url, 41 clients on second poll",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_test_emails",
+  "name": "List test recipients",
+  "kind": "read",
+  "description": "Lists the addresses in the account's test list, the only recipients allowed for test sends.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/test-emails",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "emails": "test_emails"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c020328"
+   ],
+   "ui_path": "Template > Preview and test > Send a test email",
+   "mark": "templates.generate_inbox_previews",
+   "replay": "run {} -> test_emails [owner address]"
+  },
+  "notes": "The list itself is managed at Settings > Test list (app.brevo.com/campaign-settings/test-list), outside this area.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "returned one address equal to the account owner email from account.get_header_info",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:28:48Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.send_test_template",
+  "name": "Send a test of a template",
+  "kind": "sends_messages",
+  "description": "Sends the template as a test email to addresses from the test list.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "template id",
+     "example": 8
+    },
+    "emails": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "recipients; must be in the test list (templates_content.list_test_emails)",
+     "example": [
+      "account-owner@example.com"
+     ]
+    }
+   },
+   "required": [
+    "template_id",
+    "emails"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/newsletters/{template_id}/sendtest",
+   "bodyType": "json",
+   "body": {
+    "emails": "{{emails}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "sent": "result.email_sent"
+  },
+  "status": "verified",
+  "public_equivalent": "sendTestTemplate",
+  "evidence": {
+   "captures": [
+    "c022256"
+   ],
+   "ui_path": "Template > Preview and test > Send a test email > Recipients > Send test",
+   "mark": "templates.send_test_template",
+   "replay": "run {template_id:8, emails:[owner]} --yes -> 200 result.email_sent [owner]"
+  },
+  "notes": "Sends a real email. Only test-list addresses are accepted (templates_content.list_test_emails; the account owner is there by default, account.get_header_info gives its address). The response result.email_sent lists the accepted recipients; to confirm delivery, run the public api.get_email_event_report (needs BREVO_API_KEY) filtered on that email and look for a delivered event with the template subject a minute later.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "sent template 24 once to the account owner address (only test-list address) with --yes",
+   "confirmed_by": "api.get_email_event_report for the owner address shows requests + delivered events for templateId 24, subject 'zz-verify subject updated', tag zz-verify-tag",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:28:48Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.activate_templates",
+  "name": "Activate email templates",
+  "kind": "write",
+  "description": "Activates one or more email templates so they can be used in automations and transactional sends (listing > More actions > Activate, or bulk).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "template ids (templates_content.list_templates template_id)",
+     "example": [
+      8
+     ]
+    }
+   },
+   "required": [
+    "template_ids"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates",
+   "bodyType": "json",
+   "body": {
+    "status": "active",
+    "template_ids": "{{template_ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "updateSmtpTemplate",
+  "evidence": {
+   "captures": [
+    "c028935"
+   ],
+   "ui_path": "Marketing > Templates > row menu > Activate",
+   "mark": "templates.activate_template",
+   "replay": "run {template_ids:[8]} -> 204; templates_content.list_templates search=renamed showed status active"
+  },
+  "notes": "HTTP 204, empty body. A template with no content may still be activated.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "run {template_ids:[1 x int]} on own template",
+   "confirmed_by": "list_templates search showed status active; get_template is_active true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:30:14Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.deactivate_templates",
+  "name": "Deactivate email templates",
+  "kind": "write",
+  "description": "Deactivates one or more email templates; inactive templates cannot be used in automations or transactional sends, and only inactive templates can be deleted.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "template ids (templates_content.list_templates template_id)",
+     "example": [
+      8
+     ]
+    }
+   },
+   "required": [
+    "template_ids"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates",
+   "bodyType": "json",
+   "body": {
+    "status": "inactive",
+    "template_ids": "{{template_ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "updateSmtpTemplate",
+  "evidence": {
+   "captures": [
+    "c029566"
+   ],
+   "ui_path": "Marketing > Templates > row menu > Deactivate > Deactivate template",
+   "mark": "templates.deactivate_template",
+   "replay": "run {template_ids:[8]} -> 204; templates_content.list_templates showed status inactive again"
+  },
+  "notes": "HTTP 204, empty body. The UI asks for confirmation first (client-side dialog).",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "run {template_ids:[1 x int]} after activating",
+   "confirmed_by": "list_templates search showed status inactive; get_template is_active false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:30:14Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.duplicate_templates",
+  "name": "Duplicate email templates",
+  "kind": "write",
+  "description": "Copies one or more templates; each copy is named '<name>_copy', inactive, with the same settings and content.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "ids of templates to copy",
+     "example": [
+      8
+     ]
+    }
+   },
+   "required": [
+    "template_ids"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates/duplicate",
+   "bodyType": "json",
+   "body": {
+    "template_ids": "{{template_ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "new_id": "templates.0.new_template_id",
+   "pairs": "templates"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c030282"
+   ],
+   "ui_path": "Marketing > Templates > row menu > Duplicate",
+   "mark": "templates.duplicate_template",
+   "replay": "run {template_ids:[8]} -> new_template_id 13 named zz-agent-templates_content-2-renamed_copy (checked with templates_content.get_template_summary)"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {template_ids:[1 x int]} -> new_template_id 27",
+   "confirmed_by": "get_template_summary 27: name '<name>_copy', same subject and HTML marker; listed inactive by list_templates",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:33:19Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.delete_templates",
+  "name": "Delete email templates",
+  "kind": "destructive",
+  "description": "Permanently deletes one or more inactive email templates (cannot be restored).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_ids": {
+     "type": "string",
+     "description": "comma-separated template ids; deactivate them first (templates_content.deactivate_templates)",
+     "example": "11"
+    }
+   },
+   "required": [
+    "template_ids"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates",
+   "query": {
+    "template_ids": "{{template_ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteSmtpTemplate",
+  "evidence": {
+   "captures": [
+    "c031639"
+   ],
+   "ui_path": "Marketing > Templates > row menu > Delete > Delete template",
+   "mark": "templates.delete_template",
+   "replay": "run {template_ids:\"13\"} --yes -> 204, templates_content.get_template_summary 13 then 400 TEMPLATE_NOT_FOUND; cleanup run {template_ids:\"6,8,14,15,16,17\"} --yes -> 204, listing search zz-agent left only 22 (bulk delete works with comma-separated ids)"
+  },
+  "notes": "HTTP 204. The Delete menu item is only offered for inactive templates.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "deleted own imported copy 29 with --yes, then cleanup of 24,27,28 in one call",
+   "confirmed_by": "get_template_summary 29 -> 400 TEMPLATE_NOT_FOUND; list_templates search no longer lists 29",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:33:19Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_template_share_link",
+  "name": "Get a template share link",
+  "kind": "read",
+  "description": "Returns a public import link for a template that other Brevo users can open to import a copy.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "template id",
+     "example": 8
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-template/api/template/generate-share-link/{template_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "link": "link",
+   "name": "name"
+  },
+  "status": "verified",
+  "public_equivalent": "getSharedTemplateUrl",
+  "evidence": {
+   "captures": [
+    "c030519"
+   ],
+   "ui_path": "Marketing > Templates > row menu > Share",
+   "mark": "templates.share_template",
+   "replay": "run {template_id:8} -> 200 link .../templates/email/import/<token> (a new token on every call)"
+  },
+  "notes": "Link form: https://app.brevo.com/templates/email/import/<token>. getSharedTemplateUrl is the public equivalent for campaigns, not templates.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {template_id:24}",
+   "confirmed_by": "link https://app.brevo.com/templates/email/import/<59-char token>; token then resolved by get_shared_template to template 24's subject and HTML",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:33:19Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_template_summary",
+  "name": "Get a template summary with content",
+  "kind": "read",
+  "description": "Returns a template's name, subject, preview text, reply-to, To field, sender, HTML content and thumbnail (used by the listing preview).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "template id",
+     "example": 8
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates/{template_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "name": "name",
+   "content": "content"
+  },
+  "status": "verified",
+  "public_equivalent": "getSmtpTemplate",
+  "evidence": {
+   "captures": [
+    "c031095"
+   ],
+   "ui_path": "Marketing > Templates > row menu > Preview",
+   "mark": "templates.preview_from_list",
+   "replay": "run {template_id:13} -> 200 name/subject/content; after deletion 400 TEMPLATE_NOT_FOUND"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {template_id:24}",
+   "confirmed_by": "name and content match get_template / get_template_content for the same fixture",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:26:02Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.generate_template_translation",
+  "name": "Generate a template translation (AI)",
+  "kind": "write",
+  "description": "Translates a template into other languages with the Aura AI assistant (listing > row menu > Generate translation).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "example": 8
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates/{template_id}/translate",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Marketing > Templates > row menu > Generate translation",
+   "mark": "templates.translate_template"
+  },
+  "notes": "plan-gated: upgrade dialog 'Upgrade to generate translations' (plan not named) on the Free plan; no request was made, the URL is a placeholder guess and must not be trusted.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_shared_template",
+  "name": "Open a shared template",
+  "kind": "read",
+  "description": "Reads the subject, HTML and editor type of a template shared through an import link, before importing it.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "share_token": {
+     "type": "string",
+     "description": "last path segment of the share link (templates_content.get_template_share_link output link, after /templates/email/import/)",
+     "example": "<share-token>"
+    }
+   },
+   "required": [
+    "share_token"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://unified-templates.brevo.com/email/templates/import/{share_token}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "subject": "subject",
+   "html": "html"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c033294"
+   ],
+   "ui_path": "Open a template share link (app.brevo.com/templates/email/import/<token>)",
+   "mark": "templates.open_shared_template",
+   "replay": "run with a fresh token from templates_content.get_template_share_link -> 200 subject/html/editorType"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with the token from get_template_share_link for template 24",
+   "confirmed_by": "returned subject 'zz-verify subject updated' and the stored HTML of template 24, editorType",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:33:19Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.import_shared_template",
+  "name": "Import a shared template",
+  "kind": "write",
+  "description": "Imports a template shared by link into this account as a new inactive template (same name, subject and content).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "share_token": {
+     "type": "string",
+     "description": "last path segment of the share link (templates_content.get_template_share_link output link)",
+     "example": "<share-token>"
+    }
+   },
+   "required": [
+    "share_token"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://unified-templates.brevo.com/email/templates/import/{share_token}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "templateId",
+   "editorType": "editorType"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c033493"
+   ],
+   "ui_path": "Template share link page > Import this template",
+   "mark": "templates.import_shared_template",
+   "replay": "templates_content.get_template_share_link 8 -> fresh token; run {share_token} -> 201 {templateId:15, editorType:4}; templates_content.get_template_summary 15 shows the imported copy"
+  },
+  "notes": "No request body. HTTP 201; the UI then opens the editor of the new template (/editor/classic/html/{newId}).",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "imported own share token -> templateId 29",
+   "confirmed_by": "get_template_summary 29 showed same name/subject/HTML marker; list_templates listed 29 inactive",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:33:19Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.save_design_as_template",
+  "name": "Save a design as a new template",
+  "kind": "write",
+  "description": "Copies the design of a template (or campaign) into a new template with the given name (editor menu > Save as template). Use it to make a template from a campaign design.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "source_id": {
+     "type": "integer",
+     "description": "id of the template or email campaign whose design is copied (templates_content.list_templates template_id)",
+     "example": 8
+    },
+    "templateName": {
+     "type": "string",
+     "description": "name of the new template",
+     "example": "zz-agent-templates_content-4"
+    }
+   },
+   "required": [
+    "source_id",
+    "templateName"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/campaign/{source_id}/clone",
+   "query": {
+    "saveAsTemplate": true,
+    "templateName": "{{templateName}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "targetId",
+   "editorType": "editorType"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c034432",
+    "c034436"
+   ],
+   "ui_path": "Template or campaign > Edit design > ... menu > Save as template > name > Save as template",
+   "mark": "templates.save_design_as_template",
+   "replay": "run {source_id:8, templateName:zz-agent-templates_content-4-clone} -> targetId 17; templates_content.list_templates search=zz-agent listed template 17 with that name"
+  },
+  "notes": "A GET that creates an object. The UI first stores the current HTML (templates_content.save_template_html with makeScreenshot false), then clones. Response {message:'Campaign cloned', editorType, targetId}.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {source_id:24, templateName:zz-verify-templates_content-3-design} -> targetId 28",
+   "confirmed_by": "list_templates search listed 28 with that name; get_template_summary 28 has the HTML marker",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:33:19Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_media_files",
+  "name": "List media library files",
+  "kind": "read",
+  "area": "Templates, media and brand",
+  "description": "Lists images in the content library (Library > Media) inside one folder, newest first, with optional name search. Returns id, name, size, dimensions, folderPath and public url of each file.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "folderPath": {
+     "type": "string",
+     "description": "'/' for the root, or a folder path. With or without the leading slash both work (checked 2026-12-03: zz-agent-x and /zz-agent-x return the same files), so items.N.folderPath from a response can be passed back as is. A folder from templates_content.list_media_folders is at '/' + its name (that listing shows folderPath '/', the parent).",
+     "example": "/"
+    },
+    "query": {
+     "type": "string",
+     "description": "optional search text on file names",
+     "example": "zz-agent"
+    },
+    "offset": {
+     "type": "integer",
+     "example": 0
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size (UI: 20)",
+     "example": 20
+    },
+    "sortField": {
+     "type": "string",
+     "description": "created or name",
+     "example": "created"
+    },
+    "orderDir": {
+     "type": "string",
+     "description": "asc or desc",
+     "example": "desc"
+    }
+   },
+   "required": [
+    "folderPath"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://content-library-api.brevo.com/content-library-v2/files",
+   "headers": {
+    "application-name": "Content Hub"
+   },
+   "origin": "https://content-library.brevo.com",
+   "query": {
+    "folderPath": "{{folderPath}}",
+    "sortField": "{{sortField}}",
+    "orderDir": "{{orderDir}}",
+    "offset": "{{offset}}",
+    "limit": "{{limit}}",
+    "exclude": "folders",
+    "sizeLimit": "5242880",
+    "extensions": "jpg,jpeg,png,gif",
+    "query": "{{query}}"
+   },
+   "transport": "browser_session"
+  },
+  "output": {
+   "count": "count",
+   "items": "items",
+   "first_id": "items.0.id",
+   "first_url": "items.0.url"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c037474",
+    "c040425",
+    "c040629"
+   ],
+   "ui_path": "Library > Media (content-library.brevo.com/content-hub), open a folder, search box",
+   "mark": "media.list_files",
+   "replay": "run {folderPath:zz-agent-templates_content-folder-1b} -> 4 files; with query=renamed -> 1 match; repair 2026-12-03: folder created, image imported into it, listed with folderPath with and without leading slash -> same 1 file, folderPath /<folder>"
+  },
+  "notes": "The app sends header application-name: Content Hub (the email editor's picker sends classic-editor-fe from app.brevo.com). Search only looks inside folderPath.",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "folderPath /zz-verify-templates_content-a2-folder and without leading slash + query",
+   "confirmed_by": "listed the imported image, then the renamed name; count 0 after deletion",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_media_folders",
+  "name": "List media library folders",
+  "kind": "read",
+  "area": "Templates, media and brand",
+  "description": "Lists the folders of the content library under a path.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "folderPath": {
+     "type": "string",
+     "description": "'/' for the root",
+     "example": "/"
+    },
+    "limit": {
+     "type": "integer",
+     "example": 100
+    }
+   },
+   "required": [
+    "folderPath"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://content-library-api.brevo.com/content-library-v2/files",
+   "headers": {
+    "application-name": "Content Hub"
+   },
+   "origin": "https://content-library.brevo.com",
+   "query": {
+    "folderPath": "{{folderPath}}",
+    "sortField": "created",
+    "orderDir": "desc",
+    "offset": 0,
+    "limit": "{{limit}}",
+    "exclude": "files"
+   },
+   "transport": "browser_session"
+  },
+  "output": {
+   "count": "count",
+   "items": "items",
+   "first_id": "items.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c037472",
+    "c038161"
+   ],
+   "ui_path": "Library > Media (folder tree)",
+   "mark": "media.list_files",
+   "replay": "run {folderPath:\"/\",limit:100} -> both zz-agent folders with ids"
+  },
+  "notes": "Folder items have isFolder true; their id is the folderId used by upload/move/rename/delete.",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {folderPath:'/',limit:100} before and after creating a folder",
+   "confirmed_by": "count went 0 -> 1 and listed my folder id returned by create_media_folder (isFolder true)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:36:14Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_media_space_usage",
+  "name": "Get media library storage usage",
+  "kind": "read",
+  "area": "Templates, media and brand",
+  "description": "Returns the number of files and the storage used by the content library, for quota checks. Do not use it to confirm a deletion (the count does not drop); use templates_content.list_media_files for that.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://content-library-api.brevo.com/content-library-v2/space-usage",
+   "headers": {
+    "application-name": "classic-editor-fe"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "fileCount": "fileCount",
+   "spaceUsage": "spaceUsage"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c035694"
+   ],
+   "ui_path": "Email editor > Add image > Content library",
+   "mark": "media.open_image_picker",
+   "replay": "run {} -> fileCount 6, spaceUsage 0.02"
+  },
+  "visibility": "private",
+  "notes": "fileCount did not drop after deletions within minutes (8 after deleting everything this explorer created), so it likely counts soft-deleted files or updates lazily.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "fileCount 12, spaceUsage 0.12",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_media_library_settings",
+  "name": "Get media library account settings",
+  "kind": "read",
+  "area": "Templates, media and brand",
+  "description": "Returns the content library's account settings: language, date/time format, timezone and feature flags (e.g. Canva integration).",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://content-library-api.brevo.com/content-library-v2/account",
+   "headers": {
+    "application-name": "Content Hub"
+   },
+   "origin": "https://content-library.brevo.com",
+   "transport": "browser_session"
+  },
+  "output": {
+   "features": "features"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c037475",
+    "c035696"
+   ],
+   "ui_path": "Library > Media",
+   "mark": "media.list_files",
+   "replay": "run {} -> features canva-integration-cl enabled"
+  },
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 id 10000001 = organization id from account.get_header_info, features canva-integration-cl enabled",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:36:14Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.create_media_folder",
+  "name": "Create a media folder",
+  "kind": "write",
+  "area": "Templates, media and brand",
+  "description": "Creates a folder in the content library to organise images.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "folder name",
+     "example": "zz-agent-templates_content-folder-2"
+    }
+   },
+   "required": [
+    "path"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://content-library-api.brevo.com/content-library-v2/folder",
+   "headers": {
+    "application-name": "Content Hub"
+   },
+   "origin": "https://content-library.brevo.com",
+   "bodyType": "json",
+   "body": {
+    "path": "{{path}}"
+   },
+   "transport": "browser_session"
+  },
+  "output": {
+   "id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c038151"
+   ],
+   "ui_path": "Library > Media > Create folder > name > Create",
+   "mark": "media.create_folder",
+   "replay": "run {path:zz-agent-templates_content-folder-2} -> id; templates_content.list_media_folders listed it"
+  },
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {path:zz-verify-templates_content-folder-1} -> id 6b10ab5cb19a96f75ffa4d5a",
+   "confirmed_by": "list_media_folders '/' listed that id and name",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:36:14Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.upload_media_file",
+  "name": "Upload an image to the media library",
+  "kind": "write",
+  "area": "Templates, media and brand",
+  "description": "Upload a local image (png, jpg, jpeg, gif; up to 5 MB) to the media library, optionally into a folder.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "file": {
+     "type": "string",
+     "description": "local path of the image file",
+     "example": "discovery/explorers/scratch-templates_content/zz-agent-templates_content-2.png"
+    },
+    "folderId": {
+     "type": "string",
+     "description": "optional folder id (templates_content.list_media_folders items.N.id or templates_content.create_media_folder output id); root if omitted",
+     "example": "6b10a05c26778fe378b97ee5"
+    }
+   },
+   "required": [
+    "file"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://content-library-api.brevo.com/content-library-v2/files",
+   "headers": {
+    "application-name": "Content Hub"
+   },
+   "origin": "https://content-library.brevo.com",
+   "bodyType": "multipart",
+   "body": {
+    "folderId": "{{folderId}}",
+    "sizeLimit": "5242880",
+    "extensions": "jpg,jpeg,png,gif"
+   },
+   "files": {
+    "file": "file"
+   },
+   "transport": "browser_session"
+  },
+  "output": {
+   "id": "id",
+   "url": "url",
+   "name": "name"
+  },
+  "status": "verified",
+  "public_equivalent": "uploadImageToGallery",
+  "evidence": {
+   "captures": [
+    "c038538"
+   ],
+   "ui_path": "Library > Media > Add file > Upload",
+   "mark": "media.upload_file",
+   "replay": "re-run through bin/brevo on 2026-12-02 after the executor learned binary bodies and typed file parts"
+  },
+  "notes": "The file part is typed from the file extension (png, jpg, jpeg, gif); other types answer 400 \"We only support following file mime types\". The file name (without extension) becomes the media name.",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "created 1x1 PNG zz-verify-files-1.png, uploaded to root, listed via list_media_files query, deleted with delete_media_file --yes, re-listed",
+   "confirmed_by": "upload returned id 6b10c1c75173cca0f558b21f name zz-verify-files-1; list_media_files count=1 with that id; delete isDeleted=true; re-list count=0",
+   "error": "",
+   "diagnosis": "works; the action description still says 'Not runnable through bin/brevo today... use import_media_file_from_url instead', which is stale and contradicts the notes and this run",
+   "ts": "2026-12-03T01:11:58.734984+00:00",
+   "file": "verification/templates_content.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.import_media_file_from_url",
+  "name": "Import an image from a URL",
+  "kind": "write",
+  "area": "Templates, media and brand",
+  "description": "Downloads an image from a public URL into the content library (root or a folder).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string",
+     "description": "public image URL (jpg/jpeg/png/gif, max 5 MB)",
+     "example": "https://img.mailinblue.com/10000001/images/content_library/original/6b10a074c5431e59719dd905.png"
+    },
+    "folderId": {
+     "type": "string",
+     "description": "optional folder id (templates_content.list_media_folders)",
+     "example": "6b10a05c26778fe378b97ee5"
+    }
+   },
+   "required": [
+    "url"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://content-library-api.brevo.com/content-library-v2/files",
+   "headers": {
+    "application-name": "Content Hub"
+   },
+   "origin": "https://content-library.brevo.com",
+   "bodyType": "multipart",
+   "body": {
+    "url": "{{url}}",
+    "folderId": "{{folderId}}",
+    "sizeLimit": "5242880",
+    "extensions": "jpg,jpeg,png,gif"
+   },
+   "transport": "browser_session"
+  },
+  "output": {
+   "id": "id",
+   "url": "url",
+   "name": "name"
+  },
+  "status": "verified",
+  "public_equivalent": "uploadImageToGallery",
+  "evidence": {
+   "captures": [
+    "c041213"
+   ],
+   "ui_path": "Library > Media > Add file > Import via URL > Import",
+   "mark": "media.import_file_from_url",
+   "replay": "run {url: hosted png, folderId: folder-2} -> 200 id/url; later deleted with templates_content.delete_media_file"
+  },
+  "notes": "The imported file gets a hash as name; rename it with templates_content.rename_media_file.",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "imported a pexels jpeg (from search_stock_images) into my folder -> id 6b10abaec5431e59719dda16",
+   "confirmed_by": "list_media_files on zz-verify-templates_content-folder-1 count 1 with that id, size 3863, 98x130",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:37:33Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.rename_media_file",
+  "name": "Rename a media file",
+  "kind": "write",
+  "area": "Templates, media and brand",
+  "description": "Renames an image in the content library.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "file id (templates_content.list_media_files items.N.id)",
+     "example": "6b10a074c5431e59719dd905"
+    },
+    "newName": {
+     "type": "string",
+     "description": "new name, without extension",
+     "example": "zz-agent-templates_content-1-renamed"
+    }
+   },
+   "required": [
+    "id",
+    "newName"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://content-library-api.brevo.com/content-library-v2/files/rename",
+   "headers": {
+    "application-name": "Content Hub"
+   },
+   "origin": "https://content-library.brevo.com",
+   "bodyType": "multipart",
+   "body": {
+    "id": "{{id}}",
+    "newName": "{{newName}}"
+   },
+   "transport": "browser_session"
+  },
+  "output": {
+   "name": "name"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c039724"
+   ],
+   "ui_path": "Library > Media > select file > ... > Rename",
+   "mark": "media.rename_file",
+   "replay": "run {id, newName:zz-agent-templates_content-2-renamed2} -> 200; templates_content.list_media_files showed the new name; repair 2026-12-03: renamed an imported file -> response folderPath \"/\" while list_media_files showed /<folder>"
+  },
+  "visibility": "private",
+  "notes": "The response folderPath is always \"/\" even though the file stays in its folder, so it is not exposed as an output; read the real location with templates_content.list_media_files.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "imported image into fixture folder, renamed to zz-verify-templates_content-a2-img",
+   "confirmed_by": "list_media_files with query zz-verify showed the new name, folderPath unchanged",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.move_media_file",
+  "name": "Move a media file to a folder",
+  "kind": "write",
+  "area": "Templates, media and brand",
+  "description": "Moves an image into another folder of the content library (same endpoint as rename, with folderId).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "file id (templates_content.list_media_files)",
+     "example": "6b10a074c5431e59719dd905"
+    },
+    "folderId": {
+     "type": "string",
+     "description": "target folder id (templates_content.list_media_folders)",
+     "example": "6b10a05c26778fe378b97ee5"
+    },
+    "newName": {
+     "type": "string",
+     "description": "the file's name to keep (current name from templates_content.list_media_files)",
+     "example": "zz-agent-templates_content-1"
+    }
+   },
+   "required": [
+    "id",
+    "folderId",
+    "newName"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://content-library-api.brevo.com/content-library-v2/files/rename",
+   "headers": {
+    "application-name": "Content Hub"
+   },
+   "origin": "https://content-library.brevo.com",
+   "bodyType": "multipart",
+   "body": {
+    "id": "{{id}}",
+    "folderId": "{{folderId}}",
+    "newName": "{{newName}}"
+   },
+   "transport": "browser_session"
+  },
+  "output": {
+   "folderPath": "folderPath"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c039996"
+   ],
+   "ui_path": "Library > Media > select file > Move to > folder > Move here",
+   "mark": "media.move_files",
+   "replay": "run {id, folderId: folder-1b, newName} -> folderPath /zz-agent-templates_content-folder-1b; templates_content.list_media_files on that folder listed it"
+  },
+  "notes": "newName is required by the UI call; the UI sent a stale name and so undid a rename made just before, so pass the current name.",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "moved my file from folder-1 to folder-2 (newName = current name)",
+   "confirmed_by": "list_media_files: folder-1 count 0, folder-2 count 1 with the same file id and name",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:40:07Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.delete_media_file",
+  "name": "Delete a media file",
+  "kind": "destructive",
+  "area": "Templates, media and brand",
+  "description": "Deletes an image from the content library.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "file id (templates_content.list_media_files items.N.id)",
+     "example": "6b10a147c5431e59719dd922"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://content-library-api.brevo.com/content-library-v2/files/{id}",
+   "headers": {
+    "application-name": "Content Hub"
+   },
+   "origin": "https://content-library.brevo.com",
+   "transport": "browser_session"
+  },
+  "output": {
+   "count": "count",
+   "deleted": "files.0.isDeleted"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c043665"
+   ],
+   "ui_path": "Library > Media > select file > Delete > Delete",
+   "mark": "media.delete_files",
+   "replay": "run {id:6b10a2965173cca0f558af5b} --yes -> files[0].isDeleted true; folder-2 listing count 0"
+  },
+  "notes": "Images already used in sent emails keep working only while hosted; deleting removes the hosted file.",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "deleted my imported file 6b10abaec5431e59719dda16 with --yes -> count 1, isDeleted true",
+   "confirmed_by": "list_media_files on folder-2b count 1 -> 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:42:20Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.rename_media_folder",
+  "name": "Rename a media folder",
+  "kind": "write",
+  "area": "Templates, media and brand",
+  "description": "Renames a content library folder (and so the folderPath of its files).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "folder id (templates_content.list_media_folders)",
+     "example": "6b10a05c26778fe378b97ee5"
+    },
+    "newName": {
+     "type": "string",
+     "example": "zz-agent-templates_content-folder-1b"
+    }
+   },
+   "required": [
+    "id",
+    "newName"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://content-library-api.brevo.com/content-library-v2/folder/rename",
+   "headers": {
+    "application-name": "Content Hub"
+   },
+   "origin": "https://content-library.brevo.com",
+   "bodyType": "multipart",
+   "body": {
+    "id": "{{id}}",
+    "newName": "{{newName}}"
+   },
+   "transport": "browser_session"
+  },
+  "output": {
+   "count": "count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c043962"
+   ],
+   "ui_path": "Library > Media > folder ... > Rename",
+   "mark": "media.rename_folder",
+   "replay": "run {id: folder-2, newName: zz-agent-templates_content-folder-2b} -> count 1; listing by folderPath zz-agent-templates_content-folder-2b works"
+  },
+  "notes": "count = number of items updated (the folder and the files inside).",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "renamed my folder-2 to zz-verify-templates_content-folder-2b (count 2 = folder + file)",
+   "confirmed_by": "list_media_folders shows the new name for the same id; list_media_files by the new folderPath returns the file",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:40:07Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.generate_media_image_ai",
+  "name": "Generate an image with AI",
+  "kind": "write",
+  "area": "Templates, media and brand",
+  "description": "Generates an image from a text prompt with the Aura AI and saves it to the content library.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "prompt": {
+     "type": "string",
+     "example": "a plain red square on a white background"
+    },
+    "aspectRatio": {
+     "type": "string",
+     "description": "e.g. 1:1",
+     "example": "1:1"
+    },
+    "style": {
+     "type": "string",
+     "description": "no_style or a style id from the UI",
+     "example": "no_style"
+    },
+    "folderId": {
+     "type": "string",
+     "description": "folder id (templates_content.list_media_folders), optional",
+     "example": "6b10a05c26778fe378b97ee5"
+    }
+   },
+   "required": [
+    "prompt"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://content-library-api.brevo.com/content-library-v2/ai/generate-image",
+   "origin": "https://content-library.brevo.com",
+   "bodyType": "json",
+   "body": {
+    "prompt": "{{prompt}}",
+    "aspectRatio": "{{aspectRatio}}",
+    "style": "{{style}}",
+    "resizeForEmail": true,
+    "folderId": "{{folderId}}"
+   },
+   "transport": "browser_session"
+  },
+  "output": {
+   "id": "id",
+   "url": "url"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c042021"
+   ],
+   "ui_path": "Library > Media > Generate image > prompt > Generate",
+   "mark": "media.generate_image",
+   "replay": "run {prompt, 1:1, no_style, folderId: folder-2b} -> id/url; file listed in folder-2b"
+  },
+  "notes": "Consumes AI credits; took ~10 s. The created file is named ai_image-<timestamp>.",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "one generation: prompt 'a plain red square on a white background', 1:1, no_style, into my folder-1 -> id 6b10ac67c5431e59719dda22",
+   "confirmed_by": "list_media_files on folder-1 listed ai_image-2026-12-02_23-40-23 (600x600 png, 10169 bytes)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:41:25Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.edit_media_image_ai",
+  "name": "Enhance an image with AI",
+  "kind": "write",
+  "area": "Templates, media and brand",
+  "description": "Creates a new image by editing an existing one with an AI prompt (Enhance image).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "prompt": {
+     "type": "string",
+     "example": "make it blue"
+    },
+    "referenceImageUrl": {
+     "type": "string",
+     "description": "url of the source image (templates_content.list_media_files items.N.url)",
+     "example": "https://img.mailinblue.com/10000001/images/content_library/original/6b10a074c5431e59719dd905.png"
+    },
+    "folderId": {
+     "type": "string",
+     "description": "folder for the result (templates_content.list_media_folders)",
+     "example": "6b10a05c26778fe378b97ee5"
+    }
+   },
+   "required": [
+    "prompt",
+    "referenceImageUrl"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://content-library-api.brevo.com/content-library-v2/ai/edit-image",
+   "origin": "https://content-library.brevo.com",
+   "bodyType": "json",
+   "body": {
+    "prompt": "{{prompt}}",
+    "resizeForEmail": true,
+    "referenceImageUrl": "{{referenceImageUrl}}",
+    "folderId": "{{folderId}}"
+   },
+   "transport": "browser_session"
+  },
+  "output": {
+   "id": "id",
+   "url": "url"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c043000"
+   ],
+   "ui_path": "Library > Media > select image > Enhance image > prompt > Generate",
+   "mark": "media.enhance_image",
+   "replay": "run {prompt:make it green, referenceImageUrl: generated image url, folderId} -> new id/url; listed in folder-2b"
+  },
+  "notes": "Consumes AI credits; the original is kept, a new ai_image-<timestamp> file is created.",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "one edit: prompt 'make it blue' on my generated image url, into folder-1 -> id 6b10ac97c5431e59719dda28",
+   "confirmed_by": "list_media_files on folder-1 count 1 -> 2, new ai_image file listed, original kept",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:41:25Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.delete_media_folder",
+  "name": "Delete a media folder with its images",
+  "kind": "destructive",
+  "description": "Deletes a content library folder together with all the images inside it.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "folderId": {
+     "type": "string",
+     "description": "folder id (templates_content.list_media_folders items.N.id)",
+     "example": "6b10a275c5431e59719dd936"
+    }
+   },
+   "required": [
+    "folderId"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://content-library-api.brevo.com/content-library-v2/files/{folderId}",
+   "headers": {
+    "application-name": "Content Hub"
+   },
+   "origin": "https://content-library.brevo.com",
+   "transport": "browser_session"
+  },
+  "output": {
+   "count": "count",
+   "deleted": "files.0.isDeleted"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c049066"
+   ],
+   "ui_path": "Library > Media > folder ... > Delete > Delete",
+   "mark": "media.delete_folder",
+   "replay": "run {folderId: folder-1b} --yes -> count 5 (folder + 4 images), isDeleted true; templates_content.list_media_folders then returned count 0"
+  },
+  "notes": "Same endpoint as templates_content.delete_media_file; count includes the files removed with the folder (3 = folder + 2 images).",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "deleted my folder-1 holding 2 AI images with --yes -> count 3; then cleanup delete of empty folder-2b",
+   "confirmed_by": "list_media_folders '/' no longer lists folder-1; list_media_files on folder-1 count 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:42:20Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_brand",
+  "name": "Get the brand kit",
+  "kind": "read",
+  "description": "Returns the account's brand kit (Brand library): website, logo, brand colors, fonts and social links used by the email editor.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://branding-api.brevo.com/branding-api/brand",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "website": "website",
+   "logo": "branding.logo",
+   "colors": "branding.colors",
+   "fonts": "branding.fonts",
+   "brand_name": "branding.name",
+   "domain": "branding.domain"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c035358",
+    "c049553",
+    "c052157"
+   ],
+   "ui_path": "Settings > Brand (app.brevo.com/branding/brand-assets)",
+   "mark": "brand.get_brand",
+   "replay": "run {} -> 200 website, branding.logo/colors/fonts/socialMediaLinks"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} before/after set_brand_website",
+   "confirmed_by": "website, branding.name/domain/logo/colors/fonts returned and reflected the change",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_brand_account",
+  "name": "Get brand account details",
+  "kind": "read",
+  "description": "Returns the company name, postal address and email the brand library uses for the email footer.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://branding-api.brevo.com/branding-api/account",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "company": "company.name",
+   "email": "email"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c049557"
+   ],
+   "ui_path": "Settings > Brand",
+   "mark": "brand.get_brand",
+   "replay": "run {} -> company ACME, owner email"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "company ACME and owner email equal account.get_header_info organization name and account email",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:44:44Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_brand_social_icons",
+  "name": "List brand social icons",
+  "kind": "read",
+  "description": "Returns the custom social icons uploaded to the brand library (empty object when none).",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://branding-api.brevo.com/branding-api/social-icons",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c052197"
+   ],
+   "ui_path": "Settings > Brand > Social links",
+   "mark": "brand.get_brand_reload",
+   "replay": "run {} -> {} (no custom icons)"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 {} (no custom icons), as documented",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:44:44Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.save_brand",
+  "name": "Save the brand kit",
+  "kind": "write",
+  "description": "Saves the brand kit: logo URL, brand colors, heading/paragraph fonts and social media links (Save changes / Save and apply later). Replaces the stored values.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "colors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "hex colors, e.g. #c81e1e",
+     "example": [
+      "#c81e1e"
+     ]
+    },
+    "logo": {
+     "type": "string",
+     "description": "public image URL (e.g. templates_content.list_media_files items.N.url) or ''",
+     "example": ""
+    },
+    "socialMediaLinks": {
+     "type": "array",
+     "description": "[{name: facebook|instagram|linkedin|x|..., url}]",
+     "example": [
+      {
+       "name": "facebook",
+       "url": "https://www.facebook.com/zz-agent"
+      }
+     ]
+    },
+    "fonts": {
+     "type": "array",
+     "description": "[{name, role: headings|paragraph, type: standard|google|custom, fallback}] (other roles -> 400 validation_unknown_font_role)",
+     "example": [
+      {
+       "name": "Georgia",
+       "role": "headings",
+       "type": "standard",
+       "fallback": "Arial"
+      }
+     ]
+    }
+   },
+   "required": [
+    "colors",
+    "fonts"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://branding-api.brevo.com/branding-api/brand",
+   "bodyType": "json",
+   "body": {
+    "colors": "{{colors}}",
+    "logo": "{{logo}}",
+    "socialMediaLinks": "{{socialMediaLinks}}",
+    "fonts": "{{fonts}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c051276",
+    "c053316",
+    "c055106"
+   ],
+   "ui_path": "Settings > Brand > Brand library > Save changes",
+   "mark": "brand.save_brand_assets",
+   "replay": "run with two colors, a facebook link and Georgia headings + Arial paragraph fonts -> 200; templates_content.get_brand returned exactly those values"
+  },
+  "notes": "Full replace: send every field to keep (read them with templates_content.get_brand). The UI always calls templates_content.set_brand_website first. 'Save and apply brand' additionally applies the brand to a design (not exercised).",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "saved 2 colors, a facebook link, Georgia headings + Arial paragraph; then restored empty values",
+   "confirmed_by": "get_brand returned exactly those colors/socialMediaLinks/fonts; after restore get_brand equals the snapshot (colors [], fonts [], logo '')",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:47:15Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.set_brand_website",
+  "name": "Set the brand website",
+  "kind": "write",
+  "description": "Stores the company website URL that the brand library uses (and fetches brand assets from).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website": {
+     "type": "string",
+     "description": "website URL or ''",
+     "example": ""
+    }
+   },
+   "required": [
+    "website"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://branding-api.brevo.com/branding-api/account/website",
+   "bodyType": "json",
+   "body": {
+    "website": "{{website}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c051251",
+    "c053302"
+   ],
+   "ui_path": "Settings > Brand > Save changes",
+   "mark": "brand.save_brand",
+   "replay": "run {website:\"\"} -> Website updated successfully; templates_content.get_brand website \"\"; repair 2026-12-03: website https://example.com -> get_brand branding.name Example, branding.domain https://example.com; website \"\" -> both empty again"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "notes": "Side effect: a non-empty website makes Brevo fetch the site and auto-fill branding.name and branding.domain (https://example.com became name \"Example\", domain https://example.com, seen with templates_content.get_brand); setting website to \"\" clears both again.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "website https://example.com then restored to '' (original value)",
+   "confirmed_by": "get_brand showed website/name Example/domain set, then all empty again",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.search_google_fonts",
+  "name": "Search Google web fonts",
+  "kind": "read",
+  "description": "Searches the Google Fonts catalogue (or lists frequently used ones) for adding web fonts to the brand/editor.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "font family text",
+     "example": "Roboto"
+    },
+    "frequentlyUsed": {
+     "type": "boolean",
+     "description": "true to list popular fonts instead of searching",
+     "example": true
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/fonts/public-web-fonts",
+   "query": {
+    "query": "{{query}}",
+    "frequentlyUsed": "{{frequentlyUsed}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "first": "0.family"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c055457",
+    "c056073"
+   ],
+   "ui_path": "Settings > Brand > Add web fonts > Google fonts",
+   "mark": "brand.list_web_fonts",
+   "replay": "run {query:Lora} -> first Lora"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {query:Lora} and {frequentlyUsed:true}",
+   "confirmed_by": "query returned family Lora with a fonts.googleapis.com css2 url; frequentlyUsed returned 14 families",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:48:27Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_web_fonts",
+  "name": "List installed web fonts",
+  "kind": "read",
+  "description": "Lists the web fonts installed for the editor/brand (Google and custom), with their ids.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "orderDir": {
+     "type": "string",
+     "example": "asc",
+     "description": "asc or desc (optional)"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/fonts",
+   "query": {
+    "orderDir": "{{orderDir}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "webFonts": "webFonts"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c056080",
+    "c056814"
+   ],
+   "ui_path": "Settings > Brand > Add web fonts",
+   "mark": "brand.add_web_font",
+   "replay": "run {orderDir:asc} -> webFonts with family/type/url (custom ones with id)"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "notes": "Custom fonts carry an id (for templates_content.delete_web_font); Google fonts have id null (remove them with templates_content.set_google_fonts).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "orderDir asc, several times",
+   "confirmed_by": "listed Lora (google, no id) and Lato (custom, with id) as fixtures changed",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.set_google_fonts",
+  "name": "Set installed Google fonts",
+  "kind": "write",
+  "description": "Sets the list of Google web fonts installed for the editor/brand (overwrite: fonts not listed are removed).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "fonts": {
+     "type": "array",
+     "description": "[{family}] from templates_content.search_google_fonts",
+     "example": [
+      {
+       "family": "Roboto Slab"
+      }
+     ]
+    }
+   },
+   "required": [
+    "fonts"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://editor-api.brevo.com/editor-api/fonts",
+   "bodyType": "json",
+   "body": {
+    "fonts": "{{fonts}}",
+    "overwrite": true
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "installed": "installedFonts",
+   "removed": "removedFonts"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c056078",
+    "c056808"
+   ],
+   "ui_path": "Settings > Brand > Add web fonts > Google fonts > select > Add selected fonts",
+   "mark": "brand.add_web_font",
+   "replay": "run {fonts:[Roboto Slab, Lora]} -> installed 1; templates_content.list_web_fonts listed both; repair 2026-12-03: {fonts:[{family:Lora}]} -> list_web_fonts Lora type google id null; {fonts:[]} -> removed 1, list empty"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "notes": "This is the only way to remove a Google font: Google fonts have id null in templates_content.list_web_fonts, so templates_content.delete_web_font cannot target them. Send the list without that font; {\"fonts\":[]} removes every Google font (custom fonts are untouched).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "fonts [{family:Lora}] then [] (list was empty before)",
+   "confirmed_by": "list_web_fonts showed Lora type google, then empty; removed 1",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.parse_font_css",
+  "name": "Parse a custom font CSS link",
+  "kind": "read",
+  "description": "Reads a web font CSS URL and returns the font families it declares (step before adding a custom font).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string",
+     "description": "public CSS URL declaring @font-face",
+     "example": "https://fonts.googleapis.com/css2?family=Lato"
+    }
+   },
+   "required": [
+    "url"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/fonts/parse-css",
+   "query": {
+    "url": "{{url}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "families": "fontFamilies"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c056393"
+   ],
+   "ui_path": "Settings > Brand > Add web fonts > Custom fonts > Add custom font > link",
+   "mark": "brand.parse_custom_font",
+   "replay": "run {url: Google CSS for Oswald} -> fontFamilies [Oswald]"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {url: Google CSS for Lato}",
+   "confirmed_by": "fontFamilies [Lato], matching the family in the URL",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:48:27Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.add_custom_font",
+  "name": "Add a custom web font",
+  "kind": "write",
+  "description": "Adds (or updates, when id is given) custom web fonts from a CSS link.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "fonts": {
+     "type": "array",
+     "description": "[{url, family, inUse:false}] (family from templates_content.parse_font_css); add id to update an existing one",
+     "example": [
+      {
+       "url": "https://fonts.googleapis.com/css2?family=Lato",
+       "family": "Lato",
+       "inUse": false
+      }
+     ]
+    }
+   },
+   "required": [
+    "fonts"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/fonts/custom-fonts",
+   "bodyType": "json",
+   "body": {
+    "fonts": "{{fonts}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "0.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c056635",
+    "c056807"
+   ],
+   "ui_path": "Settings > Brand > Add web fonts > Custom fonts > Add custom font > Add to list",
+   "mark": "brand.parse_custom_font",
+   "replay": "run {fonts:[{url,family:Oswald,inUse:false}]} -> id; templates_content.list_web_fonts listed Oswald"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "added Lato from https://fonts.googleapis.com/css2?family=Lato -> id 6b10ae915e7e3e1b031ef95c",
+   "confirmed_by": "list_web_fonts listed Lato type custom with that id",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:51:42Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.delete_web_font",
+  "name": "Delete a web font",
+  "kind": "destructive",
+  "description": "Deletes an installed custom web font; text using it falls back to the fallback font.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "font_id": {
+     "type": "string",
+     "description": "font id (templates_content.list_web_fonts webFonts.N.id or templates_content.add_custom_font output id)",
+     "example": "6b10a465003b0db4373d32c0"
+    }
+   },
+   "required": [
+    "font_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://editor-api.brevo.com/editor-api/fonts/{font_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "font": "font"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c058737"
+   ],
+   "ui_path": "Settings > Brand > Add web fonts > Custom fonts > hover > delete > Delete",
+   "mark": "brand.delete_custom_font",
+   "replay": "run {font_id: Oswald id} --yes -> {font:Oswald}; Oswald no longer in templates_content.list_web_fonts"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "notes": "Custom fonts only (those with an id in templates_content.list_web_fonts). Google fonts have id null; remove them with templates_content.set_google_fonts and a list that omits them.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "added custom font Lato via add_custom_font (id 6b10c0b25e7e3e1b031f017a), deleted it with --yes",
+   "confirmed_by": "response font Lato; list_web_fonts no longer had Lato",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.search_stock_images",
+  "name": "Search stock images",
+  "kind": "read",
+  "description": "Searches the Pexels stock photo catalogue offered in the content library picker (no query = curated photos). Stock images are inserted by URL, not copied to the library.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "example": "coffee"
+    },
+    "page": {
+     "type": "integer",
+     "example": 1
+    },
+    "per_page": {
+     "type": "integer",
+     "description": "page size; 20 or 40 work, 5 and 10 -> 400 Invalid pagination options (UI uses 40)",
+     "example": 40
+    },
+    "locale": {
+     "type": "string",
+     "example": "pt"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://content-library-api.brevo.com/content-library-v2/pexels/files",
+   "query": {
+    "page": "{{page}}",
+    "query": "{{query}}",
+    "per_page": "{{per_page}}",
+    "locale": "{{locale}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "total": "total_results",
+   "first_url": "photos.0.src.large"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c053811",
+    "c054038"
+   ],
+   "ui_path": "Content library picker > Stock images > search",
+   "mark": "media.search_stock_images",
+   "replay": "run {query:mountain,page:1,per_page:20,locale:en} -> 200 total_results 8000"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "notes": "The response is large: without --full bin/brevo prints data as a truncated string (extracted is still fine); add --full or --out file.json to parse photos[] with jq.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "query coffee, page 1, per_page 20, locale en",
+   "confirmed_by": "total 8000, first_url a pexels jpeg",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_tags",
+  "name": "List tags",
+  "kind": "read",
+  "description": "Lists the account's global tags (Settings > Tags), used to label campaigns, templates and automations; optional name search.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "search": {
+     "type": "string",
+     "description": "optional text to search in tag names",
+     "example": "zz-agent"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://tag-engine.brevo.com/tags",
+   "query": {
+    "search": "{{search}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c062614"
+   ],
+   "ui_path": "Settings > Tags (app.brevo.com/global/tags)",
+   "mark": "tags.list_tags",
+   "replay": "run {search:zz} -> 200 []"
+  },
+  "notes": "Returns [] on this Free account (tags are plan-gated; templates_content.get_tags_config Limit 0). The search parameter comes from the app code. Output items are not mapped: on this Free plan the call can only return [], so the item shape is unverified.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "search zz",
+   "confirmed_by": "200 [] (Free plan) as documented",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_tags_config",
+  "name": "Get tag settings",
+  "kind": "read",
+  "description": "Returns the tag engine configuration: migration flags and the tag limit of the plan (0 = tags not available).",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://tag-engine.brevo.com/tags/config",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "limit": "Limit"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c062615"
+   ],
+   "ui_path": "Settings > Tags",
+   "mark": "tags.list_tags",
+   "replay": "run {} -> Limit 0"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 Limit 0, OrganizationID 10000001 = organization id from account.get_header_info",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_upgrade_flags",
+  "name": "Get tag and folder upgrade flags",
+  "kind": "read",
+  "description": "Says whether the tag and folder features are locked behind an upgrade for this account.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/client/upgrade-flags",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "tags_locked": "show_tag_upgrade",
+   "folders_locked": "show_folder_upgrade"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c062645"
+   ],
+   "ui_path": "Settings > Tags",
+   "mark": "tags.list_tags",
+   "replay": "run {} -> show_tag_upgrade true, show_folder_upgrade true"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "show_tag_upgrade true and show_folder_upgrade true, consistent with tags Limit 0 and list_template_folders 204",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_template_tags",
+  "name": "Get the tags of templates",
+  "kind": "read",
+  "description": "Returns which tag is attached to each of the given templates.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "entity_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "template ids as STRINGS (numbers -> 400 unmarshal error), from templates_content.list_templates template_id",
+     "example": [
+      "8"
+     ]
+    }
+   },
+   "required": [
+    "entity_ids"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://tag-engine.brevo.com/tags-entity",
+   "bodyType": "json",
+   "body": {
+    "service": "email",
+    "entity_type": "template",
+    "entity_ids": "{{entity_ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Marketing > Templates (listing tag column, when tags are enabled)",
+   "mark": "tags.list_tags"
+  },
+  "notes": "Found in the templates app code (POST {TAG_API_URL}/tags-entity); not called by the UI on this Free account (tags disabled). Executed with bin/brevo on 2026-12-02: [\"8\",\"6\"] -> 200 [] (no tags). Response items {entity_id, tag_id}.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.create_tag_group",
+  "name": "Create a tag group",
+  "kind": "write",
+  "description": "Creates a group to organise tags.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "example": "zz-agent-templates_content-group"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://tag-engine.brevo.com/tag-group",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "tag_group_id"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Tags > Create a tag group",
+   "mark": "tags.list_tags"
+  },
+  "notes": "plan-gated: the Tags page shows only 'Upgrade plan' on the Free plan (help center: Professional). Endpoint and body from the app code; not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.rename_tag_group",
+  "name": "Rename a tag group",
+  "kind": "write",
+  "description": "Renames a tag group.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "group_id": {
+     "type": "string",
+     "description": "from templates_content.create_tag_group output id",
+     "example": "1"
+    },
+    "name": {
+     "type": "string",
+     "example": "zz-agent-group-2"
+    }
+   },
+   "required": [
+    "group_id",
+    "name"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://tag-engine.brevo.com/tag-group/{group_id}",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Tags > group > Rename",
+   "mark": "tags.list_tags"
+  },
+  "notes": "plan-gated: Professional (help center; the UI only says Upgrade plan). Endpoint from the app code; not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.delete_tag_group",
+  "name": "Delete a tag group",
+  "kind": "destructive",
+  "description": "Deletes a tag group, optionally with its tags.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "group_id": {
+     "type": "string",
+     "example": "1"
+    },
+    "delete_tags": {
+     "type": "boolean",
+     "description": "true to delete the tags in the group too",
+     "example": false
+    }
+   },
+   "required": [
+    "group_id",
+    "delete_tags"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://tag-engine.brevo.com/tag-group/{group_id}",
+   "query": {
+    "delete_tags": "{{delete_tags}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Tags > group > Delete",
+   "mark": "tags.list_tags"
+  },
+  "notes": "plan-gated: Professional (help center). Endpoint from the app code; not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.sort_tag_groups",
+  "name": "Reorder tag groups",
+  "kind": "write",
+  "description": "Saves the display order of tag groups (drag and drop).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "order": {
+     "type": "object",
+     "description": "payload the UI builds from the new order (shape not observed)",
+     "example": {}
+    }
+   },
+   "required": [
+    "order"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://tag-engine.brevo.com/tag-group/sort",
+   "bodyType": "json",
+   "body": "{{order}}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Tags > drag a group",
+   "mark": "tags.list_tags"
+  },
+  "notes": "plan-gated: Professional (help center). URL from the app code, body shape unknown; not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.move_tags",
+  "name": "Move tags to a group",
+  "kind": "write",
+  "description": "Moves tags into a tag group / reorders tags (drag and drop).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "payload": {
+     "type": "object",
+     "description": "payload the UI builds (shape not observed)",
+     "example": {}
+    }
+   },
+   "required": [
+    "payload"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://tag-engine.brevo.com/tags/move",
+   "bodyType": "json",
+   "body": "{{payload}}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Tags > drag a tag into a group",
+   "mark": "tags.list_tags"
+  },
+  "notes": "plan-gated: Professional (help center). URL from the app code, body shape unknown; not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.delete_tag",
+  "name": "Delete a tag",
+  "kind": "destructive",
+  "description": "Deletes a global tag.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "tag_id": {
+     "type": "string",
+     "description": "tag id (templates_content.list_tags)",
+     "example": "1"
+    }
+   },
+   "required": [
+    "tag_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://tag-engine.brevo.com/tag/{tag_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Tags > tag > Delete",
+   "mark": "tags.list_tags"
+  },
+  "notes": "plan-gated: Professional (help center). Endpoint from the app code; not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.create_tag",
+  "name": "Create a tag",
+  "kind": "write",
+  "description": "Creates a global tag that can be assigned to campaigns, templates and automations.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "example": "zz-agent-templates_content-tag"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://tag-engine.brevo.com/tag",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Tags > + Create tag > Save tag",
+   "mark": "tags.list_tags"
+  },
+  "notes": "plan-gated: Professional (help center; the UI only shows Upgrade plan). URL and body are a guess from the sibling endpoints (POST /tag-group, DELETE /tag/{id}); the create call was not found in the loaded code. Not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.set_template_tags",
+  "name": "Assign tags to templates",
+  "kind": "write",
+  "description": "Sets the global tags linked to templates.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "entity_tags_map": {
+     "type": "object",
+     "description": "map template id -> tag id(s) (shape from code: entity_tags_map)",
+     "example": {
+      "8": [
+       "1"
+      ]
+     }
+    }
+   },
+   "required": [
+    "entity_tags_map"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://tag-engine.brevo.com/tags/link",
+   "bodyType": "json",
+   "body": {
+    "service": "email",
+    "entity_type": "template",
+    "entity_tags_map": "{{entity_tags_map}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Marketing > Templates > assign tag",
+   "mark": "tags.list_tags"
+  },
+  "notes": "plan-gated: Professional (help center). Endpoint from the app code; value shape of entity_tags_map not observed. Not executed. The template's own 'tag' field (templates_content.update_template) is a separate free-text tag and works on Free.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:17Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.create_template_folder",
+  "name": "Create a template folder",
+  "kind": "write",
+  "description": "Creates a folder to organise email templates.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "example": "zz-agent-templates_content-folder"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://folder-engine.brevo.com/folders",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Marketing > Templates > Create folder",
+   "mark": "templates.list_templates"
+  },
+  "notes": "plan-gated: 'Keep organised with folders - upgrade your plan to start creating folders' (plan not named). URL/body guessed from folder-engine (GET /folders/layers); not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:17Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.add_templates_to_folder",
+  "name": "Add templates to a folder",
+  "kind": "write",
+  "description": "Links templates to a folder.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "description": "payload ids as built by the UI (template/folder link ids; shape not observed)",
+     "example": []
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://folder-engine.brevo.com/folders/link",
+   "bodyType": "json",
+   "body": {
+    "ids": "{{ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Template setup > Advanced settings > Folder > Add to folder",
+   "mark": "templates.list_templates"
+  },
+  "notes": "plan-gated (folders need an upgrade). Endpoint from the app code (POST /folders/link {ids}); not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:17Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.remove_templates_from_folder",
+  "name": "Remove templates from a folder",
+  "kind": "write",
+  "description": "Unlinks templates from their folder.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "description": "link ids as built by the UI (shape not observed)",
+     "example": []
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://folder-engine.brevo.com/folders/removelinks",
+   "bodyType": "json",
+   "body": {
+    "ids": "{{ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Marketing > Templates > folder > remove",
+   "mark": "templates.list_templates"
+  },
+  "notes": "plan-gated (folders need an upgrade). Endpoint from the app code; not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:17Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_utm_settings",
+  "name": "Get UTM tracking settings",
+  "kind": "read",
+  "description": "Returns whether automatic UTM tracking is on and each UTM parameter (utm_source, utm_medium, utm_campaign, utm_content, utm_term, utm_id) with its campaign, scenario (workflow) and template values and enabled flag.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/settings/utm-settings",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "enabled": "utmTrackingEnabled",
+   "params": "utmSettings"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c013658",
+    "c066413"
+   ],
+   "ui_path": "Settings > UTM parameters (app.brevo.com/global/utms); also loaded by the template setup page",
+   "mark": "utm.get_utm_settings",
+   "replay": "run {} -> utmTrackingEnabled and the 6 inbuilt parameters with campaign/workflow/template values"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "notes": "Once hung for over a minute when several agents shared the browser session (bin/brevo has no timeout); if it does not answer within ~30 s, stop it and retry.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "utmTrackingEnabled and 6 inbuilt params",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.set_utm_tracking",
+  "name": "Turn UTM tracking on or off",
+  "kind": "write",
+  "description": "Enables or disables automatic UTM parameters on links of campaigns, templates and scenarios account-wide.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "utmTrackingEnabled": {
+     "type": "boolean",
+     "example": true
+    }
+   },
+   "required": [
+    "utmTrackingEnabled"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://marketing-common-api.brevo.com/settings/utm-settings",
+   "bodyType": "json",
+   "body": {
+    "utmTrackingEnabled": "{{utmTrackingEnabled}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c066932"
+   ],
+   "ui_path": "Settings > UTM parameters > Enable UTM tracking switch",
+   "mark": "utm.enable_utm_tracking",
+   "replay": "run {utmTrackingEnabled:false} -> 204; templates_content.get_utm_settings utmTrackingEnabled false"
+  },
+  "notes": "HTTP 204.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "set utmTrackingEnabled true (was false), then restored false",
+   "confirmed_by": "get_utm_settings showed utmTrackingEnabled true, then false after restore; final settings diff-identical to snapshot",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.update_utm_parameter",
+  "name": "Edit or enable a UTM parameter",
+  "kind": "write",
+  "description": "Sets the values a UTM parameter takes in campaigns, scenarios (workflows) and templates, and whether it is enabled. Values can be literals or placeholders like [CAMPAIGN_NAME], [CAMPAIGN_ID], [MESSAGE_NAME], [MESSAGE_ID], [TEMPLATE_NAME], [TEMPLATE_ID].",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "utm_source, utm_medium, utm_campaign, utm_content, utm_term or utm_id (templates_content.get_utm_settings)",
+     "example": "utm_content"
+    },
+    "campaignValue": {
+     "type": "string",
+     "example": ""
+    },
+    "workflowValue": {
+     "type": "string",
+     "example": ""
+    },
+    "templateValue": {
+     "type": "string",
+     "example": "[TEMPLATE_ID]"
+    },
+    "enabled": {
+     "type": "boolean",
+     "example": true
+    }
+   },
+   "required": [
+    "name",
+    "campaignValue",
+    "workflowValue",
+    "templateValue",
+    "enabled"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://marketing-common-api.brevo.com/settings/utm-settings",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}",
+    "campaignValue": "{{campaignValue}}",
+    "workflowValue": "{{workflowValue}}",
+    "templateValue": "{{templateValue}}",
+    "enabled": "{{enabled}}",
+    "operation": "edit"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c068322",
+    "c068583"
+   ],
+   "ui_path": "Settings > UTM parameters > Edit parameter > Save; or the parameter switch",
+   "mark": "utm.update_utm_param",
+   "replay": "run {name:utm_term, campaignValue:zz-agent, enabled:true} -> 200; templates_content.get_utm_settings showed it; then enabled:false"
+  },
+  "notes": "utm_source, utm_medium and utm_campaign are mandatory and cannot be disabled. At least one of templateValue, campaignValue, workflowValue must be non-empty (400 otherwise), so a parameter cannot be reset to all-empty.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "utm_content: campaignValue zz-verify, enabled true (templateValue kept), then restored campaignValue '' enabled false",
+   "confirmed_by": "get_utm_settings showed utm_content campaignValue zz-verify enabled true; after restore settings diff-identical to snapshot",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.add_custom_utm_parameter",
+  "name": "Add a custom UTM parameter",
+  "kind": "write",
+  "description": "Adds a custom UTM parameter with its campaign, scenario and template values.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "example": "utm_zzagent"
+    },
+    "campaignValue": {
+     "type": "string",
+     "example": ""
+    },
+    "workflowValue": {
+     "type": "string",
+     "example": ""
+    },
+    "templateValue": {
+     "type": "string",
+     "example": "[TEMPLATE_NAME]"
+    },
+    "enabled": {
+     "type": "boolean",
+     "example": true
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://marketing-common-api.brevo.com/settings/utm-settings",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}",
+    "campaignValue": "{{campaignValue}}",
+    "workflowValue": "{{workflowValue}}",
+    "templateValue": "{{templateValue}}",
+    "enabled": "{{enabled}}",
+    "operation": "add"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > UTM parameters > Add UTM parameter",
+   "mark": "utm.enable_utm_param"
+  },
+  "notes": "plan-gated: 'Add custom UTM parameters' opens an upgrade dialog (plan not named; utm-settings reports proPlanCustomUtmLimit 1, i.e. Professional). operation 'add' is inferred from the observed operation 'edit'; not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:17Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_feeds_permission",
+  "name": "Get data feed availability",
+  "kind": "read",
+  "description": "Says whether external data feeds are enabled for the account, its plan code and whether personalized feeds are allowed.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://external-feeds-api.brevo.com/feeds/account",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "enabled": "enabled",
+   "plan": "plan",
+   "personalization": "personalization"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c071209"
+   ],
+   "ui_path": "Settings > Data feeds (app.brevo.com/external-feeds/listing -> /external-feeds/welcome when disabled)",
+   "mark": "feeds.list_feeds",
+   "replay": "run {} -> enabled false, plan SS_V5, personalization false"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 enabled false, plan SS_V5, personalization false (plausible for the Free v5 plan reported elsewhere)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:56:16Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_data_feeds",
+  "name": "List data feeds",
+  "kind": "read",
+  "description": "Lists external data feeds (name, URL, auth) used to personalise emails, paginated with optional search.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "example": 50
+    },
+    "offset": {
+     "type": "integer",
+     "example": 0
+    },
+    "search": {
+     "type": "string",
+     "example": "zz-agent"
+    }
+   },
+   "required": [
+    "limit",
+    "offset"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://external-feeds-api.brevo.com/feeds",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}",
+    "search": "{{search}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": "getAllExternalFeeds",
+  "evidence": {
+   "ui_path": "Settings > Data management > Data feeds",
+   "mark": "feeds.list_feeds"
+  },
+  "notes": "plan-gated: Enterprise (the Data feeds page shows only Upgrade plan; external-feeds-api answers 403 permission_denied \"only available to customers with an Enterprise plan\"). Endpoint from the app code (RTK Query api on EXTERNAL_FEEDS_API_URL); not executed. Probed GET /feeds from the tab: 403 Enterprise message.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:17Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.create_data_feed",
+  "name": "Create a data feed",
+  "kind": "write",
+  "description": "Creates an external data feed pointing to a JSON/RSS URL (e.g. https://example.com/zz-agent.rss) for use in email personalisation.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "feed": {
+     "type": "object",
+     "description": "feed definition as the UI builds it (fields like the public createExternalFeed body: name, url, authType, username/password or token, headers, maxRetries, cache)",
+     "example": {
+      "name": "zz-agent-templates_content-feed",
+      "url": "https://example.com/zz-agent.rss",
+      "authType": "noAuth"
+     }
+    }
+   },
+   "required": [
+    "feed"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://external-feeds-api.brevo.com/feed",
+   "bodyType": "json",
+   "body": "{{feed}}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": "createExternalFeed",
+  "evidence": {
+   "ui_path": "Data feeds > Add data feed > name > URL > auth > Continue > preview > Save",
+   "mark": "feeds.list_feeds"
+  },
+  "notes": "plan-gated: Enterprise (the Data feeds page shows only Upgrade plan; external-feeds-api answers 403 permission_denied \"only available to customers with an Enterprise plan\"). Endpoint from the app code (RTK Query api on EXTERNAL_FEEDS_API_URL); not executed. The singular /feed path is the one in the code. Prefer the public createExternalFeed (also Enterprise-gated).",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:17Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.preview_data_feed",
+  "name": "Preview a data feed",
+  "kind": "read",
+  "description": "Fetches a page of data from a feed definition to preview it before saving (wizard preview step).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "feed": {
+     "type": "object",
+     "description": "feed definition (same as templates_content.create_data_feed)",
+     "example": {
+      "url": "https://example.com/zz-agent.rss",
+      "authType": "noAuth"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "example": 1
+    }
+   },
+   "required": [
+    "feed",
+    "page"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://external-feeds-api.brevo.com/feed/wrapper",
+   "query": {
+    "page": "{{page}}"
+   },
+   "bodyType": "json",
+   "body": "{{feed}}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Data feeds > Add data feed > Continue (preview)",
+   "mark": "feeds.list_feeds"
+  },
+  "notes": "plan-gated: Enterprise (the Data feeds page shows only Upgrade plan; external-feeds-api answers 403 permission_denied \"only available to customers with an Enterprise plan\"). Endpoint from the app code (RTK Query api on EXTERNAL_FEEDS_API_URL); not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:17Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_data_feed",
+  "name": "Get a data feed",
+  "kind": "read",
+  "description": "Returns one data feed's definition.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "feed_id": {
+     "type": "string",
+     "description": "feed id (templates_content.list_data_feeds)",
+     "example": "00000000-0000-0000-0000-000000000000"
+    }
+   },
+   "required": [
+    "feed_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://external-feeds-api.brevo.com/feeds/{feed_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": "getExternalFeedByUUID",
+  "evidence": {
+   "ui_path": "Data feeds > feed > Edit",
+   "mark": "feeds.list_feeds"
+  },
+  "notes": "plan-gated: Enterprise (the Data feeds page shows only Upgrade plan; external-feeds-api answers 403 permission_denied \"only available to customers with an Enterprise plan\"). Endpoint from the app code (RTK Query api on EXTERNAL_FEEDS_API_URL); not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:17Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.update_data_feed",
+  "name": "Update a data feed",
+  "kind": "write",
+  "description": "Updates a data feed's definition.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "feed_id": {
+     "type": "string",
+     "example": "00000000-0000-0000-0000-000000000000"
+    },
+    "feed": {
+     "type": "object",
+     "description": "full feed definition",
+     "example": {
+      "name": "zz-agent-feed-2"
+     }
+    }
+   },
+   "required": [
+    "feed_id",
+    "feed"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://external-feeds-api.brevo.com/feeds/{feed_id}",
+   "bodyType": "json",
+   "body": "{{feed}}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": "updateExternalFeed",
+  "evidence": {
+   "ui_path": "Data feeds > feed > Edit > Save",
+   "mark": "feeds.list_feeds"
+  },
+  "notes": "plan-gated: Enterprise (the Data feeds page shows only Upgrade plan; external-feeds-api answers 403 permission_denied \"only available to customers with an Enterprise plan\"). Endpoint from the app code (RTK Query api on EXTERNAL_FEEDS_API_URL); not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:17Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.delete_data_feed",
+  "name": "Delete a data feed",
+  "kind": "destructive",
+  "description": "Deletes a data feed.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "feed_id": {
+     "type": "string",
+     "example": "00000000-0000-0000-0000-000000000000"
+    }
+   },
+   "required": [
+    "feed_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://external-feeds-api.brevo.com/feeds/{feed_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": "deleteExternalFeed",
+  "evidence": {
+   "ui_path": "Data feeds > feed > Delete",
+   "mark": "feeds.list_feeds"
+  },
+  "notes": "plan-gated: Enterprise (the Data feeds page shows only Upgrade plan; external-feeds-api answers 403 permission_denied \"only available to customers with an Enterprise plan\"). Endpoint from the app code (RTK Query api on EXTERNAL_FEEDS_API_URL); not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:17Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_feed_contact_attributes",
+  "name": "List contact attributes for personalized feeds",
+  "kind": "read",
+  "description": "Lists the contact attributes that can be used as parameters of a personalized data feed URL.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://external-feeds-api.brevo.com/feeds/contact",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Data feeds > Add data feed > personalized URL",
+   "mark": "feeds.list_feeds"
+  },
+  "notes": "plan-gated: Enterprise (the Data feeds page shows only Upgrade plan; external-feeds-api answers 403 permission_denied \"only available to customers with an Enterprise plan\"). Endpoint from the app code (RTK Query api on EXTERNAL_FEEDS_API_URL); not executed.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred - skipped per instructions",
+   "ts": "2026-12-02T23:56:17Z",
+   "file": "verification/templates_content.early.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_saved_designs",
+  "name": "List saved template designs",
+  "kind": "read",
+  "description": "Lists templates with a reusable design (Drag & Drop, Simple or HTML editors) and their thumbnails, as offered in 'Create an email > Your templates'.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_number": {
+     "type": "integer",
+     "example": 1
+    },
+    "paging_limit": {
+     "type": "integer",
+     "example": 12
+    }
+   },
+   "required": [
+    "page_number",
+    "paging_limit"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates",
+   "query": {
+    "page_number": "{{page_number}}",
+    "paging_limit": "{{paging_limit}}",
+    "sort_by": "id",
+    "sort_order": "desc",
+    "thumblink": true,
+    "editor_types": "3,4,6"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "templates": "templates",
+   "first_id": "templates.0.template_id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c015164"
+   ],
+   "ui_path": "Template > Add content > Create an email > Your templates",
+   "mark": "templates.get_template",
+   "replay": "run {page_number:1,paging_limit:12} -> 200 templates with editor_type and thumblink"
+  },
+  "notes": "editor_types 3,4,6 = the design editors (6 = Drag & Drop, 4 = HTML/simple).",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1, limit 12",
+   "confirmed_by": "templates with editor_type and thumblink",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_campaign_designs",
+  "name": "List email campaign designs to reuse",
+  "kind": "read",
+  "description": "Lists email campaigns whose design can be copied into a template ('Create an email > Email campaigns').",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pageNumber": {
+     "type": "integer",
+     "example": 1
+    },
+    "pagingLimit": {
+     "type": "integer",
+     "example": 12
+    }
+   },
+   "required": [
+    "pageNumber",
+    "pagingLimit"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns",
+   "query": {
+    "pageNumber": "{{pageNumber}}",
+    "pagingLimit": "{{pagingLimit}}",
+    "sortBy": "id",
+    "sort": "desc",
+    "thumblink": true,
+    "editorTypes": "3,4,6",
+    "showTotal": true
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "campaigns": "campaigns",
+   "first_id": "campaigns.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getEmailCampaigns",
+  "evidence": {
+   "captures": [
+    "c076412"
+   ],
+   "ui_path": "Template > Add content > Create an email > Email campaigns",
+   "mark": "templates.list_campaign_designs",
+   "replay": "run {pageNumber:1,pagingLimit:12} -> 200 campaigns (id, name, editor_type, thumblink)"
+  },
+  "notes": "To turn a campaign design into a template use templates_content.save_design_as_template with the campaign id as source_id.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "pageNumber 1, pagingLimit 12",
+   "confirmed_by": "campaigns list (1 record) with id/name/editor_type",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_layout_templates",
+  "name": "List basic layout templates",
+  "kind": "read",
+  "description": "Lists Brevo's basic layouts (Default template, Sell a product...) offered in 'Create an email > Basic templates'.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "example": 1
+    },
+    "perPageRecords": {
+     "type": "integer",
+     "example": 5
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/layout-templates",
+   "query": {
+    "page": "{{page}}",
+    "perPageRecords": "{{perPageRecords}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "templates": "templates",
+   "total": "total_records"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c077212",
+    "c077213"
+   ],
+   "ui_path": "Template > Add content > Create an email > Basic templates",
+   "mark": "templates.list_basic_layouts",
+   "replay": "run {page:1,perPageRecords:5} -> 200, 6 layouts"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1, perPageRecords 5",
+   "confirmed_by": "layout templates (Default template, Sell a product...)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_gallery_templates",
+  "name": "List ready-to-use gallery templates",
+  "kind": "read",
+  "description": "Lists Brevo's ready-to-use email designs (Black Friday, Newsletter, Welcome...) with category and thumbnail.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "example": 1
+    },
+    "perPageRecords": {
+     "type": "integer",
+     "example": 12
+    },
+    "excludeCategory": {
+     "type": "string",
+     "description": "the UI excludes Layout",
+     "example": "Layout"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/gallery-templates",
+   "query": {
+    "page": "{{page}}",
+    "perPageRecords": "{{perPageRecords}}",
+    "excludeCategory": "{{excludeCategory}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "templates": "templates",
+   "total": "total_records",
+   "first_id": "templates.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c078217"
+   ],
+   "ui_path": "Template > Add content > Create an email > Ready to use",
+   "mark": "templates.list_gallery_templates",
+   "replay": "run {page:2,perPageRecords:12,excludeCategory:Layout} -> 200 page 2 of the 55 gallery templates"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1, 12, excludeCategory Layout",
+   "confirmed_by": "gallery templates with id/category/thumblink",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_gallery_categories",
+  "name": "List gallery template categories",
+  "kind": "read",
+  "description": "Lists the categories (tags) of ready-to-use templates with their translated labels.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/template-tags",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "tags": "tags"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c078216"
+   ],
+   "ui_path": "Template > Add content > Create an email > Ready to use (category filter)",
+   "mark": "templates.list_gallery_templates",
+   "replay": "run {} -> 200 tags with labels"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "tags with translated labels",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_gallery_template_html",
+  "name": "Get a gallery template's HTML",
+  "kind": "read",
+  "description": "Returns the full HTML of a ready-to-use or layout template (preview). Can be stored into your own template with templates_content.save_template_html.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "gallery_id": {
+     "type": "string",
+     "description": "id from templates_content.list_gallery_templates or templates_content.list_layout_templates",
+     "example": "6ad0a2f19ab985b9286b140b"
+    }
+   },
+   "required": [
+    "gallery_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/template/{gallery_id}/html",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "html": "html_content"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c079037"
+   ],
+   "ui_path": "Create an email > Ready to use > Preview",
+   "mark": "templates.preview_gallery_template",
+   "replay": "run {gallery_id:6ad0a476ebb3506ea2f6cea3} -> 200 full HTML"
+  },
+  "notes": "'Use template' opens the Drag & Drop editor at /editor/newsletters/{templateId}?templateId=<gallery_id>; the editor's own save calls were not captured (Cloudflare 429 on that page).",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "gallery_id 6ad0a2f19ab985b9286b140b from list_gallery_templates",
+   "confirmed_by": "full HTML document returned",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_senders",
+  "name": "List active senders",
+  "kind": "read",
+  "description": "Lists the verified/active senders (from name and email, unique_id) selectable on a template.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/active",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "senders": "senders_details",
+   "first_sender_id": "senders_details.0.unique_id",
+   "first_email": "senders_details.0.from_email",
+   "first_mongo_id": "senders_details.0.mongo_id"
+  },
+  "status": "verified",
+  "public_equivalent": "getSenders",
+  "evidence": {
+   "captures": [
+    "c013664",
+    "c015158"
+   ],
+   "ui_path": "Template setup > Sender email",
+   "mark": "templates.get_template",
+   "replay": "run {} -> 200 one sender, unique_id \"1\" (a string)"
+  },
+  "notes": "unique_id is the sender_id used by templates_content.create_template / update_template.",
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "one sender, unique_id \"1\", mongo_id, from_email",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.validate_sender",
+  "name": "Check a sender's deliverability",
+  "kind": "read",
+  "description": "Checks a sender email's DMARC/domain status (the warning shown under the sender on the template setup).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_mongo_id": {
+     "type": "string",
+     "description": "templates_content.list_senders senders_details.N.mongo_id",
+     "example": "6b106ddc9ab2540552d999ab"
+    },
+    "email": {
+     "type": "string",
+     "example": "account-owner@example.com"
+    }
+   },
+   "required": [
+    "sender_mongo_id",
+    "email"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/{sender_mongo_id}/{email}/validate",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "sender_validation_status",
+   "success": "success"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c013671",
+    "c015205"
+   ],
+   "ui_path": "Template setup > Sender email",
+   "mark": "templates.get_template",
+   "replay": "run with the sender mongo_id and email -> dmarc_policy_2024, success true"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "mongo_id from list_senders + its email",
+   "confirmed_by": "sender_validation_status dmarc_policy_2024, success true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_profile_forms",
+  "name": "List profile update forms",
+  "kind": "read",
+  "description": "Lists the profile update forms that can be linked from a template (Advanced settings > Profile update form).",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/profile-forms",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "first_id": "0.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c013665",
+    "c015159"
+   ],
+   "ui_path": "Template setup > Advanced settings > Profile update form",
+   "mark": "templates.get_template",
+   "replay": "run {} -> 200 [{id,name}]"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "one form with id/name",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_design",
+  "name": "Get a template's drag & drop design",
+  "kind": "read",
+  "description": "Returns the drag & drop editor design JSON (content) of a template or campaign; content is null until the D&D editor first saves it.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "template id",
+     "example": 22
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/newsletters/{template_id}?editorType=6",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "name": "name",
+   "content": "content",
+   "campaignType": "campaignType"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c081241"
+   ],
+   "ui_path": "Templates > template > Add content > Drag & drop editor (editor load)",
+   "mark": "templates.use_gallery_template",
+   "replay": "run {template_id:22} -> 200, content = design saved by the editor"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "template 53 before (content null) and after save_design",
+   "confirmed_by": "returned the saved design containing the marker",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.save_design",
+  "name": "Save a template's drag & drop design",
+  "kind": "write",
+  "description": "Stores the drag & drop design JSON of a template (editor autosave / Save). The server renders and returns the HTML.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "template id",
+     "example": 22
+    },
+    "content": {
+     "type": "object",
+     "description": "D&D design object, same shape as templates_content.get_design output content (author, body{content:[rows]}, ...)",
+     "example": {}
+    }
+   },
+   "required": [
+    "template_id",
+    "content"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://editor-api.brevo.com/editor-api/newsletters/{template_id}?source=reactDnD",
+   "bodyType": "json",
+   "body": {
+    "content": "{{content}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "html": "html"
+  },
+  "status": "verified",
+  "public_equivalent": "updateSmtpTemplate",
+  "evidence": {
+   "captures": [
+    "c081432"
+   ],
+   "ui_path": "Templates > template > Drag & drop editor (autosave after load)",
+   "mark": "templates.use_gallery_template",
+   "replay": "run on template 22 with the get_design content and one text changed -> 200 {html}; get_design 22 returned the changed text"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "notes": "Autosaved by the editor right after loading; there is no separate Save call. The rendered HTML (also in templates_content.get_template_content) is updated by the server.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "saved the gallery design content with an added marker paragraph into template 53",
+   "confirmed_by": "get_design 53 returned content containing ZZ-VERIFY-MARKER-A2; response html rendered",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_editor_blocks",
+  "name": "List drag & drop editor blocks",
+  "kind": "read",
+  "description": "Lists the built-in content blocks (title, text, image, button, product, ...) offered in the drag & drop editor sidebar.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/modules?showCollectionBlock=true&showNewProdBlock=true&showProductFeedBlock=true",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "modules": "modules",
+   "count": "count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c081244"
+   ],
+   "ui_path": "Drag & drop editor load",
+   "mark": "templates.use_gallery_template",
+   "replay": "run {} -> 200, built-in blocks list"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "built-in modules (Title, ...)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.list_saved_sections",
+  "name": "List saved sections",
+  "kind": "read",
+  "description": "Lists the user's saved sections (custom modules) available in the drag & drop editor.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "offset": {
+     "type": "integer",
+     "description": "paging offset",
+     "example": 0
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size",
+     "example": 20
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/modules",
+   "query": {
+    "sortField": "created_at",
+    "orderDir": "desc",
+    "offset": "{{offset}}",
+    "limit": "{{limit}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "modules": "modules",
+   "count": "count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c081245"
+   ],
+   "ui_path": "Drag & drop editor load > Saved sections",
+   "mark": "templates.use_gallery_template",
+   "replay": "run {offset:0,limit:10} -> 200 {modules:null,count:0}"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "offset 0, limit 20",
+   "confirmed_by": "modules null, count 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "templates_content.get_gallery_template_design",
+  "name": "Get a gallery template's design",
+  "kind": "read",
+  "description": "Returns the D&D design JSON of a Brevo gallery template (id from templates_content.list_gallery_templates), used when 'Use template' is clicked.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "gallery_id": {
+     "type": "string",
+     "description": "gallery template id",
+     "example": "6ad0a2f19ab985b9286b140b"
+    }
+   },
+   "required": [
+    "gallery_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/templates/{gallery_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "id",
+   "name": "name",
+   "category": "category",
+   "content": "content"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c081255"
+   ],
+   "ui_path": "Templates > template > design chooser > Templates gallery > Use template",
+   "mark": "templates.use_gallery_template",
+   "replay": "run {gallery_id:6ad0a2f19ab985b9286b140b} -> 200 Last chance design"
+  },
+  "area": "Templates, media and brand",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "gallery_id 6ad0a2f19ab985b9286b140b",
+   "confirmed_by": "id/name Last chance/category/content design object",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:35+00:00",
+   "file": "verification/templates_content.attempt2.jsonl"
+  }
+ }
+]

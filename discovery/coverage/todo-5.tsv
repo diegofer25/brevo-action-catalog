@@ -1,0 +1,177 @@
+account_and_settings.unsubscribe_pages.view_contacts_for_an_unsubscribe_reason	View contacts for an unsubscribe reason	Campaign report > Unsubscribes tab > View contacts	
+account_settings.profile_and_preferences.change_the_account_email_address	Change the account email address	Settings > Profile (https://account-app.brevo.com/account/profile/#profile_form) > Email address > Update my profile > verification code > confirmation link	
+account_settings.profile_and_preferences.change_your_password	Change your password	Settings > Profile > Password tab > Update my password > verification code	
+account_settings.profile_and_preferences.change_the_account_owner	Change the account owner	Settings > Profile > change account email address to the new owner's	
+account_settings.profile_and_preferences.change_the_interface_language	Change the interface language	Account dropdown > My profile (https://app.brevo.com/account/localization) > Language > Save the preferences	
+account_settings.profile_and_preferences.change_time_zone_and_date_time_formats	Change time zone and date/time formats	Settings > General (https://app.brevo.com/settings/advanced) > Save	
+account_settings.profile_and_preferences.customize_the_home_page_widgets	Customize the home page widgets	Home (https://app.brevo.com/) > Customize page > Manage widgets > Confirm selection > Save page	
+account_settings.profile_and_preferences.view_the_home_page_dashboard	View the home page dashboard	Home (https://app.brevo.com/)	
+account_settings.ai_assistant_and_mcp.ask_aura_ai_assistant_to_answer_a_question_or_perform_a_task	Ask Aura (AI assistant) to answer a question or perform a task	Aura icon in the top bar > chat window	
+account_settings.ai_assistant_and_mcp.create_an_mcp_server_api_key	Create an MCP server API key	Create an API key > Copy your key now > Create MCP server API key > I've saved my key || API Keys & MCP > Generate API key > (Copy your key now page) activate Create MCP server API key > copy MCP key > I've saved my key	
+account_settings.ai_assistant_and_mcp.configure_aura_settings	Configure Aura (AI assistant) settings	app route /aura-settings (in the SPA route table and the home-page bundle; linked from 2 help-center articles per app-links.tsv). Screen content not observed	
+account_settings.ai_assistant_and_mcp.manage_knowledge_base	Manage the shared knowledge base used by Brevo AI features	INFERRED: app route /knowledge (micro-frontend fe-knowledge-base.brevo.com, backend unified-knowledge-base.brevo.com); may be the same sources as AI chatbot and Missions knowledge sources	
+account_settings.support.open_a_support_ticket	Open a support ticket	question mark icon > Support and Tickets > Contact your support team (https://help.brevo.com/hc/en-us/requests/new) > Submit || https://account-app.brevo.com/account/zendesk-support	
+account_settings.support.view_support_phone_numbers_and_support_id	View support phone numbers and support ID	question mark icon > Support and Tickets (https://account-app.brevo.com/account/zendesk-support)	
+forms.form_fields.add_pixel_tracking_checkbox	Add a pixel tracking consent checkbox to a sign-up or profile update form	Forms > open form > Build tab > Pixel tracking checkbox || Form builder > Build tab > Pixel tracking	
+forms.sign_up_forms.list_sign_up_forms_with_submission_counts	List sign-up forms with submission counts	Marketing > Forms (https://app.brevo.com/contact/forms/subscription)	
+forms.sign_up_forms.create_a_full_page_or_embedded_sign_up_form	Create a full page or embedded sign-up form	Marketing > Forms > Sign-up tab > Create sign-up form > Full page/embedded > name > Create form	
+forms.sign_up_forms.edit_an_existing_sign_up_form	Edit an existing sign-up form	Marketing > Forms (https://app.brevo.com/contact/forms/subscription)	
+forms.sign_up_forms.enable_the_opt_in_field_on_a_sign_up_form	Enable the Opt-in field on a sign-up form	Form setup > Enable Opt-in field > Next	
+forms.sign_up_forms.add_title_text_image_or_divider_blocks_to_a_form	Add Title, Text, Image or Divider blocks to a form	Form builder > Build tab	
+forms.sign_up_forms.add_an_attribute_field_to_a_form	Add an Attribute field to a form	Form builder > Build tab > Attribute	
+forms.sign_up_forms.add_a_single_choice_multiple_choice_or_checkbox_field_to_a_form	Add a Single choice, Multiple choice or Checkbox field to a form	Form builder > Build tab	
+forms.sign_up_forms.add_a_multi_list_subscription_block_to_a_form	Add a Multi-list subscription block to a form	Form builder > Multi-list subscription > Select your lists > Apply > Save	
+forms.sign_up_forms.add_a_consent_groups_block_to_a_form	Add a Consent groups block to a form	Form builder > Build tab > Consent groups	
+forms.sign_up_forms.add_opt_in_field_and_gdpr_statement_blocks_to_a_form	Add Opt-in field and GDPR statement blocks to a form	Form builder > Build tab	
+forms.sign_up_forms.add_a_captcha_block_to_a_form	Add a Captcha block to a form	Form builder > Captcha > Captcha Type (reCAPTCHA v2, v3 or Cloudflare) > Site Key and Secret Key	
+forms.sign_up_forms.customize_form_design	Customize form design	Form builder > Form design tab (text, writing direction, background, container, button, alerts, spacing) > Next	
+forms.sign_up_forms.preview_a_form_in_mobile_view	Preview a form in mobile view	Marketing > Forms (https://app.brevo.com/contact/forms/subscription)	
+forms.sign_up_forms.select_the_lists_subscribers_are_added_to	Select the lists subscribers are added to	Form > Lists step > Next	
+forms.sign_up_forms.set_double_confirmation_for_a_form	Set double confirmation for a form	Form > Settings step > Double confirmation email > Select a template	
+forms.sign_up_forms.configure_confirmation_pages_and_final_confirmation_email	Configure confirmation pages and final confirmation email	Form > Settings step	
+forms.sign_up_forms.set_simple_confirmation_for_a_form	Set simple confirmation for a form	Form > Settings step > Simple confirmation email > Select a template	
+forms.sign_up_forms.set_no_confirmation_for_a_form	Set no confirmation for a form	Form > Settings step > No confirmation email	
+forms.sign_up_forms.block_sign_ups_from_free_or_disposable_email_addresses	Block sign-ups from free or disposable email addresses	Form > Settings step > Show advanced settings > Block sign-ups	
+forms.sign_up_forms.hide_a_form_after_submission	Hide a form after submission	Form > Settings step > Show advanced settings > Completed form behavior	
+forms.sign_up_forms.configure_form_success_and_error_messages	Configure form success and error messages	Form > Messages step > Next	
+forms.sign_up_forms.copy_a_sign_up_form_url	Copy a sign-up form URL	Form > Share step	
+forms.sign_up_forms.preview_a_sign_up_form_page	Preview a sign-up form page	Form > Share step > Preview your form	
+forms.sign_up_forms.download_a_sign_up_form_qr_code	Download a sign-up form QR code	Form > Share step	
+forms.sign_up_forms.copy_a_sign_up_form_embed_code	Copy a sign-up form embed code	Form > Share step > Iframe, HTML or Simple HTML || Sign-up forms > open form > Share step > copy Iframe or HTML code	
+forms.sign_up_forms.save_a_sign_up_form	Save a sign-up form	Form > Share step > Done	
+forms.sign_up_forms.view_form_submission_event_logs	View form submission event logs	Automations > Logs > Event logs (https://automation.brevo.com/log/events) > Forms	
+forms.sign_up_forms.view_double_opt_in_emails_in_transactional_logs	View double opt-in emails in transactional logs	https://app.brevo.com/transactional/email/logs	getTransacEmailsList
+forms.pop_up_forms.add_a_website_for_pop_up_forms	Add a website for pop-up forms	Create sign-up form > Pop-up > Website > + Add website > Add website	
+forms.pop_up_forms.install_brevo_pop_ups_setup_files_and_verify	Install Brevo Pop-ups setup files and verify	Complete the set-up > installation option > Verify setup files	
+forms.pop_up_forms.verify_the_brevo_tracker_for_pop_ups	Verify the Brevo tracker for pop-ups	Complete the set-up > Verify Brevo tracker	
+forms.pop_up_forms.create_a_pop_up_sign_up_form	Create a pop-up sign-up form	Create sign-up form > Pop-up > website > name > Create form	
+forms.pop_up_forms.design_a_pop_up_form	Design a pop-up form	Create design > Form tab (Text, Input field, GDPR opt-in, GDPR declaration, Captcha)	
+forms.pop_up_forms.design_the_pop_up_sign_up_confirmation	Design the pop-up sign-up confirmation	Create design > Sign-up confirmation	
+forms.pop_up_forms.customize_the_pop_up_window_and_background_overlay	Customize the pop-up window and background overlay	Create design > Save and exit	
+forms.pop_up_forms.configure_who_sees_a_pop_up	Configure who sees a pop-up	Pop-up configuration > Who > Save	
+forms.pop_up_forms.configure_when_a_pop_up_appears	Configure when a pop-up appears	Pop-up configuration > When > Save	
+forms.pop_up_forms.configure_where_a_pop_up_appears	Configure where a pop-up appears	Pop-up configuration > Where > Save	
+forms.pop_up_forms.configure_pop_up_consent_management	Configure pop-up consent management	Pop-up configuration > Consent management > Save	
+forms.pop_up_forms.configure_pop_up_contact_management	Configure pop-up contact management	Pop-up configuration > Contact management > Save	
+forms.pop_up_forms.activate_a_pop_up_form	Activate a pop-up form	Pop-up > Activate > Activate form	
+forms.unsubscribe_forms.list_unsubscribe_forms	List unsubscribe forms	Marketing > Forms > Unsubscribe (https://app.brevo.com/forms/unsubscription)	
+forms.unsubscribe_forms.create_an_unsubscribe_form	Create an unsubscribe form	Unsubscribe > Create a new unsubscribe form > name > Next	
+forms.unsubscribe_forms.design_an_unsubscribe_form	Design an unsubscribe form	Marketing > Forms > Unsubscribe (https://app.brevo.com/forms/unsubscription)	
+forms.unsubscribe_forms.manage_unsubscribe_form_confirmation_settings	Manage unsubscribe form confirmation settings	Marketing > Forms > Unsubscribe (https://app.brevo.com/forms/unsubscription)	
+forms.unsubscribe_forms.customize_unsubscribe_form_state_messages	Customize unsubscribe form state messages	Marketing > Forms > Unsubscribe (https://app.brevo.com/forms/unsubscription)	
+forms.unsubscribe_forms.copy_an_unsubscribe_form_url_or_embed_code	Copy an unsubscribe form URL or embed code	Marketing > Forms > Unsubscribe (https://app.brevo.com/forms/unsubscription)	
+forms.unsubscribe_forms.save_an_unsubscribe_form	Save an unsubscribe form	Unsubscribe form > Done	
+forms.unsubscribe_forms.create_an_sms_unsubscribe_form	Create an SMS unsubscribe form	Unsubscribe > Create unsubscribe form > Setup	
+forms.unsubscribe_forms.customize_an_unsubscribe_form_design_settings_messages	Customize an unsubscribe form (design, settings, messages)	Unsubscribe form > Design (Attribute list: SMS) / Settings / Messages	
+forms.unsubscribe_forms.preview_an_unsubscribe_form_and_copy_its_share_link	Preview an unsubscribe form and copy its share link	Unsubscribe form > Share > eye icon / Quick share link	
+forms.profile_update_forms.list_profile_update_forms	List profile update forms	Marketing > Forms > Profile update (https://app.brevo.com/contact/forms-app/update)	
+forms.profile_update_forms.create_a_profile_update_form	Create a profile update form	Profile update tab > Create profile update form > name > Next	
+forms.profile_update_forms.edit_the_default_profile_update_form	Edit the default profile update form	Marketing > Forms > Profile update (https://app.brevo.com/contact/forms-app/update)	
+forms.profile_update_forms.design_a_profile_update_form	Design a profile update form	Marketing > Forms > Profile update (https://app.brevo.com/contact/forms-app/update)	
+forms.profile_update_forms.set_the_email_field_to_read_only	Set the email field to read only	Marketing > Forms > Profile update (https://app.brevo.com/contact/forms-app/update)	
+forms.profile_update_forms.manage_profile_update_form_confirmation_settings	Manage profile update form confirmation settings	Form > Settings step	
+forms.profile_update_forms.block_temporary_emails_on_a_profile_update_form	Block temporary emails on a profile update form	Form > Settings step > Show advanced settings > Temporary emails	
+forms.profile_update_forms.hide_a_profile_update_form_after_submission	Hide a profile update form after submission	Form > Settings step > Show advanced settings > Completed form behavior	
+forms.profile_update_forms.configure_profile_update_form_messages	Configure profile update form messages	Marketing > Forms > Profile update (https://app.brevo.com/contact/forms-app/update)	
+transactional.blocked_contacts_and_unsubscriptions.view_contacts_blocked_or_unsubscribed_from_transactional_emails	View contacts blocked or unsubscribed from transactional emails	Settings > Transactional emails > Blocked or Unsubscribed contacts (https://app-smtp.sendinblue.com/block) || Blocked or Unsubscribed contacts (https://app.brevo.com/transactional/email/settings/blocked-contacts)	getTransacBlockedContacts
+transactional.blocked_contacts_and_unsubscriptions.view_contacts_blocked_from_transactional_sms	View contacts blocked from transactional SMS	Settings > Transactional SMS > Blocked contacts (https://app-sms.sendinblue.com/block)	
+transactional.blocked_contacts_and_unsubscriptions.filter_transactional_email_logs_by_unsubscribed_event	Filter transactional email logs by the Unsubscribed event	Transactional > Email > Logs (https://app-smtp.sendinblue.com/log) > More filters > Events > Unsubscribed	getEmailEventReport
+transactional.blocked_contacts_and_unsubscriptions.filter_transactional_sms_logs_by_unsubscribed_event	Filter transactional SMS logs by the Unsubscribed event	Transactional > SMS > Logs > All events > Unsubscribed	getSmsEvents
+transactional.transactional_sms.view_transactional_sms_statistics	View transactional SMS statistics	Transactional > SMS > Statistics (https://app-sms.sendinblue.com/statistics)	getTransacAggregatedSmsReport,getTransacSmsReport
+transactional.transactional_sms.list_and_filter_transactional_sms_logs	List and filter transactional SMS logs	Transactional > SMS > Logs (https://app-sms.sendinblue.com/log) > period, event, tag filters	getSmsEvents
+transactional.transactional_sms.search_transactional_sms_logs	Search transactional SMS logs	Logs > search by message ID, name or sender	
+transactional.transactional_sms.download_transactional_sms_logs_as_csv	Download transactional SMS logs as CSV	Logs > Download icon	
+transactional.transactional_sms.view_transactional_sms_log_details_and_history	View transactional SMS log details and history	Logs > click a log	
+transactional.transactional_sms.resend_a_transactional_sms	Resend a transactional SMS	Logs > click a log > Resend	
+transactional.transactional_sms.delete_a_transactional_sms_log	Delete a transactional SMS log	Logs > click a log > Delete	
+transactional.transactional_sms.set_transactional_sms_log_retention_period	Set transactional SMS log retention period	Settings > Automations > Transactional SMS > Retention rules	
+transactional.transactional_sms.enable_email_notifications_for_transactional_sms_replies	Enable email notifications for transactional SMS replies	Settings > Automations > Transactional SMS (https://app-sms.sendinblue.com/advanced) > Configuration > Transactional SMS Replies > Yes	
+transactional.transactional_sms.api_send_async_transactional_sms	Send SMS message asynchronously to a mobile number	(no help-center article; public API only: POST /transactionalSMS/send)	sendAsyncTransactionalSms
+transactional.transactional_sms.api_send_transac_sms	Send SMS message to a mobile number	(no help-center article; public API only: POST /transactionalSMS/sms)	sendTransacSms
+transactional.transactional_sms.api_get_sms_templates	Return all your created SMS templates	(no help-center article; public API only: GET /transactionalSMS/templates)	getSMSTemplates
+transactional.real_time_and_statistics.view_real_time_transactional_activity	View real-time transactional activity	Transactional > Real time (https://app.brevo.com/transactional/email/real-time): last 30 minutes, per minute, per second	
+transactional.real_time_and_statistics.view_transactional_email_statistics	View transactional email statistics	Transactional > Statistics (https://app.brevo.com/transactional/email/statistics)	getAggregatedSmtpReport,getSmtpReport
+transactional.real_time_and_statistics.filter_transactional_statistics_by_period_sender_and_tag	Filter transactional statistics by period, sender and tag	Transactional > Statistics > period, sender, tag	
+transactional.real_time_and_statistics.show_transactional_metrics_on_the_homepage	Show transactional metrics on the homepage	Homepage > Show transactional emails on the home page	
+transactional.real_time_and_statistics.view_email_credits_and_plan_usage	View email credits and plan usage	Transactional > Real time > Usage and plan	getAccount
+transactional.logs.view_transactional_logs	View transactional logs	Transactional > Logs (https://app-smtp.brevo.com/log)	getEmailEventReport
+transactional.logs.filter_transactional_logs	Filter transactional logs	Logs > recipient, recipient domain, message ID, subject, keyword, period > More filters (event, sender, tag) > Apply	getEmailEventReport
+transactional.logs.export_transactional_logs_as_csv	Export transactional logs as CSV	Logs > optional filters > Download CSV (max 200,000 entries)	
+transactional.logs.view_a_transactional_log_s_details_and_email_preview	View a transactional log's details and email preview	Logs > eye icon (Details, History, Clicked links, preview)	getTransacEmailContent
+transactional.logs.resend_a_transactional_email	Resend a transactional email	Logs > eye icon > resend	
+transactional.logs.delete_a_transactional_log	Delete a transactional log	Logs > eye icon > delete (processed within 72 hours)	deleteAnSmtpTransactionalLog
+transactional.logs.delete_a_transactional_email_preview	Delete a transactional email preview	Logs > eye icon > delete preview	
+transactional.transactional_settings.block_a_domain_from_receiving_transactional_emails	Block a domain from receiving transactional emails	Settings > Transactional emails > Blocked domains (https://app.brevo.com/transactional/email/settings/blocked-domains) > Add a new domain > Save	blockNewDomain
+transactional.transactional_settings.view_blocked_domains	View blocked domains	Settings > Transactional emails > Blocked domains	getBlockedDomains
+transactional.transactional_settings.unblock_a_transactional_contact	Unblock a transactional contact	Blocked or Unsubscribed contacts > unblock	unblockOrResubscribeATransactionalContact
+transactional.transactional_settings.configure_transactional_log_and_preview_retention_rules	Configure transactional log and preview retention rules	Settings > Transactional emails > Retention rules (https://app-smtp.sendinblue.com/retention-logs) > all senders or selected senders + months (1-24) > keep previews or never store	
+transactional.transactional_settings.use_a_dedicated_ip_for_transactional_emails	Use a dedicated IP for transactional emails	Settings > Senders, Domains, IPs > Dedicated IPs (https://app.brevo.com/senders/ip/list) > three-dot (More) > Use this IP for transactional emails	
+transactional.transactional_settings.api_delete_blocked_domain	Unblock an existing domain from the list of blocked domains	(no help-center article; public API only: DELETE /smtp/blockedDomains/{domain})	deleteBlockedDomain
+transactional.inbound_parsing.api_get_inbound_email_events	Get the list of all the events for the received emails.	(no help-center article; public API only: GET /inbound/events)	getInboundEmailEvents
+transactional.inbound_parsing.api_get_inbound_email_events_by_uuid	Fetch all events history for one particular received email.	(no help-center article; public API only: GET /inbound/events/{uuid})	getInboundEmailEventsByUuid
+transactional.inbound_parsing.api_get_inbound_email_attachment	Retrieve inbound attachment with download token.	(no help-center article; public API only: GET /inbound/attachments/{downloadToken})	getInboundEmailAttachment
+transactional.transactional_email.api_delete_hardbounces	Delete hardbounces	(no help-center article; public API only: POST /smtp/deleteHardbounces)	deleteHardbounces
+transactional.transactional_email.api_send_transac_email	Send a transactional email	(no help-center article; public API only: POST /smtp/email)	sendTransacEmail
+transactional.transactional_email.api_delete_scheduled_email_by_id	Delete scheduled emails by batchId or messageId	(no help-center article; public API only: DELETE /smtp/email/{identifier})	deleteScheduledEmailById
+transactional.transactional_email.api_get_scheduled_email_by_id	Fetch scheduled emails by batchId or messageId	(no help-center article; public API only: GET /smtp/emailStatus/{identifier})	getScheduledEmailById
+commerce.product_demand.view_product_demand_report_for_back_in_stock_alerts	View the product demand report for back-in-stock alerts	Commerce > E-commerce > Product demand (https://app.brevo.com/ecommerce/back-in-stock)	
+commerce.ecommerce_dashboard.view_ecommerce_dashboard	View the eCommerce dashboard (revenue, orders, new customers, popular products, live feed)	Commerce > E-commerce (https://app.brevo.com/ecommerce) || Commerce > E-commerce (or plugin settings > View Ecommerce Analytics)	
+commerce.ecommerce_dashboard.filter_ecommerce_dashboard	Select period, comparison period and filters on an eCommerce dashboard	Commerce > E-commerce > period selector / Add filters	
+commerce.ecommerce_dashboard.export_ecommerce_dashboard	Export the eCommerce dashboard as CSV (sent by email)	Commerce > E-commerce > Export	
+commerce.ecommerce_dashboard.switch_store_dashboard	Switch between connected stores' dashboards	Commerce > E-commerce > store switcher	
+commerce.ecommerce_dashboard.monitor_store_sync	Monitor the sync status of connected stores	Commerce > E-commerce > store syncs	
+commerce.ecommerce_dashboard.view_revenue_dashboard	Analyze revenue grouped by order status, coupon, billing location, payment method, device, traffic source or medium	Commerce > E-commerce > Revenue (https://app.brevo.com/ecommerce/revenue)	getOrders
+commerce.ecommerce_dashboard.view_product_performance	View product performance (bought together, variants, orders, quantity, revenue, retention)	Commerce > E-commerce > Product Performance (https://app.brevo.com/ecommerce/products)	
+commerce.ecommerce_dashboard.view_retention_dashboard	View retention analysis and customer cohorts	Commerce > E-commerce > Retention (https://app.brevo.com/ecommerce/retention)	
+commerce.ecommerce_dashboard.refresh_the_ecommerce_dashboard_data	Refresh the eCommerce dashboard data	eCommerce dashboard > arrow icon	
+commerce.ecommerce_dashboard.view_synced_products_categories_and_orders	View synced products, categories and orders	Commerce > E-commerce (https://app.brevo.com/ecommerce)	getProducts,getCategories,getOrders
+commerce.ecommerce_settings.set_loyalty_barrier	Set the number of orders that makes a customer Loyal	Settings > E-commerce (https://app.brevo.com/ecommerce/settings) > Loyalty barrier	
+commerce.ecommerce_settings.set_first_day_of_week	Set the first day of week (Sunday or Monday) for dashboards	Settings > E-commerce > First day of week	
+commerce.ecommerce_settings.set_store_currency	Change the store currency	Settings > E-commerce > Store currency (https://app.brevo.com/ecommerce/settings)	setConfigDisplayCurrency
+commerce.ecommerce_settings.select_revenue_order_statuses	Select which order statuses count as revenue	Settings > E-commerce > Order statuses	
+ecommerce.ecommerce_settings.activate_ecommerce_app	Activate the eCommerce app	INFERRED UI entry: app route /ecommerce?entrypoint=connect_banner; API POST /ecommerce/activate. No observed way to deactivate	activateTheECommerceApp
+commerce.product_feeds.create_product_feed	Create a bestseller or static product feed (period, filters, selected products)	Commerce > E-commerce > Product feeds (https://app.brevo.com/ecommerce/feeds) > Create product feed > Create feed	
+commerce.product_feeds.create_personalized_product_feed	Create a recently viewed or personalized (AI) product feed with a default fallback feed	Commerce > E-commerce > Product feeds > Create product feed	
+commerce.coupons.list_coupon_collections	View coupon collections	Commerce > E-commerce > Coupon collections (https://app.brevo.com/ecommerce/coupons)	getCouponCollections
+commerce.coupons.create_coupon_collection	Create a coupon collection (name, fallback code, expiry, notifications, follow-ups) and upload a CSV of codes	Commerce > E-commerce > Coupon collections > Create a coupon collection > Upload coupons	createCouponCollection,createCoupons
+commerce.coupons.upload_more_coupons	Upload more coupon codes to an existing collection	Coupon collections > Upload more	createCoupons
+commerce.coupons.edit_coupon_collection	Edit coupon collection settings (expiry, notifications, follow-ups)	Coupon collections > pen icon	updateCouponCollection
+ecommerce.coupon_collections.api_get_coupon_collection	Get a coupon collection by id	(no help-center article; public API only: GET /couponCollections/{id})	getCouponCollection
+ecommerce.products_categories_and_orders.api_create_update_category	Create/Update a category	(no help-center article; public API only: POST /categories)	createUpdateCategory
+ecommerce.products_categories_and_orders.api_create_update_batch_category	Create categories in batch	(no help-center article; public API only: POST /categories/batch)	createUpdateBatchCategory
+ecommerce.products_categories_and_orders.api_get_category_info	Get a category details	(no help-center article; public API only: GET /categories/{id})	getCategoryInfo
+ecommerce.products_categories_and_orders.api_get_the_iso4217_compliant_display_currency_code_for_your_brevo_account	Get the ISO 4217 compliant display currency code for your Brevo account	(no help-center article; public API only: GET /ecommerce/config/displayCurrency)	getTheIso4217CompliantDisplayCurrencyCodeForYourBrevoAccount
+ecommerce.products_categories_and_orders.api_create_order	Managing the status of the order	(no help-center article; public API only: POST /orders/status)	createOrder
+ecommerce.products_categories_and_orders.api_create_batch_order	Create orders in batch	(no help-center article; public API only: POST /orders/status/batch)	createBatchOrder
+ecommerce.products_categories_and_orders.api_create_update_product	Create/Update a product	(no help-center article; public API only: POST /products)	createUpdateProduct
+ecommerce.products_categories_and_orders.api_create_update_batch_products	Create products in batch	(no help-center article; public API only: POST /products/batch)	createUpdateBatchProducts
+ecommerce.products_categories_and_orders.api_get_product_info	Get a product's details	(no help-center article; public API only: GET /products/{id})	getProductInfo
+ecommerce.products_categories_and_orders.api_create_product_alert	Create a product alert for a contact	(no help-center article; public API only: POST /products/{id}/alerts/{type})	createProductAlert
+meetings.booking_page.complete_meetings_onboarding	Set up the booking page via onboarding (first meeting type, calendar, availability)	Conversations > Meetings (https://app.brevo.com/meetings) > Get started with Brevo Meetings	
+meetings.booking_page.customize_booking_page	Customize the booking page (title, description, profile picture, logo, color, link)	Conversations > Meetings > Page editor (https://app.brevo.com/meetings/customize_booking) > Save booking page	
+meetings.booking_page.copy_booking_link	Copy the booking page or a meeting type link	Conversations > Meetings (https://app.brevo.com/meetings/offer/all) > copy icon	
+meetings.booking_page.get_booking_embed_code	Generate embed code for a booking page or meeting type (button pop-up or embedded page)	Conversations > Meetings > Share > Website tab > Copy code	
+meetings.booking_page.get_booking_email_signature	Build and copy an email signature with a booking button	Conversations > Meetings > Share > Email signature tab > Copy signature	
+meetings.meeting_types.list_meeting_types	View meeting types	Conversations > Meetings (https://app.brevo.com/meetings/offer/all)	
+meetings.meeting_types.create_meeting_type	Create a meeting type with one host (location/tool, duration, availability, slots, reminders, link, redirect, recording, questions)	Conversations > Meetings > Create meeting type > with 1 host > Save meeting type	
+meetings.meeting_types.create_round_robin_meeting_type	Create a meeting type with a rotating host (round robin)	Conversations > Meetings > Create meeting type > with 1 rotating host	
+meetings.meeting_types.edit_meeting_type	Edit a meeting type (including show/hide on booking page, charge, reminders, recording)	Conversations > Meetings > click meeting type > Save meeting type	
+meetings.meeting_types.delete_meeting_type	Delete a meeting type	Conversations > Meetings > More > Delete	
+meetings.availability.set_default_availability	Set default or per-meeting-type availability (timezone, days, time slots)	Conversations > Meetings > Availability > Date availability (https://app.brevo.com/meetings/availability) > Save availabilities	
+meetings.availability.set_exceptional_availability	Set exceptional availability on specific dates	Conversations > Meetings > Availability > calendar view > date > Save exceptional availability	
+meetings.availability.add_unavailability	Block off an unavailability in the Planned meetings calendar	Conversations > Meetings > Planned meetings > calendar view > date > Add unavailability	
+meetings.availability.set_availability_date_range	Set how far in advance meetings can be booked (date range)	Conversations > Meetings > Availability > Date range tab > Save date range	
+meetings.availability.connect_calendar	Connect a Google or Outlook calendar (primary or additional)	Conversations > Meetings > Availability > Connected calendars > Connect calendar	
+meetings.availability.disconnect_calendar	Disconnect a calendar from Meetings	Conversations > Meetings > Availability > Connected calendars > Disconnect calendar	
+meetings.planned_meetings.list_planned_meetings	View upcoming, past and canceled meetings (list or calendar view)	Conversations > Meetings > Planned Meetings (https://app.brevo.com/meetings/appointments)	
+meetings.planned_meetings.join_meeting	Join a video call meeting	Planned meetings > Join meeting	
+meetings.planned_meetings.view_meeting_details	Open a planned meeting's details (e.g. phone number to call)	Planned meetings > Details	
+meetings.planned_meetings.add_meeting_participants	Add participants to a planned video or in-person meeting	Planned meetings > meeting > + Add participant > Confirm	
+meetings.planned_meetings.cancel_meeting	Cancel a planned meeting (participants are emailed)	Planned meetings > Details > Cancel meeting	
+meetings.planned_meetings.reschedule_meeting	Reschedule a planned meeting (participants are emailed)	Planned meetings > Details > Reschedule meeting > Confirm meeting	
+meetings.planned_meetings.plan_meeting_with_contact	Plan a meeting with a contact and send the invite	CRM > Contacts > contact > More > Meeting > Send invite	
+meetings.planned_meetings.record_planned_meeting	Turn on recording for a specific upcoming Brevo video meeting	Planned meetings > Upcoming > Details > Record the meeting	
+meetings.planned_meetings.download_meeting_recordings	Show and download meeting recordings	Planned meetings > Past > Details > Show recordings	
+meetings.planned_meetings.view_meeting_bookers	Filter contacts who booked a meeting (and save as segment)	CRM > Contacts > Add filter > Meetings > Meeting booked	
+meetings.meetings_settings.activate_stripe_for_meetings	Activate Stripe as the payment method for meetings	Settings > Meetings > Payments (https://app.brevo.com/meetings/payments) > Payment method > Activate Stripe	
+meetings.meetings_settings.set_meeting_payment_settings	Set meeting payment currency, tax and cancellation policy	Settings > Meetings > Payments > Payment settings > Save payment settings	

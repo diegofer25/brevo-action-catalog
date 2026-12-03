@@ -1,0 +1,16 @@
+# secrets and session state: never committed
+.env
+.auth/
+# raw captures hold live session data; only redacted evidence is committed
+captures/
+# third-party copyrighted downloads (help-center bodies, JS bundles, vendor spec)
+**/raw/
+recon/help-center/bodies/
+node_modules/
+.DS_Store
+.playwright/
+.playwright-cli/
+__pycache__/
+discovery/explorers/scratch-*/
+verification/.scratch-*/
+SUBMISSION_EMAIL.md

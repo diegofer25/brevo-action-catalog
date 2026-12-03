@@ -1,0 +1,177 @@
+meetings.meetings_settings.set_meeting_reminder_settings	Choose email/SMS reminders and recipients (you, client)	Settings > Meetings (https://app.brevo.com/meetings/settings) > Meetings reminders > Save reminders settings	
+meetings.meetings_settings.connect_zoom	Connect Zoom as a video call tool	Settings > Meetings > Video call tool (https://app.brevo.com/meetings/video) > Connect to Zoom	
+meetings.meetings_settings.disconnect_zoom	Disconnect Zoom	Settings > Meetings > Video call tool > Disconnect from Zoom	
+sms_campaigns.sms_campaigns.list_sms_campaigns_by_status	List SMS campaigns by status	Marketing > Campaigns > SMS (tabs e.g. In review, Rejected, Sent)	getSmsCampaigns
+sms_campaigns.sms_campaigns.create_an_sms_campaign	Create an SMS campaign	Marketing > Campaigns > Create campaign > SMS > Create campaign	createSmsCampaign
+sms_campaigns.sms_campaigns.edit_sms_campaign_message_content	Edit SMS campaign message content	Message content > Create > Save	updateSmsCampaign
+sms_campaigns.sms_campaigns.generate_sms_content_with_aura_ai	Generate SMS content with Aura AI	SMS editor > Aura AI assistant icon	
+sms_campaigns.sms_campaigns.insert_contact_attribute_variables_in_an_sms	Insert contact attribute variables in an SMS	SMS editor > { } > Contact variables, or {{contact.ATTRIBUTE}}	
+sms_campaigns.sms_campaigns.insert_data_feed_variables_in_an_sms	Insert data feed variables in an SMS	SMS editor > { } Add variable > Data feeds	
+sms_campaigns.sms_campaigns.add_an_image_to_an_sms_campaign_mms	Add an image to an SMS campaign (MMS)	SMS editor > Message > Select an image	
+sms_campaigns.sms_campaigns.enable_us_compliance_on_an_sms_campaign	Enable US compliance on an SMS campaign	Options > Manage US compliance > Organization prefix, Unsubscribe instructions	
+sms_campaigns.sms_campaigns.configure_sms_special_characters_and_link_shortening_options	Configure SMS special characters and link shortening options	Options > Special characters / Automatically shorten links	
+sms_campaigns.sms_campaigns.select_sms_campaign_sender_ids	Select SMS campaign Sender IDs	Sender > Sender ID dropdown	
+sms_campaigns.sms_campaigns.select_sms_campaign_recipients	Select SMS campaign recipients	Recipients > Send to (lists, segments), Don't send to unengaged contacts, Advanced options	
+sms_campaigns.sms_campaigns.send_a_test_sms	Send a test SMS	Send a test > country code, phone number, Sender ID > Send test	sendTestSms
+sms_campaigns.sms_campaigns.send_an_sms_campaign_now	Send an SMS campaign now	Send now > Send now	sendSmsCampaignNow
+sms_campaigns.sms_campaigns.schedule_an_sms_campaign	Schedule an SMS campaign	Send later > Date and Time > Send later	updateSmsCampaign
+sms_campaigns.sms_campaigns.send_an_sms_campaign_in_batches	Send an SMS campaign in batches	Send now or Send later > Send in batches	
+sms_campaigns.sms_campaigns.duplicate_sms_campaign	Duplicate an SMS campaign	UI path not documented; API status value 'replicate' on PUT /smsCampaigns/{campaignId}/status	updateSmsCampaignStatus
+sms_campaigns.sms_campaigns.api_delete_sms_campaign	Delete an SMS campaign	(no help-center article; public API only: DELETE /smsCampaigns/{campaignId})	deleteSmsCampaign
+sms_campaigns.sms_campaigns.api_request_sms_recipient_export	Export an SMS campaign's recipients	(no help-center article; public API only: POST /smsCampaigns/{campaignId}/exportRecipients)	requestSmsRecipientExport
+sms_campaigns.sms_campaign_reports.view_an_sms_campaign_report	View an SMS campaign report	Marketing > Campaigns > SMS > report icon (or More action > Report)	getSmsCampaign
+sms_campaigns.sms_campaign_reports.view_contacts_behind_an_sms_report_metric	View contacts behind an SMS report metric	Report tab > View contacts	
+sms_campaigns.sms_campaign_reports.export_an_sms_report_data_item	Export an SMS report data item	Report tab > Export icon	
+sms_campaigns.sms_campaign_reports.share_an_sms_campaign_report_by_email	Share an SMS campaign report by email	Report > Share icon > recipients, message > Share	sendSmsReport
+sms_campaigns.sms_campaign_reports.download_an_sms_campaign_report_as_pdf	Download an SMS campaign report as PDF	Report > Export report > Download PDF (delivered via Notifications)	
+sms_campaigns.sms_campaign_reports.export_an_sms_campaign_report_as_csv	Export an SMS campaign report as CSV	Report > Export report > Export CSV (delivered via Notifications)	
+sms_campaigns.sms_sender_ids.list_sms_sender_ids_and_their_status	List SMS Sender IDs and their status	Settings > Campaigns > SMS Sender ID (https://app.brevo.com/sms-compliance/listing)	
+sms_campaigns.sms_sender_ids.request_an_sms_sender_id_registration	Request an SMS Sender ID registration	SMS Sender ID > Request Sender ID > country > Continue > company, content, contact, opt-in proof > Submit	
+sms_campaigns.sms_sender_ids.complete_missing_sender_id_information	Complete missing Sender ID information	SMS Sender ID > Edit icon > Submit	
+sms_campaigns.sms_sender_ids.resubmit_an_sms_sender_id	Resubmit an SMS Sender ID	SMS Sender ID > Resubmission required badge > Resubmit Sender ID > Submit	
+sms_campaigns.sms_settings.enable_email_notifications_for_sms_campaign_replies	Enable email notifications for SMS campaign replies	Settings > Campaigns > Default settings (https://my.brevo.com/advanced/config) > SMS Replies > Yes > Save	
+sms_campaigns.rcs_messages.design_rcs_message	Design an RCS message in an SMS campaign	INFERRED from app route /sms-campaign/rcs/design (sms-campaign.brevo.com micro-frontend); no help-center article found	
+email_templates.manage_templates.list_email_templates	List email templates	Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)	getSmtpTemplates
+email_templates.manage_templates.create_an_email_template	Create an email template	Templates > Create template > Email template || Marketing > Templates > Create template (or New Template) > Email template > Add content || Marketing > Templates (https://app.brevo.com/templates/listing/email) > Create Template > Email Template	createSmtpTemplate
+email_templates.manage_templates.rename_a_template	Rename a template	Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)	updateSmtpTemplate
+email_templates.manage_templates.set_the_template_sender	Set the template sender	Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)	updateSmtpTemplate
+email_templates.manage_templates.set_template_subject_and_preview_text	Set template subject and preview text	Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)	updateSmtpTemplate
+email_templates.manage_templates.configure_template_advanced_settings	Configure template advanced settings	Template > Show advanced settings (tag, folder, reply-to, To field, profile update form, tracking, attachment)	updateSmtpTemplate
+email_templates.manage_templates.save_a_template_as_inactive	Save a template as inactive	Template > Save > Save	updateSmtpTemplate
+email_templates.manage_templates.save_and_activate_a_template	Save and activate a template	Marketing > Templates > Email (https://app.brevo.com/templates/listing/email) || Save & Quit > Save > Save and activate	updateSmtpTemplate
+email_templates.manage_templates.edit_a_template	Edit a template	Marketing > Templates > Email (https://app.brevo.com/templates/listing/email) || Marketing > Templates > Email > template > edit (e.g. default double opt-in confirmation)	updateSmtpTemplate
+email_templates.manage_templates.activate_a_template	Activate a template	Templates > More action > Activate	updateSmtpTemplate
+email_templates.manage_templates.deactivate_a_template	Deactivate a template	Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)	updateSmtpTemplate
+email_templates.manage_templates.duplicate_a_template	Duplicate a template	Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)	
+email_templates.manage_templates.get_a_share_link_for_a_template	Get a share link for a template	Templates > More action > Share > Copy link	
+email_templates.manage_templates.import_a_template_from_a_shared_url	Import a template from a shared URL	Shared template page > Import this template > Save and Activate	
+email_templates.manage_templates.create_a_campaign_from_a_template	Create a campaign from a template	Campaign > Design > Your templates > Use template	createEmailCampaign
+email_templates.manage_templates.list_automation_messages	List automation messages	https://app.brevo.com/automation/messages	
+email_templates.manage_templates.create_a_custom_double_opt_in_confirmation_template	Create a custom double opt-in confirmation template	Templates > Create Template > Email template > Show advanced settings > Tag: optin > Double opt-in link button	createSmtpTemplate
+email_templates.manage_templates.edit_the_default_double_opt_in_template	Edit the default double opt-in template	Marketing > Templates (https://my.brevo.com/camp/lists/template)	updateSmtpTemplate
+email_templates.manage_templates.personalize_a_form_notification_template	Personalize a form notification template	Templates > Default template - Notification Template > Edit > save and activate	updateSmtpTemplate
+email_templates.templates.add_a_tag_to_an_email_template	Add a tag to an email template	template setup > Show Advanced Options > Tag	updateSmtpTemplate
+email_templates.templates.add_an_attachment_to_an_email_template	Add an attachment to an email template	template setup > Show Advanced Options > Select a file (max 4MB, max 99 recipients)	updateSmtpTemplate
+email_templates.templates.enable_a_dynamic_list_on_a_template_design_block	Enable a dynamic list on a template design block	Drag & Drop Editor > block > pencil icon > Enable the dynamic list (or Repeatable content)	
+email_templates.templates.insert_a_personalization_variable_with_filters	Insert a personalization variable with filters	editor > select variable > Advanced settings tab (or type {{ variable and filters }})	
+email_templates.templates.customize_the_rss_default_template	Customize the RSS default template	Marketing > Templates > RSS Default Template > edit design or key names (params.feed, item)	
+email_templates.manage_templates.api_post_preview_smtp_email_templates	Generate the rendered preview of transactional template	(no help-center article; public API only: POST /smtp/template/preview)	postPreviewSmtpEmailTemplates
+email_templates.manage_templates.api_get_smtp_template	Returns the template information	(no help-center article; public API only: GET /smtp/templates/{templateId})	getSmtpTemplate
+email_templates.manage_templates.api_delete_smtp_template	Delete an inactive email template	(no help-center article; public API only: DELETE /smtp/templates/{templateId})	deleteSmtpTemplate
+email_templates.manage_templates.api_send_test_template	Send a template to your test list	(no help-center article; public API only: POST /smtp/templates/{templateId}/sendTest)	sendTestTemplate
+social_media.social_posts.view_social_dashboard	View the social media dashboard	INFERRED from app route /social (micro-frontend social-tool.brevo.com) and feature flag brevo_social_dashboard; not on the public nav or pricing pages	
+social_media.social_posts.connect_social_account	Connect a social media account	INFERRED from route /social/social-account and flag brevo_social_account_setup	
+social_media.social_posts.compose_and_publish_post	Compose and publish or schedule a social media post	INFERRED from route /social/compose-post and flag brevo_social_compose_post (publishing is a guess)	
+social_media.social_posts.generate_post_caption_with_ai	Generate a social post caption with AI	INFERRED from route /social/ai-caption and flag brevo_social_ai_assistant	
+social_media.social_posts.view_post_analytics	View social post analytics	INFERRED from route /social/post-analytics and flag brevo_social_post_analytics	
+integrations.cohort.connect_cohort	Connect Cohort to Brevo with an API key and configure import/export attribute mappings	in Cohort: install the Brevo app and paste the API key	
+integrations.ecommerce_plugins.enable_woocommerce_ecommerce_sync	Enable e-commerce attribute sync on the WooCommerce integration	Integrations > My integrations (https://app.brevo.com/app-store/manage-integrations) > WooCommerce > Ecommerce Attribute Synchronization	
+integrations.ecommerce_plugins.activate_shopware_ecommerce_dashboard	Update the Shopware 6 plugin and activate the eCommerce dashboard from its settings	Shopware admin > Extensions > My extensions > Brevo > Open extension	
+integrations.cms_plugins.connect_wordpress_plugin	Connect the WordPress or WooCommerce Brevo plugin to the Brevo account (API key or Allow access)	WordPress: Brevo > Home; WooCommerce: WooCommerce > Brevo > Connect your account > Allow access	
+integrations.cms_plugins.activate_wordpress_tracker	Activate Marketing Automation (Brevo tracker) in the WordPress plugin	WordPress > Brevo plugin > Automation > Activate	
+account_and_settings.canva_integration.set_up_the_canva_integration	Set up the Canva integration	Integrations > Canva > Set up integration	
+account_and_settings.canva_integration.connect_a_canva_account	Connect a Canva account	Asset synchronization > Log in to Canva > Authorize > Save and activate	
+account_and_settings.canva_integration.deactivate_the_canva_integration	Deactivate the Canva integration	My Integrations (https://app.brevo.com/app-store/manage-integrations)	
+account_and_settings.canva_integration.delete_the_canva_integration	Delete the Canva integration	My Integrations (https://app.brevo.com/app-store/manage-integrations)	
+integrations.app_store.browse_the_integrations_app_store	Browse the integrations App Store	Account name > Integrations > search	
+integrations.app_store.view_an_integration_s_app_store_page	View an integration's App Store page	https://app.brevo.com/app-store/app-info?id=<id>	
+integrations.my_integrations.list_my_integrations	List my integrations	Account name > Integrations > My Integrations (https://app.brevo.com/app-store/manage-integrations)	
+integrations.my_integrations.rename_an_integration	Rename an integration	My Integrations > three dots > Edit settings > Edit Name > Confirm	
+integrations.my_integrations.edit_an_integration_s_setup	Edit an integration's setup	My Integrations > three dots > Edit settings > change steps > Update	
+integrations.my_integrations.view_an_integration_s_sync_details	View an integration's sync details	My Integrations > three dots > Sync details	
+integrations.my_integrations.sync_an_integration_now	Sync an integration now	My Integrations > three dots > Sync details > Sync now	
+integrations.my_integrations.re_sync_one_data_type_of_a_store_integration	Re-sync one data type of a store integration	Sync details > reload icon next to Customers (or other data type) > optional Preserve contacts' existing subscription statuses > Sync now	
+integrations.my_integrations.download_an_integration_s_sync_error_report	Download an integration's sync error report	Sync details > Download the error report	
+integrations.my_integrations.deactivate_an_integration	Deactivate an integration	My Integrations > toggle > Yes, deactivate it	
+integrations.my_integrations.reactivate_an_integration	Reactivate an integration	My Integrations > toggle on	
+integrations.my_integrations.delete_an_integration	Delete an integration	My Integrations > three dots > Delete > Yes, delete	
+integrations.my_integrations.save_an_integration_setup_as_a_draft	Save an integration setup as a draft	last setup step > Save and keep inactive (or Save settings but activate app later)	
+integrations.contact_sync_integrations.set_up_the_hubspot_contact_sync	Set up the HubSpot contact sync	HubSpot (https://app.brevo.com/app-store/app-info?id=72) > Set up integration > Contact synchronization > Log in to HubSpot Contacts > lists or all contacts > Map attributes > list > Set frequency > consent > Save	
+integrations.contact_sync_integrations.set_up_the_hubspot_email_activity_sync	Set up the HubSpot email activity sync	HubSpot integration > Email activity synchronization > turn on syncing of events and stats > Log in to HubSpot Bidirectional > Save and activate (creates a webhook)	
+integrations.contact_sync_integrations.set_up_the_hubspot_company_sync	Set up the HubSpot company sync	HubSpot integration > Company synchronization > turn on > Log in to HubSpot > Map attributes > Set frequency > Save and activate	
+integrations.contact_sync_integrations.set_up_the_hubspot_deal_sync	Set up the HubSpot deal sync	HubSpot integration > Deal synchronization > turn on > Log in to HubSpot > Map pipelines and continue > Map attributes > Set frequency > Save and activate	
+integrations.contact_sync_integrations.set_up_the_pipedrive_contact_import	Set up the Pipedrive contact import	Integrations > Pipedrive > Create integration > Connect your account > consent > Map Attributes > list > Save and activate	
+integrations.contact_sync_integrations.set_up_the_google_contacts_sync	Set up the Google Contacts sync	Google Contacts (https://app.brevo.com/app-store/app-info?id=4) > Set up integration > Connect your account > Map Attributes > list > Set frequency > consent > Save settings and activate app	
+integrations.contact_sync_integrations.set_up_the_activecampaign_contact_import	Set up the ActiveCampaign contact import	Account name > Integrations (https://app.brevo.com/app-store) > app > Set up integration (or Create integration) > connect account > map attributes > select or create list > sync frequency > consent > Save and activate	
+integrations.contact_sync_integrations.set_up_the_constant_contact_contact_import	Set up the Constant Contact contact import	Account name > Integrations (https://app.brevo.com/app-store) > app > Set up integration (or Create integration) > connect account > map attributes > select or create list > sync frequency > consent > Save and activate	
+integrations.contact_sync_integrations.set_up_the_klaviyo_contact_sync	Set up the Klaviyo contact sync	Klaviyo (https://app.brevo.com/app-store/app-info?id=69) > Set up integration > ... > Save settings and activate app	
+integrations.contact_sync_integrations.set_up_the_mailchimp_contact_sync	Set up the Mailchimp contact sync	Mailchimp (https://app.brevo.com/app-store/app-info?id=5) > Set up integration > connect > Mailchimp list > map > list > Set frequency > consent > Save	
+integrations.contact_sync_integrations.set_up_the_mailjet_contact_import	Set up the Mailjet contact import	Account name > Integrations (https://app.brevo.com/app-store) > app > Set up integration (or Create integration) > connect account > map attributes > select or create list > sync frequency > consent > Save and activate	
+integrations.contact_sync_integrations.set_up_the_typeform_contact_import	Set up the Typeform contact import	Account name > Integrations (https://app.brevo.com/app-store) > app > Set up integration (or Create integration) > connect account > map attributes > select or create list > sync frequency > consent > Save and activate	
+integrations.contact_sync_integrations.set_up_the_surveymonkey_contact_sync	Set up the SurveyMonkey contact sync	Integrations > SurveyMonkey Contacts > name > Create Integration > Connect Your Account > list > map > Brevo list > Save and Activate	
+integrations.contact_sync_integrations.set_up_the_yotpo_reviewers_sync	Set up the Yotpo reviewers sync	Integrations > Yotpo > Create integration > Add an account (App key, Secret key) > Proceed > map > list > Save and activate	
+integrations.contact_sync_integrations.set_up_the_zendesk_contacts_integration	Set up the Zendesk contacts integration	Integrations > Zendesk contacts > Create integration > Connect your account > Proceed > list > Save and activate	
+integrations.contact_sync_integrations.set_up_the_mixpanel_cohort_sync	Set up the Mixpanel cohort sync	Integrations > Mixpanel > name > Create integration > Add an account (URL, service account username/secret) > Proceed > project ID > map > list > Save and activate > copy webhook URL > Finish	
+integrations.contact_sync_integrations.set_up_the_linkedin_leads_sync	Set up the LinkedIn Leads sync	LinkedIn Leads (https://app.brevo.com/app-store/app-info?id=278) > Set up integration > connect LinkedIn > Ads account > map Lead Gen form fields > Save and activate	
+integrations.contact_sync_integrations.set_up_the_ftp_contacts_import	Set up the FTP contacts import	Integrations > FTP contacts > Create integration > Quick connect > folder and file > map (optional Contact Blocklisting) > list > import frequency > Save and Activate now	
+integrations.data_import_connectors.view_a_data_import_source_s_settings_and_last_import	View a data import source's settings and last import	Account name > Integrations (https://app.brevo.com/app-store)	
+integrations.ads_audience_integrations.set_up_the_google_ads_segment_sync	Set up the Google Ads segment sync	Google Ads (https://app.brevo.com/app-store/app-info?id=85) > Set up integration > connect Google Ads account > Brevo segment to Google Ads audience (or Create new audience) > sync frequency > consent > sync	
+integrations.ads_audience_integrations.set_up_the_meta_ads_segment_sync	Set up the Meta Ads segment sync	Meta Ads (https://app.brevo.com/app-store/app-info?id=84) > Set up integration > connect Meta > Business Portfolio > segment to Meta audience (or Create new audience) > map properties > frequency > consent > begin synchronization	
+integrations.ads_audience_integrations.set_up_the_meta_lead_ads_sync	Set up the Meta lead ads sync	Meta Ads integration > connect Meta > Meta lead form to Brevo attributes (Add lead form) > Save and activate	
+integrations.ads_audience_integrations.set_up_the_tiktok_ads_segment_sync	Set up the TikTok Ads segment sync	TikTok Ads (https://app.brevo.com/app-store/app-info?id=203) > Set up integration > name > connect TikTok Ads > business portfolio > Sync Brevo segments with TikTok audiences > map > frequency > activate	
+integrations.content_integrations.set_up_the_canva_asset_sync	Set up the Canva asset sync	Integrations > Canva (https://app.brevo.com/app-store/app-info?id=87) > Set up integration > Asset synchronization > Log in to Canva > Authorize > Save and activate	
+integrations.content_integrations.set_up_an_rss_campaign_integration	Set up an RSS campaign integration	Integrations > RSS campaign > Create Integration > Load RSS feed > email design (RSS Default Template or own template) > recipients list > campaign settings > schedule (daily, weekly, monthly) > Save and activate	
+integrations.ai_assistant_connectors.authorize_the_brevo_connector_for_claude	Authorize the Brevo connector for Claude	started in Claude (Customize > Connectors > Brevo) > Brevo login > review permissions > Authorize	
+integrations.ai_assistant_connectors.authorize_the_brevo_plugin_for_chatgpt	Authorize the Brevo plugin for ChatGPT	started in ChatGPT (Plugins > Browse plugins > Brevo > Install plugin > Sign in with Brevo) > Authorize	
+integrations.webhooks.list_webhooks	List webhooks	Webhooks tab > Outbound webhooks or Inbound webhook option	getWebhooks
+integrations.webhooks.create_an_outbound_webhook	Create an outbound webhook	Webhooks > Add webhook > Outbound webhook > Add webhook > URL, authentication, + Add an object (headers) > sending strategy > event category and events > Activate webhook (classic: Settings > Webhooks https://my.brevo.com/advanced/webhook > Add a new webhook > events > Save)	createWebhook
+integrations.webhooks.send_a_test_request_for_an_outbound_webhook_event	Send a test request for an outbound webhook event	outbound webhook setup > three dots next to event > Send test request (classic: Actions > Send a test)	
+integrations.webhooks.view_outbound_webhook_delivery_statistics	View outbound webhook delivery statistics	Webhooks > Outbound webhooks tab > webhook	
+integrations.webhooks.configure_outbound_webhook_alerts	Configure outbound webhook alerts	outbound webhook > Alert configuration > activate alerts > Save	
+integrations.webhooks.deactivate_an_outbound_webhook	Deactivate an outbound webhook	Webhooks > Outbound webhook > toggle off	
+integrations.webhooks.reactivate_an_outbound_webhook	Reactivate an outbound webhook	Webhooks > Outbound webhook > toggle on	
+integrations.webhooks.delete_an_outbound_webhook	Delete an outbound webhook	Webhooks > Outbound webhook > bin icon > Delete webhook	deleteWebhook
+integrations.webhooks.create_an_inbound_webhook	Create an inbound webhook	Webhooks > Add webhook > Inbound webhook > Add webhook > name > HTTP method (POST, GET, PUT, PATCH), Require authentication > send test request > Reload > select payload > + Add action (Create event or Create or update contact) > map attributes > Activate webhook > Activate webhook	
+integrations.webhooks.regenerate_an_inbound_webhook_s_authentication_token	Regenerate an inbound webhook's authentication token	inbound webhook setup > refresh icon next to token	
+integrations.webhooks.view_inbound_webhook_logs	View inbound webhook logs	Webhooks > Inbound webhook > webhook name	
+integrations.webhooks.deactivate_an_inbound_webhook	Deactivate an inbound webhook	Webhooks > Inbound webhook > toggle off	
+integrations.webhooks.reactivate_an_inbound_webhook	Reactivate an inbound webhook	Webhooks > Inbound webhook > toggle on	
+integrations.webhooks.delete_an_inbound_webhook	Delete an inbound webhook	Webhooks > Inbound webhook > bin icon > Delete webhook	
+integrations.webhooks.api_export_webhooks_history	Export webhook event history as CSV file	(no help-center article; public API only: POST /webhooks/export)	exportWebhooksHistory
+integrations.webhooks.api_get_webhook	Get a webhook details	(no help-center article; public API only: GET /webhooks/{webhookId})	getWebhook
+integrations.webhooks.api_update_webhook	Update a webhook	(no help-center article; public API only: PUT /webhooks/{webhookId})	updateWebhook
+integrations.store_plugin_settings.authorize_a_store_or_cms_plugin_connection	Authorize a store or CMS plugin connection	plugin admin > Connect > Brevo page Allow access > Activate	
+integrations.store_plugin_settings.complete_the_woocommerce_guided_setup	Complete the WooCommerce guided setup	after connecting: status for existing contacts > Continue > customer import mode > Start import > Set email permissions (or Skip for now) > Save and finish	
+integrations.store_plugin_settings.open_a_store_plugin_s_settings	Open a store plugin's settings	Account name > Integrations > My integrations (https://app.brevo.com/app-store/manage-integrations) > plugin > three-dot > Edit settings	
+integrations.store_plugin_settings.configure_store_contact_synchronization	Configure store contact synchronization	Plugin settings > Contact Synchronization > Sync your store contacts to Brevo > list or group assignment, Import contacts as subscribed, sync subscription state, auto-assign or Map attributes > Save	
+integrations.store_plugin_settings.configure_the_opt_in_checkbox_at_checkout	Configure the opt-in checkbox at checkout	Plugin settings > Contact Synchronization > Display opt-in checkbox at checkout > Save	
+integrations.store_plugin_settings.configure_store_subscription_confirmation_emails	Configure store subscription confirmation emails	Plugin settings > Subscription Confirmation > Use Brevo subscription confirmation > double or simple > templates, confirmation page URL, final confirmation email > Save	
+integrations.store_plugin_settings.enable_store_ecommerce_data_sync	Enable store eCommerce data sync	Plugin settings > Ecommerce Attribute Synchronization > enable > Confirm	
+integrations.store_plugin_settings.enable_store_behavior_tracking	Enable store behavior tracking	Plugin settings > Behavior tracking > Allow Brevo to track visitor actions (page visits, cart actions) > Save	
+integrations.store_plugin_settings.enable_brevo_smtp_for_store_transactional_emails	Enable Brevo SMTP for store transactional emails	Plugin settings > SMTP for transactional mailing > Use Brevo to send your store's transactional emails (WooCommerce: select events and Brevo templates) > Save	
+integrations.store_plugin_settings.configure_store_order_and_shipment_sms_notifications	Configure store order and shipment SMS notifications	Plugin settings > SMS Options > Use Brevo SMS Options > special characters, events, sender, message > Save	
+integrations.store_plugin_settings.send_a_test_sms_from_store_sms_options	Send a test SMS from store SMS options	Plugin settings > SMS Options > phone number > Send	
+integrations.store_plugin_settings.enable_back_in_stock_product_alerts_on_a_store	Enable back-in-stock product alerts on a store	Plugin settings > Product Alerts > Allow customers to subscribe to alerts for out-of-stock products > Save || plugin settings (Shopify, WooCommerce, Shopware 6, PrestaShop)	
+integrations.store_plugin_settings.link_a_loyalty_program_to_a_prestashop_store	Link a loyalty program to a PrestaShop store	Plugin settings > Loyalty Program > select program > Save (cannot be changed later)	
+deliverability.paused_campaigns.open_clean_contacts_segment	Open the segment of contacts to clean after campaigns were paused	Settings > Deliverability Center (https://app.brevo.com/compliance) > Clean your database > Clean my contacts	
+deliverability.paused_campaigns.resume_campaigns	Resume paused email campaigns from the Deliverability center	Deliverability center (https://app.brevo.com/compliance) > Resume my campaigns	
+deliverability.domains.list_domains	View sender domains with authentication and branding status	Settings > Senders, Domains, IPs > Domains (https://app.brevo.com/senders/domain/list)	getDomains
+deliverability.domains.add_domain	Add a sending domain (root domain or subdomain)	Settings > Senders, Domains, IPs > Domains > Add a domain	createDomain
+deliverability.domains.set_branded_subdomain	Set up a branded subdomain for tracking, image links and return-path	Domains > Add a domain > Set up a branded subdomain	
+deliverability.domains.associate_domain_with_ip_in_flow	Associate the new domain with a dedicated IP during domain setup	Domains > Add a domain > Associate your domain with a dedicated IP	
+deliverability.domains.choose_dns_setup_method	Choose individual DNS records or Brevo-managed setup (NS delegation)	Domains > Add a domain > Choose how to authenticate and brand your domain	
+deliverability.domains.authenticate_domain_automatically	Authenticate (and brand) a domain automatically by connecting to the domain provider	Domains > Authenticate / Add a domain > Automatic > Continue	
+deliverability.domains.view_dns_records	Display the DNS records (Brevo code, DKIM, DMARC, branding, NS) to add manually	Domains > Authenticate > Authenticate the domain yourself / Manual	getDomainConfiguration
+deliverability.domains.delegate_dns_setup	Send the DNS records to someone else to add (Ask someone else / Delegate)	Domains > Add a domain > Delegate > Send request	
+deliverability.domains.verify_domain	Verify a domain's authentication and branding status	Domains > Authenticate > Authenticate this email domain / Authenticate domain	authenticateDomain
+deliverability.domains.switch_dkim_to_cname	Switch DKIM from a TXT record to two CNAME records	Domains > open domain > banner > Authenticate this email domain	
+deliverability.domains.delete_domain	Delete a sender domain	Settings > Senders, Domains, IPs > Domains > delete	deleteDomain
+deliverability.domains.remove_branded_subdomain	Remove the branded subdomain by re-adding the domain without branding	Domains > delete domain > Add a new domain > skip Set up a branded subdomain > Authenticate domain	
+deliverability.senders.list_senders	View senders and their DKIM signature and DMARC status	Settings > Senders, Domains, IPs > Senders (https://app.brevo.com/senders/list)	getSenders
+deliverability.senders.create_sender	Create a sender (From name and From email, optional IP pool)	Settings > Senders, Domains, IPs > Senders > Add a sender > Save	createSender
+deliverability.senders.verify_sender	Verify a sender with the 6-digit code sent to its address	Senders > Add a sender > Verify sender	validateSenderByOTP
+deliverability.senders.edit_sender	Edit a sender	Settings > Senders, Domains, IPs > Senders > Edit	updateSender
+deliverability.senders.assign_ips_to_sender	Assign dedicated IPs (IP pool) to a sender	Senders > Add a sender / Edit > Manage the pool of IPs > Save	updateSender
+deliverability.senders.set_ip_weighting	Set the sending rate (weight %) of each dedicated IP for a sender	Senders > Edit > Sending rate column > Save	updateSender
+deliverability.senders.api_delete_sender	Delete a sender	(no help-center article; public API only: DELETE /senders/{senderId})	deleteSender
+deliverability.senders.api_get_ips_from_sender	Get all the dedicated IPs for a specific sender	(no help-center article; public API only: GET /senders/{senderId}/ips)	getIpsFromSender
+deliverability.dedicated_ips.purchase_dedicated_ip	Purchase a dedicated IP add-on	My Plan (https://app.brevo.com/billing/account/plans/subscriptions) > Add-ons > Add dedicated IP > Proceed to checkout > Pay now	
+deliverability.dedicated_ips.list_dedicated_ips	View dedicated IPs	Settings > Senders, Domains, IPs > Dedicated IPs (https://app.brevo.com/senders/ip/list)	getIps
+deliverability.dedicated_ips.associate_ip_subdomain	Associate a subdomain with a dedicated IP and verify the DNS records	Dedicated IPs > Associate a domain > Associate > Verify and associate	
+deliverability.dedicated_ips.start_auto_warmup	Start automatic warm-up of a dedicated IP	Dedicated IPs > Start automatic warmup	
+deliverability.dedicated_ips.stop_auto_warmup	Stop automatic warm-up of a dedicated IP	Dedicated IPs > Stop automatic warmup	
+deliverability.dedicated_ips.request_warmup_restart	Ask deliverability specialists to restart a warm-up	Dedicated IPs > Contact deliverability specialists	
+deliverability.deliverability_center.view_deliverability_score	View the deliverability score (breakdown and history) and recommendations	Deliverability center (https://app.brevo.com/compliance)	
+deliverability.deliverability_center.contact_deliverability_specialists	Send a request to the deliverability strategists	My plan (https://app.brevo.com/billing/account/plans/subscriptions) > Deliverability Specialist Support > Contact our specialists > Send request	
+enterprise_admin.sub_organizations.list_sub_organizations	List sub-organizations	Admin account homepage (corporate.brevo.com)	getTheListOfAllTheSubAccountsOfTheMasterAccount
+enterprise_admin.sub_organizations.view_sub_organization_details	View sub-organization details	Admin account homepage (corporate.brevo.com)	getSubAccountDetails

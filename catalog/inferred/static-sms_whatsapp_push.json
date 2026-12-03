@@ -1,0 +1,3703 @@
+[
+ {
+  "id": "inferred.whatsapp.list_campaigns_light",
+  "area": "SMS, WhatsApp and push",
+  "name": "List WhatsApp campaigns (light)",
+  "description": "Returns a lightweight list of WhatsApp campaigns (id and name), used by segment/filter builders, automation steps and to count whether any campaign exists.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "page number, starts at 1"
+    },
+    "per_page_records": {
+     "type": "integer",
+     "description": "campaigns per page"
+    },
+    "campaign_name_regex": {
+     "type": "string",
+     "description": "search text on campaign name"
+    },
+    "campaign_ids": {
+     "type": "string",
+     "description": "comma-separated campaign ids to fetch"
+    }
+   },
+   "required": [
+    "page",
+    "per_page_records"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/campaign-list-light",
+   "query": {
+    "page": "{{page}}",
+    "per_page_records": "{{per_page_records}}",
+    "campaign_name_regex": "{{campaign_name_regex}}",
+    "campaign_ids": "{{campaign_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "h=()=>({url:\"/campaign-list-light?page=1&per_page_records=1\",silentError:!0}) ... getWhatsappCampaignCount:e.query({query:h})"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). The contacts, workflow and crm bundles call the same path with campaign_name_regex and campaign_ids filters."
+ },
+ {
+  "id": "inferred.whatsapp.delete_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete WhatsApp campaigns",
+  "description": "Deletes one or several WhatsApp campaigns from the Campaigns > WhatsApp listing.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_ids": {
+     "type": "string",
+     "description": "campaign id, or several ids separated by commas"
+    }
+   },
+   "required": [
+    "campaign_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/campaign",
+   "query": {
+    "campaign_ids": "{{campaign_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "deleteWhatsAppCampaign",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "c=e=>({url:`/campaign?campaign_ids=${e}`,method:\"DELETE\"}) ... deleteWhatsappCampaign:e.mutation({query:c,invalidatesTags:f})"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Ids travel in the query string; no body."
+ },
+ {
+  "id": "inferred.whatsapp.suspend_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Suspend a WhatsApp campaign",
+  "description": "Suspends a scheduled or running WhatsApp campaign from the campaign listing.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "WhatsApp campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/update-status",
+   "body": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "m=e=>({url:\"/update-status\",method:\"PUT\",body:{campaign_id:e}}) ... suspendCampaigns:e.mutation({query:m,invalidatesTags:f})"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Only campaign_id is sent; the endpoint name suggests it toggles the status, the UI uses it for 'Suspend'."
+ },
+ {
+  "id": "inferred.whatsapp.requeue_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Resume (re-queue) a WhatsApp campaign",
+  "description": "Puts a suspended WhatsApp campaign back in the sending queue so that it goes out to its recipients.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "WhatsApp campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/requeue",
+   "body": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "u=e=>({url:\"/requeue\",method:\"POST\",body:{campaign_id:e?.id}}) ... resumeCampaigns:e.mutation({query:u,invalidatesTags:f})"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Body shape as in the listing bundle."
+ },
+ {
+  "id": "inferred.whatsapp.enable_marketing_messages_lite",
+  "area": "SMS, WhatsApp and push",
+  "name": "Enable Marketing Messages Lite for a WhatsApp business",
+  "description": "Turns on Meta's Marketing Messages Lite API (MM Lite) for the given Meta business id, from a banner on the WhatsApp campaign listing.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "business_id": {
+     "type": "string",
+     "description": "Meta business id of the WhatsApp Business account"
+    }
+   },
+   "required": [
+    "business_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/enable-mmlite",
+   "query": {
+    "business_id": "{{business_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "b=e=>({url:`/enable-mmlite?business_id=${encodeURIComponent(e)}`,method:\"POST\"}) ... enableMmlite:e.mutation({query:b"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). No body. Probably limited to accounts whose WABA is eligible for MM Lite."
+ },
+ {
+  "id": "inferred.whatsapp.connect_business_account",
+  "area": "SMS, WhatsApp and push",
+  "name": "Connect a WhatsApp Business account with a Facebook token",
+  "description": "Finishes the Facebook embedded sign-up: sends the Facebook access token (and optionally the chosen WABA and phone number ids) so that Brevo links the WhatsApp Business account.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "access_token": {
+     "type": "string",
+     "description": "Facebook Login access token from the embedded sign-up"
+    },
+    "source": {
+     "type": "string",
+     "description": "where the sign-up was started"
+    },
+    "phone_no_id": {
+     "type": "string",
+     "description": "Meta phone number id (optional)"
+    },
+    "waba_id": {
+     "type": "string",
+     "description": "WhatsApp Business Account id (optional)"
+    }
+   },
+   "required": [
+    "access_token",
+    "source"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/AccessToken",
+   "body": {
+    "access_token": "{{access_token}}",
+    "source": "{{source}}",
+    "phone_no_id": "{{phone_no_id}}",
+    "waba_id": "{{waba_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://whatsapp-campaign.brevo.com",
+   "file": "discovery/bundles/raw/c75c7ef22cb33e36.js",
+   "snippet": "n=`${i.A.WHATSAPP_CAMPAIGN_API_URL}/AccessToken`,r=e.wabaID||e.phoneID?{access_token:e?.fbToken,source:e.source,phone_no_id:e.phoneID,waba_id:e.wabaID}:{access_token:e?.fbToken,source:e.source}"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). access_token is the short-lived token returned by Facebook Login in the browser; it cannot be produced without going through that dialog."
+ },
+ {
+  "id": "inferred.whatsapp.deregister_phone_number",
+  "area": "SMS, WhatsApp and push",
+  "name": "Disconnect a WhatsApp phone number",
+  "description": "Deregisters a WhatsApp phone number / business account from Brevo (the 'Delete account' modal of WhatsApp settings), with the reason chosen by the user.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "waba_id": {
+     "type": "string",
+     "description": "WhatsApp Business Account id"
+    },
+    "phone_number": {
+     "type": "string",
+     "description": "phone number to disconnect"
+    },
+    "reason": {
+     "type": "string",
+     "description": "reason given for disconnecting"
+    },
+    "phone_number_id": {
+     "type": "string",
+     "description": "Meta phone number id"
+    }
+   },
+   "required": [
+    "waba_id",
+    "phone_number",
+    "reason",
+    "phone_number_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/deregister",
+   "query": {
+    "waba_id": "{{waba_id}}",
+    "phone_number": "{{phone_number}}",
+    "reason": "{{reason}}",
+    "phone_number_id": "{{phone_number_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://whatsapp-campaign.brevo.com",
+   "file": "discovery/bundles/raw/c75c7ef22cb33e36.js",
+   "snippet": "s=`${i.A.WHATSAPP_CAMPAIGN_API_URL}/deregister?waba_id=${e}&phone_number=${t}&reason=${r}&phone_number_id=${n}`,o=await a.z.del(s)"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). All four values are sent in the query string. Response carries success or error_code."
+ },
+ {
+  "id": "inferred.whatsapp.start_phone_verification",
+  "area": "SMS, WhatsApp and push",
+  "name": "Start WhatsApp phone number verification",
+  "description": "Validates a phone number for a WhatsApp Business account and triggers the verification code (by SMS or voice call) during WhatsApp onboarding.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "waba_id": {
+     "type": "string",
+     "description": "WhatsApp Business Account id"
+    },
+    "phone_no": {
+     "type": "string",
+     "description": "phone number without country code"
+    },
+    "country_code": {
+     "type": "string",
+     "description": "calling code of the country"
+    },
+    "security_channel": {
+     "type": "string",
+     "description": "how the code is delivered: SMS or voice"
+    }
+   },
+   "required": [
+    "waba_id",
+    "phone_no",
+    "country_code",
+    "security_channel"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/bsp-validate",
+   "body": {
+    "waba_id": "{{waba_id}}",
+    "phone_no": "{{phone_no}}",
+    "country_code": "{{country_code}}",
+    "security_channel": "{{security_channel}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://whatsapp-campaign.brevo.com",
+   "file": "discovery/bundles/raw/c75c7ef22cb33e36.js",
+   "snippet": "t=`${i.A.WHATSAPP_CAMPAIGN_API_URL}/bsp-validate`,r={waba_id:e.wabaId,phone_no:e.phoneNo,country_code:e.callingCode,security_channel:e.medium}"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Response carries success or error_code. Makes Meta send a code to the phone. Kind is sends_messages: Meta sends a verification code to the phone number by SMS or voice call."
+ },
+ {
+  "id": "inferred.whatsapp.resend_phone_verification_code",
+  "area": "SMS, WhatsApp and push",
+  "name": "Send a WhatsApp phone verification code",
+  "description": "Sends (or re-sends) the one-time code used to verify a WhatsApp phone number during onboarding.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "waba_id": {
+     "type": "string",
+     "description": "WhatsApp Business Account id"
+    },
+    "phone_no": {
+     "type": "string",
+     "description": "phone number being verified"
+    },
+    "security_channel": {
+     "type": "string",
+     "description": "how the code is delivered: SMS or voice"
+    }
+   },
+   "required": [
+    "waba_id",
+    "phone_no",
+    "security_channel"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/otp-send",
+   "body": {
+    "waba_id": "{{waba_id}}",
+    "phone_no": "{{phone_no}}",
+    "security_channel": "{{security_channel}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://whatsapp-campaign.brevo.com",
+   "file": "discovery/bundles/raw/c75c7ef22cb33e36.js",
+   "snippet": "t=`${i.A.WHATSAPP_CAMPAIGN_API_URL}/otp-send`,n={waba_id:e.wabaId,phone_no:e.phoneNo,security_channel:e.otpMedium};return(await a.z.post(t,n)).data.success"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Makes Meta send a code to the phone. Kind is sends_messages: a new verification code goes to the phone number by SMS or voice call."
+ },
+ {
+  "id": "inferred.whatsapp.verify_phone_code",
+  "area": "SMS, WhatsApp and push",
+  "name": "Verify a WhatsApp phone number with its code",
+  "description": "Submits the one-time code received on the phone to finish registering the WhatsApp number.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "waba_id": {
+     "type": "string",
+     "description": "WhatsApp Business Account id"
+    },
+    "phone_no": {
+     "type": "string",
+     "description": "phone number being verified"
+    },
+    "otp": {
+     "type": "string",
+     "description": "code received by SMS or voice call"
+    }
+   },
+   "required": [
+    "waba_id",
+    "phone_no",
+    "otp"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/verify-otp",
+   "body": {
+    "waba_id": "{{waba_id}}",
+    "phone_no": "{{phone_no}}",
+    "otp": "{{otp}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://whatsapp-campaign.brevo.com",
+   "file": "discovery/bundles/raw/c75c7ef22cb33e36.js",
+   "snippet": "r=`${i.A.WHATSAPP_CAMPAIGN_API_URL}/verify-otp`,s={waba_id:e.wabaId,phone_no:e.phoneNo,otp:e.otp},o=await a.z.post(r,s)"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Response carries success or error_code."
+ },
+ {
+  "id": "inferred.whatsapp.create_template",
+  "area": "SMS, WhatsApp and push",
+  "name": "Create a WhatsApp template",
+  "description": "Creates an empty WhatsApp message template (name, language, category) from the 'Create template' screen; the editor then opens on the returned template_id.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "template name"
+    },
+    "language": {
+     "type": "string",
+     "description": "template language code"
+    },
+    "category": {
+     "type": "string",
+     "description": "template category (marketing, utility...)"
+    },
+    "source": {
+     "type": "string",
+     "description": "screen the creation started from"
+    },
+    "waba_id": {
+     "type": "string",
+     "description": "WhatsApp Business Account id when several are connected"
+    }
+   },
+   "required": [
+    "name",
+    "language",
+    "category"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/template",
+   "body": {
+    "name": "{{name}}",
+    "language": "{{language}}",
+    "category": "{{category}}",
+    "source": "{{source}}",
+    "waba_id": "{{waba_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "createWhatsAppTemplate",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://whatsapp-campaign.brevo.com",
+   "file": "discovery/bundles/raw/bf1d3175c2a77821.js",
+   "snippet": "l=`${C.A.WHATSAPP_CAMPAIGN_API_URL}/template`,n={name:e?.name,language:e?.language,category:e?.category,source:e?.source};e.wabaId&&(n.waba_id=e.wabaId)"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Returns template_id; a 400 carries an error_code (for example a duplicate name)."
+ },
+ {
+  "id": "inferred.whatsapp.delete_templates",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete WhatsApp templates",
+  "description": "Deletes one or several WhatsApp message templates from the Templates > WhatsApp page.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_ids": {
+     "type": "string",
+     "description": "template id, or several ids separated by commas"
+    }
+   },
+   "required": [
+    "template_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/template",
+   "query": {
+    "template_ids": "{{template_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/e723f45c737123b3.js",
+   "snippet": "i=`${r.Ay.WHATSAPP_CAMPAIGN_API_URL}/template?template_ids=${e}`;return await l.zG.del(i)"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). A 400 answer carries errors[0].error_code (for example when a template is used by a campaign)."
+ },
+ {
+  "id": "inferred.whatsapp.duplicate_template",
+  "area": "SMS, WhatsApp and push",
+  "name": "Duplicate a WhatsApp template",
+  "description": "Creates a copy of a WhatsApp message template from the Templates > WhatsApp page and returns the new template_id.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "id of the template to copy"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/template/replicate/{template_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/e723f45c737123b3.js",
+   "snippet": "a=`${r.Ay.WHATSAPP_CAMPAIGN_API_URL}/template/replicate/${e.template_id}`,g=await l.zG.post(a);g.status===s.dz.OK&&g?.data?.template_id"
+  },
+  "notes": "Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). No body."
+ },
+ {
+  "id": "inferred.push.get_wonderpush_organization",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get the push organization of the account",
+  "description": "Fetches the push (WonderPush) organization linked to the Brevo account, to know whether push is set up; automations also read its platforms and name.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "organization_id": {
+     "type": "string",
+     "description": "Brevo organization (client) id"
+    },
+    "fields": {
+     "type": "string",
+     "description": "comma-separated fields to return, e.g. id or id,platforms,name"
+    }
+   },
+   "required": [
+    "organization_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-api.brevo.com/v1/organizations/{organization_id}",
+   "query": {
+    "fields": "{{fields}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "c=e=>({url:`/organizations/${e.organizationId}?fields=id`}) ... getWonderpushProjectId:e.query({query:c})"
+  },
+  "notes": "Host = config key WONDER_PUSH_URL (https://push-api.brevo.com, the WonderPush API white-labelled by Brevo), sent with cookies. organization_id is the Brevo organization/client id. A 404 means push is not activated (the push-campaign bundle swallows it). The workflow bundle asks fields=id,platforms,name."
+ },
+ {
+  "id": "inferred.push.get_organization_banner_info",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get push banners for the campaign listing",
+  "description": "Returns the warning/info banners (quota, missing setup) that the push campaign listing shows for the account's push organization.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "organization_id": {
+     "type": "string",
+     "description": "Brevo organization (client) id"
+    }
+   },
+   "required": [
+    "organization_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-api.brevo.com/v1/organizations/{organization_id}/brevo/banner-info",
+   "query": {
+    "app": "brevo"
+   }
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "h=e=>({url:`/organizations/${e.organizationId}/brevo/banner-info?app=brevo`}) ... getWonderpushBanners:e.query({query:h})",
+   "captures": [
+    "c161200"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c161200: HTTP 200"
+  },
+  "notes": "Host = config key WONDER_PUSH_URL (https://push-api.brevo.com, the WonderPush API white-labelled by Brevo), sent with cookies. app=brevo is fixed by the listing."
+ },
+ {
+  "id": "inferred.push.get_application",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get a push application by id",
+  "description": "Returns one push application with its settings (website icon and name, subscription prompts, Android/iOS credentials state, UTM parameters).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "application_id": {
+     "type": "string",
+     "description": "push application id"
+    }
+   },
+   "required": [
+    "application_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-api.brevo.com/v1/applications/{application_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-push-settings.brevo.com",
+   "file": "discovery/bundles/raw/84e5eb2d75f4faa8.js",
+   "snippet": "getApplicationById:e.query({query:e=>({url:`/v1/applications/${encodeURIComponent(e)}`}),providesTags:[\"Application\"]})"
+  },
+  "notes": "Host = config key WONDER_PUSH_URL (https://push-api.brevo.com, the WonderPush API white-labelled by Brevo), sent with cookies. Response shape not seen."
+ },
+ {
+  "id": "inferred.push.get_application_banner_info",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get push settings banners",
+  "description": "Returns the banners (quota reached, credentials missing...) displayed on top of the Push settings pages for an application.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "application_id": {
+     "type": "string",
+     "description": "push application id"
+    }
+   },
+   "required": [
+    "application_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-api.brevo.com/v1/applications/{application_id}/brevo/banner-info",
+   "query": {
+    "app": "push-settings"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-push-settings.brevo.com",
+   "file": "discovery/bundles/raw/84e5eb2d75f4faa8.js",
+   "snippet": "getBannerInfo:e.query({query:e=>({url:`/v1/applications/${encodeURIComponent(e)}/brevo/banner-info?app=push-settings`})"
+  },
+  "notes": "Host = config key WONDER_PUSH_URL (https://push-api.brevo.com, the WonderPush API white-labelled by Brevo), sent with cookies. app=push-settings is fixed by the settings app."
+ },
+ {
+  "id": "inferred.push.upload_application_image",
+  "area": "SMS, WhatsApp and push",
+  "name": "Upload a push application image",
+  "description": "Uploads an image (png/jpg) for the push application, used as the website icon in Push settings > Website icon and name.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "application_id": {
+     "type": "string",
+     "description": "push application id"
+    },
+    "image_path": {
+     "type": "string",
+     "description": "local path of the png/jpg file to upload"
+    }
+   },
+   "required": [
+    "application_id",
+    "image_path"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-api.brevo.com/v1/applications/{application_id}/upload",
+   "body": {},
+   "bodyType": "multipart",
+   "files": {
+    "image": "image_path"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-push-settings.brevo.com",
+   "file": "discovery/bundles/raw/84e5eb2d75f4faa8.js",
+   "snippet": "uploadImage:e.mutation({query:({applicationId:e,formData:t})=>({url:`/v1/applications/${encodeURIComponent(e)}/upload`,method:\"POST\",body:t})})"
+  },
+  "notes": "Host = config key WONDER_PUSH_URL (https://push-api.brevo.com, the WonderPush API white-labelled by Brevo), sent with cookies. Multipart form with one file field 'image' (seen in the settings page: a.append(\"image\",n)). The returned URL is then saved with push.update_application."
+ },
+ {
+  "id": "inferred.push.validate_apns_credentials",
+  "area": "SMS, WhatsApp and push",
+  "name": "Validate iOS push (APNs) credentials",
+  "description": "Checks an uploaded APNs key (.p8) or certificate before saving it in Push settings > iOS; answers valid, the detected mode (key or certificate) and error codes such as bad_password or bundle_id_mismatch.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "APNs key or certificate data with its identifiers"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-api.brevo.com/v1/credentials/apnsValidation",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-push-settings.brevo.com",
+   "file": "discovery/bundles/raw/84e5eb2d75f4faa8.js",
+   "snippet": "apnsValidation:e.mutation({query:e=>({url:\"/v1/credentials/apnsValidation\",method:\"POST\",body:e})})"
+  },
+  "notes": "Host = config key WONDER_PUSH_URL (https://push-api.brevo.com, the WonderPush API white-labelled by Brevo), sent with cookies. Body is built by the iOS credentials form (file data plus keyId/teamId/bundleId or password) and is passed through as 'body'; it contains the private key material."
+ },
+ {
+  "id": "inferred.push.query_stats_reports",
+  "area": "SMS, WhatsApp and push",
+  "name": "Query push statistics reports",
+  "description": "Runs one or several statistics queries on the account's push data; the settings app uses it to list event names seen in the last year.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "bulk": {
+     "type": "array",
+     "description": "list of queries: {metric, dimensions, fromDate, toDate, params, precision, dimensionFilters}"
+    }
+   },
+   "required": [
+    "bulk"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-api.brevo.com/v1/stats/reports",
+   "body": {
+    "bulk": "{{bulk}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-push-settings.brevo.com",
+   "file": "discovery/bundles/raw/84e5eb2d75f4faa8.js",
+   "snippet": "query:()=>({url:\"/v1/stats/reports\",method:\"POST\",body:{bulk:[{metric:\"events\",dimensions:[\"type\"],fromDate:...,toDate:...}]}})"
+  },
+  "notes": "Host = config key WONDER_PUSH_URL (https://push-api.brevo.com, the WonderPush API white-labelled by Brevo), sent with cookies. Read-only despite POST. Answer has bulkValues[].groups[]."
+ },
+ {
+  "id": "inferred.push.query_application_stats_reports",
+  "area": "SMS, WhatsApp and push",
+  "name": "Query statistics of a push application",
+  "description": "Runs statistics queries scoped to one push application; feeds the charts of the push campaign statistics page (sent, delivered, clicked over time).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "application_id": {
+     "type": "string",
+     "description": "push application id"
+    },
+    "bulk": {
+     "type": "array",
+     "description": "list of queries: {metric, params, realm, tenant, precision, fromDate, toDate, dimensions, dimensionFilters}"
+    }
+   },
+   "required": [
+    "application_id",
+    "bulk"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-api.brevo.com/v1/applications/{application_id}/stats/reports",
+   "body": {
+    "bulk": "{{bulk}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-push-settings.brevo.com",
+   "file": "discovery/bundles/raw/a76cebe4a72d15e1.js",
+   "snippet": "s=D.tl.WONDER_PUSH_URL+`/v1/applications/${encodeURIComponent(this.applicationId)}/stats/reports`,i=await fetch(s,{method:\"POST\",body:JSON.stringify({bulk:t})"
+  },
+  "notes": "Host = config key WONDER_PUSH_URL (https://push-api.brevo.com, the WonderPush API white-labelled by Brevo), sent with cookies. Read-only despite POST. Each bulk item: metric, params, realm, tenant, precision, fromDate, toDate, dimensions, dimensionFilters. Answer: bulkValues, hasErrors, errors."
+ },
+ {
+  "id": "inferred.push.webpush_get_client_info",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get web push account info",
+  "description": "Returns the account/user information the legacy web push app loads at start-up.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/client/info"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/30623949cde66c51.js",
+   "snippet": "async function r(e){const t=`${o.Bc}/client/info`;try{let n=await a.z.get(t);return e.dispatch((0,i.Av)(n.data))",
+   "captures": [
+    "c171557"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c171557: HTTP 200"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. Bc is the PUSH_CAMPAIGN_API_URL constant. Response shape not seen."
+ },
+ {
+  "id": "inferred.push.webpush_get_feature_toggles",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get web push feature toggles",
+  "description": "Returns the feature toggles of the legacy web push app (plan-management-service, segments).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/client/toggle-features"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/30623949cde66c51.js",
+   "snippet": "const t=`${s.Bc}/client/toggle-features`,n=await i.z.get(t);...planManagementService:n?.data[\"plan-management-service\"],isSegmentActive:n?.data?.segments"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_activate_app",
+  "area": "SMS, WhatsApp and push",
+  "name": "Activate the web push app",
+  "description": "Activates the web push notifications app for the account (first step of the web push welcome flow).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-campaign-api.brevo.com/api/client/activate-app"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/30623949cde66c51.js",
+   "snippet": "let a=`${s.Bc}/client/activate-app`;try{if(n((0,o.yv)()),e)t=!0;else{const e=await i.z.post(a);t=e?.status===l}return t}"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. No body."
+ },
+ {
+  "id": "inferred.push.webpush_onboard_website",
+  "area": "SMS, WhatsApp and push",
+  "name": "Register a website for web push",
+  "description": "Registers the website (domain, name, logo) on which web push notifications will be collected and shown; returns its website_id.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string",
+     "description": "website domain without https://"
+    },
+    "website_name": {
+     "type": "string",
+     "description": "name shown in notifications"
+    },
+    "website_logo": {
+     "type": "string",
+     "description": "logo image URL"
+    }
+   },
+   "required": [
+    "domain",
+    "website_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-campaign-api.brevo.com/api/po/website/onboard",
+   "body": {
+    "domain": "{{domain}}",
+    "website_name": "{{website_name}}",
+    "website_logo": "{{website_logo}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/30623949cde66c51.js",
+   "snippet": "const i={domain:t.replace(a.Z6,\"\"),website_name:e,website_logo:n};...const t=await r.z.post(\"/po/website/onboard\",i),n=t?.data?.website_id"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. domain is sent without the protocol prefix. A 400 answer carries errors per field."
+ },
+ {
+  "id": "inferred.push.webpush_update_website",
+  "area": "SMS, WhatsApp and push",
+  "name": "Update web push website name and logo",
+  "description": "Changes the name and logo of the registered web push website (Website settings page).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "website_name": {
+     "type": "string",
+     "description": "name shown in notifications"
+    },
+    "website_logo": {
+     "type": "string",
+     "description": "logo image URL"
+    }
+   },
+   "required": [
+    "website_id",
+    "website_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-campaign-api.brevo.com/api/po/website/{website_id}",
+   "body": {
+    "website_name": "{{website_name}}",
+    "website_logo": "{{website_logo}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/30623949cde66c51.js",
+   "snippet": "function b(e,t=\"\",n){const i={website_name:e,website_logo:t};return async e=>{let t=`/po/website/${n}`;...return await r.z.post(t,i)"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_get_optin_settings",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get web push opt-in prompt settings",
+  "description": "Returns when and how often the browser permission prompt is shown to visitors (enabled, delays on desktop/mobile, max per session, defer days).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    }
+   },
+   "required": [
+    "website_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/po/website/{website_id}/optin"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/30623949cde66c51.js",
+   "snippet": "R=e=>async t=>{const n=`po/website/${e}/optin`;try{t((0,s.yv)());const e=await r.z.get(n);t(O(e?.data))}"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_save_optin_settings",
+  "area": "SMS, WhatsApp and push",
+  "name": "Save web push opt-in prompt settings",
+  "description": "Saves the browser opt-in prompt settings of the website (Campaign settings > Opt-in timings): on/off, delay on desktop and mobile, max times per session, days before asking again.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "body": {
+     "type": "object",
+     "description": "opt-in settings: {enabled, session_max_count, defer_for_days, timer_delay:{desktop, mobile}}"
+    }
+   },
+   "required": [
+    "website_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-campaign-api.brevo.com/api/po/website/{website_id}/optin",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/30623949cde66c51.js",
+   "snippet": "w=(e,t)=>async n=>{const a=`po/website/${e}/optin`;try{n((0,s.yv)());const e=await r.z.post(a,t);return n(O(t)),e}"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. Body fields are guessed from how the settings page reads the GET answer (enabled, session_max_count, defer_for_days, timer_delay.desktop/mobile); passed through as 'body'."
+ },
+ {
+  "id": "inferred.push.webpush_get_impressions_quota",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get web push impressions quota",
+  "description": "Returns the web push impressions limit of the plan and how many were consumed.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    }
+   },
+   "required": [
+    "website_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/po/website/{website_id}/impressions"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/30623949cde66c51.js",
+   "snippet": "let n=`/po/website/${e}/impressions`;const a=await i.z.get(n),o=a?.data?.impressions_limit;...impressionsConsumed:a?.data?.impressions_consumed"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_get_tracker_status",
+  "area": "SMS, WhatsApp and push",
+  "name": "Check that the Brevo tracker is installed (web push)",
+  "description": "Tells whether the Brevo tracker script is active on the website, a prerequisite of web push.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/automation/tracker/status"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/30623949cde66c51.js",
+   "snippet": "const t=await r.z.get(\"/automation/tracker/status\"),n=t?.data?.is_tracker_active"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_get_plugin_tracker_status",
+  "area": "SMS, WhatsApp and push",
+  "name": "Check the plugin tracker status (web push)",
+  "description": "Tells whether the tracker installation through an e-commerce/CMS plugin is still pending, to preselect the Plugins tab of the script installation step.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/plugin/tracker/status"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/03fdf14588d4f657.js",
+   "snippet": "let t=await a.z.get(\"/plugin/tracker/status\");e((n=t?.data?.is_tracker_pending,{type:i,payload:n}))"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_create_tracker_key",
+  "area": "SMS, WhatsApp and push",
+  "name": "Create the tracker key for web push",
+  "description": "Creates the marketing-automation tracker database/key for the account and returns marketing_automation_key, used in the script to paste on the website.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-campaign-api.brevo.com/api/automation/db/create"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/30623949cde66c51.js",
+   "snippet": "const t=await i.z.post(\"/automation/db/create\"),n=t?.data?.marketing_automation_key"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. No body. Returns a client key that is public by nature (it sits in the site's tracker snippet)."
+ },
+ {
+  "id": "inferred.push.webpush_save_tracker_settings",
+  "area": "SMS, WhatsApp and push",
+  "name": "Save web push tracker settings",
+  "description": "Saves the tracker options of the website settings: custom URL parsing and the automation redirection cookie.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "custom_url_parsing": {
+     "type": "boolean",
+     "description": "enable custom URL parsing"
+    },
+    "ma_redirection_cookie": {
+     "type": "boolean",
+     "description": "enable the automation redirection cookie"
+    }
+   },
+   "required": [
+    "custom_url_parsing",
+    "ma_redirection_cookie"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://push-campaign-api.brevo.com/api/automation/tracker/setting",
+   "body": {
+    "custom_url_parsing": "{{custom_url_parsing}}",
+    "ma_redirection_cookie": "{{ma_redirection_cookie}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/30623949cde66c51.js",
+   "snippet": "await i.z.put(\"automation/tracker/setting\",{custom_url_parsing:e,ma_redirection_cookie:t})"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_check_service_worker",
+  "area": "SMS, WhatsApp and push",
+  "name": "Check web push service worker installation",
+  "description": "Checks whether service-worker.js is reachable on the website (Service worker install step).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/service-worker/installation-check"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/03fdf14588d4f657.js",
+   "snippet": "const n=await _.z.get(\"/service-worker/installation-check\"),t=n?.data?.is_service_worker_installed"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_list_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "List web push campaigns",
+  "description": "Returns the web push campaigns of the website for the legacy listing, with paging and a status tab filter, plus the overall count.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size (20 by default)"
+    },
+    "offset": {
+     "type": "integer",
+     "description": "number of campaigns to skip"
+    },
+    "campaignType": {
+     "type": "string",
+     "description": "status tab in lower case: draft, scheduled, sent, archived..."
+    }
+   },
+   "required": [
+    "website_id",
+    "limit",
+    "offset"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/po/{website_id}/get-campaigns",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}",
+    "campaignType": "{{campaignType}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "let r=`/po/${e}/get-campaigns?limit=${n}&offset=${i}`;return async e=>{t!==c.name&&(r+=`&campaignType=${t.toLowerCase()}`)"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. campaignType is omitted for the 'all' tab; answer: campaigns.campaigns[] and campaigns.summary.count_overall."
+ },
+ {
+  "id": "inferred.push.webpush_create_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Create a web push campaign",
+  "description": "Creates a draft web push campaign with a name (Campaign setup step) and returns its id.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "name": {
+     "type": "string",
+     "description": "campaign name"
+    }
+   },
+   "required": [
+    "website_id",
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-campaign-api.brevo.com/api/po/{website_id}/campaign/create",
+   "body": {
+    "name": "{{name}}"
+   },
+   "bodyType": "multipart"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/5ffc5db7f3d828e2.js",
+   "snippet": "let n=`/po/${e}/campaign/create`,_=new FormData;_.append(\"name\",t);...const t=await i.z.post(n,_);if(t?.data?.id)"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. Sent as multipart form data with the single field 'name'."
+ },
+ {
+  "id": "inferred.push.webpush_get_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get a web push campaign",
+  "description": "Returns a web push campaign (name, design) and its recipients selection, to resume editing.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "campaign_id": {
+     "type": "integer",
+     "description": "web push campaign id"
+    }
+   },
+   "required": [
+    "website_id",
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/po/{website_id}/campaign/{campaign_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/5ffc5db7f3d828e2.js",
+   "snippet": "let o=`/po/${e}/campaign/${t}`;try{n((0,r.kF)());const e=await i.z.get(o),t=e.data.campaign,l=e.data.recipients"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_rename_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Rename a web push campaign",
+  "description": "Changes the name of a web push campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "campaign_id": {
+     "type": "integer",
+     "description": "web push campaign id"
+    },
+    "name": {
+     "type": "string",
+     "description": "new campaign name"
+    }
+   },
+   "required": [
+    "website_id",
+    "campaign_id",
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://push-campaign-api.brevo.com/api/po/{website_id}/campaign/{campaign_id}/name",
+   "body": {
+    "name": "{{name}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/5ffc5db7f3d828e2.js",
+   "snippet": "let _=`/po/${e}/campaign/${t}/name`;try{return n((0,r.yv)()),await i.z.put(_,{name:a}),n(T(a)),!0}"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_save_campaign_recipients",
+  "area": "SMS, WhatsApp and push",
+  "name": "Set recipients of a web push campaign",
+  "description": "Saves which subscribers receive the web push campaign: the default segment (all subscribers) and/or chosen lists and segments.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "campaign_id": {
+     "type": "integer",
+     "description": "web push campaign id"
+    },
+    "default_segment": {
+     "type": "boolean",
+     "description": "send to all subscribers"
+    },
+    "included_list_ids": {
+     "type": "array",
+     "description": "contact list ids to include"
+    },
+    "included_segment_ids": {
+     "type": "array",
+     "description": "segment ids to include"
+    },
+    "excluded_list_ids": {
+     "type": "array",
+     "description": "list ids to exclude (the UI sends [])"
+    },
+    "excluded_segment_ids": {
+     "type": "array",
+     "description": "segment ids to exclude (the UI sends [])"
+    }
+   },
+   "required": [
+    "website_id",
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://push-campaign-api.brevo.com/api/po/{website_id}/campaign/{campaign_id}/recipients",
+   "body": {
+    "default_segment": "{{default_segment}}",
+    "included_list_ids": "{{included_list_ids}}",
+    "excluded_list_ids": "{{excluded_list_ids}}",
+    "included_segment_ids": "{{included_segment_ids}}",
+    "excluded_segment_ids": "{{excluded_segment_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/5ffc5db7f3d828e2.js",
+   "snippet": "const _=`po/${e}/campaign/${t}/recipients`;try{return n((0,r.J_)()),await i.z.put(_,a),!0}"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. Body built in the edit page as {default_segment, included_list_ids, excluded_list_ids:[], included_segment_ids, excluded_segment_ids:[]}."
+ },
+ {
+  "id": "inferred.push.webpush_save_campaign_design",
+  "area": "SMS, WhatsApp and push",
+  "name": "Save the design of a web push campaign",
+  "description": "Saves the notification content of a web push campaign: title, message, target link, icon, hero images per platform and up to two buttons.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "campaign_id": {
+     "type": "integer",
+     "description": "web push campaign id"
+    },
+    "title": {
+     "type": "string",
+     "description": "notification title"
+    },
+    "description": {
+     "type": "string",
+     "description": "notification message"
+    },
+    "redirect_url": {
+     "type": "string",
+     "description": "link opened on click"
+    },
+    "icon": {
+     "type": "string",
+     "description": "icon image URL"
+    },
+    "windows_image": {
+     "type": "string",
+     "description": "hero image URL for Windows"
+    },
+    "android_image": {
+     "type": "string",
+     "description": "hero image URL for Android"
+    },
+    "mac_image": {
+     "type": "string",
+     "description": "image URL for macOS"
+    },
+    "button_1_title": {
+     "type": "string",
+     "description": "first button label"
+    },
+    "button_1_link": {
+     "type": "string",
+     "description": "first button link"
+    },
+    "button_2_title": {
+     "type": "string",
+     "description": "second button label"
+    },
+    "button_2_link": {
+     "type": "string",
+     "description": "second button link"
+    }
+   },
+   "required": [
+    "website_id",
+    "campaign_id",
+    "title",
+    "redirect_url"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://push-campaign-api.brevo.com/api/po/{website_id}/campaign/{campaign_id}/design",
+   "body": {
+    "title": "{{title}}",
+    "description": "{{description}}",
+    "redirect_url": "{{redirect_url}}",
+    "icon": "{{icon}}",
+    "windows_image": "{{windows_image}}",
+    "android_image": "{{android_image}}",
+    "mac_image": "{{mac_image}}",
+    "button_1_title": "{{button_1_title}}",
+    "button_1_link": "{{button_1_link}}",
+    "button_2_title": "{{button_2_title}}",
+    "button_2_link": "{{button_2_link}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/30623949cde66c51.js",
+   "snippet": "T={title:n,description:a,redirect_url:i,icon:o,windows_image:p?l:\"\",android_image:p?c:\"\",mac_image:p?_:o,button_1_title:...};...`/po/${e}/campaign/${t}/design`...r.z.put(a,T)"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_send_campaign_now",
+  "area": "SMS, WhatsApp and push",
+  "name": "Send a web push campaign now",
+  "description": "Sends the web push campaign immediately to its recipients.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "campaign_id": {
+     "type": "integer",
+     "description": "web push campaign id"
+    }
+   },
+   "required": [
+    "website_id",
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://push-campaign-api.brevo.com/api/po/{website_id}/campaign/{campaign_id}/send-now"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "let a=`/po/${e}/campaign/${t}/send-now`;try{return n((0,x.yv)()),await T.z.put(a),!0}"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. No body."
+ },
+ {
+  "id": "inferred.push.webpush_schedule_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Schedule a web push campaign",
+  "description": "Schedules the web push campaign to be sent at a given date and hour in a time zone.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "campaign_id": {
+     "type": "integer",
+     "description": "web push campaign id"
+    },
+    "scheduled_time": {
+     "type": "string",
+     "description": "send time as 'YYYY-MM-DD HH:00'"
+    },
+    "timezone": {
+     "type": "string",
+     "description": "time zone of scheduled_time"
+    }
+   },
+   "required": [
+    "website_id",
+    "campaign_id",
+    "scheduled_time",
+    "timezone"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://push-campaign-api.brevo.com/api/po/{website_id}/campaign/{campaign_id}/schedule",
+   "body": {
+    "scheduled_time": "{{scheduled_time}}",
+    "timezone": "{{timezone}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "let r=`/po/${e}/campaign/${t}/schedule`;try{return i((0,x.yv)()),await T.z.put(r,{scheduled_time:n,timezone:a}),!0}"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. scheduled_time is built as 'YYYY-MM-DD HH:00'."
+ },
+ {
+  "id": "inferred.push.webpush_delete_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete web push campaigns",
+  "description": "Deletes the selected web push campaigns from the legacy listing.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "campaign_ids": {
+     "type": "array",
+     "description": "ids of the campaigns to delete"
+    }
+   },
+   "required": [
+    "website_id",
+    "campaign_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-campaign-api.brevo.com/api/po/{website_id}/delete-campaigns",
+   "body": {
+    "campaign_ids": "{{campaign_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "U=(e,t,n)=>{let a=`/po/${e}/delete-campaigns`;const i={campaign_ids:t};...let r=await o.z.post(a,i)"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_duplicate_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Duplicate a web push campaign",
+  "description": "Creates a copy of a web push campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "campaign_id": {
+     "type": "integer",
+     "description": "web push campaign id"
+    }
+   },
+   "required": [
+    "website_id",
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-campaign-api.brevo.com/api/po/{website_id}/campaign/{campaign_id}/replicate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "H=(e,t,n)=>{let a=`po/${e}/campaign/${t}/replicate`;return async t=>{try{t((0,l.yv)());let i=await o.z.post(a)"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. No body."
+ },
+ {
+  "id": "inferred.push.webpush_archive_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "Archive web push campaigns",
+  "description": "Moves the selected web push campaigns to the archives.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "campaign_ids": {
+     "type": "array",
+     "description": "ids of the campaigns to archive"
+    }
+   },
+   "required": [
+    "website_id",
+    "campaign_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-campaign-api.brevo.com/api/po/{website_id}/archive-campaigns",
+   "body": {
+    "campaign_ids": "{{campaign_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "j=(e,t,n)=>{let a=`po/${e}/archive-campaigns`;const i={campaign_ids:t};...let r=await o.z.post(a,i)"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_unarchive_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "Unarchive web push campaigns",
+  "description": "Removes the selected web push campaigns from the archives.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "website_id": {
+     "type": "string",
+     "description": "id of the web push website (returned when the website is onboarded)"
+    },
+    "campaign_ids": {
+     "type": "array",
+     "description": "ids of the campaigns to restore"
+    }
+   },
+   "required": [
+    "website_id",
+    "campaign_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-campaign-api.brevo.com/api/po/{website_id}/un-archive-campaigns",
+   "body": {
+    "campaign_ids": "{{campaign_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "G=(e,t,n)=>{let a=`po/${e}/un-archive-campaigns`;const i={campaign_ids:t};...let r=await o.z.post(a,i)"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_get_new_subscriber_count",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get the web push subscriber count",
+  "description": "Returns the number of web push subscribers collected so far (banner 'You have N subscribers for now').",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/contacts/new_recipient_count"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "q=()=>{const e=`${r.Bc}/contacts/new_recipient_count`;return async t=>{...const n=await o.z.get(e);...n?.data?.new_recipient_count"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_count_recipients",
+  "area": "SMS, WhatsApp and push",
+  "name": "Count recipients of a web push selection",
+  "description": "Counts how many subscribers a recipients selection (default segment, lists, segments) would reach.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "default_segment": {
+     "type": "boolean",
+     "description": "count all subscribers"
+    },
+    "included_segment_ids": {
+     "type": "string",
+     "description": "comma-separated segment ids"
+    },
+    "included_list_ids": {
+     "type": "string",
+     "description": "comma-separated list ids"
+    }
+   },
+   "required": [
+    "default_segment"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/contacts/count",
+   "query": {
+    "default_segment": "{{default_segment}}",
+    "included_segment_ids": "{{included_segment_ids}}",
+    "included_list_ids": "{{included_list_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/5ffc5db7f3d828e2.js",
+   "snippet": "let _=`contacts/count?default_segment=${e}`;...t?.length>0&&(_+=`&included_segment_ids=${t}`),a?.length>0&&(_+=`&included_list_ids=${a}`);const e=await i.z.get(_)"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. Answer: recipient_count."
+ },
+ {
+  "id": "inferred.push.webpush_list_contact_lists",
+  "area": "SMS, WhatsApp and push",
+  "name": "List contact lists for web push recipients",
+  "description": "Returns the contact lists that can be chosen as recipients of a web push campaign.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/lists/details"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/5ffc5db7f3d828e2.js",
+   "snippet": "const t=await i.z.get(\"/lists/details\");if(t?.data?.lists)return e(M(t.data.lists)),t?.data?.lists"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. "
+ },
+ {
+  "id": "inferred.push.webpush_list_segments",
+  "area": "SMS, WhatsApp and push",
+  "name": "List segments for web push recipients",
+  "description": "Returns the segments that can be chosen as recipients of a web push campaign.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/advance_segments"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/5ffc5db7f3d828e2.js",
+   "snippet": "const t=await i.z.get(\"/advance_segments\");if(t?.data?.segments)return e(L(t?.data?.segments)),t?.data?.segments"
+  },
+  "notes": "Legacy web push app (app route /push-campaign). Base URL = axios baseURL PUSH_CAMPAIGN_API_URL (https://push-campaign-api.brevo.com/api), withCredentials. Only used when the 'segments' feature toggle is on."
+ },
+ {
+  "id": "inferred.push.request_push_permission",
+  "area": "SMS, WhatsApp and push",
+  "name": "Request access to push notifications",
+  "description": "Sent when a user without the push permission clicks 'Request access' on the Push card (marketing Settings, contacts page): asks the account owner to grant access to push notifications.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-push-campaign.brevo.com/backend/api/request-permission"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "reducerPath:\"pushAPI\",baseQuery:(0,o.A)(\"MARKETING_API_PUSH\"),endpoints:e=>({requestPermission:e.mutation({query:()=>({url:\"/request-permission\",method:\"POST\"})})})"
+  },
+  "notes": "Base URL = config key MARKETING_API_PUSH (https://marketing-push-campaign.brevo.com/backend/api). No body. UI strings ('permission.access_notify_push' with an email) suggest it emails the account owner; unified-marketing's Settings chunk makes the same call with axios. Kind is sends_messages because the call notifies the account owner by email."
+ },
+ {
+  "id": "inferred.wallet.list_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "List wallet campaigns",
+  "description": "Returns the paginated list of wallet (Apple/Google Wallet pass notification) campaigns shown on the Campaigns > Wallet listing, with search, status, folder and tag filters.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pageNumber": {
+     "type": "integer",
+     "description": "page number, starts at 1"
+    },
+    "pagingLimit": {
+     "type": "integer",
+     "description": "campaigns per page"
+    },
+    "campaignName": {
+     "type": "string",
+     "description": "search text on campaign name"
+    },
+    "status": {
+     "type": "string",
+     "description": "status filter"
+    },
+    "folderPath": {
+     "type": "string",
+     "description": "folder path filter"
+    },
+    "tagIds": {
+     "type": "string",
+     "description": "comma-separated tag ids"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://wallet-campaign-api.brevo.com/campaigns",
+   "query": {
+    "pageNumber": "{{pageNumber}}",
+    "pagingLimit": "{{pagingLimit}}",
+    "campaignName": "{{campaignName}}",
+    "status": "{{status}}",
+    "folderPath": "{{folderPath}}",
+    "tagIds": "{{tagIds}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "r=e=>({url:`/campaigns?${(0,s.eA)(e.query,o.go.WALLET)}`}) ... reducerPath:\"walletAPI\",baseQuery:(0,i.Ay)(\"WALLET_CAMPAIGN_API_URL\")"
+  },
+  "notes": "Base URL = config key WALLET_CAMPAIGN_API_URL (https://wallet-campaign-api.brevo.com), sent with cookies. Wallet campaigns sit behind the 'wallet-rollout' / 'show-wallet-campaigns' feature flags. Query names from the listing query builder (pageNumber, campaignName, status, pagingLimit, folderPath, tagIds); empty values are dropped."
+ },
+ {
+  "id": "inferred.wallet.send_campaign_now",
+  "area": "SMS, WhatsApp and push",
+  "name": "Send a wallet campaign now",
+  "description": "Sends a wallet campaign immediately to the holders of the wallet pass ('Send now' action of the wallet campaign listing).",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "wallet campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://wallet-campaign-api.brevo.com/schedule",
+   "body": {
+    "campaign_id": "{{campaign_id}}",
+    "send_now": true
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "c=e=>({url:\"/schedule\",method:\"POST\",body:{campaign_id:e,send_now:!0}}) ... sendnowWalletCampaign:e.mutation({query:c,invalidatesTags:g})"
+  },
+  "notes": "Base URL = config key WALLET_CAMPAIGN_API_URL (https://wallet-campaign-api.brevo.com), sent with cookies. Wallet campaigns sit behind the 'wallet-rollout' / 'show-wallet-campaigns' feature flags. send_now is always true in this call."
+ },
+ {
+  "id": "inferred.wallet.activate_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Activate a wallet campaign",
+  "description": "Re-activates a suspended wallet campaign from the campaign listing so that it resumes sending.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "integer",
+     "description": "wallet campaign id"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://wallet-campaign-api.brevo.com/activate-campaign",
+   "body": {
+    "id": "{{id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "u=e=>({url:\"/activate-campaign\",method:\"PATCH\",body:{id:e}}) ... activateWalletCampaign:e.mutation({query:u,invalidatesTags:g})"
+  },
+  "notes": "Base URL = config key WALLET_CAMPAIGN_API_URL (https://wallet-campaign-api.brevo.com), sent with cookies. Wallet campaigns sit behind the 'wallet-rollout' / 'show-wallet-campaigns' feature flags. Body is {id}."
+ },
+ {
+  "id": "inferred.sms.delete_sender_ids",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete SMS sender ID registrations",
+  "description": "Deletes the selected sender ID registrations (drafts or rejected requests) from the Sender IDs list.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "description": "ids of the sender registrations to delete"
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://compliance-centre.brevo.com/sms/sender-ids",
+   "body": {
+    "ids": "{{ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://sms-compliance.brevo.com",
+   "file": "discovery/bundles/raw/c5e1004ea274bdbe.js",
+   "snippet": "deleteSenderIDs:e.mutation({query:({ids:e})=>({url:\"/sms/sender-ids\",method:\"DELETE\",body:{ids:e}}),invalidatesTags:[\"SenderIDs\"]})"
+  },
+  "notes": "Base URL = config key SMS_COMPLIANCE_API_URL (https://compliance-centre.brevo.com, the host seen in live captures of sibling endpoints), sent with cookies. Screen: SMS compliance / Sender IDs (app route /compliance). "
+ },
+ {
+  "id": "inferred.sms.list_other_registration_countries",
+  "area": "SMS, WhatsApp and push",
+  "name": "List other countries a sender registration can be reused for",
+  "description": "Returns the other countries proposed in the registration form after choosing a country ('other countries' step).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "country": {
+     "type": "string",
+     "description": "country code already chosen"
+    }
+   },
+   "required": [
+    "country"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://compliance-centre.brevo.com/sms/other-countries",
+   "query": {
+    "country": "{{country}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://sms-compliance.brevo.com",
+   "file": "discovery/bundles/raw/c5e1004ea274bdbe.js",
+   "snippet": "getOtherCountries:e.query({query:({country:e})=>`/sms/other-countries?country=${encodeURIComponent(e)}`,extraOptions:{skipGlobalErrorHandling:!0}})"
+  },
+  "notes": "Base URL = config key SMS_COMPLIANCE_API_URL (https://compliance-centre.brevo.com, the host seen in live captures of sibling endpoints), sent with cookies. Screen: SMS compliance / Sender IDs (app route /compliance). "
+ },
+ {
+  "id": "inferred.sms.edit_toll_free_number_registration",
+  "area": "SMS, WhatsApp and push",
+  "name": "Edit a submitted toll-free number registration",
+  "description": "Edits an already submitted toll-free number (TFN) sender registration, optionally with the reason for the change.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender": {
+     "type": "string",
+     "description": "sender ID (name or number) being edited"
+    },
+    "country": {
+     "type": "string",
+     "description": "country code of the registration"
+    },
+    "formData": {
+     "type": "object",
+     "description": "updated registration form values"
+    },
+    "editReason": {
+     "type": "string",
+     "description": "why the registration is edited"
+    }
+   },
+   "required": [
+    "sender",
+    "country",
+    "formData"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://compliance-centre.brevo.com/sms/tfn-edit",
+   "query": {
+    "sender": "{{sender}}",
+    "country": "{{country}}"
+   },
+   "body": {
+    "formData": "{{formData}}",
+    "editReason": "{{editReason}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://sms-compliance.brevo.com",
+   "file": "discovery/bundles/raw/c5e1004ea274bdbe.js",
+   "snippet": "editTfn:e.mutation({query:({sender:e,country:n,formData:a,editReason:t})=>({url:`/sms/tfn-edit?sender=${encodeURIComponent(e)}&country=...`,method:\"PATCH\",body:{formData:a,...t&&{editReason:t}}})"
+  },
+  "notes": "Base URL = config key SMS_COMPLIANCE_API_URL (https://compliance-centre.brevo.com, the host seen in live captures of sibling endpoints), sent with cookies. Screen: SMS compliance / Sender IDs (app route /compliance). "
+ },
+ {
+  "id": "inferred.sms.edit_submitted_sender_registration",
+  "area": "SMS, WhatsApp and push",
+  "name": "Edit a submitted sender ID registration",
+  "description": "Edits an already submitted sender ID registration handled by the SMS provider (Infobip), optionally with the reason for the change.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender": {
+     "type": "string",
+     "description": "sender ID (name or number) being edited"
+    },
+    "country": {
+     "type": "string",
+     "description": "country code of the registration"
+    },
+    "formData": {
+     "type": "object",
+     "description": "updated registration form values"
+    },
+    "editReason": {
+     "type": "string",
+     "description": "why the registration is edited"
+    }
+   },
+   "required": [
+    "sender",
+    "country",
+    "formData"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://compliance-centre.brevo.com/sms/infobip-sender-edit",
+   "query": {
+    "sender": "{{sender}}",
+    "country": "{{country}}"
+   },
+   "body": {
+    "formData": "{{formData}}",
+    "editReason": "{{editReason}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://sms-compliance.brevo.com",
+   "file": "discovery/bundles/raw/c5e1004ea274bdbe.js",
+   "snippet": "editInfobipSender:e.mutation({query:({sender:e,country:n,formData:a,editReason:t})=>({url:`/sms/infobip-sender-edit?sender=${encodeURIComponent(e)}&country=...`,method:\"PATCH\""
+  },
+  "notes": "Base URL = config key SMS_COMPLIANCE_API_URL (https://compliance-centre.brevo.com, the host seen in live captures of sibling endpoints), sent with cookies. Screen: SMS compliance / Sender IDs (app route /compliance). Used instead of tfn-edit when the saved registration has an infobipRequestId. Body {formData, editReason?}."
+ },
+ {
+  "id": "inferred.sms.track_compliance_event",
+  "area": "SMS, WhatsApp and push",
+  "name": "Record an SMS compliance funnel event",
+  "description": "Logs a funnel/tracking event of the SMS compliance flow (for example a banner click or a step reached).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "event": {
+     "type": "string",
+     "description": "event name"
+    },
+    "source": {
+     "type": "string",
+     "description": "screen the event comes from"
+    }
+   },
+   "required": [
+    "event"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://compliance-centre.brevo.com/sms/events",
+   "body": {
+    "event": "{{event}}",
+    "source": "{{source}}"
+   }
+  },
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "postSmsEvent:e.mutation({query:({clientId:e,accountId:t,event:a,source:n})=>({url:\"/sms/events\",method:\"POST\",headers:{\"X-Sib-Client-Id\":String(e),...},body:n?{event:a,source:n}:{event:a}})",
+   "captures": [
+    "c143212"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer"
+  },
+  "notes": "Base URL = config key SMS_COMPLIANCE_API_URL (https://compliance-centre.brevo.com, the host seen in live captures of sibling endpoints), sent with cookies. Screen: SMS compliance / Sender IDs (app route /compliance). The contacts bundle also sends headers X-Sib-Client-Id and X-Sib-Account-Id (not templated here); the compliance app posts a body built elsewhere to the same path. Analytics only."
+ },
+ {
+  "id": "inferred.sms.check_url_reachable",
+  "area": "SMS, WhatsApp and push",
+  "name": "Check that a URL is reachable (sender registration form)",
+  "description": "Validates a website or opt-in URL typed in the sender registration form by checking that it can be reached; returns reachable and the resolved URL.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string",
+     "description": "URL to check"
+    }
+   },
+   "required": [
+    "url"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://compliance-centre.brevo.com/sms/validate-url-reachable",
+   "body": {
+    "url": "{{url}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://sms-compliance.brevo.com",
+   "file": "discovery/bundles/raw/51f9dc41a285971a.js",
+   "snippet": "window.fetch(\"\".concat((0,t.NW)(s),\"/sms/validate-url-reachable\"),{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:JSON.stringify({url:l}),credentials:\"include\""
+  },
+  "notes": "Base URL = config key SMS_COMPLIANCE_API_URL (https://compliance-centre.brevo.com, the host seen in live captures of sibling endpoints), sent with cookies. Screen: SMS compliance / Sender IDs (app route /compliance). NW() returns window.__BRV__.urls.SMS_COMPLIANCE_API_URL or the config value."
+ },
+ {
+  "id": "inferred.sms.generate_toll_free_samples",
+  "area": "SMS, WhatsApp and push",
+  "name": "Generate sample messages for a toll-free number registration",
+  "description": "Drafts the use-case summary and sample messages of a toll-free number registration from the company name, website and chosen use cases (AI-assisted prefill of the form).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "companyName": {
+     "type": "string",
+     "description": "legal company name"
+    },
+    "dba": {
+     "type": "string",
+     "description": "doing-business-as name"
+    },
+    "country": {
+     "type": "string",
+     "description": "country code"
+    },
+    "website": {
+     "type": "string",
+     "description": "company website URL"
+    },
+    "useCases": {
+     "type": "array",
+     "description": "selected use cases"
+    }
+   },
+   "required": [
+    "companyName",
+    "country",
+    "website",
+    "useCases"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://compliance-centre.brevo.com/sms/tfn/generate-samples",
+   "body": {
+    "companyName": "{{companyName}}",
+    "dba": "{{dba}}",
+    "country": "{{country}}",
+    "website": "{{website}}",
+    "useCases": "{{useCases}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://sms-compliance.brevo.com",
+   "file": "discovery/bundles/raw/51f9dc41a285971a.js",
+   "snippet": "\"/sms/tfn/generate-samples\"),{method:\"POST\",...body:JSON.stringify({companyName:O.companyName||\"\",dba:O.dba||\"\",country:d(O.country)[0]||\"\",website:n,useCases:e})"
+  },
+  "notes": "Base URL = config key SMS_COMPLIANCE_API_URL (https://compliance-centre.brevo.com, the host seen in live captures of sibling endpoints), sent with cookies. Screen: SMS compliance / Sender IDs (app route /compliance). A 422 answer means the website could not be used. Answer includes useCaseSummary; nothing is saved."
+ },
+ {
+  "id": "inferred.sms.dismiss_sender_id_banner",
+  "area": "SMS, WhatsApp and push",
+  "name": "Dismiss the SMS sender ID compliance banner",
+  "description": "Marks the sender ID compliance banner of the SMS campaign listing as dismissed for the account.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://compliance-centre.brevo.com/sms/sender-id-status"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "removeComplianceBanner:e.mutation({query:()=>({url:\"/sms/sender-id-status\",method:\"POST\"})})"
+  },
+  "notes": "Base URL = config key SMS_COMPLIANCE_API_URL (https://compliance-centre.brevo.com, the host seen in live captures of sibling endpoints), sent with cookies. Screen: SMS compliance / Sender IDs (app route /compliance). No body. The GET on the same path (banner state) is already captured live."
+ },
+ {
+  "id": "inferred.sms.archive_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "Archive or unarchive SMS campaigns",
+  "description": "Moves the selected SMS campaigns to the archives, or takes them out.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "description": "SMS campaign ids"
+    },
+    "status": {
+     "type": "string",
+     "description": "archive or unarchive"
+    }
+   },
+   "required": [
+    "ids",
+    "status"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/archive-status",
+   "body": {
+    "ids": "{{ids}}",
+    "status": "{{status}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "d=({ids:e,status:a})=>({url:\"/archive-status\",method:\"PATCH\",body:{ids:e,status:a}}) ... x={ARCHIVE:\"archive\",UNARCHIVE:\"unarchive\"}"
+  },
+  "notes": "Base URL = config key SMS_LISTING_API_URL (https://unified-campaign-creation.brevo.com/sms-campaigns/api, same base as the captured GET /campaigns), sent with cookies. Screen: Campaigns > SMS listing. "
+ },
+ {
+  "id": "inferred.sms.suspend_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Suspend an SMS campaign",
+  "description": "Suspends a scheduled or running SMS campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/{campaign_id}/status/suspend"
+  },
+  "status": "inferred",
+  "public_equivalent": "updateSmsCampaignStatus",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "p=e=>({url:`/${e}/status/suspend`,method:\"PATCH\"}) ... suspendSmsCampaigns:e.mutation({query:p,invalidatesTags:A})"
+  },
+  "notes": "Base URL = config key SMS_LISTING_API_URL (https://unified-campaign-creation.brevo.com/sms-campaigns/api, same base as the captured GET /campaigns), sent with cookies. Screen: Campaigns > SMS listing. No body."
+ },
+ {
+  "id": "inferred.sms.mark_campaign_as_sent",
+  "area": "SMS, WhatsApp and push",
+  "name": "Mark an SMS campaign as sent",
+  "description": "Marks a suspended SMS campaign as sent, so that the remaining recipients are not messaged.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/{campaign_id}/status/sent"
+  },
+  "status": "inferred",
+  "public_equivalent": "updateSmsCampaignStatus",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "g=({id:e})=>({url:`/${e}/status/sent`,method:\"PATCH\"}) ... markAsSentSmsCampaigns:e.mutation({query:g,invalidatesTags:A})"
+  },
+  "notes": "Base URL = config key SMS_LISTING_API_URL (https://unified-campaign-creation.brevo.com/sms-campaigns/api, same base as the captured GET /campaigns), sent with cookies. Screen: Campaigns > SMS listing. No body."
+ },
+ {
+  "id": "inferred.sms.requeue_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Re-queue an SMS campaign",
+  "description": "Puts a suspended SMS campaign back in the sending queue so that it goes out to its remaining recipients.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/{campaign_id}/status/requeue"
+  },
+  "status": "inferred",
+  "public_equivalent": "updateSmsCampaignStatus",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "h=({id:e})=>({url:`/${e}/status/requeue`,method:\"PATCH\"}) ... requeueSmsCampaigns:e.mutation({query:h,invalidatesTags:A})"
+  },
+  "notes": "Base URL = config key SMS_LISTING_API_URL (https://unified-campaign-creation.brevo.com/sms-campaigns/api, same base as the captured GET /campaigns), sent with cookies. Screen: Campaigns > SMS listing. No body. Consumes SMS credits."
+ },
+ {
+  "id": "inferred.sms.get_campaigns_stats",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get statistics of SMS campaigns",
+  "description": "Returns delivery and click statistics for a set of SMS campaigns, loaded lazily for the rows of the campaign listing.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignIds": {
+     "type": "string",
+     "description": "comma-separated SMS campaign ids"
+    },
+    "startDate": {
+     "type": "string",
+     "description": "only count events from this date"
+    }
+   },
+   "required": [
+    "campaignIds"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/campaigns/stats",
+   "query": {
+    "campaignIds": "{{campaignIds}}",
+    "startDate": "{{startDate}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "S=({ids:e,startDate:a})=>{let t=`/campaigns/stats?campaignIds=${e}`;return a&&(t+=`&startDate=${a}`),{url:t}} ... smsCampaignStats:e.query({query:S})"
+  },
+  "notes": "Base URL = config key SMS_LISTING_API_URL (https://unified-campaign-creation.brevo.com/sms-campaigns/api, same base as the captured GET /campaigns), sent with cookies. Screen: Campaigns > SMS listing. "
+ },
+ {
+  "id": "inferred.sms.duplicate_rcs_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Duplicate an RCS campaign",
+  "description": "Creates a copy of an RCS campaign from the SMS/RCS campaign listing.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "integer",
+     "description": "id of the RCS campaign to copy"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/rcs/duplicate",
+   "body": {
+    "id": "{{id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "u=e=>({url:\"/rcs/duplicate\",method:\"POST\",body:{id:e}}) ... duplicateRcsCampaigns:e.mutation({query:u})"
+  },
+  "notes": "Base URL = config key SMS_LISTING_API_URL (https://unified-campaign-creation.brevo.com/sms-campaigns/api, same base as the captured GET /campaigns), sent with cookies. Screen: Campaigns > SMS listing. RCS campaigns sit behind the 'sms-rcs-enabled' feature toggle. "
+ },
+ {
+  "id": "inferred.sms.archive_rcs_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "Archive or unarchive RCS campaigns",
+  "description": "Moves the selected RCS campaigns to the archives, or takes them out.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "description": "RCS campaign ids"
+    },
+    "status": {
+     "type": "string",
+     "description": "archive or unarchive"
+    }
+   },
+   "required": [
+    "ids",
+    "status"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/rcs/archive-status",
+   "body": {
+    "ids": "{{ids}}",
+    "status": "{{status}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "y=({ids:e,status:a})=>({url:\"/rcs/archive-status\",method:\"PATCH\",body:{ids:e,status:a}}) ... archiveRcsCampaigns:e.mutation({query:y"
+  },
+  "notes": "Base URL = config key SMS_LISTING_API_URL (https://unified-campaign-creation.brevo.com/sms-campaigns/api, same base as the captured GET /campaigns), sent with cookies. Screen: Campaigns > SMS listing. RCS campaigns sit behind the 'sms-rcs-enabled' feature toggle. "
+ },
+ {
+  "id": "inferred.sms.suspend_rcs_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Suspend an RCS campaign",
+  "description": "Suspends a scheduled or running RCS campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "RCS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/rcs/{campaign_id}/status/suspend"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "v=e=>({url:`/rcs/${e}/status/suspend`,method:\"PATCH\"}) ... suspendRcsCampaigns:e.mutation({query:v,invalidatesTags:A})"
+  },
+  "notes": "Base URL = config key SMS_LISTING_API_URL (https://unified-campaign-creation.brevo.com/sms-campaigns/api, same base as the captured GET /campaigns), sent with cookies. Screen: Campaigns > SMS listing. RCS campaigns sit behind the 'sms-rcs-enabled' feature toggle. No body."
+ },
+ {
+  "id": "inferred.sms.mark_rcs_campaign_as_sent",
+  "area": "SMS, WhatsApp and push",
+  "name": "Mark an RCS campaign as sent",
+  "description": "Marks a suspended RCS campaign as sent, so that the remaining recipients are not messaged.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "RCS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/rcs/{campaign_id}/status/sent"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "b=({id:e})=>({url:`/rcs/${e}/status/sent`,method:\"PATCH\"}) ... markAsSentRcsCampaigns:e.mutation({query:b,invalidatesTags:A})"
+  },
+  "notes": "Base URL = config key SMS_LISTING_API_URL (https://unified-campaign-creation.brevo.com/sms-campaigns/api, same base as the captured GET /campaigns), sent with cookies. Screen: Campaigns > SMS listing. RCS campaigns sit behind the 'sms-rcs-enabled' feature toggle. No body."
+ },
+ {
+  "id": "inferred.sms.requeue_rcs_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Re-queue an RCS campaign",
+  "description": "Puts a suspended RCS campaign back in the sending queue so that it goes out to its remaining recipients.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "RCS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/rcs/{campaign_id}/status/requeue"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "f=({id:e})=>({url:`/rcs/${e}/status/requeue`,method:\"PATCH\"}) ... requeueRcsCampaigns:e.mutation({query:f,invalidatesTags:A})"
+  },
+  "notes": "Base URL = config key SMS_LISTING_API_URL (https://unified-campaign-creation.brevo.com/sms-campaigns/api, same base as the captured GET /campaigns), sent with cookies. Screen: Campaigns > SMS listing. RCS campaigns sit behind the 'sms-rcs-enabled' feature toggle. No body."
+ },
+ {
+  "id": "inferred.sms.get_campaign_report_details",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get SMS campaign details for the report",
+  "description": "Returns the SMS campaign shown in the report header: name, status, schedule, sender, message.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/get-campaign",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "reducerPath:\"campaignCreationApi\",baseQuery:(0,r.A)(\"REPORTS_API_URL\"),endpoints:e=>({getCampaignDetails:e.query({query:e=>`/sms/api/get-campaign?campaign_id=${e}`})})"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). "
+ },
+ {
+  "id": "inferred.sms.get_campaign_report_stats",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get SMS campaign report statistics",
+  "description": "Returns the headline numbers of an SMS campaign report: sent, delivered, bounces, clicks, unsubscriptions, replies.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/event/stats",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "campaignStats:e.query({query:e=>`/sms/api/event/stats?campaign_id=${e}`})"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). Response shape not seen."
+ },
+ {
+  "id": "inferred.sms.get_campaign_report_recipient_lists",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get recipient lists of an SMS campaign report",
+  "description": "Returns the lists and segments the SMS campaign was sent to, with per-list figures.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/event/list",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "campaignList:e.query({query:e=>`/sms/api/event/list?campaign_id=${e}`})"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). "
+ },
+ {
+  "id": "inferred.sms.get_campaign_clicks_timeline",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get the click timeline of an SMS campaign",
+  "description": "Returns the clicks over time series drawn in the SMS campaign report.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/event/linechart",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "getClicksChartDetails:e.query({query:e=>`/sms/api/event/linechart?campaign_id=${e}`})"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). "
+ },
+ {
+  "id": "inferred.sms.get_campaign_clicks_by_country",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get SMS campaign clicks by country",
+  "description": "Returns the click counts per country of an SMS campaign report.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/event/country",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "getCountryWiseDetails:e.query({query:e=>`/sms/api/event/country?campaign_id=${e}`})"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). "
+ },
+ {
+  "id": "inferred.sms.get_campaign_clicks_geolocation",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get SMS campaign click locations for the map",
+  "description": "Returns the geolocated click points displayed on the map of the SMS campaign report.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/geoloc",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "getGoogleMapDetails:e.query({query:e=>`/sms/api/geoloc?campaign_id=${e}`})"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). "
+ },
+ {
+  "id": "inferred.sms.get_campaign_clicked_links",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get clicked links of an SMS campaign",
+  "description": "Returns each link of the SMS message with its click counts.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/event/click_links",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "getClickedLinkStats:e.query({query:e=>`/sms/api/event/click_links?campaign_id=${e}`})"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). "
+ },
+ {
+  "id": "inferred.sms.get_campaign_clicks_by_browser",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get SMS campaign clicks by browser",
+  "description": "Returns the split of clicks by browser for an SMS campaign.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/event/browser",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "getClicksBrowserStats:e.query({query:e=>`/sms/api/event/browser?campaign_id=${e}`})"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). "
+ },
+ {
+  "id": "inferred.sms.get_campaign_clicks_by_device",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get SMS campaign clicks by device",
+  "description": "Returns the split of clicks by device type for an SMS campaign.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/get-device-stats",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "getClicksDevicesStats:e.query({query:e=>`/sms/api/get-device-stats?campaign_id=${e}`})"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). "
+ },
+ {
+  "id": "inferred.sms.get_campaign_bounce_reasons",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get bounce or failure reasons of an SMS campaign",
+  "description": "Returns the breakdown of reasons for an event type (for example bounces) in the SMS campaign report.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    },
+    "event_type": {
+     "type": "string",
+     "description": "event type whose reasons are wanted (soft bounce, hard bounce...)"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "event_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/get-bounce-data",
+   "query": {
+    "campaign_id": "{{campaign_id}}",
+    "event_type": "{{event_type}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "getReasonsData:e.query({query:e=>{let{eventType:t,id:n}=e;return`/sms/api/get-bounce-data?campaign_id=${n}&event_type=${t}`}})"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). "
+ },
+ {
+  "id": "inferred.sms.get_reports_plan_data",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get plan data for SMS reports",
+  "description": "Returns what the account's plan allows in SMS campaign reports (which advanced statistics are unlocked); also read by automations for conversion data.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/get-plan-data"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "getPlanDetails:e.query({query:()=>\"/sms/api/get-plan-data\"})"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). No parameters."
+ },
+ {
+  "id": "inferred.sms.download_campaign_report_pdf",
+  "area": "SMS, WhatsApp and push",
+  "name": "Download an SMS campaign report as PDF",
+  "description": "Generates and downloads the PDF version of an SMS campaign report in the given language.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    },
+    "language": {
+     "type": "string",
+     "description": "report language code, e.g. en"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "language"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/pdf/{campaign_id}",
+   "query": {
+    "language": "{{language}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "i=e=>{let{campaignId:t,language:n}=e;return`/sms/api/pdf/${t}?language=${n}`} ... downloadPdfFile:e.query({query:i})"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). The base query defaults to GET and returns a blob when the answer is application/pdf."
+ },
+ {
+  "id": "inferred.sms.get_campaign_conversions",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get conversions attributed to an SMS campaign",
+  "description": "Returns the conversions, revenue and unique contacts attributed to an SMS campaign under an attribution model.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    },
+    "model": {
+     "type": "integer",
+     "description": "attribution model: 1 linear, 2 cooperative"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "model"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/sms/api/conversions-data/{campaign_id}",
+   "query": {
+    "model": "{{model}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-sms-reports.brevo.com",
+   "file": "discovery/bundles/raw/01aebcc6da5d4516.js",
+   "snippet": "u=e=>{let{id:t,model:n}=e;return`/sms/api/conversions-data/${t}?model=${c[n]}`} ... c={linear:1,cooperative:2}"
+  },
+  "notes": "Base URL = config key REPORTS_API_URL (https://reports.brevo.com), sent with cookies; on a shared report link the app adds ?token=<share token> instead. Screen: SMS campaign report (app route /marketing-reports/sms/{id}). model is numeric: 1 = linear, 2 = cooperative. Conversions tracking is an add-on, so the answer may be empty."
+ },
+ {
+  "id": "inferred.billing.list_marketing_addon_prices",
+  "area": "Account and settings",
+  "name": "List marketing add-on prices (web push credits)",
+  "description": "Fetches the price tiers of the Marketing add-ons in a given currency. The web push campaign editor reads the PUSH_NOTIFICATION entry to show what extra web push impressions cost before buying them.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "currency code of the account, e.g. EUR"
+    }
+   },
+   "required": [
+    "currency"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing-v2.brevo.com/billing/api/v2/addons",
+   "query": {
+    "vertical": "marketing",
+    "category": "business",
+    "currency": "{{currency}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "const n=`${de.xL}/billing/api/v2/addons?vertical=marketing&category=business&currency=${e}`;...(await T.z.get(n)).data.filter((e=>\"PUSH_NOTIFICATION\"===e.type))[0]"
+  },
+  "notes": "Base URL = config key BILLING_V2_URL (https://billing-v2.brevo.com), axios withCredentials. vertical=marketing and category=business are fixed by the page. Screen: web push campaign editor (app route /push-campaign), \"Purchase credits\" side panel. Only used when the plan-management-service toggle is on. Answer: array of add-ons, each with type and tier_pricing[].ending_unit."
+ },
+ {
+  "id": "inferred.billing.estimate_push_credits_purchase",
+  "area": "Account and settings",
+  "name": "Estimate the price of extra web push credits",
+  "description": "Computes the price of buying an additional tier of web push impressions (push notification add-on) with the saved payment method, before confirming the purchase.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "quantity": {
+     "type": "integer",
+     "description": "impressions tier to buy: an ending_unit value from the add-on price tiers"
+    }
+   },
+   "required": [
+    "quantity"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing-v2.brevo.com/billing/api/v2/one-click/estimate",
+   "body": {
+    "vertical": "marketing",
+    "addons": [
+     {
+      "type": "UPSELL_PUSH_NOTIFICATION",
+      "quantity": "{{quantity}}"
+     }
+    ]
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "const n=`${de.xL}/billing/api/v2/one-click/estimate`;...await T.z.post(n,{vertical:\"marketing\",addons:[{type:\"UPSELL_PUSH_NOTIFICATION\",quantity:e}]})"
+  },
+  "notes": "Base URL = config key BILLING_V2_URL (https://billing-v2.brevo.com), axios withCredentials. Screen: web push campaign editor (app route /push-campaign), \"Purchase credits\" side panel. Used when the plan-management-service toggle is on. Nothing is charged by this call; the answer has total, currency_code and addons[0] (price, term_price, date_from, date_to)."
+ },
+ {
+  "id": "inferred.billing.purchase_push_credits",
+  "area": "Account and settings",
+  "name": "Buy extra web push credits with the saved payment method",
+  "description": "Confirms the one-click purchase of the web push impressions previously estimated, charging the payment method on file.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing-v2.brevo.com/billing/api/v2/one-click/purchase"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "const n=`${e?de.xL:de.eF}/billing/api${e?\"/v2\":\"\"}/one-click/purchase`...await T.z.post(n),t(he(k.it.success))"
+  },
+  "notes": "Base URL = config key BILLING_V2_URL (https://billing-v2.brevo.com), axios withCredentials. No body: the server presumably buys what the last estimate priced (guess). SPENDS MONEY. Screen: web push campaign editor (app route /push-campaign), \"Purchase credits\" side panel. Used when the plan-management-service toggle is on."
+ },
+ {
+  "id": "inferred.billing.estimate_push_credits_purchase_legacy",
+  "area": "Account and settings",
+  "name": "Estimate the price of extra web push credits (legacy billing)",
+  "description": "Computes the price of buying additional web push impressions on accounts still on the older billing service, before confirming the purchase.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "quantity": {
+     "type": "integer",
+     "description": "number of credit packs, taken from a fixed list in the page"
+    }
+   },
+   "required": [
+    "quantity"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing.brevo.com/billing/api/one-click/estimate",
+   "body": {
+    "items": [
+     {
+      "type": "PUSH_NOTIFICATION",
+      "quantity": "{{quantity}}"
+     }
+    ]
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "const n=`${de.eF}/billing/api/one-click/estimate`;...await T.z.post(n,{items:[{type:\"PUSH_NOTIFICATION\",quantity:e}]})"
+  },
+  "notes": "Base URL = config key BILLING_URL (https://billing.brevo.com), axios withCredentials. Screen: web push campaign editor (app route /push-campaign), \"Purchase credits\" side panel. Used when the plan-management-service toggle is off; one pack looks like 10,000 impressions (the page shows 1e4*quantity). Answer has total, currency_code and line_items.addons.push_notification."
+ },
+ {
+  "id": "inferred.billing.purchase_push_credits_legacy",
+  "area": "Account and settings",
+  "name": "Buy extra web push credits (legacy billing)",
+  "description": "Confirms the one-click purchase of the web push impressions previously estimated on accounts still on the older billing service, charging the payment method on file.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing.brevo.com/billing/api/one-click/purchase"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://push-campaign.brevo.com",
+   "file": "discovery/bundles/raw/28b6eb8c4e1e8525.js",
+   "snippet": "const n=`${e?de.xL:de.eF}/billing/api${e?\"/v2\":\"\"}/one-click/purchase`...await T.z.post(n),t(he(k.it.success))"
+  },
+  "notes": "Base URL = config key BILLING_URL (https://billing.brevo.com), axios withCredentials. No body: the server presumably buys what the last estimate priced (guess). SPENDS MONEY. Screen: web push campaign editor (app route /push-campaign), \"Purchase credits\" side panel. Used when the plan-management-service toggle is off."
+ }
+]

@@ -1,0 +1,3414 @@
+[
+ {
+  "id": "crm.list_task_types",
+  "name": "List task types",
+  "description": "Lists CRM task types (Meeting, Call, Todo, Email, ...) with their ids, needed to create tasks.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/tasktypes",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "first_task_type_id": "0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getAllTaskTypes",
+  "evidence": {
+   "captures": [
+    "c131552"
+   ],
+   "ui_path": "Sales > Deals (board load)",
+   "mark": "crm.skip_crm_onboarding",
+   "replay": "bin/brevo run crm.list_task_types {} -> 200 with expected data"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; Meeting/Call/Todo/Email types with ids",
+   "confirmed_by": "response body checked: Meeting/Call/Todo/Email types with ids",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_pipelines_and_deal_config",
+  "name": "Get pipelines, stages and deal configuration",
+  "description": "Returns every deal pipeline with its ordered stages (ids, names, win probability) plus the CRM deal config (default pipeline, currency, company/deal form attributes). Use it to get pipeline and stage ids before creating or moving deals.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/details",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "pipelines": "pipelines",
+   "default_pipeline_id": "config.defaultPipeline",
+   "first_pipeline_id": "pipelines.0.id",
+   "first_stage_id": "pipelines.0.stages.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getAllPipelines",
+  "evidence": {
+   "captures": [
+    "c130304",
+    "c131568"
+   ],
+   "ui_path": "Sales > Deals (board load)",
+   "mark": "crm.skip_crm_onboarding",
+   "replay": "bin/brevo run crm.get_pipelines_and_deal_config {} -> 200 with expected data"
+  },
+  "notes": "Stage ids are 32-hex strings; the Won and Lost stages have isDeletable=false (Won probability 100, Lost 0). Free plan allows only 1 pipeline (see crm.get_sales_plan_info addon_features.crm_pipeline).",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; checked pipelines with stages and config.defaultPipeline",
+   "confirmed_by": "response body checked: checked pipelines with stages and config.defaultPipeline",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_sales_plan_info",
+  "name": "Get Sales CRM plan and limits",
+  "description": "Returns the Sales CRM plan (free/paid), renewal dates and add-on limits such as maximum pipelines and deals and how many are used.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/plan-manager-info",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "type": "type",
+   "deals_limit": "addon_features.crm_deal.max_limit",
+   "pipelines_limit": "addon_features.crm_pipeline.max_limit"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c130299",
+    "c131555"
+   ],
+   "ui_path": "Sales > Deals (board load)",
+   "mark": "crm.activate_sales_crm",
+   "replay": "bin/brevo run crm.get_sales_plan_info {} -> 200 with expected data"
+  },
+  "notes": "On this account: type free, crm_pipeline max_limit 1, crm_deal max_limit 50.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; plan type free with addon_features crm_pipeline/crm_deal limits",
+   "confirmed_by": "response body checked: plan type free with addon_features crm_pipeline/crm_deal limits",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_organization_info",
+  "name": "Get CRM organization info",
+  "description": "Returns the CRM organization record: activated applications, feature toggles, privileges, whether the CRM database exists and onboarding flags.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/organization-info",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "crm_db_created": "IsCRMDBCreated",
+   "welcome_done": "welcomeDone"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131553"
+   ],
+   "ui_path": "Sales > Deals (board load)",
+   "mark": "crm.skip_crm_onboarding",
+   "replay": "bin/brevo run crm.get_organization_info 200"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; activatedApplications includes crm",
+   "confirmed_by": "response body checked: activatedApplications includes crm",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_organization_config",
+  "name": "Get CRM organization config",
+  "description": "Returns the CRM organization settings: company name, whether CRM onboarding is done, date/time format and contact attributes mapped into the CRM.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/organization/config",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "crm_onboarding_done": "crmOnboardingDone"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131557"
+   ],
+   "ui_path": "Sales > Deals (board load)",
+   "mark": "crm.skip_crm_onboarding",
+   "replay": "bin/brevo run crm.get_organization_config 200"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; crmOnboardingDone true, companyOrg present",
+   "confirmed_by": "response body checked: crmOnboardingDone true, companyOrg present",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.list_crm_users",
+  "name": "List CRM users",
+  "description": "Lists the account users known to the CRM (id, email, name, role). Use the _id as owner / assignee id for deals, companies and tasks.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/accounts",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "first_user_id": "0._id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131556"
+   ],
+   "ui_path": "Sales > Deals (board load)",
+   "mark": "crm.skip_crm_onboarding",
+   "replay": "bin/brevo run crm.list_crm_users {} -> 200 with expected data"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; returned owner user with _id",
+   "confirmed_by": "response body checked: returned owner user with _id",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.list_deal_attributes",
+  "name": "List deal attributes",
+  "description": "Lists deal attributes (system and custom) with internal name, type, label and options. Use internalName as the key in deal attributes when creating or editing deals.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/attributes/deals",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "attributes": "$"
+  },
+  "status": "verified",
+  "public_equivalent": "getDealAttributes",
+  "evidence": {
+   "captures": [
+    "c131570"
+   ],
+   "ui_path": "Sales > Deals (board load)",
+   "mark": "crm.skip_crm_onboarding",
+   "replay": "bin/brevo run crm.list_deal_attributes 200, 19 attributes"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; deal attributes with internalName (deal_stage, ...)",
+   "confirmed_by": "response body checked: deal attributes with internalName (deal_stage, ...)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.list_crm_attributes",
+  "name": "List CRM attributes (deals and companies)",
+  "description": "Lists all CRM attributes across object types (deal and company) with internal name, group, type, label and options.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/attributes",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "getCompanyAttributes",
+  "evidence": {
+   "captures": [
+    "c131569",
+    "c013525"
+   ],
+   "ui_path": "Sales > Deals / Companies (page load)",
+   "mark": "crm.skip_crm_onboarding",
+   "replay": "bin/brevo run crm.list_crm_attributes -> 200; used to confirm the company attribute rename/delete replays"
+  },
+  "notes": "objectType field tells deal vs company.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; deal and company attributes with objectType",
+   "confirmed_by": "response body checked: deal and company attributes with objectType",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.list_attribute_rules",
+  "name": "List stage rules (important/required attributes)",
+  "description": "Lists the attribute rules per deal stage (which attributes are important or required before a deal can enter a stage).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "'deals' for deal stage rules",
+     "example": "deals"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/attributes/rules",
+   "query": {
+    "objectType": "{{object_type}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131567"
+   ],
+   "ui_path": "Sales > Deals (board load)",
+   "mark": "crm.skip_crm_onboarding",
+   "replay": "bin/brevo run crm.list_attribute_rules {object_type:deals} -> 200"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "object_type=deals; returned deal_stage rules",
+   "confirmed_by": "response body checked: returned deal_stage rules",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_attribute_group_layout",
+  "name": "Get details-page attribute groups",
+  "description": "Returns the attribute groups and attribute order shown on the deal, company or contact details page.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "deal or contact (seen in captures); 'company' returned 400",
+     "example": "deal"
+    }
+   },
+   "required": [
+    "object_type"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/object-config/attribute-group-view",
+   "query": {
+    "object_type": "{{object_type}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131551",
+    "c023534"
+   ],
+   "ui_path": "Sales > Deals (board load); contact details",
+   "mark": "crm.skip_crm_onboarding",
+   "replay": "bin/brevo run crm.get_attribute_group_layout {object_type:deal} -> 200 (company -> 400)"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "object_type=deal; returned 'Informações' group with attribute order",
+   "confirmed_by": "response body checked: returned 'Informações' group with attribute order",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.list_crm_contact_attributes",
+  "name": "List contact attributes as seen by the CRM",
+  "description": "Lists contact attributes (key, label, type, read-only flags) the CRM uses for contact pickers and details.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/contact-attributes",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131558"
+   ],
+   "ui_path": "Sales > Deals (board load)",
+   "mark": "crm.skip_crm_onboarding",
+   "replay": "bin/brevo run crm.list_crm_contact_attributes 200"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; returned contact attributes list",
+   "confirmed_by": "response body checked: returned contact attributes list",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.complete_crm_onboarding",
+  "name": "Complete Sales CRM onboarding",
+  "description": "Finishes the one-time Sales CRM setup for the organization (the 'Skip' button of the onboarding wizard), optionally seeding a demo deal and task. Use only on an account where Sales CRM was never set up: check crm.get_organization_config first and skip this action if crm_onboarding_done is already true.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "with_demo_data": {
+     "type": "boolean",
+     "description": "true creates a sample deal and task in the default pipeline (the UI sends true); false sets up CRM without sample data",
+     "example": false
+    },
+    "push_allowed": {
+     "type": "boolean",
+     "description": "whether browser push notifications are allowed for CRM reminders (the UI sent true); omit to leave unset",
+     "example": false
+    }
+   },
+   "required": [
+    "with_demo_data"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/organizations/current/complete/onboarding-done",
+   "body": {
+    "withDemoData": "{{with_demo_data}}",
+    "pushAllowed": "{{push_allowed}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "message": "Msg"
+  },
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131540"
+   ],
+   "ui_path": "Sales > Deals > Start free > Skip",
+   "mark": "crm.skip_crm_onboarding",
+   "replay": "not replayable: crm.get_organization_config -> crmOnboardingDone true; fresh-agent run (with_demo_data=false) -> HTTP 400 already completed, no demo deal created"
+  },
+  "notes": "One-time, precondition-gated. Precondition: crm.get_organization_config returns crm_onboarding_done=false (a CRM organization that never finished onboarding). If it is already true the server answers HTTP 400 'This Organization already has completed Onboarding.' and changes nothing; that is the expected result, not a template error, so do not retry. Template matches capture c131540 exactly (PATCH, JSON body {withDemoData, pushAllowed}, Origin app.brevo.com, session cookies only, response {Msg:'onboarding setup successfully'}). In the UI it is followed by crm.set_deal_currency and PATCH organizations/current/settings/welcomeDone {pushAllowed}. Not replayable on this account: onboarding was completed during discovery (withDemoData:true created the sample deal 'Sou um exemplo de oportunidade...'); the verification run got the 400 business-rule rejection, and on 2026-12-03 crm.get_organization_config still returned crmOnboardingDone=true, and there is no action that resets onboarding.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "fail",
+   "status": 400,
+   "test": "PATCH onboarding-done with with_demo_data=false, push_allowed=false (onboarding was already done, so idempotent)",
+   "confirmed_by": "crm.get_organization_config crmOnboardingDone=true (already, before the call); deal count unchanged",
+   "error": "{ok: bool, status: int, data: str}",
+   "diagnosis": "Precondition, not a template defect: the action is one-time and this account already completed Sales CRM onboarding, so the server rejects it. The request reached the endpoint and passed body parsing; the success path cannot be verified on this account (would need a fresh CRM org).",
+   "ts": "2026-12-03T01:12:45+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.set_deal_currency",
+  "name": "Set default deal currency",
+  "description": "Sets the default currency used for deal amounts (e.g. BRL, EUR, USD).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code from crm.get_pipelines_and_deal_config supported_currencies",
+     "example": "BRL"
+    }
+   },
+   "required": [
+    "currency"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/update-currency",
+   "body": {
+    "currency": "{{currency}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131547"
+   ],
+   "ui_path": "Sales > Deals onboarding (auto) ; Deals settings > Currency",
+   "mark": "crm.skip_crm_onboarding",
+   "replay": "bin/brevo run crm.set_deal_currency {currency:BRL} (same value as current) -> 200"
+  },
+  "notes": "Empty 200 response.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "set currency to current value BRL (no account change)",
+   "confirmed_by": "crm.get_pipelines_and_deal_config config.dealCurrency=BRL; effect of a real change not exercised to avoid altering account settings",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:12:20+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.create_deal",
+  "name": "Create a deal",
+  "description": "Creates a deal in a pipeline stage with name, owner, amount and optional linked contacts/companies, optionally with a follow-up task. Use for a new sales opportunity.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "deal_name": {
+     "type": "string",
+     "description": "deal name",
+     "example": "zz-agent-crm-deal-2"
+    },
+    "deal_owner": {
+     "type": "string",
+     "description": "CRM user id (crm.list_crm_users _id)",
+     "example": "000000000000000000000001"
+    },
+    "pipeline": {
+     "type": "string",
+     "description": "pipeline id (crm.get_pipelines_and_deal_config pipelines[].id)",
+     "example": "6b106ddc4630b02a7d7b627d"
+    },
+    "deal_stage": {
+     "type": "string",
+     "description": "stage id of that pipeline (pipelines[].stages[].id)",
+     "example": "4aedfb9f62464dfe8bd5cd4bd2c18277"
+    },
+    "amount": {
+     "type": "number",
+     "description": "deal amount in the default currency",
+     "example": 1500
+    },
+    "linked_contacts_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "contact ids to link ([] for none)",
+     "example": []
+    },
+    "follow_up_task": {
+     "type": "object",
+     "description": "optional follow-up task {taskName, taskTypeId (crm.list_task_types), startAt ISO datetime}; omit for none",
+     "example": {
+      "taskName": "zz-agent-crm-followup",
+      "taskTypeId": "6b106ddc4630b02a7d7b6277",
+      "startAt": "2026-12-10T13:00:00.000Z"
+     }
+    }
+   },
+   "required": [
+    "deal_name",
+    "deal_owner",
+    "pipeline",
+    "deal_stage"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/deals",
+   "body": {
+    "attributes": {
+     "deal_name": "{{deal_name}}",
+     "deal_owner": "{{deal_owner}}",
+     "pipeline": "{{pipeline}}",
+     "deal_stage": "{{deal_stage}}",
+     "amount": "{{amount}}"
+    },
+    "linkedContactsIds": "{{linked_contacts_ids}}",
+    "followUpTask": "{{follow_up_task}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": "createADeal",
+  "evidence": {
+   "captures": [
+    "c136550"
+   ],
+   "ui_path": "Sales > Deals > Create a deal",
+   "mark": "crm.create_deal",
+   "replay": "bin/brevo run crm.create_deal {deal_name:zz-agent-crm-deal-2, stage 'Em fase de qualificação', amount 2500} -> 200 id; crm.list_deals shows it"
+  },
+  "notes": "The UI first calls GET csrf/token?form_id=post.deal (returned an empty token and no CSRF header was sent). Extra attributes (close_date, custom ones by internalName from crm.list_deal_attributes) go in attributes. Free plan: max 50 deals. The gtm field the UI sends is analytics only (dropped).",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "created zz-verify-crm-deal-1 in stage Novo, amount 1500, linked contact 52",
+   "confirmed_by": "crm.list_deals (filtered by linked contact 52) returns the deal with name/stage/amount",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:09:04+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.list_deals",
+  "name": "List deals",
+  "description": "Lists deals with filters (pipeline, linked contact/company, stage...), sorting and paging, with linked contacts/companies and next tasks. Feeds the deals board (cards) and list views.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pipeline": {
+     "type": "string",
+     "description": "pipeline id filter (crm.get_pipelines_and_deal_config)",
+     "example": "6b106ddc4630b02a7d7b627d"
+    },
+    "linked_contact_id": {
+     "type": "integer",
+     "description": "only deals linked to this contact id"
+    },
+    "linked_company_id": {
+     "type": "string",
+     "description": "only deals linked to this company id"
+    },
+    "sort": {
+     "type": "string",
+     "description": "asc or desc",
+     "example": "desc"
+    },
+    "sort_by": {
+     "type": "string",
+     "description": "field, e.g. attributes.created_at",
+     "example": "attributes.created_at"
+    },
+    "page": {
+     "type": "integer",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "example": 50
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/deals/",
+   "query": {
+    "limit": "{{limit}}",
+    "page": "{{page}}",
+    "sort": "{{sort}}",
+    "sortBy": "{{sort_by}}",
+    "includes[]": [
+     "linkedContacts",
+     "linkedCompanies",
+     "dealsNextTasks"
+    ],
+    "filters[attributes.pipeline]": "{{pipeline}}",
+    "filters[linkedContactsIds]": "{{linked_contact_id}}",
+    "filters[linkedCompaniesIds]": "{{linked_company_id}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "items": "items",
+   "total": "pager.total",
+   "first_id": "items.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getAllDeals",
+  "evidence": {
+   "captures": [
+    "c136558",
+    "c023527",
+    "c171739"
+   ],
+   "ui_path": "Sales > Deals (Cards / List)",
+   "mark": "crm.create_deal",
+   "replay": "bin/brevo run crm.list_deals with pipeline filter, and with linked_company_id (filters[linkedCompaniesIds]) -> 200, deal-2 returned for company-2"
+  },
+  "notes": "The board also sends withoutLimit=true. filters[linkedCompaniesIds] (company page, c171739) and filters[linkedContactsIds] (contact page) restrict to linked deals.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "pipeline filter, desc by created_at; items with attributes returned",
+   "confirmed_by": "response body checked: items with attributes returned",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.move_deal_stage",
+  "name": "Move deals to another stage",
+  "description": "Moves one or more deals to a stage of a pipeline (drag on the board, bulk 'Move to stage'). Use for regular stage progress; use crm.mark_deal_won / crm.mark_deal_lost to close.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "deal_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "deal ids (crm.list_deals items[].id)",
+     "example": [
+      "6b10b1c705ca3f8bdc4ad48a"
+     ]
+    },
+    "stage_id": {
+     "type": "string",
+     "description": "target stage id (crm.get_pipelines_and_deal_config pipelines[].stages[].id)",
+     "example": "2462d567f8b9416cb39af2890df5aa59"
+    },
+    "pipeline": {
+     "type": "string",
+     "description": "pipeline id of that stage",
+     "example": "6b106ddc4630b02a7d7b627d"
+    },
+    "attributes": {
+     "type": "object",
+     "description": "deal attributes to set together with the move ({} for none)",
+     "example": {}
+    }
+   },
+   "required": [
+    "deal_ids",
+    "stage_id",
+    "pipeline"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/deals-bulk/update-stage",
+   "body": {
+    "attributes": "{{attributes}}",
+    "allSelected": false,
+    "action": "single_stage_update",
+    "items": "{{deal_ids}}",
+    "stageId": "{{stage_id}}",
+    "pipeline": "{{pipeline}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "updateADeal",
+  "evidence": {
+   "captures": [
+    "c145256",
+    "c146499"
+   ],
+   "ui_path": "Sales > Deals > card '...' > Mark as won / lost (same call as a stage move)",
+   "mark": "crm.mark_deal_won",
+   "replay": "bin/brevo run crm.move_deal_stage zz-agent-crm-deal-1 -> 'Demo agendada' -> 204; crm.list_deals shows deal_stage 2462d567..."
+  },
+  "notes": "Returns 204 with no body. allSelected:true with filters is the bulk 'select all' variant (not used here). If the stage has required-attribute rules (crm.list_attribute_rules) the UI asks for them first.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "moved own deal Novo -> Demo agendada",
+   "confirmed_by": "crm.list_deals deal_stage=2462d567...(Demo agendada)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:09:10+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.mark_deal_won",
+  "name": "Mark a deal as won",
+  "description": "Moves deals to the pipeline's Won stage, setting close date, amount and the won reason.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "deal_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "deal ids",
+     "example": [
+      "6b10b1c705ca3f8bdc4ad48a"
+     ]
+    },
+    "won_stage_id": {
+     "type": "string",
+     "description": "id of the Won stage (non-deletable stage with probability 100, crm.get_pipelines_and_deal_config)",
+     "example": "72d8c200e4b54f58b3f22c44742db5b4"
+    },
+    "pipeline": {
+     "type": "string",
+     "example": "6b106ddc4630b02a7d7b627d"
+    },
+    "close_date": {
+     "type": "string",
+     "description": "ISO datetime",
+     "example": "2026-12-03T00:00:00Z"
+    },
+    "amount": {
+     "type": "number",
+     "example": 1500
+    },
+    "won_reason": {
+     "type": "string",
+     "description": "free text reason",
+     "example": "zz-agent-crm won"
+    }
+   },
+   "required": [
+    "deal_ids",
+    "won_stage_id",
+    "pipeline"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/deals-bulk/update-stage",
+   "body": {
+    "attributes": {
+     "close_date": "{{close_date}}",
+     "amount": "{{amount}}",
+     "closed_won_reason": "{{won_reason}}"
+    },
+    "allSelected": false,
+    "action": "single_stage_update",
+    "items": "{{deal_ids}}",
+    "stageId": "{{won_stage_id}}",
+    "pipeline": "{{pipeline}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "updateADeal",
+  "evidence": {
+   "captures": [
+    "c145256"
+   ],
+   "ui_path": "Sales > Deals > card '...' > Mark as won > Move deal",
+   "mark": "crm.mark_deal_won",
+   "replay": "bin/brevo run crm.mark_deal_won on zz-agent-crm-deal-1 (amount 1600) -> 204; list_deals shows Won stage, amount 1600, closed_won_reason set"
+  },
+  "notes": "204, no body. Reopen = crm.move_deal_stage back to an open stage.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "marked own deal won (amount 1800, reason 'zz-verify-crm won')",
+   "confirmed_by": "crm.list_deals: deal_stage=Won stage, amount 1800, closed_won_reason set",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:09:21+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.mark_deal_lost",
+  "name": "Mark a deal as lost",
+  "description": "Moves deals to the pipeline's Lost stage with a lost reason category and free-text detail.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "deal_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "example": [
+      "6b10b2430d64bc43903da5c7"
+     ]
+    },
+    "lost_stage_id": {
+     "type": "string",
+     "description": "id of the Lost stage (non-deletable, probability 0)",
+     "example": "1c90e254b7bd450cb930153f7a6ad4e2"
+    },
+    "pipeline": {
+     "type": "string",
+     "example": "6b106ddc4630b02a7d7b627d"
+    },
+    "close_date": {
+     "type": "string",
+     "example": "2026-12-03T00:00:00Z"
+    },
+    "lost_reason": {
+     "type": "string",
+     "description": "option value of the lost_reason deal attribute (crm.list_deal_attributes), e.g. price_was_too_high",
+     "example": "price_was_too_high"
+    },
+    "lost_detail": {
+     "type": "string",
+     "example": "zz-agent-crm lost"
+    }
+   },
+   "required": [
+    "deal_ids",
+    "lost_stage_id",
+    "pipeline"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/deals-bulk/update-stage",
+   "body": {
+    "attributes": {
+     "close_date": "{{close_date}}",
+     "lost_reason": "{{lost_reason}}",
+     "closed_lost_reason": "{{lost_detail}}"
+    },
+    "allSelected": false,
+    "action": "single_stage_update",
+    "items": "{{deal_ids}}",
+    "stageId": "{{lost_stage_id}}",
+    "pipeline": "{{pipeline}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "updateADeal",
+  "evidence": {
+   "captures": [
+    "c146499"
+   ],
+   "ui_path": "Sales > Deals > card '...' > Mark as lost > Move deal",
+   "mark": "crm.mark_deal_lost",
+   "replay": "bin/brevo run crm.mark_deal_lost on the sample deal (not_interested) -> 204; list_deals shows Lost stage and lost_reason"
+  },
+  "notes": "204, no body.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "marked own deal lost (price_was_too_high, detail 'zz-verify-crm lost') after reopening",
+   "confirmed_by": "crm.list_deals: deal_stage=Lost stage, lost_reason and closed_lost_reason set",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:09:32+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.update_deal",
+  "name": "Edit deal attributes",
+  "description": "Updates one or more attributes of a deal (name, amount, close date, owner, custom attributes) by internal name. Use to edit a deal's fields.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "deal_id": {
+     "type": "string",
+     "description": "deal id (crm.list_deals items[].id)",
+     "example": "6b10b1c705ca3f8bdc4ad48a"
+    },
+    "attributes": {
+     "type": "object",
+     "description": "attribute values keyed by internalName (crm.list_deal_attributes), e.g. deal_name, amount, close_date (ISO), deal_owner",
+     "example": {
+      "close_date": "2027-01-15T00:00:00Z"
+     }
+    }
+   },
+   "required": [
+    "deal_id",
+    "attributes"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/deals/{deal_id}",
+   "body": {
+    "attributes": "{{attributes}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "id",
+   "attributes": "attributes"
+  },
+  "status": "verified",
+  "public_equivalent": "updateADeal",
+  "evidence": {
+   "captures": [
+    "c153021"
+   ],
+   "ui_path": "Sales > Deals > deal > Information > edit field",
+   "mark": "crm.update_deal",
+   "replay": "bin/brevo run crm.update_deal {deal_id: deal-1, attributes:{amount:1750, deal_name:zz-agent-crm-deal-1b}} -> 200, response shows new name/amount"
+  },
+  "notes": "The UI refuses to edit attributes of closed (Won/Lost) deals; reopen first (crm.reopen_deal). Moving stage goes through crm.move_deal_stage.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "set amount 1750 and name zz-verify-crm-deal-1b on own deal",
+   "confirmed_by": "crm.list_deals shows amount 1750 and new name",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:09:16+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.reopen_deal",
+  "name": "Reopen a closed deal",
+  "description": "Reopens a won or lost deal by moving it back to an open stage (the 'Reopen' button puts it in the first stage).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "deal_id": {
+     "type": "string",
+     "example": "6b10b1c705ca3f8bdc4ad48a"
+    },
+    "stage_id": {
+     "type": "string",
+     "description": "open stage id, the UI uses the first stage of the pipeline",
+     "example": "4aedfb9f62464dfe8bd5cd4bd2c18277"
+    },
+    "pipeline": {
+     "type": "string",
+     "example": "6b106ddc4630b02a7d7b627d"
+    }
+   },
+   "required": [
+    "deal_id",
+    "stage_id",
+    "pipeline"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/deals-bulk/update-stage",
+   "body": {
+    "allSelected": false,
+    "attributes": {},
+    "action": "single_stage_update",
+    "items": [
+     "{{deal_id}}"
+    ],
+    "stageId": "{{stage_id}}",
+    "pipeline": "{{pipeline}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "updateADeal",
+  "evidence": {
+   "captures": [
+    "c150627"
+   ],
+   "ui_path": "Sales > Deals > deal (won) > Current stage > Reopen",
+   "mark": "crm.reopen_deal",
+   "replay": "bin/brevo run crm.reopen_deal on zz-agent-crm-deal-2 (Lost) -> 204; crm.get_deal_timeline shows deal_reopened Perdido->Novo"
+  },
+  "notes": "204 no body.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "reopened own deal from Won and again from Lost back to Novo",
+   "confirmed_by": "crm.list_deals deal_stage=Novo after each reopen",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:09:39+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_deal_timeline",
+  "name": "Get deal activity timeline",
+  "description": "Returns a deal's history: stage changes, notes, tasks, emails, etc. With type=notes&pinned=true it returns pinned notes; with planned=1&type=tasks the upcoming tasks.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "deal_id": {
+     "type": "string",
+     "example": "6b10b1c705ca3f8bdc4ad48a"
+    },
+    "type": {
+     "type": "string",
+     "description": "notes or tasks (omit for everything)"
+    },
+    "pinned": {
+     "type": "boolean",
+     "description": "only pinned notes"
+    },
+    "planned": {
+     "type": "integer",
+     "description": "1 = upcoming (planned) items, 0 = past",
+     "example": 0
+    },
+    "limit": {
+     "type": "integer",
+     "example": 10
+    },
+    "with_count": {
+     "type": "boolean",
+     "example": false
+    }
+   },
+   "required": [
+    "deal_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/deals/timeline",
+   "query": {
+    "dealId": "{{deal_id}}",
+    "type": "{{type}}",
+    "pinned": "{{pinned}}",
+    "planned": "{{planned}}",
+    "limit": "{{limit}}",
+    "withCount": "{{with_count}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "items": "items"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c148749",
+    "c148750",
+    "c148752"
+   ],
+   "ui_path": "Sales > Deals > deal details",
+   "mark": "crm.get_deal",
+   "replay": "replayed for deal-2 planned=0 -> 200 items incl. deal_reopened (request from bin/brevo --dry-run executed in the session tab: bin/brevo CDP connect timed out under load)"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "timeline of own deal after won/lost/reopen (planned=0, limit 20)",
+   "confirmed_by": "12 history items returned for the deal",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:10:00+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_deal",
+  "name": "Get a deal with associations",
+  "description": "Returns one deal as a unified object record: all attributes plus associated contacts/companies (with their attributes).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "deal_id": {
+     "type": "string",
+     "description": "CRM deal id (crm.list_deals items[].id)",
+     "example": "6b10b1c705ca3f8bdc4ad48a"
+    }
+   },
+   "required": [
+    "deal_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/deal/ext_id/{deal_id}",
+   "query": {
+    "include_association_attributes": "all"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "attributes": "attributes",
+   "associations": "associations"
+  },
+  "status": "verified",
+  "public_equivalent": "getADeal",
+  "evidence": {
+   "captures": [
+    "c148759"
+   ],
+   "ui_path": "Sales > Deals > deal details",
+   "mark": "crm.get_deal",
+   "replay": "bin/brevo run crm.get_deal {deal-2} -> 200 attributes show reopened stage and lost detail"
+  },
+  "notes": "Served by the unified-objects service, which is synced asynchronously from the CRM: right after a change it can show stale values (seen: stage/amount lagging by minutes). For fresh data use crm.list_deals.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get own deal by CRM id (unified objects)",
+   "confirmed_by": "attributes.deal_name zz-verify-crm-deal-1b, amount 1800, closed reasons match earlier writes",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:08+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_objects_plan",
+  "name": "Get custom objects plan",
+  "description": "Returns the unified/custom objects plan: object record limit, whether custom objects are enabled and add-on eligibility.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/plan",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "custom_objects_enabled": "custom_object_status"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c148758"
+   ],
+   "ui_path": "Sales > Deals > deal details",
+   "mark": "crm.get_deal",
+   "replay": "replayed -> 200 plan_type free, custom_object_status false"
+  },
+  "notes": "On this account custom_object_status=false, custom_objects_addon_eligible=false.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; plan_type free, custom_object_status false",
+   "confirmed_by": "response body checked: plan_type free, custom_object_status false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.add_note",
+  "name": "Add a note to a deal, company or contact",
+  "description": "Creates a note (HTML text) linked to deals, companies and/or contacts; it appears in their history. Use to log information on a sales record.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "note body as HTML, e.g. <p>text</p>",
+     "example": "<p>zz-agent-crm note</p>"
+    },
+    "deal_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "deal ids (crm.list_deals)",
+     "example": [
+      "6b10b1c705ca3f8bdc4ad48a"
+     ]
+    },
+    "company_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "company ids (crm.list_companies)",
+     "example": []
+    },
+    "contact_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "contact ids",
+     "example": []
+    },
+    "is_pinned": {
+     "type": "boolean",
+     "example": false
+    }
+   },
+   "required": [
+    "text",
+    "deal_ids",
+    "company_ids",
+    "contact_ids"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/notes",
+   "body": {
+    "text": "{{text}}",
+    "isPinned": "{{is_pinned}}",
+    "dealIds": "{{deal_ids}}",
+    "contactIds": "{{contact_ids}}",
+    "companyIds": "{{company_ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": "createANote",
+  "evidence": {
+   "captures": [
+    "c160184"
+   ],
+   "ui_path": "Sales > Deals > deal > Note > Save note",
+   "mark": "crm.add_deal_note",
+   "replay": "bin/brevo run crm.add_note on zz-agent-crm-deal-2 -> 200 id; crm.get_deal_timeline type=notes shows it"
+  },
+  "notes": "Same endpoint as contacts.add_contact_note (contacts area). Pass [] for unused id arrays.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "added note '<p>zz-verify-crm note</p>' to own deal",
+   "confirmed_by": "crm.get_deal_timeline type=notes contains the note text",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:10:09+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.update_note",
+  "name": "Edit or pin a note",
+  "description": "Changes a CRM note's text and/or pins it to the top of the record's history.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "note_id": {
+     "type": "string",
+     "description": "note id (crm.add_note output id, or crm.get_deal_timeline items of type notes)",
+     "example": "6b10b782c73429f0e785e25e"
+    },
+    "text": {
+     "type": "string",
+     "example": "<p>edited</p>"
+    },
+    "is_pinned": {
+     "type": "boolean",
+     "example": true
+    }
+   },
+   "required": [
+    "note_id",
+    "text"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/notes/{note_id}",
+   "body": {
+    "text": "{{text}}",
+    "isPinned": "{{is_pinned}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": "updateANote",
+  "evidence": {
+   "captures": [
+    "c025522"
+   ],
+   "ui_path": "CRM record > History > note > Edit / Pin",
+   "mark": "(contacts explorer capture)",
+   "replay": "bin/brevo run crm.update_note {text edited, is_pinned:true} -> 200 pinnedAt set; timeline pinned=true shows edited text"
+  },
+  "notes": "Template shared with contacts.update_contact_note; captured by the contacts explorer, replayed here on a deal note.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "edited own note text and pinned it",
+   "confirmed_by": "crm.get_deal_timeline type=notes pinned=true shows edited text",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:10:14+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.delete_note",
+  "name": "Delete a note",
+  "description": "Deletes a CRM note from every record it is linked to.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "note_id": {
+     "type": "string",
+     "example": "6b10b782c73429f0e785e25e"
+    }
+   },
+   "required": [
+    "note_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/notes/{note_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteANote",
+  "evidence": {
+   "captures": [
+    "c027739"
+   ],
+   "ui_path": "CRM record > History > note > Delete",
+   "mark": "(contacts explorer capture)",
+   "replay": "bin/brevo run crm.delete_note --yes -> 204"
+  },
+  "notes": "Same call as contacts.delete_contact_note.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "deleted own note (--yes)",
+   "confirmed_by": "crm.get_deal_timeline type=notes no longer contains it",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:10:20+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.list_tasks",
+  "name": "List tasks",
+  "description": "Lists CRM tasks with status/date filters, sorting and paging, including linked deal and company ids. Feeds the Tasks page tabs (All, Overdue, Today, This week).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "description": "done or undone (omit for all)",
+     "example": "undone"
+    },
+    "sort_by": {
+     "type": "string",
+     "example": "date"
+    },
+    "sort": {
+     "type": "string",
+     "example": "asc"
+    },
+    "page": {
+     "type": "integer",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "example": 50
+    },
+    "only_counter": {
+     "type": "boolean",
+     "description": "true returns only counters {today,week,overdue,all,range} (send with_pager=false)"
+    },
+    "with_pager": {
+     "type": "boolean"
+    },
+    "date_filter": {
+     "type": "string",
+     "description": "'range' with date_from/date_to (unix seconds); from the app code, not captured"
+    },
+    "date_from": {
+     "type": "integer"
+    },
+    "date_to": {
+     "type": "integer"
+    },
+    "assign_to": {
+     "type": "string",
+     "description": "assignee CRM user id (crm.list_crm_users)"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/tasks",
+   "query": {
+    "sortBy": "{{sort_by}}",
+    "sort": "{{sort}}",
+    "includes[]": [
+     "dealsIds",
+     "companiesIds"
+    ],
+    "page": "{{page}}",
+    "limit": "{{limit}}",
+    "filter[status]": "{{status}}",
+    "withPager": "{{with_pager}}",
+    "onlyCounter": "{{only_counter}}",
+    "filter[date]": "{{date_filter}}",
+    "filter[dateFrom]": "{{date_from}}",
+    "filter[dateTo]": "{{date_to}}",
+    "filter[assignTo]": "{{assign_to}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "items": "items",
+   "total": "pager.total",
+   "counter": "counter"
+  },
+  "status": "verified",
+  "public_equivalent": "getAllTasks",
+  "evidence": {
+   "captures": [
+    "c162377",
+    "c162378",
+    "c162380"
+   ],
+   "ui_path": "Sales > Tasks",
+   "mark": "crm.list_tasks",
+   "replay": "bin/brevo run crm.list_tasks {status:done, sort date asc} -> 200 with the completed task"
+  },
+  "notes": "date/assignee filter key names follow catalog/inferred/static-crm.json (not captured).",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "sort date asc; 200 with items/pager (empty before fixtures)",
+   "confirmed_by": "response body checked: 200 with items/pager (empty before fixtures)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_task",
+  "name": "Get a task",
+  "description": "Returns one CRM task with type, name, due date, notes, priority, linked contacts/deals/companies and done state.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "task_id": {
+     "type": "string",
+     "description": "task id (crm.list_tasks items[].id)",
+     "example": "6b10b1ca09c8fdb02706990a"
+    }
+   },
+   "required": [
+    "task_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/tasks/{task_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "name": "name",
+   "done": "done"
+  },
+  "status": "verified",
+  "public_equivalent": "getATask",
+  "evidence": {
+   "captures": [
+    "c165301"
+   ],
+   "ui_path": "Sales > Tasks > task name (Edit task)",
+   "mark": "crm.get_task",
+   "replay": "bin/brevo run crm.get_task on task-3 -> 200 with name and dealsIds"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get own task by id",
+   "confirmed_by": "name zz-verify-crm-task-1, done false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:10:26+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.create_task",
+  "name": "Create a task",
+  "description": "Creates a CRM task (to-do, call, meeting, email...) with due date, priority and notes, optionally linked to contacts, deals and companies.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "example": "zz-agent-crm-task-3"
+    },
+    "task_type_id": {
+     "type": "string",
+     "description": "crm.list_task_types id",
+     "example": "6b106ddc4630b02a7d7b6277"
+    },
+    "date": {
+     "type": "string",
+     "description": "due date-time ISO",
+     "example": "2026-12-05T13:00:00.000Z"
+    },
+    "duration": {
+     "type": "integer",
+     "description": "minutes (0 for none)",
+     "example": 0
+    },
+    "assign_to_id": {
+     "type": "string",
+     "description": "crm.list_crm_users _id",
+     "example": "000000000000000000000001"
+    },
+    "priority_level": {
+     "type": "string",
+     "description": "high, medium, low (omit for none)",
+     "example": "high"
+    },
+    "notes": {
+     "type": "string",
+     "description": "HTML",
+     "example": "<p>notes</p>"
+    },
+    "deals_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "linked deal ids",
+     "example": []
+    },
+    "companies_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "example": []
+    },
+    "contacts_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "example": []
+    }
+   },
+   "required": [
+    "name",
+    "task_type_id",
+    "date",
+    "assign_to_id"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/tasks/",
+   "body": {
+    "name": "{{name}}",
+    "taskTypeId": "{{task_type_id}}",
+    "done": false,
+    "reminder": null,
+    "priority_level": "{{priority_level}}",
+    "notes": "{{notes}}",
+    "date": "{{date}}",
+    "duration": "{{duration}}",
+    "assignToId": "{{assign_to_id}}",
+    "dealsIds": "{{deals_ids}}",
+    "companiesIds": "{{companies_ids}}",
+    "contactsIds": "{{contacts_ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": "createATask",
+  "evidence": {
+   "captures": [
+    "c164587"
+   ],
+   "ui_path": "Sales > Tasks > Create task",
+   "mark": "crm.create_task",
+   "replay": "bin/brevo run crm.create_task {zz-agent-crm-task-3, Call, low, deals_ids:[deal-2]} -> 201 id; crm.get_task shows dealsIds [deal-2]"
+  },
+  "notes": "Returns 201. Link arrays were empty in the capture (association step skipped); key names dealsIds/companiesIds/contactsIds come from the update call c166355. A deal can also get a follow-up task inline via crm.create_deal follow_up_task.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "created zz-verify-crm-task-1 (Todo, low, linked to own deal)",
+   "confirmed_by": "crm.get_task returns name and dealsIds incl. own deal",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:10:26+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.complete_task",
+  "name": "Mark a task as done (or reopen it)",
+  "description": "Marks a CRM task as done, or as not done again with done=false.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "task_id": {
+     "type": "string",
+     "example": "6b10b967c73429f0e785e328"
+    },
+    "done": {
+     "type": "boolean",
+     "example": true
+    }
+   },
+   "required": [
+    "task_id",
+    "done"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/tasks/{task_id}",
+   "body": {
+    "done": "{{done}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "done": "done"
+  },
+  "status": "verified",
+  "public_equivalent": "updateATask",
+  "evidence": {
+   "captures": [
+    "c164853"
+   ],
+   "ui_path": "Sales > Tasks > row 'Done' button",
+   "mark": "crm.complete_task",
+   "replay": "bin/brevo run crm.complete_task {done:true} -> 200; crm.list_tasks status=done returns zz-agent-crm-task-3-edited"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "marked own task done=true",
+   "confirmed_by": "crm.get_task done=true and crm.list_tasks status=done includes it",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:10:41+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.update_task",
+  "name": "Edit a task",
+  "description": "Updates a CRM task's name, type, due date, priority, notes, assignee or linked records.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "task_id": {
+     "type": "string",
+     "example": "6b10b967c73429f0e785e328"
+    },
+    "name": {
+     "type": "string",
+     "example": "zz-agent-crm-task-3-edited"
+    },
+    "task_type_id": {
+     "type": "string",
+     "example": "6b106ddc4630b02a7d7b6277"
+    },
+    "date": {
+     "type": "string",
+     "example": "2026-12-06T13:00:00.000Z"
+    },
+    "priority_level": {
+     "type": "string",
+     "example": "medium"
+    },
+    "notes": {
+     "type": "string",
+     "example": "<p>edited</p>"
+    },
+    "assign_to_id": {
+     "type": "string",
+     "example": "000000000000000000000001"
+    },
+    "done": {
+     "type": "boolean",
+     "example": false
+    },
+    "deals_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "example": []
+    },
+    "companies_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "example": []
+    },
+    "contacts_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "example": []
+    }
+   },
+   "required": [
+    "task_id"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/tasks/{task_id}",
+   "body": {
+    "name": "{{name}}",
+    "taskTypeId": "{{task_type_id}}",
+    "date": "{{date}}",
+    "priority_level": "{{priority_level}}",
+    "notes": "{{notes}}",
+    "assignToId": "{{assign_to_id}}",
+    "done": "{{done}}",
+    "dealsIds": "{{deals_ids}}",
+    "companiesIds": "{{companies_ids}}",
+    "contactsIds": "{{contacts_ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "id",
+   "name": "name"
+  },
+  "status": "verified",
+  "public_equivalent": "updateATask",
+  "evidence": {
+   "captures": [
+    "c166355"
+   ],
+   "ui_path": "Sales > Tasks > task > Edit task > Save",
+   "mark": "crm.update_task",
+   "replay": "bin/brevo run crm.update_task {name: zz-agent-crm-task-3-edited, priority medium} (partial body) -> 200 new name"
+  },
+  "notes": "The UI resends the whole task object (incl. createdAt, refs, source); only changed fields are needed (partial PATCH).",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "renamed own task, priority medium, type Call (partial PATCH)",
+   "confirmed_by": "crm.get_task name=zz-verify-crm-task-1-edited priority=medium",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:10:35+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.delete_task",
+  "name": "Delete a task",
+  "description": "Permanently deletes a CRM task.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "task_id": {
+     "type": "string",
+     "example": "6b10b967c73429f0e785e328"
+    }
+   },
+   "required": [
+    "task_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/tasks/{task_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteATask",
+  "evidence": {
+   "captures": [
+    "c167186"
+   ],
+   "ui_path": "Sales > Tasks > task > Delete > Delete task",
+   "mark": "crm.delete_task",
+   "replay": "bin/brevo run crm.delete_task --yes on two own tasks -> 204 each; crm.list_tasks total 0"
+  },
+  "notes": "204, no body.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "deleted own task (--yes)",
+   "confirmed_by": "crm.list_tasks no longer includes it; crm.get_task -> 404",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:10:50+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.list_companies",
+  "name": "List companies",
+  "description": "Lists CRM companies with sorting, paging and optional linked-contact filter. Feeds the Companies page.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sort": {
+     "type": "string",
+     "example": "desc"
+    },
+    "sort_by": {
+     "type": "string",
+     "example": "attributes.created_at"
+    },
+    "limit": {
+     "type": "integer",
+     "example": 50
+    },
+    "page": {
+     "type": "integer",
+     "example": 1
+    },
+    "linked_contact_id": {
+     "type": "integer",
+     "description": "only companies linked to this contact id"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/companies",
+   "query": {
+    "sort": "{{sort}}",
+    "sortBy": "{{sort_by}}",
+    "limit": "{{limit}}",
+    "page": "{{page}}",
+    "linkedContactsIds": "{{linked_contact_id}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "items": "items",
+   "total": "pager.total",
+   "first_id": "items.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getAllCompanies",
+  "evidence": {
+   "captures": [
+    "c169059",
+    "c023525"
+   ],
+   "ui_path": "Sales > Companies",
+   "mark": "crm.list_companies",
+   "replay": "bin/brevo run crm.list_companies with new values -> 200 with zz-agent-crm data"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "sort desc; 200 with items/pager (empty before fixtures)",
+   "confirmed_by": "response body checked: 200 with items/pager (empty before fixtures)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.find_duplicate_companies",
+  "name": "Find companies by name or domain (duplicate check)",
+  "description": "Looks up existing companies matching a name and/or domain; the create form calls it to warn about duplicates. Use to find a company id by domain.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "example": "zz-agent-crm-company-1"
+    },
+    "domain": {
+     "type": "string",
+     "example": "zz-agent-crm-1.example.com"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/attribute/companies",
+   "query": {
+    "name": "{{name}}",
+    "domain": "{{domain}}",
+    "deduplication": true
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "first_id": "0.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c171451",
+    "c171759"
+   ],
+   "ui_path": "Sales > Companies > Create company (domain typed); company details",
+   "mark": "crm.create_company",
+   "replay": "bin/brevo run crm.find_duplicate_companies with new values -> 200 with zz-agent-crm data"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "lookup by domain zz-verify-crm-1.example.com",
+   "confirmed_by": "returned own company id",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:22+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.create_company",
+  "name": "Create a company",
+  "description": "Creates a CRM company with name, owner, domain, industry and other attributes, optionally linking contacts and deals.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "example": "zz-agent-crm-company-2"
+    },
+    "owner": {
+     "type": "string",
+     "description": "CRM user id (crm.list_crm_users)",
+     "example": "000000000000000000000001"
+    },
+    "domain": {
+     "type": "string",
+     "example": "zz-agent-crm-2.example.com"
+    },
+    "industry": {
+     "type": "string",
+     "example": "Testing"
+    },
+    "linked_contacts_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "example": []
+    },
+    "linked_deals_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "deal ids (crm.list_deals)",
+     "example": []
+    }
+   },
+   "required": [
+    "name",
+    "owner"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/company",
+   "body": {
+    "attributes": {
+     "name": "{{name}}",
+     "owner": "{{owner}}",
+     "domain": "{{domain}}",
+     "industry": "{{industry}}"
+    },
+    "linkedContactsIds": "{{linked_contacts_ids}}",
+    "linkedDealsIds": "{{linked_deals_ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": "createACompany",
+  "evidence": {
+   "captures": [
+    "c171456"
+   ],
+   "ui_path": "Sales > Companies > Create company",
+   "mark": "crm.create_company",
+   "replay": "bin/brevo run crm.create_company {zz-agent-crm-company-2, linked contact 48, linked deal deal-2} -> 200 id; crm.list_deals linked_company_id returns deal-2"
+  },
+  "notes": "Other attributes (phone_number, revenue, custom ones by internalName from crm.list_crm_attributes objectType company) can be added to attributes; the template sends the four the form shows.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "created zz-verify-crm-company-1 (domain zz-verify-crm-1.example.com) linked to own contact 52 and own deal",
+   "confirmed_by": "crm.get_company name+linkedContactsIds=[1 x int]; crm.list_deals linked_company_id returns own deal: True",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:17+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_company",
+  "name": "Get a company",
+  "description": "Returns one company with its attributes and linked contact and deal ids.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "company_id": {
+     "type": "string",
+     "description": "crm.list_companies items[].id",
+     "example": "6b10bd6a05ca3f8bdc4ada22"
+    }
+   },
+   "required": [
+    "company_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/company/{company_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "name": "attributes.name",
+   "linked_contacts": "linkedContactsIds",
+   "linked_deals": "linkedDealsIds"
+  },
+  "status": "verified",
+  "public_equivalent": "getACompany",
+  "evidence": {
+   "captures": [
+    "c171727"
+   ],
+   "ui_path": "Sales > Companies > company details",
+   "mark": "crm.get_company",
+   "replay": "bin/brevo run crm.get_company -> 200 attributes; note linkedDealsIds came back [] although the deal link exists (crm.list_deals linked_company_id finds it)"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "notes": "linkedDealsIds in this response was [] for a company whose deal link exists; use crm.list_deals linked_company_id to list its deals.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get own company by id",
+   "confirmed_by": "attributes.name matches, linkedContactsIds=[1 x int], linkedDealsIds=[]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:17+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.list_company_contacts",
+  "name": "List contacts linked to a company",
+  "description": "Returns the contacts linked to a company (email, attributes).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "company_id": {
+     "type": "string",
+     "example": "6b10bd6a05ca3f8bdc4ada22"
+    }
+   },
+   "required": [
+    "company_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/company/{company_id}/contacts",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "contacts": "refs.linkedContacts"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c171736",
+    "c173225"
+   ],
+   "ui_path": "Sales > Companies > company details > Contacts",
+   "mark": "crm.get_company",
+   "replay": "bin/brevo run crm.list_company_contacts with new values -> 200 with zz-agent-crm data"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list contacts of own company",
+   "confirmed_by": "contains zz-verify-crm-1@example.com",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:25+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_company_timeline",
+  "name": "Get company activity timeline",
+  "description": "Returns a company's history (creation, attribute changes, notes, tasks...). type=notes&pinned=true gives pinned notes; type=tasks&planned=1 upcoming tasks.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "company_id": {
+     "type": "string",
+     "example": "6b10bd6a05ca3f8bdc4ada22"
+    },
+    "type": {
+     "type": "string",
+     "description": "notes or tasks"
+    },
+    "pinned": {
+     "type": "boolean"
+    },
+    "planned": {
+     "type": "integer",
+     "example": 0
+    },
+    "limit": {
+     "type": "integer",
+     "example": 10
+    }
+   },
+   "required": [
+    "company_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/companies/timeline",
+   "query": {
+    "companyID": "{{company_id}}",
+    "type": "{{type}}",
+    "pinned": "{{pinned}}",
+    "planned": "{{planned}}",
+    "limit": "{{limit}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "items": "items"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c171725",
+    "c171729",
+    "c171752"
+   ],
+   "ui_path": "Sales > Companies > company details",
+   "mark": "crm.get_company",
+   "replay": "bin/brevo run crm.get_company_timeline with new values -> 200 with zz-agent-crm data"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "timeline of own company (planned=0)",
+   "confirmed_by": "1 items",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:27+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.update_company",
+  "name": "Edit company attributes",
+  "description": "Updates attributes of a company (name, domain, industry, revenue, owner, custom attributes) by internal name.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "company_id": {
+     "type": "string",
+     "example": "6b10bd6a05ca3f8bdc4ada22"
+    },
+    "attributes": {
+     "type": "object",
+     "description": "values keyed by internalName (crm.list_crm_attributes, objectType company)",
+     "example": {
+      "revenue": 50000
+     }
+    }
+   },
+   "required": [
+    "company_id",
+    "attributes"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/company/{company_id}",
+   "body": {
+    "attributes": "{{attributes}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "id": "id",
+   "attributes": "attributes"
+  },
+  "status": "verified",
+  "public_equivalent": "updateACompany",
+  "evidence": {
+   "captures": [
+    "c172137"
+   ],
+   "ui_path": "Sales > Companies > company > Information > edit field",
+   "mark": "crm.update_company",
+   "replay": "bin/brevo run crm.update_company {industry: Testing-edited, revenue:1234} -> 200; crm.get_company shows both"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "set industry Testing-edited, revenue 1234 on own company",
+   "confirmed_by": "crm.get_company shows both values",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:35+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.set_company_contacts",
+  "name": "Link contacts to a company",
+  "description": "Sets the list of contacts linked to a company (the 'Add contacts' dialog). The array replaces the current links, so include existing ids to keep them; [] removes all.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "company_id": {
+     "type": "string",
+     "example": "6b10bd6a05ca3f8bdc4ada22"
+    },
+    "contact_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "full list of contact ids to keep linked (crm.search_contacts contactId)",
+     "example": [
+      48
+     ]
+    }
+   },
+   "required": [
+    "company_id",
+    "contact_ids"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/company/{company_id}",
+   "body": {
+    "linkedContactsIds": "{{contact_ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "linked_contacts": "linkedContactsIds"
+  },
+  "status": "verified",
+  "public_equivalent": "linkAndUnlinkCompanyWithContactAndDeal",
+  "evidence": {
+   "captures": [
+    "c173224"
+   ],
+   "ui_path": "Sales > Companies > company > Contacts > Add contacts > Save",
+   "mark": "crm.link_company_contacts",
+   "replay": "bin/brevo run crm.set_company_contacts {company-2, contact_ids: []} -> 200 linkedContactsIds []; get_company confirms"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "unlinked all contacts ([]) then relinked own contact 52 on own company",
+   "confirmed_by": "crm.get_company linkedContactsIds [] then [1 x int]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:46+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.search_contacts",
+  "name": "Search contacts (CRM picker)",
+  "description": "Searches contacts by email or attributes for CRM pickers (link contacts to deals, companies, tasks). Returns contactId, email and attributes.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "search": {
+     "type": "string",
+     "example": "zz-agent-crm"
+    },
+    "page": {
+     "type": "integer",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "example": 20
+    }
+   },
+   "required": [
+    "search"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/contacts/preview",
+   "query": {
+    "page": "{{page}}",
+    "limit": "{{limit}}",
+    "sort": "asc",
+    "sortBy": "email",
+    "searchBy": "attributes",
+    "searchType": "mixed",
+    "search": "{{search}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "items": "items",
+   "first_contact_id": "items.0.contactId"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c172903"
+   ],
+   "ui_path": "Sales > Companies > company > Add contacts (type in picker)",
+   "mark": "crm.search_contacts_picker",
+   "replay": "bin/brevo run crm.search_contacts with new values -> 200 with zz-agent-crm data"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "search 'zz-verify-crm' after creating contact zz-verify-crm-1@example.com (id 52)",
+   "confirmed_by": "items[1 x int].contactId=52 email matches",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:09:02+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_company_record",
+  "name": "Get a company with associations (unified objects)",
+  "description": "Returns one company as a unified object record with attributes and associated contacts/deals.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "company_id": {
+     "type": "string",
+     "example": "6b10bd6a05ca3f8bdc4ada22"
+    }
+   },
+   "required": [
+    "company_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/company/ext_id/{company_id}",
+   "query": {
+    "include_association_attributes": "all"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "attributes": "attributes",
+   "associations": "associations"
+  },
+  "status": "verified",
+  "public_equivalent": "getACompany",
+  "evidence": {
+   "captures": [
+    "c171746"
+   ],
+   "ui_path": "Sales > Companies > company details",
+   "mark": "crm.get_company"
+  },
+  "notes": "Synced asynchronously from the CRM; can lag. crm.get_company is the fresh source.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get own company via unified objects ext_id",
+   "confirmed_by": "attributes.name=zz-verify-crm-company-1",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:56+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_api_rate_limit_status",
+  "name": "Get CRM rate limit status",
+  "description": "Returns the organization's CRM request counter, limit and remaining quota.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/rate-limit-status",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "remaining": "remaining",
+   "limit": "limit"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c171751"
+   ],
+   "ui_path": "Sales > Companies > company details",
+   "mark": "crm.get_company",
+   "replay": "bin/brevo run crm.get_api_rate_limit_status with new values -> 200 with zz-agent-crm data"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; limit 500 remaining 500",
+   "confirmed_by": "response body checked: limit 500 remaining 500",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_my_crm_settings",
+  "name": "Get my CRM user settings",
+  "description": "Returns the current user's CRM settings: notification preferences (task reminders, daily/weekly reports) and column/card layouts for companies, deals and tasks.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/account-settings",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "notification_settings": "NotificationSettings"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c169042"
+   ],
+   "ui_path": "Sales > Companies (page load)",
+   "mark": "crm.list_companies",
+   "replay": "bin/brevo run crm.get_my_crm_settings 200"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; NotificationSettings present",
+   "confirmed_by": "response body checked: NotificationSettings present",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.list_saved_views",
+  "name": "List saved views",
+  "description": "Lists saved list views (tabs) for companies, deals or contacts; 'visible' are the open tabs, 'hidden' the closed ones incl. system views.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "visibility": {
+     "type": "string",
+     "description": "visible or hidden",
+     "example": "visible"
+    },
+    "object_type": {
+     "type": "string",
+     "description": "company (seen in capture) or contact; 'deal' returned 400 (deal views not served here)",
+     "example": "company"
+    }
+   },
+   "required": [
+    "visibility",
+    "object_type"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://views-manager-service.brevo.com/view/listing/{visibility}",
+   "query": {
+    "objectType": "{{object_type}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "views": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c169051",
+    "c169055"
+   ],
+   "ui_path": "Sales > Companies (tabs)",
+   "mark": "crm.list_companies",
+   "replay": "bin/brevo run crm.list_saved_views {hidden, company} -> 200 SYSTEM_MY_COMPANIES (deal -> 400)"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "visibility=hidden, object_type=company; SYSTEM_MY_COMPANIES view",
+   "confirmed_by": "response body checked: SYSTEM_MY_COMPANIES view",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.delete_deal",
+  "name": "Delete a deal",
+  "description": "Permanently deletes a deal (its notes/tasks links go with it).",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "deal_id": {
+     "type": "string",
+     "description": "crm.list_deals items[].id",
+     "example": "6b10b2430d64bc43903da5c7"
+    }
+   },
+   "required": [
+    "deal_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/deals/{deal_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteADeal",
+  "evidence": {
+   "captures": [
+    "c176281"
+   ],
+   "ui_path": "Sales > Deals > deal > More > Delete permanently > Delete",
+   "mark": "crm.delete_deal",
+   "replay": "bin/brevo run crm.delete_deal --yes on zz-agent-crm-deal-2 -> 204; crm.list_deals only shows the sample deal"
+  },
+  "notes": "204, no body. Irreversible.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "deleted own deal zz-verify-crm-deal-1b (--yes)",
+   "confirmed_by": "crm.list_deals no longer lists it",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:13:00+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.delete_company",
+  "name": "Delete a company",
+  "description": "Permanently deletes a company; linked contacts and deals are kept but unlinked.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "company_id": {
+     "type": "string",
+     "description": "crm.list_companies items[].id",
+     "example": "6b10be32ad83ce0d002fc508"
+    }
+   },
+   "required": [
+    "company_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/company/{company_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteACompany",
+  "evidence": {
+   "captures": [
+    "c175092"
+   ],
+   "ui_path": "Sales > Companies > company > More > Delete permanently > Delete company",
+   "mark": "crm.delete_company",
+   "replay": "bin/brevo run crm.delete_company --yes on zz-agent-crm-company-2 -> 204; crm.list_companies total 0"
+  },
+  "notes": "204, no body. Irreversible.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "deleted own company zz-verify-crm-company-1 (--yes)",
+   "confirmed_by": "crm.list_companies no longer lists it; crm.get_company -> 404",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:12:54+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.create_attribute",
+  "name": "Create a deal or company attribute",
+  "description": "Adds a custom attribute to deals or companies (text, number, date, single/multi-choice, ...). Its internalName is derived from the label (lowercase, underscores).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "label": {
+     "type": "string",
+     "example": "zz-agent-crm-attr-2"
+    },
+    "attribute_type": {
+     "type": "string",
+     "description": "text, number, date, boolean, single-select, multi-choice, user ... (types the 'Create new attribute' dialog offers)",
+     "example": "text"
+    },
+    "object_type": {
+     "type": "string",
+     "description": "'deal' for deals, 'companies' for companies ('company' is rejected with 400 object type is not valid)",
+     "example": "deal"
+    },
+    "options_labels": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "option labels for choice types (key optionsLabels, from catalog/inferred, not captured)"
+    }
+   },
+   "required": [
+    "label",
+    "attribute_type",
+    "object_type"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/attribute",
+   "body": {
+    "attributeType": "{{attribute_type}}",
+    "label": "{{label}}",
+    "objectType": "{{object_type}}",
+    "optionsLabels": "{{options_labels}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "internal_name": "internalName",
+   "id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": "createACompanyDealAttribute",
+  "evidence": {
+   "captures": [
+    "c177839"
+   ],
+   "ui_path": "Settings > Sales > Deal attributes > Create new attribute",
+   "mark": "crm.create_deal_attribute",
+   "replay": "bin/brevo run crm.create_attribute {zz-agent-crm-attr-2, number, object_type companies} -> 201 internalName zz_agent_crm_attr_2 (object_type company -> 400)"
+  },
+  "notes": "Returns 201.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "created text deal attribute zz-verify-crm-attr-1",
+   "confirmed_by": "crm.list_deal_attributes lists internalName zz_verify_crm_attr_1",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:12:01+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.update_attribute",
+  "name": "Rename a deal or company attribute",
+  "description": "Changes the label of a custom deal or company attribute (the internal name stays).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "internal_name": {
+     "type": "string",
+     "description": "attribute internalName (crm.create_attribute output or crm.list_deal_attributes)",
+     "example": "zz_agent_crm_attr_1"
+    },
+    "label": {
+     "type": "string",
+     "example": "zz-agent-crm-attr-1-renamed"
+    },
+    "object_type": {
+     "type": "string",
+     "description": "'deals' or 'companies'",
+     "example": "deals"
+    }
+   },
+   "required": [
+    "internal_name",
+    "label",
+    "object_type"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/attribute/{internal_name}",
+   "body": {
+    "label": "{{label}}",
+    "objectType": "{{object_type}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "label": "label"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c178384"
+   ],
+   "ui_path": "Settings > Sales > Deal attributes > Edit > Save",
+   "mark": "crm.update_deal_attribute",
+   "replay": "bin/brevo run crm.update_attribute {zz_agent_crm_attr_2, companies} -> 200; crm.list_crm_attributes shows the new label"
+  },
+  "notes": "Note objectType is plural ('deals') in this call but singular on create/delete.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "renamed own deal attribute (object_type deals)",
+   "confirmed_by": "crm.list_deal_attributes label=zz-verify-crm-attr-1-renamed",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:12:06+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.delete_attribute",
+  "name": "Delete a deal or company attribute",
+  "description": "Deletes a custom deal or company attribute and its values on every record.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "internal_name": {
+     "type": "string",
+     "example": "zz_agent_crm_attr_1"
+    },
+    "object_type": {
+     "type": "string",
+     "description": "'deal' (as the UI sends) or 'companies'",
+     "example": "deal"
+    }
+   },
+   "required": [
+    "internal_name",
+    "object_type"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/attribute/{internal_name}",
+   "query": {
+    "object_type": "{{object_type}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c178882"
+   ],
+   "ui_path": "Settings > Sales > Deal attributes > Delete > Delete attribute",
+   "mark": "crm.delete_deal_attribute",
+   "replay": "bin/brevo run crm.delete_attribute --yes {zz_agent_crm_attr_2, companies} -> 204; crm.list_crm_attributes no longer lists it"
+  },
+  "notes": "204. Irreversible: values stored on deals/companies are lost.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "deleted own deal attribute (--yes, object_type deal)",
+   "confirmed_by": "crm.list_deal_attributes no longer lists it",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:12:12+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.count_deals_by_stage",
+  "name": "Count deals per stage",
+  "description": "Returns how many deals sit in each stage of a pipeline (stage id -> count; empty stages omitted). Used before deleting stages or pipelines.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pipeline_id": {
+     "type": "string",
+     "example": "6b106ddc4630b02a7d7b627d"
+    }
+   },
+   "required": [
+    "pipeline_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/{pipeline_id}/deals-counts-by-stages",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "counts": "$"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c180062"
+   ],
+   "ui_path": "Settings > Sales > Pipeline",
+   "mark": "crm.pipeline_settings",
+   "replay": "bin/brevo run crm.count_deals_by_stage -> 200 with expected data"
+  },
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "pipeline_id of the only pipeline; stage->count map (Lost:1)",
+   "confirmed_by": "response body checked: stage->count map (Lost:1)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.create_pipeline",
+  "name": "Create a deal pipeline",
+  "description": "Creates an additional deal pipeline with its ordered stages (always keeping a Won and a Lost stage).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "example": "zz-agent-crm-pipeline"
+    },
+    "stages": {
+     "type": "array",
+     "description": "ordered stage objects {id, name, probability, isDeletable}; the form uses temporary ids ('new::<ts>', 'won::<ts>', 'lost::<ts>')"
+    },
+    "is_default": {
+     "type": "boolean",
+     "example": false
+    }
+   },
+   "required": [
+    "name",
+    "stages"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline",
+   "body": {
+    "name": "{{name}}",
+    "stages": "{{stages}}",
+    "isDefault": "{{is_default}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "catalog/inferred/static-crm.json inferred.crm.create_pipeline",
+   "ui_path": "Settings > Sales > Pipeline (upsell shown instead of 'Create pipeline')",
+   "mark": "crm.pipeline_settings"
+  },
+  "notes": "plan-gated: Sales Essentials or Sales Advanced pack (Settings > Sales > Pipeline says multiple pipelines are available with Sales Essentials and Sales Advanced; plan-manager-info crm_pipeline max_limit 1). Not executed.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (and free plan allows only 1 pipeline)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (inferred)",
+   "ts": "2026-12-03T01:13:05+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.update_pipeline",
+  "name": "Rename a pipeline or edit its stages",
+  "description": "Renames a pipeline, adds/renames/reorders/deletes stages, sets win probabilities or makes it the default; move_stages says where deals of removed stages go.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pipeline_id": {
+     "type": "string",
+     "example": "6b106ddc4630b02a7d7b627d"
+    },
+    "name": {
+     "type": "string"
+    },
+    "stages": {
+     "type": "array",
+     "description": "full ordered stage list (crm.get_pipelines_and_deal_config stages shape)"
+    },
+    "is_default": {
+     "type": "boolean"
+    },
+    "move_stages": {
+     "type": "array",
+     "description": "[{stageId, moveToStageId}] for removed stages"
+    }
+   },
+   "required": [
+    "pipeline_id"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/{pipeline_id}",
+   "body": {
+    "name": "{{name}}",
+    "stages": "{{stages}}",
+    "isDefault": "{{is_default}}",
+    "moveStages": "{{move_stages}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "catalog/inferred/static-crm.json inferred.crm.update_pipeline",
+   "ui_path": "Settings > Sales > Pipeline > pipeline '...' (edit); also the CRM onboarding wizard last step",
+   "mark": "crm.pipeline_settings"
+  },
+  "notes": "observed, not executed: the account's only pipeline is the default 'Pipeline de oportunidades' (not a zz-agent object) and a zz-agent pipeline cannot be created (plan-gated: Sales Essentials or Sales Advanced pack (Settings > Sales > Pipeline says multiple pipelines are available with Sales Essentials and Sales Advanced; plan-manager-info crm_pipeline max_limit 1)).",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (and free plan allows only 1 pipeline)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (inferred)",
+   "ts": "2026-12-03T01:13:05+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.delete_pipeline",
+  "name": "Delete a pipeline",
+  "description": "Deletes a deal pipeline and the deals in it.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pipeline_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "pipeline_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/{pipeline_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "catalog/inferred/static-crm.json inferred.crm.delete_pipeline",
+   "ui_path": "Settings > Sales > Pipeline",
+   "mark": "crm.pipeline_settings"
+  },
+  "notes": "plan-gated: Sales Essentials or Sales Advanced pack (Settings > Sales > Pipeline says multiple pipelines are available with Sales Essentials and Sales Advanced; plan-manager-info crm_pipeline max_limit 1); not executed (would only target the account's single default pipeline).",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (and free plan allows only 1 pipeline)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (inferred)",
+   "ts": "2026-12-03T01:13:05+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_tickets_access",
+  "name": "Get ticketing access info",
+  "description": "Returns whether ticketing is enabled for the user/organization and whether the Sales Advanced pack (needed for tickets) is active.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://ai-support-saas-api-tickets.brevo.com/api/v1/userInfo",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "ticketing": "ticketing",
+   "has_sales_advanced": "has_sales_advanced"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c180620"
+   ],
+   "ui_path": "Sales > Tickets",
+   "mark": "crm.tickets_page",
+   "replay": "bin/brevo run crm.get_tickets_access -> 200 with expected data"
+  },
+  "notes": "Tickets are plan-gated: Sales Advanced pack (page shows 'Available in the Sales Advanced pack'; has_sales_advanced=false). No ticket actions could be captured.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; ticketing and has_sales_advanced flags",
+   "confirmed_by": "response body checked: ticketing and has_sales_advanced flags",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ },
+ {
+  "id": "crm.get_custom_objects_access",
+  "name": "Get custom objects access for the user",
+  "description": "Returns whether the user may access custom objects and contact attributes in the objects app.",
+  "kind": "read",
+  "request": {
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/user/info",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "has_custom_objects_access": "has_custom_objects_access"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c180428"
+   ],
+   "ui_path": "Sales > Custom objects",
+   "mark": "crm.objects_page",
+   "replay": "bin/brevo run crm.get_custom_objects_access -> 200 with expected data"
+  },
+  "notes": "Custom objects page shows 'Upgrade to unlock custom objects' (plan-gated; crm.get_objects_plan custom_object_status=false). Object schema/record endpoints are in catalog/inferred/static-contacts.json (inferred.objects.*), not executable on this plan.",
+  "area": "Sales CRM",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {}; has_custom_objects_access flag",
+   "confirmed_by": "response body checked: has_custom_objects_access flag",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:08:34+00:00",
+   "file": "verification/crm.jsonl"
+  }
+ }
+]

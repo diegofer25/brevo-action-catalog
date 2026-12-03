@@ -1,0 +1,402 @@
+[
+ {
+  "id": "inferred.forms.enable_new_unsubscription_pages",
+  "area": "Forms and landing pages",
+  "name": "Enable the new unsubscription pages",
+  "description": "Switches the account to the new unsubscription pages experience (one-time opt-in from the Forms > Unsubscription pages screen).",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/pages/api/enable/newUnsubPages"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://forms.brevo.com",
+   "file": "discovery/bundles/raw/057f53a6eebdd02f.js",
+   "snippet": "ha.A.post(\"/pages/api/enable/newUnsubPages\").then(t=>{return e((n=t,{type:st.nF,payload:n}))"
+  },
+  "notes": "Host from the axios instance whose baseURL is FORMS_API_URL (forms-api.brevo.com), the same client that calls forms-api/unsubscription-pages. Sent with no body. Probably an account-level migration switch that may not be reversible."
+ },
+ {
+  "id": "inferred.sms.export_rcs_campaign_report_csv",
+  "area": "SMS, WhatsApp and push",
+  "name": "Export an RCS campaign report to CSV",
+  "description": "Requests a CSV export of RCS campaign statistics from the reporting service.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "export request payload; field names are not visible in the bundle (expect campaign id(s) and export options)"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://reports.brevo.com/rcs/api/export-csv",
+   "body": "{{body}}"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "baseQuery:(0,s.Ay)(\"REPORTS_API_URL\"),endpoints:e=>({exportRcsCsv:e.mutation({query:e=>({url:\"/rcs/api/export-csv\",method:\"POST\",body:e})})})"
+  },
+  "notes": "Host from REPORTS_API_URL (reports.brevo.com). Body shape is a guess: the caller passes an opaque object and no call site with literal fields was found. RCS is likely plan/country gated (toggle sms-rcs-enabled)."
+ },
+ {
+  "id": "inferred.sms.download_rcs_campaign_report_pdf",
+  "area": "SMS, WhatsApp and push",
+  "name": "Download an RCS campaign report as PDF",
+  "description": "Downloads the PDF statistics report of one RCS campaign in the chosen language.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "string",
+     "description": "id of the RCS campaign"
+    },
+    "language": {
+     "type": "string",
+     "description": "report language code, e.g. en"
+    }
+   },
+   "required": [
+    "campaignId",
+    "language"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/rcs/api/pdf/{campaignId}",
+   "query": {
+    "language": "{{language}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "downloadRcsPdf:e.query({query:({campaignId:e,language:a})=>({url:`/rcs/api/pdf/${e}?language=${a}`,responseHandler:async e=>e.blob(),silentError:!0})"
+  },
+  "notes": "Host from REPORTS_API_URL (reports.brevo.com). The response is a binary PDF blob, not JSON. RCS is likely plan/country gated."
+ },
+ {
+  "id": "inferred.sms.export_sms_campaign_report_csv",
+  "area": "SMS, WhatsApp and push",
+  "name": "Export an SMS campaign report to CSV",
+  "description": "Requests a CSV export of SMS campaign statistics from the reporting service; the file comes back as a download.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "export request payload; field names are not visible in the bundle (expect campaign id and export options)"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://reports.brevo.com/sms/api/export-csv",
+   "body": "{{body}}"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/13968b318de7592d.js",
+   "snippet": "REPORTS_API_URL,o=\"\".concat(n,\"/sms/api/export-csv\");return(0,s.useMutation)(...(0,c.S)(o,{method:\"POST\",data:t,responseType:\"blob\"})"
+  },
+  "notes": "Host from REPORTS_API_URL (reports.brevo.com). Body shape is a guess (opaque object in the shared hook); response is a blob. The hook lives in a shared library chunk, so the screen that uses it is not identified."
+ },
+ {
+  "id": "inferred.email_campaigns.list_recent_campaigns",
+  "area": "Email campaigns",
+  "name": "List recent email campaigns to reuse their design",
+  "description": "Lists recently created email campaigns, paged and searchable, as shown in the campaign builder's design step under 'recent messages' so a previous design can be reused.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "1-based page (UI default 1)"
+    },
+    "perPageRecords": {
+     "type": "integer",
+     "description": "page size (UI default 24)"
+    },
+    "sortBy": {
+     "type": "string",
+     "description": "sort field (UI default id)"
+    },
+    "searchText": {
+     "type": "string",
+     "description": "optional name search"
+    },
+    "status": {
+     "type": "string",
+     "description": "optional status filter; omit for all"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/recent/campaigns",
+   "query": {
+    "page": "{{page}}",
+    "perPageRecords": "{{perPageRecords}}",
+    "sortBy": "{{sortBy}}",
+    "searchText": "{{searchText}}",
+    "status": "{{status}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f1263b276295d5a8.js",
+   "snippet": "l=`/recent/campaigns?page=${e}&perPageRecords=${a}`,t&&(l+=`&sortBy=${t}`),n&&(l+=`&searchText=${n}`),r&&\"all\"!==r&&(l+=`&status=${r}`);try{const e=await o.z.get(l)"
+  },
+  "notes": "Host and /marketing-campaign/api prefix from the axios client with baseURL MARKETING_CAMPAIGN_API_URL, the same client behind the captured GET .../senders/active. Status values are not visible."
+ },
+ {
+  "id": "inferred.forms.create_storefront_popup_campaign",
+  "area": "Forms and landing pages",
+  "name": "Create a storefront popup form",
+  "description": "Creates a new popup (overlay) subscription form campaign for one or more websites/storefronts, by name.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "name of the popup form"
+    },
+    "websites": {
+     "type": "array",
+     "description": "optional websites the popup is shown on; item shape not visible"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://storefront-forms-api.brevo.com/storefront-forms/campaigns",
+   "body": {
+    "name": "{{name}}",
+    "campaignType": "overlay",
+    "websites": "{{websites}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "createCampaign:e.mutation({query:({name:e,websites:t})=>({url:\"/storefront-forms/campaigns\",method:\"POST\",body:{name:e,campaignType:\"overlay\",...t?.length&&{websites:t}}})"
+  },
+  "notes": "Host is a literal in the bundle (production: storefront-forms-api.brevo.com). campaignType is always overlay. The item shape of websites is a guess; the feature may require a connected website/store."
+ },
+ {
+  "id": "inferred.forms.list_storefront_popup_campaigns",
+  "area": "Forms and landing pages",
+  "name": "List storefront popup forms",
+  "description": "Lists popup (overlay) subscription forms with their status, websites and view/submit counters, paged and searchable.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "page size"
+    },
+    "offset": {
+     "type": "integer",
+     "description": "number of items to skip"
+    },
+    "query": {
+     "type": "string",
+     "description": "optional name search"
+    },
+    "status": {
+     "type": "string",
+     "description": "optional status filter (API values seen: active, inactive, draft)"
+    }
+   },
+   "required": [
+    "limit",
+    "offset"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://storefront-forms-api.brevo.com/storefront-forms/campaigns",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}",
+    "query": "{{query}}",
+    "status": "{{status}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "query:({limit:e,offset:t,query:a,status:n}={})=>{const r=new URLSearchParams({limit:e,offset:t});return a&&r.set(\"query\",a),n&&r.set(\"status\",n),`/storefront-forms/campaigns?${r.toString()}`}"
+  },
+  "notes": "Host is a literal in the bundle (production: storefront-forms-api.brevo.com). Response has campaigns[] and totalRecords. Status filter values are inferred from the response mapping."
+ },
+ {
+  "id": "inferred.push.bulk_delete_wonderpush_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete several push campaigns at once",
+  "description": "Deletes several web push campaigns in one call, as the campaign listing does when more than one push campaign is selected. Each entry of requests is one delete.",
+  "kind": "destructive",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "requests": {
+     "type": "array",
+     "description": "one item per campaign to delete",
+     "items": {
+      "type": "object",
+      "properties": {
+       "method": {
+        "type": "string",
+        "description": "always DELETE"
+       },
+       "path": {
+        "type": "string",
+        "description": "/v1/campaigns/<campaign id>"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "requests"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-api.brevo.com/v1/batch",
+   "body": {
+    "requests": "{{requests}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "p=e=>e.map(e=>({method:\"DELETE\",path:`/v1/campaigns/${e}`})),g=e=>({url:\"/batch\",method:\"POST\",body:{requests:p(e)}})"
+  },
+  "notes": "Host from WONDER_PUSH_URL (push-api.brevo.com) plus the /v1 suffix the listing app appends. This is the WonderPush-backed push API; it may need extra auth (access token) beyond cookies, which the bundle does not show. Push is an add-on feature."
+ },
+ {
+  "id": "inferred.contacts.create_tag",
+  "area": "Contacts",
+  "name": "Create a new contact tag",
+  "description": "Adds a new tag (option label) to a contact system tag attribute so it can be assigned to contacts. The full list of options is sent: the existing ones plus the new label.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "attributeKey": {
+     "type": "string",
+     "description": "key of the system tag attribute"
+    },
+    "options": {
+     "type": "array",
+     "description": "complete option list: every existing option object plus {label: <new tag>}",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string",
+        "description": "tag label"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "attributeKey",
+    "options"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://contacts-api-v2.brevo.com/v3/app/objects/contact/system/attributes/{attributeKey}",
+   "body": {
+    "options": "{{options}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/9fcde3f892a6a227.js",
+   "snippet": "createTag:e.mutation({query:e=>{let{attributeKey:t,newTagLabel:a,existingOptions:n=[]}=e;return{url:`/v3/app/objects/contact/system/attributes/${t}`,method:\"PUT\",body:{options:[...n,{label:a}]}}}})"
+  },
+  "notes": "Host from CONTACTS_API_URL_VERSION_2 (contacts-api-v2.brevo.com; GET /v3/app/objects/contact/attributes on it was captured live). PUT replaces the options list, so omitting existing options may delete tags. attributeKey values come from that attributes listing."
+ }
+]

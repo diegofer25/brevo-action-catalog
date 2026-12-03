@@ -1,0 +1,841 @@
+[
+ {
+  "id": "inferred.email_campaigns.get_campaign_details",
+  "area": "Email campaigns",
+  "name": "Get email campaign details",
+  "description": "Fetches the full record of one email campaign (as the campaign listing does before acting on it).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": "getEmailCampaign",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "c=e=>({url:`/campaign/${e}`}) ... reducerPath:\"emailAPI\",baseQuery:(0,i.Ay)(\"MARKETING_CAMPAIGN_API_URL\") ... getCampaignDetails:e.query({query:c})"
+  },
+  "notes": "Base URL = MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix the bundle's config proxy appends (same base as captured sibling endpoints). Response shape not seen."
+ },
+ {
+  "id": "inferred.email_campaigns.requeue_campaign",
+  "area": "Email campaigns",
+  "name": "Re-queue an email campaign",
+  "description": "Puts a suspended or stopped email campaign back in the sending queue so that it goes out to its recipients.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}/re-queue"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "l=({id:e})=>({url:`/campaign/${e}/re-queue`,method:\"POST\"}) ... requeueCampaign:e.mutation({query:l})"
+  },
+  "notes": "Base URL = MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix the bundle's config proxy appends (same base as captured sibling endpoints). No body is sent. The code has an error key 'campaign_requeue_not_allowed', so some states or plans refuse it."
+ },
+ {
+  "id": "inferred.email_campaigns.replicate_campaign",
+  "area": "Email campaigns",
+  "name": "Duplicate an email campaign",
+  "description": "Creates a copy of an existing email campaign as a new draft.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}/replicate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "y=e=>({url:`/campaign/${e}/replicate`,method:\"POST\"}) ... duplicateCampaigns:e.mutation({query:y})"
+  },
+  "notes": "Base URL = MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix the bundle's config proxy appends (same base as captured sibling endpoints). No body is sent. The listing also has a newer duplicate call (PUT /{id}/duplicate on email-campaigns-backend); which one the UI uses today is not known."
+ },
+ {
+  "id": "inferred.email_campaigns.send_test_campaign",
+  "area": "Email campaigns",
+  "name": "Send a test of an email campaign",
+  "description": "Sends a test version of an email campaign to the chosen test recipients.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "test_emails": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "email addresses that receive the test (must be in the account's test list)"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "test_emails"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}/send-test-campaign",
+   "body": {
+    "test_emails": "{{test_emails}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "sendTestEmail",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "sendTestEmail:e.mutation({query:({selectedEmails:e,uniqueId:a})=>({url:`/campaign/${a}/send-test-campaign`,method:\"POST\",body:{test_emails:Object.keys(e)}})})"
+  },
+  "notes": "Base URL = MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix the bundle's config proxy appends (same base as captured sibling endpoints). The path parameter is called uniqueId in one call site; assumed to be the campaign id as in the marketing-campaign bundle."
+ },
+ {
+  "id": "inferred.email_campaigns.cancel_campaign",
+  "area": "Email campaigns",
+  "name": "Cancel a scheduled email campaign",
+  "description": "Cancels the sending of a scheduled or queued email campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}/cancel-campaign"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
+   "snippet": "let a=`/campaign/${e}/cancel-campaign`;n((0,p.oK)());try{let e=await i.z.post(a);if(e?.status===d.OL.HTTP_NO_CONTENT)return n((0,o.zz)(\"notification_success\",\"camp_listing_7_success\")),!0}"
+  },
+  "notes": "Axios client with baseURL MARKETING_CAMPAIGN_API_URL (suffix '/marketing-campaign/api' appended by the config proxy). No body; success is HTTP 204. A 400 with a message key means the campaign can no longer be cancelled."
+ },
+ {
+  "id": "inferred.email_campaigns.get_campaign_html",
+  "area": "Email campaigns",
+  "name": "Get the HTML content of an email campaign",
+  "description": "Returns the HTML body of an email campaign, used to reuse a recent message as the content of another campaign.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}/html"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f1263b276295d5a8.js",
+   "snippet": "function M(e){return async n=>{let t=`/campaign/${e}/html`;n((0,s.gT)());try{const a=await o.z.get(t);if(a?.data?.html_content){const t=a?.data?.html_content;"
+  },
+  "notes": "Host guessed from the shared axios client of the marketing-campaign micro-frontend (baseURL MARKETING_CAMPAIGN_API_URL + '/marketing-campaign/api'), defined in a sibling chunk. Response field: html_content."
+ },
+ {
+  "id": "inferred.whatsapp.export_campaign_stats_csv",
+  "area": "SMS, WhatsApp and push",
+  "name": "Export WhatsApp campaign statistics to CSV",
+  "description": "Asks Brevo to generate a CSV report with the statistics of WhatsApp campaigns (the 'download report' action of the WhatsApp campaign listing).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "report request; field names are not visible in the bundle (probably the campaign id or ids)"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/campaign/generate-stats-csv",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "l=e=>({url:\"/campaign/generate-stats-csv\",method:\"POST\",body:e}) ... downloadCampaignReport:e.mutation({query:l})"
+  },
+  "notes": "Base URL = WHATSAPP_CAMPAIGN_API_URL (whatsapp-api.brevo.com/whatsapp-campaign/api), no suffix added. Body shape is NOT known: the caller passes an opaque object. The report is probably delivered asynchronously (email or notification)."
+ },
+ {
+  "id": "inferred.whatsapp.duplicate_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Duplicate a WhatsApp campaign",
+  "description": "Creates a copy of an existing WhatsApp campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "id of the WhatsApp campaign to copy"
+    },
+    "campaign_name": {
+     "type": "string",
+     "description": "name of the campaign being copied (the UI sends the current name)"
+    },
+    "account_id": {
+     "type": "integer",
+     "description": "WhatsApp Business account id the campaign belongs to"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "campaign_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/campaign/replicate",
+   "body": {
+    "campaign_name": "{{campaign_name}}",
+    "campaign_id": "{{campaign_id}}",
+    "account_id": "{{account_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "d=e=>({url:\"/campaign/replicate\",method:\"POST\",body:{campaign_name:e.name,campaign_id:e.id,account_id:e.accountId}})"
+  },
+  "notes": "Base URL = WHATSAPP_CAMPAIGN_API_URL (whatsapp-api.brevo.com/whatsapp-campaign/api), no suffix added. Whether account_id is mandatory is a guess; it comes from the campaign row in the listing."
+ },
+ {
+  "id": "inferred.wallet.bulk_delete_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete several wallet campaigns",
+  "description": "Deletes several mobile wallet campaigns at once.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "wallet campaign ids to delete"
+    }
+   },
+   "required": [
+    "campaignIds"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://wallet-campaign-api.brevo.com/campaigns/bulk-delete",
+   "body": {
+    "campaignIds": "{{campaignIds}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "l=e=>({url:\"/campaigns/bulk-delete\",method:\"DELETE\",body:{campaignIds:e}}) ... reducerPath:\"walletAPI\",baseQuery:(0,i.Ay)(\"WALLET_CAMPAIGN_API_URL\")"
+  },
+  "notes": "Base URL = WALLET_CAMPAIGN_API_URL (wallet-campaign-api.brevo.com), no suffix added. Wallet campaigns sit behind the 'wallet-rollout' feature toggle. DELETE with a JSON body. Id type (string or number) is a guess."
+ },
+ {
+  "id": "inferred.wallet.delete_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete a wallet campaign",
+  "description": "Deletes one mobile wallet campaign.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "string",
+     "description": "wallet campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://wallet-campaign-api.brevo.com/campaigns/{campaign_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "m=e=>({url:`/campaigns/${e}`,method:\"DELETE\"}) ... deleteSingleWalletCampaign:e.mutation({query:m,invalidatesTags:g})"
+  },
+  "notes": "Base URL = WALLET_CAMPAIGN_API_URL (wallet-campaign-api.brevo.com), no suffix added. Wallet campaigns sit behind the 'wallet-rollout' feature toggle. "
+ },
+ {
+  "id": "inferred.wallet.duplicate_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Duplicate a wallet campaign",
+  "description": "Creates a copy of a mobile wallet campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "string",
+     "description": "wallet campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://wallet-campaign-api.brevo.com/campaigns/{campaign_id}/duplicate",
+   "body": {}
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "d=e=>({url:`/campaigns/${e}/duplicate`,method:\"POST\",body:{}}) ... duplicateWalletCampaigns:e.mutation({query:d,invalidatesTags:g})"
+  },
+  "notes": "Base URL = WALLET_CAMPAIGN_API_URL (wallet-campaign-api.brevo.com), no suffix added. Wallet campaigns sit behind the 'wallet-rollout' feature toggle. The UI sends an empty JSON object as body."
+ },
+ {
+  "id": "inferred.wallet.suspend_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Suspend a wallet campaign",
+  "description": "Deactivates (suspends) an active mobile wallet campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "string",
+     "description": "wallet campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://wallet-campaign-api.brevo.com/campaigns/{campaign_id}/suspend"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "p=e=>({url:`/campaigns/${e}/suspend`,method:\"POST\"}) ... deactivateWalletCampaign:e.mutation({query:p,invalidatesTags:g})"
+  },
+  "notes": "Base URL = WALLET_CAMPAIGN_API_URL (wallet-campaign-api.brevo.com), no suffix added. Wallet campaigns sit behind the 'wallet-rollout' feature toggle. No body."
+ },
+ {
+  "id": "inferred.push.delete_wonderpush_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete a push notification campaign",
+  "description": "Deletes one web/mobile push notification campaign.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "string",
+     "description": "push campaign id (WonderPush id)"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://push-api.brevo.com/v1/campaigns/{campaign_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "l=e=>e?.length>1?g(e):{url:`/campaigns/${e}`,method:\"DELETE\"} ... reducerPath:\"wonderpushAPI\",baseQuery:(0,s.Ay)(\"WONDER_PUSH_URL\")"
+  },
+  "notes": "Base URL = WONDER_PUSH_URL (push-api.brevo.com) plus the '/v1' suffix appended by the bundle's config proxy. Sent with cookies only in the code; whether the push API also needs a project or access token is not known. For several ids the UI uses POST /batch instead."
+ },
+ {
+  "id": "inferred.push.duplicate_wonderpush_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Duplicate a push notification campaign",
+  "description": "Creates a copy of a push notification campaign, named with the suffix '_copy'.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "string",
+     "description": "push campaign id (WonderPush id)"
+    },
+    "nameSuffix": {
+     "type": "string",
+     "description": "suffix added to the copy's name; the UI sends _copy"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://push-api.brevo.com/v1/campaigns/{campaign_id}/duplicate",
+   "query": {
+    "nameSuffix": "{{nameSuffix}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "d=e=>({url:`/campaigns/${e}/duplicate?nameSuffix=_copy`,method:\"POST\"}) ... duplicatePushCampaigns:e.mutation({query:d})"
+  },
+  "notes": "Base URL = WONDER_PUSH_URL (push-api.brevo.com) plus the '/v1' suffix appended by the bundle's config proxy. Sent with cookies only in the code; whether the push API also needs a project or access token is not known. "
+ },
+ {
+  "id": "inferred.push.set_wonderpush_campaign_state",
+  "area": "SMS, WhatsApp and push",
+  "name": "Activate or deactivate a push notification campaign",
+  "description": "Turns a push notification campaign on (which also sends it now if it is a one-shot campaign) or off.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "string",
+     "description": "push campaign id (WonderPush id)"
+    },
+    "state": {
+     "type": "string",
+     "enum": [
+      "on",
+      "off"
+     ],
+     "description": "on = activate / send now, off = deactivate"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "state"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://push-api.brevo.com/v1/campaigns/{campaign_id}",
+   "body": {
+    "campaign": {
+     "state": "{{state}}"
+    }
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "m=e=>({url:`/campaigns/${e}`,method:\"PATCH\",body:{campaign:{state:\"on\"}}}),u=e=>({url:`/campaigns/${e}`,method:\"PATCH\",body:{campaign:{state:\"off\"}}})"
+  },
+  "notes": "Base URL = WONDER_PUSH_URL (push-api.brevo.com) plus the '/v1' suffix appended by the bundle's config proxy. Sent with cookies only in the code; whether the push API also needs a project or access token is not known. The same PATCH with state 'on' is used for both 'activate' and 'send now'."
+ },
+ {
+  "id": "inferred.billing.estimate_seat_addon_downgrade",
+  "area": "Account and settings",
+  "name": "Estimate the refund for removing a user seat",
+  "description": "Calculates the billing impact of removing one paid user seat (multi-user add-on) in a product area, before a user's access is reduced.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "vertical": {
+     "type": "string",
+     "description": "product area the seats belong to, e.g. marketing, crm, chat, phone"
+    },
+    "addon_type": {
+     "type": "string",
+     "description": "add-on type, built as <VERTICAL>_MULTI_USER, e.g. MARKETING_MULTI_USER"
+    },
+    "quantity": {
+     "type": "integer",
+     "description": "seats to remove (the UI sends 1)"
+    }
+   },
+   "required": [
+    "vertical",
+    "addon_type",
+    "quantity"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing-v2.brevo.com/billing/api/v2/addons/downgrade/estimate",
+   "body": {
+    "vertical": "{{vertical}}",
+    "addon": {
+     "type": "{{addon_type}}",
+     "quantity": "{{quantity}}"
+    }
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://user-management.brevo.com",
+   "file": "discovery/bundles/raw/79408a33fa46e1c2.js",
+   "snippet": "const a={vertical:e,addon:{type:`${e.toUpperCase()}_MULTI_USER`,quantity:1}};let n=await ur.post(\"/billing/api/v2/addons/downgrade/estimate\",a)"
+  },
+  "notes": "Axios client with baseURL https://billing-v2.brevo.com (literal in the bundle), used by the Users settings page. Self-service organisations only. Only an estimate: nothing is charged or refunded by this call."
+ },
+ {
+  "id": "inferred.billing.estimate_seat_purchase",
+  "area": "Account and settings",
+  "name": "Estimate the price of extra user seats",
+  "description": "Calculates the price of adding paid user seats (multi-user add-ons) to the subscription, optionally with a coupon, before inviting users.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "vertical": {
+     "type": "string",
+     "description": "product area the seats belong to, e.g. marketing, crm, chat, phone"
+    },
+    "addons": {
+     "type": "array",
+     "description": "seats to price: objects {type, quantity}, type like MARKETING_MULTI_USER or SALES_MULTI_USER",
+     "items": {
+      "type": "object"
+     }
+    },
+    "coupon": {
+     "type": "string",
+     "description": "optional coupon code"
+    }
+   },
+   "required": [
+    "vertical",
+    "addons"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing-v2.brevo.com/billing/api/v2/one-click/get-estimate",
+   "body": {
+    "vertical": "{{vertical}}",
+    "addons": "{{addons}}",
+    "coupon": "{{coupon}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://user-management.brevo.com",
+   "file": "discovery/bundles/raw/79408a33fa46e1c2.js",
+   "snippet": "const a={vertical:e,addons:[{type:`${e.toUpperCase()}_MULTI_USER`,quantity:m.length>0?m.length:1}]};t?.length>=0&&(a.coupon=t);let r=await ur.post(\"/billing/api/v2/one-click/get-estimate\",a)"
+  },
+  "notes": "Axios client with baseURL https://billing-v2.brevo.com (literal in the bundle), used by the Users settings page. Self-service organisations only. Only an estimate. An invalid coupon answers with developer_message 'coupon_invalid'."
+ },
+ {
+  "id": "inferred.billing.purchase_seats_one_click",
+  "area": "Account and settings",
+  "name": "Buy extra user seats with the saved payment method",
+  "description": "Purchases additional paid user seats immediately, charging the payment method on file (one-click purchase used when inviting users beyond the plan's seats).",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "subscription_items": {
+     "type": "array",
+     "description": "items to buy: objects {id, quantity, vertical}; id is the plan/add-on item id from the estimate or plans data",
+     "items": {
+      "type": "object"
+     }
+    },
+    "coupon": {
+     "type": "string",
+     "description": "optional coupon code"
+    }
+   },
+   "required": [
+    "subscription_items"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing-v2.brevo.com/billing/api/v2/one-click/purchase/items",
+   "body": {
+    "subscription_items": "{{subscription_items}}",
+    "coupon": "{{coupon}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://user-management.brevo.com",
+   "file": "discovery/bundles/raw/79408a33fa46e1c2.js",
+   "snippet": "let s={subscription_items:[]};s.subscription_items.push({id:qs(n,\"crm\"),quantity:m===v?e?.email.length:1,vertical:\"crm\"});let o=await ur.post(\"/billing/api/v2/one-click/purchase/items\",s)"
+  },
+  "notes": "Axios client with baseURL https://billing-v2.brevo.com (literal in the bundle), used by the Users settings page. Self-service organisations only. SPENDS MONEY: the response carries an invoice. Item ids come from the estimate/plans responses; their exact source per vertical is only partly visible."
+ },
+ {
+  "id": "inferred.users.list_client_users",
+  "area": "Account and settings",
+  "name": "List client users of the account",
+  "description": "Lists, page by page, the client users (users of client accounts managed by an agency/partner) with an optional search.",
+  "kind": "account_security",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "1-based page (UI default 1)"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size (UI default 10)"
+    },
+    "searchTerm": {
+     "type": "string",
+     "description": "optional search text"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://user-management-api.brevo.com/user/client/list",
+   "query": {
+    "page": "{{page}}",
+    "limit": "{{limit}}",
+    "searchTerm": "{{searchTerm}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://user-management.brevo.com",
+   "file": "discovery/bundles/raw/79408a33fa46e1c2.js",
+   "snippet": "const l={member:\"/invited/list\",[je]:\"/invited/list?agency=true\",client:\"/client/list\"}[e] ... n&&c.append(\"client\"===e?\"searchTerm\":\"search_term\",n) ... await dr.get(`${l}?${c.toString()}`)"
+  },
+  "notes": "Axios client dr with literal baseURL https://user-management-api.brevo.com/user (sibling /user/invited/list was observed live). Read-only, classed account_security because it lists users. Probably only meaningful for agency/partner accounts."
+ },
+ {
+  "id": "inferred.segments.get_async_count_results",
+  "area": "Lists, folders and segments",
+  "name": "Get the results of asynchronous contact counts",
+  "description": "Fetches the result of contact counts that Brevo computes in the background (segment or list counts shown in the contacts pages).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "count request; field names are not visible in the bundle"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/contact/count-async",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "getCountAsyncResults:e.mutation({query:e=>({url:\"/contact/count-async\",method:\"POST\",body:e})})"
+  },
+  "notes": "Base URL = SEGMENTS_API_URL (segments-api.brevo.com/segment), prepended as is by the contacts bundle's baseQuery. Body shape is NOT known: the caller passes an opaque object. Read/write nature is guessed from the endpoint name."
+ },
+ {
+  "id": "inferred.account.get_onboarding_experience",
+  "area": "Account and settings",
+  "name": "Check whether the onboarding checklist is shown",
+  "description": "Tells whether the home page should show the guided onboarding (client portal) checklist for this account.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://onboarding-client-portal-api.brevo.com/client-portal/api/v1/onboarding-experience"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/4004e3910e4aa30f.js",
+   "snippet": "const t=\"https://onboarding-client-portal-api.brevo.com/client-portal/api/v1/onboarding-experience\" ... return fetch(t,{credentials:\"include\"}).then(e=>e.ok?e.json()"
+  },
+  "notes": "Full URL is a literal in the bundle; plain fetch with cookies. Response read as data.show (boolean) and data.checklist."
+ }
+]

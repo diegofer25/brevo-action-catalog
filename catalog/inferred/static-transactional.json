@@ -1,0 +1,3720 @@
+[
+ {
+  "id": "inferred.transactional_sms.update_settings",
+  "area": "SMS, WhatsApp and push",
+  "name": "Update transactional SMS settings",
+  "description": "Saves the transactional SMS configuration screen, e.g. whether replies to transactional SMS are accepted.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "transSmsReply": {
+     "type": "integer",
+     "description": "1 to accept replies to transactional SMS, 0 to refuse them"
+    }
+   },
+   "required": [
+    "transSmsReply"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/config",
+   "body": {
+    "transSmsReply": "{{transSmsReply}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "updateSMSConfig:e.mutation({query:e=>({url:\"api/sms/config\",method:\"PATCH\",body:e})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. Only field seen at the call site is transSmsReply (Configurations chunk: C({transSmsReply:t}), t is 0 or 1); other keys may be accepted."
+ },
+ {
+  "id": "inferred.transactional_sms.export_logs_csv",
+  "area": "SMS, WhatsApp and push",
+  "name": "Export transactional SMS logs to CSV",
+  "description": "Downloads the transactional SMS logs of a date range (with the same filters as the Logs page) as a CSV file.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "startDate": {
+     "type": "string",
+     "description": "start of the range, ISO 8601 date-time"
+    },
+    "endDate": {
+     "type": "string",
+     "description": "end of the range, ISO 8601 date-time"
+    },
+    "searchText": {
+     "type": "string",
+     "description": "text to search for"
+    },
+    "searchField": {
+     "type": "string",
+     "description": "which field searchText applies to"
+    },
+    "events": {
+     "type": "array",
+     "description": "event/status names to keep"
+    },
+    "tags": {
+     "type": "array",
+     "description": "tags to keep"
+    }
+   },
+   "required": [
+    "startDate",
+    "endDate"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/logs/download/csv",
+   "body": {
+    "startDate": "{{startDate}}",
+    "endDate": "{{endDate}}",
+    "searchText": "{{searchText}}",
+    "searchField": "{{searchField}}",
+    "events": "{{events}}",
+    "tags": "{{tags}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "getLogsCSV:e.query({queryFn:async(e,t,a,n)=>{const{userId:s,...r}=e,o=await n({url:\"api/sms/logs/download/csv\",method:\"POST\",body:r,responseHandler:e=>e.blob()})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. The response is the CSV file itself (read as a blob by the UI), not JSON. userId is only used for the file name and is not sent."
+ },
+ {
+  "id": "inferred.transactional_sms.resend_sms",
+  "area": "SMS, WhatsApp and push",
+  "name": "Resend a transactional SMS",
+  "description": "Sends again a transactional SMS picked in the logs (Resend action of the log preview) to the same recipient.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "messageId": {
+     "type": "string",
+     "description": "message id of the SMS (from the logs)"
+    },
+    "recipient": {
+     "type": "string",
+     "description": "recipient phone number as shown in the SMS logs"
+    },
+    "content": {
+     "type": "string",
+     "description": "text of the SMS"
+    },
+    "sender": {
+     "type": "string",
+     "description": "sender name or number"
+    },
+    "requestingApp": {
+     "type": "string",
+     "description": "requesting app recorded on the original log, when present"
+    },
+    "tag": {
+     "type": "string",
+     "description": "tag(s) of the original SMS, when present"
+    }
+   },
+   "required": [
+    "messageId",
+    "recipient",
+    "content",
+    "sender"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/resend",
+   "body": {
+    "messageId": "{{messageId}}",
+    "recipient": "{{recipient}}",
+    "type": "transactional",
+    "content": "{{content}}",
+    "sender": "{{sender}}",
+    "requestingApp": "{{requestingApp}}",
+    "tag": "{{tag}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "sendTransacSms",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "resendSMS:e.mutation({query:e=>({url:\"api/sms/resend\",method:\"POST\",body:e})})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. Body read from the Logs chunk: {messageId, recipient, type:'transactional', content, sender, requestingApp?, tag?}. The UI refuses to resend when the log status is 'blocked'. Consumes SMS credits."
+ },
+ {
+  "id": "inferred.transactional_sms.delete_log",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete a transactional SMS log",
+  "description": "Deletes the log entry of one transactional SMS (Delete action of the Logs page).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "messageId": {
+     "type": "string",
+     "description": "message id of the SMS (from the logs)"
+    },
+    "sms": {
+     "type": "string",
+     "description": "recipient phone number as shown in the SMS logs"
+    }
+   },
+   "required": [
+    "messageId",
+    "sms"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/logs",
+   "query": {
+    "messageId": "{{messageId}}",
+    "sms": "{{sms}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "deleteLog:e.mutation({query:({messageId:e,recipient:t})=>({url:`api/sms/logs?messageId=${e}&sms=${t}`,method:\"DELETE\"})})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. The recipient number travels in the query string as 'sms'."
+ },
+ {
+  "id": "inferred.transactional_sms.get_message_event_history",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get the event history of a transactional SMS",
+  "description": "Timeline of delivery events of one transactional SMS, shown in the log detail panel.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "messageId": {
+     "type": "string",
+     "description": "message id of the SMS (from the logs)"
+    },
+    "sms": {
+     "type": "string",
+     "description": "recipient phone number as shown in the SMS logs"
+    }
+   },
+   "required": [
+    "messageId",
+    "sms"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/history",
+   "query": {
+    "messageId": "{{messageId}}",
+    "sms": "{{sms}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "getEventHistory:e.query({query:({messageId:e,recipient:t})=>({url:`/api/sms/history?messageId=${e}&sms=${t}`,method:\"GET\"})})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. Response shape not seen."
+ },
+ {
+  "id": "inferred.transactional_sms.get_recipient_details",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get a transactional SMS recipient",
+  "description": "Fetches the contact behind a phone number that received transactional SMS (recipient panel of the SMS logs).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sms": {
+     "type": "string",
+     "description": "recipient phone number as shown in the SMS logs"
+    }
+   },
+   "required": [
+    "sms"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/contact",
+   "query": {
+    "sms": "{{sms}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "getContact:e.query({query:({sms:e})=>({url:`/api/sms/contact?sms=${e}`,method:\"GET\"})})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. Endpoint is declared in the Logs API slice but no screen of the downloaded bundles calls its hook; may be unreleased."
+ },
+ {
+  "id": "inferred.transactional_sms.get_recipient_stats",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get transactional SMS statistics of a recipient",
+  "description": "Per-recipient transactional SMS counters for one phone number (recipient panel of the SMS logs).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sms": {
+     "type": "string",
+     "description": "recipient phone number as shown in the SMS logs"
+    }
+   },
+   "required": [
+    "sms"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/contact/stats",
+   "query": {
+    "sms": "{{sms}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "getContactStats:e.query({query:({sms:e})=>({url:`/api/sms/contact/stats?sms=${e}`,method:\"GET\"})})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. Endpoint is declared in the Logs API slice but no screen of the downloaded bundles calls its hook; may be unreleased."
+ },
+ {
+  "id": "inferred.transactional_sms.blacklist_recipient",
+  "area": "SMS, WhatsApp and push",
+  "name": "Blocklist or un-blocklist an SMS recipient",
+  "description": "Changes the SMS blocklist status of a recipient from the transactional SMS recipient panel.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request body, fields not visible in the code"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/contact/blacklist",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "processBlacklist:e.mutation({query:e=>({url:\"api/sms/contact/blacklist\",method:\"POST\",body:e})})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. Body is built elsewhere and no call site is in the downloaded bundles: fields unknown, pass the whole object as 'body'. Direction (add or remove) is presumably a body field."
+ },
+ {
+  "id": "inferred.transactional_sms.block_recipient",
+  "area": "SMS, WhatsApp and push",
+  "name": "Block a transactional SMS recipient",
+  "description": "Blocks a phone number so that it no longer receives transactional SMS (recipient panel of the SMS logs).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request body, fields not visible in the code"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/contact/block",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "blockContact:e.mutation({query:e=>({url:\"api/sms/contact/block\",method:\"POST\",body:e})})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. Body is built elsewhere and no call site is in the downloaded bundles: fields unknown, pass the whole object as 'body'."
+ },
+ {
+  "id": "inferred.transactional_sms.unblock_contact",
+  "area": "SMS, WhatsApp and push",
+  "name": "Unblock a transactional SMS contact",
+  "description": "Removes a phone number from the transactional SMS blocked contacts list (Unblock contact action).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "blocked_contact_id": {
+     "type": "string",
+     "description": "id of the row in the blocked contacts list"
+    }
+   },
+   "required": [
+    "blocked_contact_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/blocked-contacts/{blocked_contact_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "unblockContact:e.mutation({query:e=>({url:`api/sms/blocked-contacts/${e}`,method:\"DELETE\"}),invalidatesTags:[\"getBlockedContacts\"]})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. The UI passes the 'id' field of the row returned by the blocked contacts list, not the phone number."
+ },
+ {
+  "id": "inferred.transactional_sms.complete_setup_wizard",
+  "area": "SMS, WhatsApp and push",
+  "name": "Mark the transactional SMS setup wizard as done",
+  "description": "Dismisses the transactional SMS getting-started wizard so that the Real-time dashboard is shown instead.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/realtime/wizard/complete"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "completeWizard:e.mutation({query:()=>({url:\"/api/sms/realtime/wizard/complete\",method:\"POST\"}),invalidatesTags:[\"WizardStatus\"]})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. No body is sent."
+ },
+ {
+  "id": "inferred.transactional_sms.get_realtime_stats_by_second",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get real-time transactional SMS stats per second",
+  "description": "Per-second series of the transactional SMS Real-time dashboard.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/realtime/stats/seconds"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "query:()=>({url:\"/api/sms/realtime/stats/seconds\",method:\"GET\"})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. No parameters. The dashboard normally gets the same data pushed over the /api/sms/realtime/stream event stream."
+ },
+ {
+  "id": "inferred.transactional_sms.get_realtime_stats_by_minute",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get real-time transactional SMS stats per minute",
+  "description": "Per-minute series of the transactional SMS Real-time dashboard.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/realtime/stats/minutes"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "query:()=>({url:\"/api/sms/realtime/stats/minutes\",method:\"GET\"})"
+  },
+  "notes": "Host = TRANSACTIONAL_SMS_API_URL, which the bundle's RTK Query base query resolves from its config; sent with credentials:include. No parameters. The dashboard normally gets the same data pushed over the /api/sms/realtime/stream event stream."
+ },
+ {
+  "id": "inferred.transactional_sms.get_log_retention",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get transactional SMS log retention rule",
+  "description": "Reads how long transactional SMS logs are kept (Retention rules page of transactional SMS).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/sms/retention"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "reducerPath:\"retentionAPI\",baseQuery:(0,s.A)(\"TRANSACTIONAL_EMAILS_API_URL\") ... getRetention:e.query({query:()=>({url:\"api/sms/retention\",method:\"GET\"})"
+  },
+  "notes": "The SMS bundle builds this slice with baseQuery('TRANSACTIONAL_EMAILS_API_URL'), so the request goes to the transactional email backend host although the path is api/sms; host follows the code, not verified live. Response is wrapped in {data:{isSMSRetentionEnabled, retentionPeriod}}."
+ },
+ {
+  "id": "inferred.transactional_sms.create_log_retention",
+  "area": "SMS, WhatsApp and push",
+  "name": "Create a transactional SMS log retention rule",
+  "description": "Turns on limited retention of transactional SMS logs with a retention period (first save of the Retention rules page).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "retentionPeriod": {
+     "type": "integer",
+     "description": "how long SMS logs are kept (number entered on the Retention rules page, in months)"
+    },
+    "timezone": {
+     "type": "string",
+     "description": "IANA time zone of the browser, e.g. Europe/Paris"
+    }
+   },
+   "required": [
+    "retentionPeriod",
+    "timezone"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://transactional-app-backend.brevo.com/api/sms/retention",
+   "body": {
+    "retentionPeriod": "{{retentionPeriod}}",
+    "timezone": "{{timezone}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "createRetention:e.mutation({query:e=>({url:\"api/sms/retention\",method:\"POST\",body:e})"
+  },
+  "notes": "The SMS bundle builds this slice with baseQuery('TRANSACTIONAL_EMAILS_API_URL'), so the request goes to the transactional email backend host although the path is api/sms; host follows the code, not verified live. Used when no rule exists yet; logs older than the period are then deleted by Brevo. Marked destructive because saving the rule makes Brevo delete older logs for good."
+ },
+ {
+  "id": "inferred.transactional_sms.update_log_retention",
+  "area": "SMS, WhatsApp and push",
+  "name": "Update the transactional SMS log retention rule",
+  "description": "Changes the retention period of transactional SMS logs (Retention rules page, when a rule already exists).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "retentionPeriod": {
+     "type": "integer",
+     "description": "how long SMS logs are kept (number entered on the Retention rules page, in months)"
+    },
+    "timezone": {
+     "type": "string",
+     "description": "IANA time zone of the browser, e.g. Europe/Paris"
+    }
+   },
+   "required": [
+    "retentionPeriod",
+    "timezone"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://transactional-app-backend.brevo.com/api/sms/retention",
+   "body": {
+    "retentionPeriod": "{{retentionPeriod}}",
+    "timezone": "{{timezone}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "updateRetention:e.mutation({query:e=>({url:\"api/sms/retention\",method:\"PUT\",body:e})"
+  },
+  "notes": "The SMS bundle builds this slice with baseQuery('TRANSACTIONAL_EMAILS_API_URL'), so the request goes to the transactional email backend host although the path is api/sms; host follows the code, not verified live. Logs older than the new period are deleted by Brevo. Marked destructive because a shorter period makes Brevo delete older logs for good."
+ },
+ {
+  "id": "inferred.transactional_sms.delete_log_retention",
+  "area": "SMS, WhatsApp and push",
+  "name": "Remove the transactional SMS log retention rule",
+  "description": "Goes back to keeping all transactional SMS logs (option 'all' of the Retention rules page).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://transactional-app-backend.brevo.com/api/sms/retention"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-transactional-sms.brevo.com",
+   "file": "discovery/bundles/raw/4701700ebb38d44a.js",
+   "snippet": "deleteRetention:e.mutation({query:()=>({url:\"api/sms/retention\",method:\"DELETE\"}),invalidatesTags:[\"Retention\"]})"
+  },
+  "notes": "The SMS bundle builds this slice with baseQuery('TRANSACTIONAL_EMAILS_API_URL'), so the request goes to the transactional email backend host although the path is api/sms; host follows the code, not verified live. No body. Deletes the rule, not the logs."
+ },
+ {
+  "id": "inferred.webhooks.create_outbound_webhook",
+  "area": "Transactional email and developer settings",
+  "name": "Create an outbound webhook",
+  "description": "Creates a webhook that posts Brevo events of one category to an external URL (Create Outbound Webhooks screen, under Integrations > Webhooks).",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "webhook name (UI requires at least 5 characters)"
+    },
+    "url": {
+     "type": "string",
+     "description": "https endpoint that will receive the events"
+    },
+    "event_category": {
+     "type": "string",
+     "description": "event category display_name, from the event categories list"
+    },
+    "events": {
+     "type": "array",
+     "description": "names of the events to send"
+    },
+    "batched": {
+     "type": "boolean",
+     "description": "true to send events in batches, false one by one"
+    },
+    "auth": {
+     "type": "object",
+     "description": "authentication sent to the endpoint: {type: 'no_auth' | 'basic' | 'bearer', token?, username?, password?}"
+    },
+    "headers": {
+     "type": "array",
+     "description": "custom HTTP headers: [{key, value}]"
+    }
+   },
+   "required": [
+    "name",
+    "url",
+    "event_category",
+    "events"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://webhooks-backend.brevo.com/webhooks/outbound",
+   "body": {
+    "name": "{{name}}",
+    "url": "{{url}}",
+    "event_category": "{{event_category}}",
+    "events": "{{events}}",
+    "batched": "{{batched}}",
+    "auth": "{{auth}}",
+    "headers": "{{headers}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://outbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/7d60e7cc493a2948.js",
+   "snippet": "createWebhook:e.mutation({query:e=>({url:\"/webhooks/outbound\",method:\"POST\",body:e})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL (outboundApi slice, credentials:include). Body read from the CreateWebhook chunk; the UI passes JSON.stringify(body), so the browser may label it text/plain while this record sends application/json. A plan limit on the number of webhooks is hinted by an upgrade link in the listing."
+ },
+ {
+  "id": "inferred.webhooks.get_outbound_webhook",
+  "area": "Transactional email and developer settings",
+  "name": "Get an outbound webhook",
+  "description": "Fetches one outbound webhook (name, URL, authentication, headers, events, batching) to fill the Update Outbound Webhooks screen.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "webhook id"
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{webhook_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://outbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/7d60e7cc493a2948.js",
+   "snippet": "getWebhookById:e.query({query:e=>({url:`/webhooks/outbound/${e}`,method:\"GET\"})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL (outboundApi slice, credentials:include). The response may contain the endpoint's auth token or password."
+ },
+ {
+  "id": "inferred.webhooks.update_outbound_webhook",
+  "area": "Transactional email and developer settings",
+  "name": "Update an outbound webhook",
+  "description": "Saves changes to an outbound webhook: name, endpoint URL, authentication, headers, selected events, batching and failure alert thresholds.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "webhook id"
+    },
+    "name": {
+     "type": "string",
+     "description": "webhook name"
+    },
+    "url": {
+     "type": "string",
+     "description": "endpoint URL"
+    },
+    "event_category": {
+     "type": "string",
+     "description": "event category display_name"
+    },
+    "events": {
+     "type": "array",
+     "description": "events of the category with their enabled flag, as returned by the get call"
+    },
+    "batched": {
+     "type": "boolean",
+     "description": "send events in batches"
+    },
+    "auth": {
+     "type": "object",
+     "description": "authentication sent to the endpoint: {type: 'no_auth' | 'basic' | 'bearer', token?, username?, password?}"
+    },
+    "headers": {
+     "type": "array",
+     "description": "custom HTTP headers: [{key, value}]"
+    },
+    "alerting": {
+     "type": "object",
+     "description": "alert settings: {retry:{threshold,enabled}, failed:{threshold,enabled}}"
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{webhook_id}",
+   "body": {
+    "name": "{{name}}",
+    "url": "{{url}}",
+    "event_category": "{{event_category}}",
+    "events": "{{events}}",
+    "batched": "{{batched}}",
+    "auth": "{{auth}}",
+    "headers": "{{headers}}",
+    "alerting": "{{alerting}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://outbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/7d60e7cc493a2948.js",
+   "snippet": "updateWebhook:e.mutation({query:({body:e,id:t})=>({url:`/webhooks/outbound/${t}`,method:\"PUT\",body:e})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL (outboundApi slice, credentials:include). Body read from the EditWebhook chunk; every field is optional there (renaming sends only a subset). alerting = {retry:{threshold,enabled}, failed:{threshold,enabled}}."
+ },
+ {
+  "id": "inferred.webhooks.delete_outbound_webhook",
+  "area": "Transactional email and developer settings",
+  "name": "Delete an outbound webhook",
+  "description": "Deletes an outbound webhook; Brevo stops posting events to its URL.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "webhook id"
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{webhook_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://outbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/7d60e7cc493a2948.js",
+   "snippet": "deleteWebhook:e.mutation({query:({webhook_id:e,webhook_type:t=\"outbound\"})=>({url:`/webhooks/${t}/${e}`,method:\"DELETE\"})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL (outboundApi slice, credentials:include). Path type segment defaults to 'outbound' in this slice."
+ },
+ {
+  "id": "inferred.webhooks.send_outbound_webhook_test",
+  "area": "Transactional email and developer settings",
+  "name": "Send a test request to a webhook URL",
+  "description": "Posts a sample payload of one event to the endpoint being configured ('Send test request' button of the outbound webhook form) and reports whether it answered.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "webhook name"
+    },
+    "url": {
+     "type": "string",
+     "description": "endpoint URL to call"
+    },
+    "event_category": {
+     "type": "string",
+     "description": "event category display_name"
+    },
+    "event": {
+     "type": "string",
+     "description": "name of the event whose sample payload is sent"
+    },
+    "auth": {
+     "type": "object",
+     "description": "authentication sent to the endpoint: {type: 'no_auth' | 'basic' | 'bearer', token?, username?, password?}"
+    },
+    "headers": {
+     "type": "array",
+     "description": "custom HTTP headers: [{key, value}]"
+    }
+   },
+   "required": [
+    "url",
+    "event"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://webhooks-backend.brevo.com/webhooks/sendTest",
+   "body": {
+    "name": "{{name}}",
+    "url": "{{url}}",
+    "event_category": "{{event_category}}",
+    "event": "{{event}}",
+    "auth": "{{auth}}",
+    "headers": "{{headers}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://outbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/7d60e7cc493a2948.js",
+   "snippet": "sendTest:e.mutation({query:e=>({url:\"/webhooks/sendTest\",method:\"POST\",body:e})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL (outboundApi slice, credentials:include). Body read from chunk 72fe5923254541ac.js: {name?, url, event_category, event, auth?, headers?}, passed as JSON.stringify. Makes Brevo call the external URL; answer has {success}."
+ },
+ {
+  "id": "inferred.webhooks.set_outbound_webhook_status",
+  "area": "Transactional email and developer settings",
+  "name": "Enable or disable an outbound webhook",
+  "description": "Switches an outbound webhook on or off from the toggle of the webhooks listing.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "webhook id"
+    },
+    "status": {
+     "type": "string",
+     "description": "'enable' or 'disable'"
+    }
+   },
+   "required": [
+    "webhook_id",
+    "status"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{webhook_id}/status",
+   "body": {
+    "status": "{{status}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://inbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/d2d960fb53fde541.js",
+   "snippet": "activateWebhook:e.mutation({query:({webhook_id:e,body:t,webhook_type:n})=>({url:`/webhooks/${n}/${e}/status`,method:\"PUT\",body:t})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL: the inbound-webhooks bundle reads that key (webhooks-backend), it never references INBOUND_WEBHOOKS_API_URL. The listing calls it with the row's type (inbound or outbound) and body {status:'enable'|'disable'}."
+ },
+ {
+  "id": "inferred.webhooks.list_inbound_webhooks",
+  "area": "Transactional email and developer settings",
+  "name": "List inbound webhooks",
+  "description": "Lists the account's inbound webhooks (URLs on which Brevo receives data from other tools) with status and success / failure counts.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "page size (UI sends 20)"
+    },
+    "offset": {
+     "type": "integer",
+     "description": "rows to skip (UI sends 0)"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/webhooks/inbound",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}"
+   }
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://inbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/d2d960fb53fde541.js",
+   "snippet": "getWebhooksList:e.query({query:({webhook_type:e})=>({url:`/webhooks/${e}?limit=${d.nV[e]}&offset=0`,method:\"GET\"})",
+   "captures": [
+    "c167159"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c167159: HTTP 200"
+  },
+  "notes": "Host = WEBHOOKS_API_URL: the inbound-webhooks bundle reads that key (webhooks-backend), it never references INBOUND_WEBHOOKS_API_URL. The UI always sends limit=20 (inbound) and offset=0; the outbound variant of this path is already captured live."
+ },
+ {
+  "id": "inferred.webhooks.get_inbound_webhook",
+  "area": "Transactional email and developer settings",
+  "name": "Get an inbound webhook",
+  "description": "Fetches one inbound webhook: name, receiving URL, auth token, security flag, status, HTTP method and its parsing rules.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "webhook id"
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/webhooks/inbound/{webhook_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://inbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/d2d960fb53fde541.js",
+   "snippet": "getWebhookDataById:e.query({query:({webhookId:e})=>({url:`/webhooks/${d.V3.INBOUND}/${e}`,method:\"GET\"})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL: the inbound-webhooks bundle reads that key (webhooks-backend), it never references INBOUND_WEBHOOKS_API_URL. Response fields used: name, webhook_url, auth_token, secured, status, method, parse_flow[0].trigger. Contains the webhook's secret token."
+ },
+ {
+  "id": "inferred.webhooks.create_inbound_webhook",
+  "area": "Transactional email and developer settings",
+  "name": "Create or rename an inbound webhook",
+  "description": "First step of the Create Inbound Webhooks screen: gives the webhook a name and gets back its receiving URL; with an existing id it renames the webhook.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "webhook name"
+    },
+    "webhook_id": {
+     "type": "string",
+     "description": "id of an existing inbound webhook to rename; omit to create"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://webhooks-backend.brevo.com/webhooks/inbound",
+   "body": {
+    "name": "{{name}}",
+    "webhook_id": "{{webhook_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://inbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/d2d960fb53fde541.js",
+   "snippet": "createWebhook:e.mutation({query:e=>({url:\"/webhooks/inbound\",method:\"POST\",body:e})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL: the inbound-webhooks bundle reads that key (webhooks-backend), it never references INBOUND_WEBHOOKS_API_URL. Call site (chunk 4b7caecddb020f04.js): O({name, ...(webhook_id ? {webhook_id} : {})}); answer has {url, webhook_id}. The listing shows an upgrade link, so the number of webhooks is plan-limited."
+ },
+ {
+  "id": "inferred.webhooks.delete_inbound_webhook",
+  "area": "Transactional email and developer settings",
+  "name": "Delete an inbound webhook",
+  "description": "Deletes an inbound webhook; its receiving URL stops accepting data.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "webhook id"
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://webhooks-backend.brevo.com/webhooks/inbound/{webhook_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://inbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/d2d960fb53fde541.js",
+   "snippet": "deleteWebhook:e.mutation({query:({webhook_id:e,webhook_type:t})=>({url:`/webhooks/${t}/${e}`,method:\"DELETE\"})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL: the inbound-webhooks bundle reads that key (webhooks-backend), it never references INBOUND_WEBHOOKS_API_URL. Type segment comes from the listing row."
+ },
+ {
+  "id": "inferred.webhooks.set_inbound_webhook_status",
+  "area": "Transactional email and developer settings",
+  "name": "Enable or disable an inbound webhook",
+  "description": "Activates an inbound webhook at the end of its setup ('Enable webhook' dialog) or toggles it from the listing.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "webhook id"
+    },
+    "status": {
+     "type": "string",
+     "description": "'enable' or 'disable'"
+    }
+   },
+   "required": [
+    "webhook_id",
+    "status"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://webhooks-backend.brevo.com/webhooks/inbound/{webhook_id}/status",
+   "body": {
+    "status": "{{status}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://inbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/d2d960fb53fde541.js",
+   "snippet": "await M({webhook_id:t,body:{status:e.target.checked?\"enable\":\"disable\"},webhook_type:n}) ... url:`/webhooks/${n}/${e}/status`,method:\"PUT\",body:t"
+  },
+  "notes": "Host = WEBHOOKS_API_URL: the inbound-webhooks bundle reads that key (webhooks-backend), it never references INBOUND_WEBHOOKS_API_URL. Body {status:'enable'|'disable'}."
+ },
+ {
+  "id": "inferred.webhooks.get_inbound_webhook_logs",
+  "area": "Transactional email and developer settings",
+  "name": "Get inbound webhook access logs",
+  "description": "Lists the recent calls received by an inbound webhook and their outcome (logs panel of the webhooks listing).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "webhook id"
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/webhooks/inbound/{webhook_id}/logs"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://inbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/d2d960fb53fde541.js",
+   "snippet": "getAccessLogsByWebhookId:e.query({query:({webhook_id:e})=>({url:`/webhooks/${d.V3.INBOUND}/${e}/logs`,method:\"GET\"})})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL: the inbound-webhooks bundle reads that key (webhooks-backend), it never references INBOUND_WEBHOOKS_API_URL. Response shape not seen."
+ },
+ {
+  "id": "inferred.webhooks.get_inbound_webhook_test_events",
+  "area": "Transactional email and developer settings",
+  "name": "Get test events received by an inbound webhook",
+  "description": "Returns the sample requests an inbound webhook has received so far; the setup screen polls it every 5 seconds while waiting for a first test call.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "webhook id"
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/webhooks/inbound/{webhook_id}/testEvents"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://inbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/d2d960fb53fde541.js",
+   "snippet": "fetchTestEventRequest:e.query({query:({webhook_id:e,webhook_type:t=d.V3.INBOUND})=>({url:`/webhooks/${t}/${e}/testEvents`,method:\"GET\"})})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL: the inbound-webhooks bundle reads that key (webhooks-backend), it never references INBOUND_WEBHOOKS_API_URL. Type segment defaults to 'inbound'."
+ },
+ {
+  "id": "inferred.webhooks.update_inbound_webhook_token",
+  "area": "Transactional email and developer settings",
+  "name": "Turn inbound webhook authentication on or off, or regenerate its token",
+  "description": "Controls the secret token callers must present to an inbound webhook: enable or disable authentication, or issue a new token (refresh button).",
+  "kind": "account_security",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "webhook id"
+    },
+    "secured": {
+     "type": "boolean",
+     "description": "true to require the token, false to accept unauthenticated calls"
+    },
+    "refresh": {
+     "type": "boolean",
+     "description": "true to generate a new token"
+    }
+   },
+   "required": [
+    "webhook_id",
+    "secured"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://webhooks-backend.brevo.com/webhooks/inbound/{webhook_id}/token",
+   "body": {
+    "secured": "{{secured}}",
+    "refresh": "{{refresh}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://inbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/d2d960fb53fde541.js",
+   "snippet": "updateAuthTokenInWebhook:e.mutation({query:({webhook_id:e,body:t,webhook_type:n=d.V3.INBOUND})=>({url:`/webhooks/${n}/${e}/token`,method:\"PUT\",body:t})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL: the inbound-webhooks bundle reads that key (webhooks-backend), it never references INBOUND_WEBHOOKS_API_URL. Bodies seen: {secured:true|false} for the toggle and {secured:true, refresh:true} to rotate; the answer carries the new auth_token (a secret). Rotating breaks callers that use the old token."
+ },
+ {
+  "id": "inferred.webhooks.get_inbound_action_mapping",
+  "area": "Transactional email and developer settings",
+  "name": "Get the field mapping of an inbound webhook action",
+  "description": "Returns the Brevo fields (contact attributes, event properties) that incoming data can be mapped to for one action type of an inbound webhook rule.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "action_id": {
+     "type": "string",
+     "description": "unified_action_id of the action chosen in the rule"
+    }
+   },
+   "required": [
+    "action_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/webhooks/inbound/{action_id}/mapping"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://inbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/d2d960fb53fde541.js",
+   "snippet": "getMapping:e.query({query:({mapping_constant:e,webhook_type:t})=>({url:`/webhooks/${t}/${e}/mapping`,method:\"GET\"})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL: the inbound-webhooks bundle reads that key (webhooks-backend), it never references INBOUND_WEBHOOKS_API_URL. The UI passes a rule's unified_action_id as the id segment (not a webhook id) and the webhook type, 'inbound' on this screen."
+ },
+ {
+  "id": "inferred.webhooks.save_inbound_webhook_mapping",
+  "area": "Transactional email and developer settings",
+  "name": "Save the rules of an inbound webhook",
+  "description": "Saves what an inbound webhook does with the data it receives: the list of triggers / actions and their field mappings (rules step of the inbound webhook form).",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "webhook id"
+    },
+    "parse_flow": {
+     "type": "array",
+     "description": "[{type:'flat', trigger:[rule, ...]}], rules as returned by the get call"
+    }
+   },
+   "required": [
+    "webhook_id",
+    "parse_flow"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://webhooks-backend.brevo.com/webhooks/inbound/{webhook_id}/mapping",
+   "body": {
+    "parse_flow": "{{parse_flow}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://inbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/d2d960fb53fde541.js",
+   "snippet": "saveMapping:e.mutation({query:({webhook_id:e,body:t,webhook_type:n})=>({url:`/webhooks/${n}/${e}/mapping`,method:\"PUT\",body:t})"
+  },
+  "notes": "Host = WEBHOOKS_API_URL: the inbound-webhooks bundle reads that key (webhooks-backend), it never references INBOUND_WEBHOOKS_API_URL. Body seen (chunk 4b7caecddb020f04.js): {parse_flow:[{type:'flat', trigger:[...rules]}]}; the rule objects are built by the form and not fully visible, so parse_flow is passed through."
+ },
+ {
+  "id": "inferred.webhooks.list_contact_attributes_for_mapping",
+  "area": "Transactional email and developer settings",
+  "name": "List contact attributes available for webhook mapping",
+  "description": "Lists the contact attributes that inbound webhook rules can write to (attribute menu of the mapping step).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/contactAttributes"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://inbound-webhooks.brevo.com",
+   "file": "discovery/bundles/raw/d2d960fb53fde541.js",
+   "snippet": "getAttributeList:e.query({query:()=>({url:\"/contactAttributes\",method:\"GET\"}),transformResponse:e=>e?.map((e=>({...e,label:e.attribute"
+  },
+  "notes": "Host = WEBHOOKS_API_URL: the inbound-webhooks bundle reads that key (webhooks-backend), it never references INBOUND_WEBHOOKS_API_URL. No parameters; items have an 'attribute' field."
+ },
+ {
+  "id": "inferred.deliverability.get_recommendations",
+  "area": "Account and settings",
+  "name": "Get deliverability recommendations",
+  "description": "Returns the deliverability recommendations for the account (list of recommendations grouped by category), shown in the deliverability center block of the home page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "organization_id": {
+     "type": "string",
+     "description": "organization id of the account (orgId in the user info)"
+    },
+    "page": {
+     "type": "string",
+     "description": "UI always sends 'deliv-center'"
+    },
+    "locale": {
+     "type": "string",
+     "description": "UI language, e.g. en"
+    }
+   },
+   "required": [
+    "organization_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://deliv-backend.brevo.com/recommendations/{organization_id}",
+   "query": {
+    "page": "{{page}}",
+    "locale": "{{locale}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/29e533a79ca662e2.js",
+   "snippet": "return(0,s.f)(o.A.DELIV_BACKEND_API,`recommendations/${e}?page=deliv-center&locale=${encodeURIComponent(t)}`)"
+  },
+  "notes": "Host = DELIV_BACKEND_API (production value); the shared fetch helper joins base + '/' + path and defaults to GET with cookies. The answer may be {source:'ai'|'fallback', pending, result:{recommendations, categories}}."
+ },
+ {
+  "id": "inferred.domains.list_shared_domains",
+  "area": "Account and settings",
+  "name": "List domains shared by the parent account",
+  "description": "Lists the sending domains shared with this account by its master / parent account ('shared domains' filter of the Domains page).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "page size"
+    },
+    "page": {
+     "type": "integer",
+     "description": "page number, starting at 1"
+    },
+    "query": {
+     "type": "string",
+     "description": "search text"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/list/master",
+   "query": {
+    "limit": "{{limit}}",
+    "page": "{{page}}",
+    "query": "{{query}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "i=o?`/domain/list/master?limit=${t}&page=${a}`:`/domain/list?limit=${t}&page=${a}`,e&&(i+=`&query=${encodeURIComponent(e)}`);const{data:d}=await n.Ay.get(i)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Only relevant for sub-accounts of a corporate organisation."
+ },
+ {
+  "id": "inferred.domains.list_authenticated_domains",
+  "area": "Account and settings",
+  "name": "List authenticated domains",
+  "description": "Lists the sending domains of the account that are authenticated, used to offer domains in the sender and dedicated IP forms.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/list/authenticated"
+  },
+  "status": "inferred",
+  "public_equivalent": "getDomains",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "G=()=>async e=>{try{const{data:a}=await n.Ay.get(\"/domain/list/authenticated\")"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. No parameters."
+ },
+ {
+  "id": "inferred.domains.list_domains_without_dedicated_ip",
+  "area": "Account and settings",
+  "name": "List domains not attached to a dedicated IP",
+  "description": "Lists the domains that are not associated with any dedicated IP, offered when associating a domain to an IP.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "page number (UI sends 1)"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size (UI sends 20)"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/list/disassociated",
+   "query": {
+    "page": "{{page}}",
+    "limit": "{{limit}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/537b0472db9ddf69.js",
+   "snippet": "z=()=>async a=>{a({type:m.ug,payload:!0});try{const{data:e}=await o.Ay.get(\"/domain/list/disassociated?page=1&limit=20\");a({type:m.yd,payload:e.domains||[]})"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. UI always asks page=1, limit=20. Dedicated IPs are a paid add-on."
+ },
+ {
+  "id": "inferred.domains.get_domain_by_name",
+  "area": "Account and settings",
+  "name": "Look up a domain by name",
+  "description": "Finds one sending domain of the account by its name and returns its id, provider, authentication and branding status.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string",
+     "description": "domain name, e.g. example.com"
+    }
+   },
+   "required": [
+    "domain"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain",
+   "query": {
+    "domain": "{{domain}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "const t=await n.Ay.get(`/domain?domain=${encodeURIComponent(e)}`),{data:{id:o,domain_name:i=e,provider:r,authenticated:d,branded:s}}=t"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Other fields read elsewhere: config_option, dc_status."
+ },
+ {
+  "id": "inferred.domains.add_domain",
+  "area": "Account and settings",
+  "name": "Add a sending domain",
+  "description": "Adds a domain to the account (Add a domain dialog of Senders, domains, IPs); it must then be authenticated with DNS records.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "domain name, e.g. example.com"
+    },
+    "utm_source": {
+     "type": "string",
+     "description": "optional tracking source of the screen"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ip-management-api.brevo.com/api/domain/add",
+   "body": {
+    "name": "{{name}}",
+    "utm_source": "{{utm_source}}",
+    "provider": null
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "createDomain",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "const{data:{id:c,authenticated:l,provider:u}}=await n.Ay.post(\"/domain/add\",{name:e,utm_source:a,provider:null})"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. The UI always sends provider:null and an optional utm_source; the answer has id, authenticated, provider, branded."
+ },
+ {
+  "id": "inferred.domains.delete_domain",
+  "area": "Account and settings",
+  "name": "Delete a sending domain",
+  "description": "Removes a domain from the account; senders on that domain lose their authentication.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    }
+   },
+   "required": [
+    "domain_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://ip-management-api.brevo.com/api/domain/{domain_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": "deleteDomain",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "await n.Ay.delete(`/domain/${e}`),o($(!1)),t(),o((0,i.bu)({type:d.b0.SUCCESS,formattedMessageId:\"deleteDomain\""
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Takes the domain id, unlike the public API which takes the name."
+ },
+ {
+  "id": "inferred.domains.get_domain_config",
+  "area": "Account and settings",
+  "name": "Get the DNS records expected for a domain",
+  "description": "Returns the DNS records (Brevo code, DKIM, DMARC, and the delegated sub-domain records) a domain must publish to be authenticated.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_name": {
+     "type": "string",
+     "description": "domain name, e.g. example.com"
+    }
+   },
+   "required": [
+    "domain_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/config/{domain_name}"
+  },
+  "status": "inferred",
+  "public_equivalent": "getDomainConfiguration",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "f=o?`/domain/share/config/${r}`:`/domain/config/${e}`,{data:b}=await n.Ay.get(f)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Used by the automatic (Entri) authentication flow."
+ },
+ {
+  "id": "inferred.domains.get_shared_domain_config",
+  "area": "Account and settings",
+  "name": "Get the DNS records of a domain from a share link",
+  "description": "Same DNS record set as for a domain of the account, but addressed by the token of an authentication request shared by email.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "token": {
+     "type": "string",
+     "description": "share token from the link emailed to the person asked to authenticate the domain"
+    }
+   },
+   "required": [
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/share/config/{token}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "f=o?`/domain/share/config/${r}`:`/domain/config/${e}`,{data:b}=await n.Ay.get(f)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Used on the 'share authentication' page opened from the emailed link."
+ },
+ {
+  "id": "inferred.domains.check_domain_records",
+  "area": "Account and settings",
+  "name": "Check all DNS records of a domain",
+  "description": "Checks live DNS for every authentication record of a domain and says which ones are valid (the 'not authenticated' popover and the authentication screen use it).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    }
+   },
+   "required": [
+    "domain_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/{domain_id}/validate-record/all"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "const{data:t}=await n.Ay.get(`/domain/${a}/validate-record/all`);d=t"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Answer is a map record name -> boolean. The popover calls it with a 3.5 s timeout."
+ },
+ {
+  "id": "inferred.domains.check_domain_record",
+  "area": "Account and settings",
+  "name": "Check one DNS record of a domain",
+  "description": "Checks live DNS for one authentication record type of a domain.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    },
+    "record_type": {
+     "type": "string",
+     "description": "record to check, as named by the authentication screen"
+    }
+   },
+   "required": [
+    "domain_id",
+    "record_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/{domain_id}/validate-record/{record_type}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "const d=t?`/domain/validate-record/share/${o}`:`/domain/${e}/validate-record/${a}`,{data:s}=await n.Ay.get(d)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. record_type values come from the screen (e.g. the Brevo code, DKIM or DMARC record); when a record fails and the caller asked for it, the UI then un-authenticates the domain."
+ },
+ {
+  "id": "inferred.domains.check_shared_domain_records",
+  "area": "Account and settings",
+  "name": "Check the DNS records of a domain from a share link",
+  "description": "Checks live DNS for the records of a domain addressed by an authentication share token.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "token": {
+     "type": "string",
+     "description": "share token from the link emailed to the person asked to authenticate the domain"
+    }
+   },
+   "required": [
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/validate-record/share/{token}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "const d=t?`/domain/validate-record/share/${o}`:`/domain/${e}/validate-record/${a}`,{data:s}=await n.Ay.get(d)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Share-page variant of the record check."
+ },
+ {
+  "id": "inferred.domains.check_shared_domain_records_for_auto_setup",
+  "area": "Account and settings",
+  "name": "Check shared-domain DNS records before automatic setup",
+  "description": "Record check used by the automatic DNS setup (Entri) on the share page, to add only the missing records.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "token": {
+     "type": "string",
+     "description": "share token from the link emailed to the person asked to authenticate the domain"
+    }
+   },
+   "required": [
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/share/validate-record/{token}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "if(o){const{data:e}=await n.Ay.get(`/domain/share/validate-record/${r}`);d=e}"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Path differs from the other share check (share/validate-record vs validate-record/share): both spellings are in the code."
+ },
+ {
+  "id": "inferred.domains.authenticate_domain",
+  "area": "Account and settings",
+  "name": "Authenticate a domain",
+  "description": "Asks Brevo to verify the DNS records of a domain and mark it authenticated ('Authenticate this domain' button).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    },
+    "source": {
+     "type": "string",
+     "description": "'manual' or 'entri' (automatic setup)"
+    },
+    "provider": {
+     "type": "string",
+     "description": "DNS provider name of the domain"
+    },
+    "entri_screen": {
+     "type": "string",
+     "description": "'true' or 'false': whether the automatic setup option was shown"
+    },
+    "utm_source": {
+     "type": "string",
+     "description": "optional tracking source"
+    }
+   },
+   "required": [
+    "domain_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ip-management-api.brevo.com/api/domain/{domain_id}/authenticate",
+   "query": {
+    "source": "{{source}}",
+    "provider": "{{provider}}",
+    "entri_screen": "{{entri_screen}}",
+    "utm_source": "{{utm_source}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "authenticateDomain",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "v=...`/domain/${e}/authenticate?source=${g}&provider=${t}&entri_screen=${y}${f?`&utm_source=${f}`:\"\"}`;const{data:_}=await n.Ay.put(v),{success:A,records:w}=_"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. No body; everything is in the query string. Answer {success, records}."
+ },
+ {
+  "id": "inferred.domains.authenticate_shared_domain",
+  "area": "Account and settings",
+  "name": "Authenticate a domain from a share link",
+  "description": "Verifies the DNS records of a domain on behalf of the account owner, from the page opened with an emailed share token.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "token": {
+     "type": "string",
+     "description": "share token from the link emailed to the person asked to authenticate the domain"
+    },
+    "source": {
+     "type": "string",
+     "description": "'manual' or 'entri'"
+    },
+    "entri_screen": {
+     "type": "string",
+     "description": "'true' or 'false'"
+    },
+    "utm_source": {
+     "type": "string",
+     "description": "optional tracking source"
+    }
+   },
+   "required": [
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ip-management-api.brevo.com/api/domain/share/authenticate/{token}",
+   "query": {
+    "source": "{{source}}",
+    "entri_screen": "{{entri_screen}}",
+    "utm_source": "{{utm_source}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "v=o?`/domain/share/authenticate/${r}?source=${g}&entri_screen=${y}${f?`&utm_source=${f}`:\"\"}`:`/domain/${e}/authenticate?...`;const{data:_}=await n.Ay.put(v)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. No body. Answer {success, records}."
+ },
+ {
+  "id": "inferred.domains.share_domain_authentication",
+  "area": "Account and settings",
+  "name": "Email domain authentication instructions to someone",
+  "description": "Sends an email with a link to the DNS setup instructions of a domain to another person, e.g. the IT contact ('Share' option of the authentication screen).",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    },
+    "email": {
+     "type": "string",
+     "description": "recipient of the instructions"
+    },
+    "utm_source": {
+     "type": "string",
+     "description": "optional tracking source"
+    },
+    "config_option": {
+     "type": "string",
+     "description": "chosen setup option, e.g. 'ns_delegation'"
+    },
+    "branded_domain_prefix": {
+     "type": "string",
+     "description": "prefix of the branded sub-domain, when one is being set up"
+    }
+   },
+   "required": [
+    "domain_id",
+    "email"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ip-management-api.brevo.com/api/domain/{domain_id}/authenticate/share",
+   "body": {
+    "email": "{{email}}",
+    "utm_source": "{{utm_source}}",
+    "config_option": "{{config_option}}",
+    "branded_domain_prefix": "{{branded_domain_prefix}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/bf196c9ac8c68a3d.js",
+   "snippet": "await m.Ay.post(`/domain/${o}/authenticate/share`,{email:x.trim(),utm_source:p,...g&&{config_option:g},...b&&{branded_domain_prefix:b}})"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Brevo sends the email to the given address. Evidence chunk is 8793 (bf196c9ac8c68a3d.js); the same call is in 597."
+ },
+ {
+  "id": "inferred.domains.unauthenticate_domain",
+  "area": "Account and settings",
+  "name": "Mark a domain as not authenticated",
+  "description": "Removes the authenticated status of a domain; the UI does it when a re-check finds a DNS record missing.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    }
+   },
+   "required": [
+    "domain_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ip-management-api.brevo.com/api/domain/{domain_id}/unauthenticate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "Object.values(s).some(e=>!e)&&i&&await n.Ay.put(`/domain/${e}/unauthenticate`)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. No body. Emails from senders on that domain lose DKIM / DMARC alignment afterwards. Marked destructive: it removes the authenticated state, and getting it back needs the DNS check again."
+ },
+ {
+  "id": "inferred.domains.update_domain_provider",
+  "area": "Account and settings",
+  "name": "Set the DNS provider of a domain",
+  "description": "Records which DNS provider hosts a domain so that the authentication screen shows provider-specific instructions.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    },
+    "provider": {
+     "type": "string",
+     "description": "provider name from the provider list"
+    }
+   },
+   "required": [
+    "domain_id",
+    "provider"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ip-management-api.brevo.com/api/domain/{domain_id}/update-domain-provider",
+   "body": {
+    "provider": "{{provider}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "await n.Ay.put(`/domain/${e}/update-domain-provider`,{provider:t}),s((0,i.bu)({type:d.b0.SUCCESS,formattedMessageId:\"updateDomainProviderSuccess\"}))"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Provider names come from the provider list call."
+ },
+ {
+  "id": "inferred.domains.detect_domain_provider",
+  "area": "Account and settings",
+  "name": "Detect the DNS provider of a domain",
+  "description": "Returns the DNS provider Brevo detects for a domain name.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_name": {
+     "type": "string",
+     "description": "domain name, e.g. example.com"
+    }
+   },
+   "required": [
+    "domain_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/get-domain-provider/{domain_name}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/537b0472db9ddf69.js",
+   "snippet": "N=a=>async e=>{e({type:m.qt});try{const{data:t}=await o.Ay.get(`/domain/get-domain-provider/${a}`);return e({type:m.At,payload:t}),t}"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Answer is the provider name."
+ },
+ {
+  "id": "inferred.domains.list_domain_providers",
+  "area": "Account and settings",
+  "name": "List known DNS providers",
+  "description": "Lists the DNS provider names offered in the provider menu of the domain forms.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/domain-provider-list"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c0e5b05d2b82f80f.js",
+   "snippet": "const{data:a=[]}=await c.Ay.get(\"/domain/domain-provider-list\"),n=a.map(e=>({key:e,value:e,label:e}))"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Answer is an array of names."
+ },
+ {
+  "id": "inferred.domains.get_dns_setup_instructions",
+  "area": "Account and settings",
+  "name": "Get DNS setup instructions for a domain and provider",
+  "description": "Returns the DNS records to create for a domain, formatted for a given DNS provider (authentication instructions screen).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "provider": {
+     "type": "string",
+     "description": "DNS provider name"
+    },
+    "domain": {
+     "type": "string",
+     "description": "domain name, e.g. example.com"
+    },
+    "branded_domain_prefix": {
+     "type": "string",
+     "description": "prefix of the branded sub-domain"
+    },
+    "config_option": {
+     "type": "string",
+     "description": "setup option, e.g. 'ns_delegation'"
+    },
+    "ip_configuration": {
+     "type": "boolean",
+     "description": "true to include dedicated IP records"
+    }
+   },
+   "required": [
+    "provider",
+    "domain"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/get-dns-config/{provider}",
+   "query": {
+    "domain": "{{domain}}",
+    "branded_domain_prefix": "{{branded_domain_prefix}}",
+    "config_option": "{{config_option}}",
+    "ip_configuration": "{{ip_configuration}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "c=`/domain/get-dns-config/${e}?domain=${a}`,r&&(c+=`&branded_domain_prefix=${encodeURIComponent(r)}`),d&&(c+=`&config_option=${encodeURIComponent(d)}`)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. A second call site adds ip_configuration=true when the domain is being set up for a dedicated IP. If the provider is unknown the UI first detects it."
+ },
+ {
+  "id": "inferred.domains.get_shared_dns_setup_instructions",
+  "area": "Account and settings",
+  "name": "Get DNS setup instructions from a share link",
+  "description": "Returns the DNS records to create for a domain addressed by an authentication share token.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "token": {
+     "type": "string",
+     "description": "share token from the link emailed to the person asked to authenticate the domain"
+    }
+   },
+   "required": [
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/share/get-dns-config/{token}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "if(s((0,i.w5)()),s(y(null)),s(h(!0)),t)c=`/domain/share/get-dns-config/${n}`;else{...}const{data:u}=await o.Ay.get(c)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Share-page variant."
+ },
+ {
+  "id": "inferred.domains.get_shared_domain_info",
+  "area": "Account and settings",
+  "name": "Get the status of a domain from a share link",
+  "description": "Returns the state of a shared domain, including the progress of an automatic (Cloudflare) DNS setup; the share page polls it.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "token": {
+     "type": "string",
+     "description": "share token from the link emailed to the person asked to authenticate the domain"
+    }
+   },
+   "required": [
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/domain/share/domain-info/{token}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c2d9b246a8c44f12.js",
+   "snippet": "const e=H?`/domain/share/domain-info/${i}`:`/domain?domain=${a}`,{data:{dc_status:n}}=await x.Ay.get(e)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Field read: dc_status."
+ },
+ {
+  "id": "inferred.domains.set_branded_subdomain",
+  "area": "Account and settings",
+  "name": "Set the branded sub-domain of a domain",
+  "description": "Chooses the sub-domain prefix used for branded links and tracking on a sending domain.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    },
+    "branded_subdomain": {
+     "type": "string",
+     "description": "sub-domain prefix / label"
+    }
+   },
+   "required": [
+    "domain_id",
+    "branded_subdomain"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ip-management-api.brevo.com/api/domain/{domain_id}/branded-subdomain",
+   "body": {
+    "branded_subdomain": "{{branded_subdomain}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "const{data:o}=await n.Ay.put(`/domain/${e}/branded-subdomain`,{branded_subdomain:a});t?.(o)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Errors named in the code: branding_already_exists, root_domain_conflict, branded_label_too_long. Behind the 'branded_domain_feature' permission flag."
+ },
+ {
+  "id": "inferred.domains.set_domain_config_option",
+  "area": "Account and settings",
+  "name": "Choose the DNS setup option of a domain",
+  "description": "Stores which DNS configuration method a domain uses (for example delegating a sub-domain to Brevo's name servers).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    },
+    "config_option": {
+     "type": "string",
+     "description": "setup option, e.g. 'ns_delegation'"
+    }
+   },
+   "required": [
+    "domain_id",
+    "config_option"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ip-management-api.brevo.com/api/domain/{domain_id}/config-option",
+   "body": {
+    "config_option": "{{config_option}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "await n.Ay.put(`/domain/${e}/config-option`,{config_option:a}),t?.()"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. One value seen in the code: 'ns_delegation'."
+ },
+ {
+  "id": "inferred.domains.assign_dedicated_ip_to_domain",
+  "area": "Account and settings",
+  "name": "Assign a dedicated IP to a domain",
+  "description": "Chooses which dedicated IP a domain sends from (dedicated IP selector of the domain screen).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    },
+    "IP": {
+     "type": "string",
+     "description": "dedicated IP address"
+    }
+   },
+   "required": [
+    "domain_id",
+    "IP"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ip-management-api.brevo.com/api/domain/{domain_id}/dedicated-ip",
+   "body": {
+    "IP": "{{IP}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "J=(e,a,t)=>async o=>{try{o({type:u.U5,payload:!0}),await n.Ay.put(`/domain/${e}/dedicated-ip`,{IP:a}),t?.()}"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Body key is upper-case 'IP'. Needs a dedicated IP on the plan."
+ },
+ {
+  "id": "inferred.domains.log_domain_action",
+  "area": "Account and settings",
+  "name": "Record a domain re-authentication in the audit trail",
+  "description": "Writes a log line about a domain action; the UI sends it after DNS records were re-added so that the domain is marked re-authenticated.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    },
+    "action": {
+     "type": "string",
+     "description": "action name; the UI sends 'update-domain'"
+    },
+    "metadata": {
+     "type": "object",
+     "description": "{dns_records:{code,dkim,dmarc: booleans}, source, status}"
+    }
+   },
+   "required": [
+    "domain_id",
+    "action",
+    "metadata"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ip-management-api.brevo.com/api/log/domain/{domain_id}",
+   "body": {
+    "action": "{{action}}",
+    "metadata": "{{metadata}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "y={action:\"update-domain\",metadata:{dns_records:{code:!!u,dkim:!!m,dmarc:!!p},source:o,status:\"reauthenticated\"}},{data:{status:g}}=await n.Ay.post(`/log/domain/${e}`,y)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Only body seen: action 'update-domain' with metadata {dns_records:{code,dkim,dmarc}, source, status:'reauthenticated'}. Answer {status:'ok'}."
+ },
+ {
+  "id": "inferred.domains.start_cloudflare_setup",
+  "area": "Account and settings",
+  "name": "Start automatic DNS setup with Cloudflare for a domain",
+  "description": "Returns the Cloudflare Domain Connect URL where the user approves the creation of the domain's DNS records.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    },
+    "utm_source": {
+     "type": "string",
+     "description": "optional tracking source"
+    },
+    "config_option": {
+     "type": "string",
+     "description": "setup option"
+    },
+    "branded_domain_prefix": {
+     "type": "string",
+     "description": "branded sub-domain prefix"
+    }
+   },
+   "required": [
+    "domain_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/dc/cloudflare/domain/{domain_id}",
+   "query": {
+    "utm_source": "{{utm_source}}",
+    "config_option": "{{config_option}}",
+    "branded_domain_prefix": "{{branded_domain_prefix}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c78c22e7587d9cd0.js",
+   "snippet": "const e=P?`/dc/cloudflare/domain/share/${_}`:`/dc/cloudflare/domain/${f}`,n=new URLSearchParams;C&&n.set(\"utm_source\",C),w&&n.set(\"config_option\",w)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Answer {redirect_url}; error 'domain_already_authenticated' is handled. Nothing changes until the user approves on Cloudflare."
+ },
+ {
+  "id": "inferred.domains.start_cloudflare_setup_from_share_link",
+  "area": "Account and settings",
+  "name": "Start automatic DNS setup with Cloudflare from a share link",
+  "description": "Share-page variant: returns the Cloudflare Domain Connect URL for a domain addressed by a share token.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "token": {
+     "type": "string",
+     "description": "share token from the link emailed to the person asked to authenticate the domain"
+    },
+    "utm_source": {
+     "type": "string",
+     "description": "optional tracking source"
+    },
+    "config_option": {
+     "type": "string",
+     "description": "setup option"
+    },
+    "branded_domain_prefix": {
+     "type": "string",
+     "description": "branded sub-domain prefix"
+    }
+   },
+   "required": [
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/dc/cloudflare/domain/share/{token}",
+   "query": {
+    "utm_source": "{{utm_source}}",
+    "config_option": "{{config_option}}",
+    "branded_domain_prefix": "{{branded_domain_prefix}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c78c22e7587d9cd0.js",
+   "snippet": "const e=P?`/dc/cloudflare/domain/share/${_}`:`/dc/cloudflare/domain/${f}`,...,{data:{redirect_url:t}}=await d.Ay.get(i)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Answer {redirect_url}."
+ },
+ {
+  "id": "inferred.dedicated_ips.start_cloudflare_setup_for_ip",
+  "area": "Account and settings",
+  "name": "Start automatic DNS setup with Cloudflare for a dedicated IP",
+  "description": "Returns the Cloudflare Domain Connect URL that creates the DNS records tying a domain to a dedicated IP.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string",
+     "description": "domain (name, per the error message in the code)"
+    },
+    "ip": {
+     "type": "string",
+     "description": "dedicated IP address"
+    }
+   },
+   "required": [
+    "domain",
+    "ip"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/dc/cloudflare/domain/{domain}/ip/{ip}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/66a11355deba8a84.js",
+   "snippet": "const e=`/dc/cloudflare/domain/${i}/ip/${n}`,{data:{redirect_url:a}}=await q.Ay.get(e);u(a),p(!1)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Answer {redirect_url}. Whether the first segment is the domain name or its id is not clear from the variable names (error text says 'domain name or ip undefined')."
+ },
+ {
+  "id": "inferred.domains.get_entri_token",
+  "area": "Account and settings",
+  "name": "Get a token for automatic DNS setup (Entri)",
+  "description": "Issues the short-lived token the page needs to open the Entri widget that configures DNS records automatically at the user's DNS provider.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/entri/get-token"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "C=async()=>{try{const{data:{token:e}={}}=await n.Ay.get(\"/entri/get-token\");return e}"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. The answer contains a JWT for the third-party Entri service; the UI caches it in localStorage. Behind the 'entri_domain_authentication' flag."
+ },
+ {
+  "id": "inferred.domains.check_entri_support",
+  "area": "Account and settings",
+  "name": "Check whether a domain can be set up automatically (Entri)",
+  "description": "Asks whether the domain's DNS provider supports automatic record creation through Entri, for a given set of DNS records.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string",
+     "description": "domain name, e.g. example.com"
+    },
+    "dnsRecords": {
+     "type": "array",
+     "description": "DNS records to create, in Entri's format (built from the domain config)"
+    },
+    "token": {
+     "type": "string",
+     "description": "Entri token from the token call"
+    }
+   },
+   "required": [
+    "domain",
+    "dnsRecords",
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ip-management-api.brevo.com/api/entri/check-domain",
+   "body": {
+    "domain": "{{domain}}",
+    "dnsRecords": "{{dnsRecords}}",
+    "token": "{{token}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "const{data:p}=await n.Ay.post(\"/entri/check-domain\",{domain:e,dnsRecords:m,token:o});a({type:u.n,payload:(p.nsSupport&&\"Automatic\"===p.setupType)??!1})"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. token is the Entri JWT from the token call; answer fields read: nsSupport, setupType."
+ },
+ {
+  "id": "inferred.dedicated_ips.list_ips",
+  "area": "Account and settings",
+  "name": "List dedicated IPs",
+  "description": "Lists the account's dedicated IPs with their associated domain, warm-up and transactional settings (Dedicated IPs tab).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "page size"
+    },
+    "page": {
+     "type": "integer",
+     "description": "page number, starting at 1"
+    },
+    "query": {
+     "type": "string",
+     "description": "search text"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/ip/list",
+   "query": {
+    "limit": "{{limit}}",
+    "page": "{{page}}",
+    "query": "{{query}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "getIps",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/537b0472db9ddf69.js",
+   "snippet": "let n=`/ip/list?limit=${e}&page=${a}`;t&&(n+=`&query=${encodeURIComponent(t)}`);const{data:i}=await o.Ay.get(n);s({type:m.qr,payload:i})"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Answer has ips[]. The home page calls the same path with limit=10&page=1."
+ },
+ {
+  "id": "inferred.dedicated_ips.list_active_ips",
+  "area": "Account and settings",
+  "name": "List active dedicated IPs",
+  "description": "Lists the dedicated IPs that are active, offered when choosing IPs for a sender.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/ip/list/active"
+  },
+  "status": "inferred",
+  "public_equivalent": "getIps",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "S=({noActiveIpCallback:e}={})=>async a=>{try{a(C(!0));const{data:{ips:t}}=await n.Ay.get(\"/ip/list/active\");a({type:p.eS,payload:t})"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. No parameters; answer {ips}."
+ },
+ {
+  "id": "inferred.dedicated_ips.list_available_ips",
+  "area": "Account and settings",
+  "name": "List dedicated IPs available for a domain",
+  "description": "Lists the dedicated IPs that can be assigned to a domain.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_name": {
+     "type": "string",
+     "description": "domain name, e.g. example.com"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/ip/list/available",
+   "query": {
+    "domain_name": "{{domain_name}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "let t=\"/ip/list/available\";e&&(t=`${t}?${new URLSearchParams({domain_name:e}).toString()}`);const{data:o}=await n.Ay.get(t);a({type:u.ej,payload:o.ips||[]})"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. domain_name is optional."
+ },
+ {
+  "id": "inferred.dedicated_ips.check_ip_record",
+  "area": "Account and settings",
+  "name": "Check a DNS record of a dedicated IP setup",
+  "description": "Checks live DNS for one record needed to use a domain with a dedicated IP.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip": {
+     "type": "string",
+     "description": "dedicated IP address"
+    },
+    "record_type": {
+     "type": "string",
+     "description": "record to check, as named by the IP setup screen"
+    },
+    "domain": {
+     "type": "string",
+     "description": "domain name, e.g. example.com"
+    }
+   },
+   "required": [
+    "ip",
+    "record_type",
+    "domain"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/ip/{ip}/validate-record/{record_type}",
+   "query": {
+    "domain": "{{domain}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/537b0472db9ddf69.js",
+   "snippet": "R=(a,e,t)=>async i=>{try{i((0,n.w5)()),i(h(!0));const{data:r}=await o.Ay.get(`/ip/${a}/validate-record/${e}?domain=${t}`)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. record_type values come from the screen; one key seen in the result handling is 'is_multiple_a_record'."
+ },
+ {
+  "id": "inferred.dedicated_ips.check_a_record_exists",
+  "area": "Account and settings",
+  "name": "Check whether a domain already has an A record",
+  "description": "Tells whether the domain already publishes an A record, before associating it with a dedicated IP.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip": {
+     "type": "string",
+     "description": "dedicated IP address"
+    },
+    "domain_name": {
+     "type": "string",
+     "description": "domain name, e.g. example.com"
+    }
+   },
+   "required": [
+    "ip",
+    "domain_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/ip/{ip}/a-record-exists/{domain_name}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/537b0472db9ddf69.js",
+   "snippet": "U=(a,e)=>async t=>{t(M(!0));try{const{data:s}=await o.Ay.get(`/ip/${a}/a-record-exists/${encodeURIComponent(e)}`)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Response shape not seen."
+ },
+ {
+  "id": "inferred.dedicated_ips.get_cloudflare_setup_status",
+  "area": "Account and settings",
+  "name": "Get the status of an automatic DNS setup for a dedicated IP",
+  "description": "Returns the progress of the Cloudflare automatic DNS setup started for a dedicated IP; the screen polls it until success.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip": {
+     "type": "string",
+     "description": "dedicated IP address"
+    }
+   },
+   "required": [
+    "ip"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/ip/{ip}/dc-status"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/66a11355deba8a84.js",
+   "snippet": "const e=`/ip/${n}/dc-status`,{data:a}=await q.Ay.get(e);if(a===v.f4.SUCCESS)L()"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Answer is a bare status value compared with a SUCCESS constant."
+ },
+ {
+  "id": "inferred.dedicated_ips.associate_domain",
+  "area": "Account and settings",
+  "name": "Associate a domain with a dedicated IP",
+  "description": "Ties a sending domain to a dedicated IP so that emails from that domain go out through it.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip": {
+     "type": "string",
+     "description": "dedicated IP address"
+    },
+    "ip_configuration": {
+     "type": "string",
+     "description": "configuration type; 'simple' is the value seen in the code"
+    },
+    "domain": {
+     "type": "object",
+     "description": "{name, provider?} of the domain"
+    }
+   },
+   "required": [
+    "ip",
+    "ip_configuration",
+    "domain"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ip-management-api.brevo.com/api/ip/{ip}/associate-domain",
+   "body": {
+    "ip_configuration": "{{ip_configuration}}",
+    "domain": "{{domain}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/537b0472db9ddf69.js",
+   "snippet": "await o.Ay.post(`/ip/${a}/associate-domain`,{ip_configuration:e,domain:{name:t,provider:i}}),d.push(u.v2)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. A simpler call site sends {ip_configuration:'simple', domain:{name}}. The UI first validates the DNS records."
+ },
+ {
+  "id": "inferred.dedicated_ips.disassociate_domain",
+  "area": "Account and settings",
+  "name": "Detach the domain from a dedicated IP",
+  "description": "Removes the association between a dedicated IP and its domain.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip": {
+     "type": "string",
+     "description": "dedicated IP address"
+    }
+   },
+   "required": [
+    "ip"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ip-management-api.brevo.com/api/ip/{ip}/disassociate-domain"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/537b0472db9ddf69.js",
+   "snippet": "await o.Ay.post(`/ip/${a}/disassociate-domain`),i((0,n.bu)({type:p.b0.SUCCESS,formattedMessageId:\"ipDissociation\""
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. No body. Marked destructive: it removes the IP-to-domain association, and redoing it needs the DNS setup again."
+ },
+ {
+  "id": "inferred.dedicated_ips.change_dkim_domain",
+  "area": "Account and settings",
+  "name": "Change the DKIM signing domain of a dedicated IP",
+  "description": "Makes a dedicated IP sign emails with the DKIM of another authenticated domain.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip": {
+     "type": "string",
+     "description": "dedicated IP address"
+    },
+    "domain_id": {
+     "type": "string",
+     "description": "domain id (the 'id' returned by the domain lookup or list)"
+    }
+   },
+   "required": [
+    "ip",
+    "domain_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ip-management-api.brevo.com/api/ip/{ip}/change-dkim/{domain_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/537b0472db9ddf69.js",
+   "snippet": "E=({ip:a,domainId:e,domainName:t,history:i})=>async r=>{try{r($(!0)),await o.Ay.put(`/ip/${a}/change-dkim/${e}`)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. No body."
+ },
+ {
+  "id": "inferred.dedicated_ips.toggle_transactional",
+  "area": "Account and settings",
+  "name": "Use a dedicated IP for transactional emails or not",
+  "description": "Switches whether a dedicated IP is used to send transactional emails (toggle in the dedicated IPs list).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip": {
+     "type": "string",
+     "description": "dedicated IP address"
+    },
+    "transactional": {
+     "type": "boolean",
+     "description": "true to send transactional emails through this IP"
+    }
+   },
+   "required": [
+    "ip",
+    "transactional"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ip-management-api.brevo.com/api/ip/{ip}/toggle-transactional",
+   "body": {
+    "transactional": "{{transactional}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/537b0472db9ddf69.js",
+   "snippet": "A=({ip:a,toggleFlag:e,successCallback:t})=>async s=>{try{s(w(a,!0)),await o.Ay.put(`/ip/${a}/toggle-transactional`,{transactional:e})"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Changes which IP transactional traffic leaves from."
+ },
+ {
+  "id": "inferred.dedicated_ips.enable_auto_warmup",
+  "area": "Account and settings",
+  "name": "Turn on automatic warm-up of a dedicated IP",
+  "description": "Starts Brevo's automatic warm-up for a dedicated IP.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip": {
+     "type": "string",
+     "description": "dedicated IP address"
+    },
+    "aw_description": {
+     "type": "string",
+     "description": "free-text reason; the UI sends 'Auto warmup enabled by the client'"
+    }
+   },
+   "required": [
+    "ip"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ip-management-api.brevo.com/api/ip/{ip}/autowarmup",
+   "body": {
+    "aw_description": "{{aw_description}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/537b0472db9ddf69.js",
+   "snippet": "await o.Ay.post(`/ip/${a}/autowarmup`,{aw_description:\"Auto warmup enabled by the client\"})"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. The UI always sends that fixed description."
+ },
+ {
+  "id": "inferred.dedicated_ips.disable_auto_warmup",
+  "area": "Account and settings",
+  "name": "Turn off automatic warm-up of a dedicated IP",
+  "description": "Stops the automatic warm-up running on a dedicated IP.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip": {
+     "type": "string",
+     "description": "dedicated IP address"
+    },
+    "aw_id": {
+     "type": "string",
+     "description": "id of the running warm-up, from the IP list"
+    }
+   },
+   "required": [
+    "ip",
+    "aw_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://ip-management-api.brevo.com/api/ip/{ip}/autowarmup",
+   "body": {
+    "aw_id": "{{aw_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/537b0472db9ddf69.js",
+   "snippet": "D=({ip:a,warmupId:e,successCallback:t})=>async s=>{try{s(x(a,!0)),await o.Ay.delete(`/ip/${a}/autowarmup`,{data:{aw_id:e}})"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. DELETE with a JSON body {aw_id}; the warm-up id comes from the IP list. Marked destructive: it removes the running warm-up plan of the IP."
+ },
+ {
+  "id": "inferred.senders.list_senders",
+  "area": "Account and settings",
+  "name": "List senders (Senders page)",
+  "description": "Lists the account's email senders with their verification, DKIM / DMARC status and dedicated IPs, with paging and search, as the Senders tab does.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "page size"
+    },
+    "page": {
+     "type": "integer",
+     "description": "page number, starting at 1"
+    },
+    "query": {
+     "type": "string",
+     "description": "search text"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/sender/list",
+   "query": {
+    "limit": "{{limit}}",
+    "page": "{{page}}",
+    "query": "{{query}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "getSenders",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "let i=`/sender/list?limit=${a}&page=${e}`;t&&(i+=`&query=${encodeURIComponent(t)}`);const{data:r}=await n.Ay.get(i);o({type:p.wy,payload:r})"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Row fields seen: from_name, from_email, verified, sign_domain, dmarc_compliance, senderDomain, ips."
+ },
+ {
+  "id": "inferred.senders.get_sender",
+  "area": "Account and settings",
+  "name": "Get a sender",
+  "description": "Fetches one email sender to fill the Edit sender form.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_id": {
+     "type": "string",
+     "description": "sender id"
+    }
+   },
+   "required": [
+    "sender_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/sender/{sender_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "N=(e,a)=>async t=>{try{t(E(!0));const{data:a}=await n.Ay.get(`/sender/${e}`);t({type:p.BC,payload:a})}"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Error 'sender_not_found' is handled."
+ },
+ {
+  "id": "inferred.senders.add_sender",
+  "area": "Account and settings",
+  "name": "Add a sender",
+  "description": "Creates an email sender (name and address). If its domain is not authenticated Brevo emails a verification code to the address.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "from_name": {
+     "type": "string",
+     "description": "sender display name"
+    },
+    "from_email": {
+     "type": "string",
+     "description": "sender email address"
+    },
+    "ips": {
+     "type": "array",
+     "description": "dedicated IPs to send from, each {id, weight} with weight an integer percentage; only sent by accounts with dedicated IPs",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "from_name",
+    "from_email"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ip-management-api.brevo.com/api/sender/add",
+   "body": {
+    "from_name": "{{from_name}}",
+    "from_email": "{{from_email}}",
+    "ips": "{{ips}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "createSender",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "const{data:o}=await n.Ay.post(\"/sender/add\",e),{sender:{id:i,from_name:r,from_email:d,verified:c}={}}=o"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Body built by the sender form (chunk 5138bc99c04a69de.js): {from_name, from_email, ips?:[{id, weight}]}; ips only for dedicated-IP accounts. Answer {sender:{id, from_name, from_email, verified}}; error 'domain_not_allowed' exists for free-mail domains."
+ },
+ {
+  "id": "inferred.senders.update_sender",
+  "area": "Account and settings",
+  "name": "Update a sender",
+  "description": "Changes the name, address or dedicated IPs of an email sender; changing the address may require verifying it again.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_id": {
+     "type": "string",
+     "description": "sender id"
+    },
+    "from_name": {
+     "type": "string",
+     "description": "new display name, sent only when changed"
+    },
+    "from_email": {
+     "type": "string",
+     "description": "new email address, sent only when changed"
+    },
+    "ips": {
+     "type": "array",
+     "description": "dedicated IPs to send from, each {id, weight} with weight an integer percentage; only sent by accounts with dedicated IPs",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "sender_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ip-management-api.brevo.com/api/sender/{sender_id}",
+   "body": {
+    "from_name": "{{from_name}}",
+    "from_email": "{{from_email}}",
+    "ips": "{{ips}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "updateSender",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "I=({senderId:e,payload:a,history:t})=>async(o,i)=>{try{o(R(!0));const{data:i}=await n.Ay.put(`sender/${e}`,a)"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Body built by the sender form (chunk 5138bc99c04a69de.js): only the changed fields among from_name and from_email, plus ips:[{id, weight}] for dedicated-IP accounts. Changing the email makes the sender unverified again."
+ },
+ {
+  "id": "inferred.senders.delete_sender",
+  "area": "Account and settings",
+  "name": "Delete a sender",
+  "description": "Removes an email sender from the account.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_id": {
+     "type": "string",
+     "description": "sender id"
+    }
+   },
+   "required": [
+    "sender_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://ip-management-api.brevo.com/api/sender/{sender_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": "deleteSender",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "await n.Ay.delete(`/sender/${e}`),r(w(!1)),r((0,s.bu)({type:l.b0.SUCCESS,formattedMessageId:\"deleteSender\""
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. The UI first checks which automations use the sender (a call to another backend)."
+ },
+ {
+  "id": "inferred.senders.check_sender",
+  "area": "Account and settings",
+  "name": "Check a sender address before saving it",
+  "description": "Validates a sender name / address / IP combination and returns a message about its domain (e.g. not authenticated, free-mail domain) shown under the form.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "from_name": {
+     "type": "string",
+     "description": "sender display name"
+    },
+    "from_email": {
+     "type": "string",
+     "description": "sender email address"
+    },
+    "ips": {
+     "type": "array",
+     "description": "dedicated IPs chosen for the sender, may be empty"
+    }
+   },
+   "required": [
+    "from_name",
+    "from_email"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ip-management-api.brevo.com/api/sender/validate",
+   "body": {
+    "from_name": "{{from_name}}",
+    "from_email": "{{from_email}}",
+    "ips": "{{ips}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "await n.Ay.post(\"/sender/validate\",{from_name:e,from_email:a,ips:t}),{message:d,domain:s}"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. POST used as a check, nothing is saved. Answer fields read: message, domain."
+ },
+ {
+  "id": "inferred.senders.send_verification_code",
+  "area": "Account and settings",
+  "name": "Send or resend a sender verification code",
+  "description": "Emails a verification code to the sender's address so that it can be verified ('Resend code').",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_id": {
+     "type": "string",
+     "description": "sender id"
+    }
+   },
+   "required": [
+    "sender_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ip-management-api.brevo.com/api/sender/{sender_id}/verify"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "M=({senderId:e,successCallback:a,isResend:t=!1})=>async o=>{try{o(P(!0)),await n.Ay.put(`/sender/${e}/verify`),t&&o((0,s.bu)({type:l.b0.SUCCESS,formattedMessageId:\"codeSent\"}))"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. No body. Errors named in the code: otp_resend_limit, sender_already_verified."
+ },
+ {
+  "id": "inferred.senders.verify_sender_with_code",
+  "area": "Account and settings",
+  "name": "Verify a sender with the code received by email",
+  "description": "Confirms a sender by submitting the 6-digit code Brevo emailed to its address.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_id": {
+     "type": "string",
+     "description": "sender id"
+    },
+    "otp": {
+     "type": "integer",
+     "description": "verification code received by email"
+    }
+   },
+   "required": [
+    "sender_id",
+    "otp"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ip-management-api.brevo.com/api/sender/{sender_id}/validate",
+   "body": {
+    "otp": "{{otp}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "validateSenderByOTP",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "await n.Ay.put(`/sender/${o}/validate`,{otp:parseInt(e,10)})"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. otp is sent as a number. Errors: otp_not_found, otp_attempts_exhausted (5 attempts), otp_expired, invalid_otp."
+ },
+ {
+  "id": "inferred.senders.check_sender_compliance",
+  "area": "Account and settings",
+  "name": "Check sender compliance of the account",
+  "description": "Returns whether the account's senders meet the mailbox providers' requirements (authenticated domain, DMARC); the home page uses it to show a warning.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/sender/complaince/validate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/29e533a79ca662e2.js",
+   "snippet": "function B(){return(0,o.f)(n.A.IP_MANAGEMENT_API_URL,\"sender/complaince/validate\")}"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the home page's fetch helper (base + '/' + path, GET with cookies by default). 'complaince' is spelled this way in the code. Response shape not seen."
+ },
+ {
+  "id": "inferred.senders.get_email_overload_protection",
+  "area": "Account and settings",
+  "name": "Get email overload protection setting",
+  "description": "Reads the 'Reduce the email overload of your contacts' setting: whether a minimum delay between marketing emails to the same contact is enforced, and its length.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/email-overload"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/b874510b5b055324.js",
+   "snippet": "const{data:a}=await o.Ay.get(\"/email-overload\");a.enabled&&e((i=a,{type:r.BN,payload:i}))"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. Answer fields: enabled, duration, unit."
+ },
+ {
+  "id": "inferred.senders.save_email_overload_protection",
+  "area": "Account and settings",
+  "name": "Turn on or change email overload protection",
+  "description": "Sets the period during which a contact cannot receive more than one marketing email (transactional emails keep being sent).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "enabled": {
+     "type": "boolean",
+     "description": "true to enforce the period"
+    },
+    "duration": {
+     "type": "integer",
+     "description": "length of the period"
+    },
+    "unit": {
+     "type": "string",
+     "description": "'hours' or 'days'"
+    }
+   },
+   "required": [
+    "enabled",
+    "duration",
+    "unit"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ip-management-api.brevo.com/api/email-overload",
+   "body": {
+    "enabled": "{{enabled}}",
+    "duration": "{{duration}}",
+    "unit": "{{unit}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/b874510b5b055324.js",
+   "snippet": "if(e({type:r.Fe}),a){const e=parseInt(n,10);await o.Ay.post(\"/email-overload\",{enabled:a,duration:e,unit:t})}"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. The UI only posts when the setting is enabled; units offered are 'hours' and 'days'. Affects the delivery of marketing campaigns."
+ },
+ {
+  "id": "inferred.senders.disable_email_overload_protection",
+  "area": "Account and settings",
+  "name": "Turn off email overload protection",
+  "description": "Removes the email overload protection setting so that contacts can again receive several marketing emails in a short time.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://ip-management-api.brevo.com/api/email-overload"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/b874510b5b055324.js",
+   "snippet": "const{emailOverloadState:{isConfigurationEnabled:a}}=i();a||await o.Ay.delete(\"/email-overload\")"
+  },
+  "notes": "Base = IP_MANAGEMENT_API_URL through the bundle's axios instance (withCredentials); a request interceptor switches the base to SDM_BACKEND_API_URL when the 'sdm_backend_feature' flag is on. No body; sent when the toggle is switched off. Marked destructive: it deletes the saved protection setting."
+ }
+]

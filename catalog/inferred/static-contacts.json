@@ -1,0 +1,3434 @@
+[
+ {
+  "id": "inferred.contacts.query_contacts_legacy",
+  "area": "Contacts",
+  "name": "List contacts matching a filter (legacy endpoint)",
+  "description": "Returns one page of contacts for a filter, as the contact listing table does when the newer segments service is not enabled for the account.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "listing query: fe_query, page, limit, searchBy..."
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/query",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "r=\"/segment/query\",...d={[r]:\"/query\",...},u=(0,o.A)(\"CONTACTS_API_URL\")...getContacts:e.query({query:e=>({url:r,method:\"POST\",body:e})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). The code sends this to contacts-api only when the account toggle 'segment-query-go-endpoint' is off; otherwise the same body goes to segments-api /segment/query. Body built elsewhere, passed through (same shape as contacts.list_contacts: fe_query, page, limit)."
+ },
+ {
+  "id": "inferred.contacts.count_contacts_cached_legacy",
+  "area": "Contacts",
+  "name": "Get the cached contact count for a filter (legacy endpoint)",
+  "description": "Returns the paginated/cached number of contacts matching a filter for the contact listing footer.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "same filter payload as the listing query"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/contact/paginated_count",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "c=\"/segment/contact/paginated_count\",...getContactCacheCount:e.query({query:e=>({url:c,method:\"POST\",body:e})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Used only when toggle 'segment-query-go-endpoint' is off (otherwise segments-api /segment/paginated_count). Body passed through."
+ },
+ {
+  "id": "inferred.contacts.count_contacts_legacy",
+  "area": "Contacts",
+  "name": "Count contacts matching a filter (legacy endpoint)",
+  "description": "Returns the exact number of contacts matching a filter in the contact listing.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "filter payload: fe_query, searchBy"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/contact/count",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "l=\"/segment/contact/count\",...getContactsCount:e.query({query:e=>({url:l,method:\"POST\",body:e})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Used only when toggle 'segment-query-go-endpoint' is off (otherwise segments-api /segment/count). Body passed through (fe_query, searchBy)."
+ },
+ {
+  "id": "inferred.contacts.bulk_copy_sms_to_whatsapp",
+  "area": "Contacts",
+  "name": "Copy SMS numbers to the WhatsApp attribute in bulk",
+  "description": "Bulk action of the contact listing that copies the SMS phone number of the selected contacts into their WhatsApp attribute.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "selected contact ids (empty when is_all_selected)"
+    },
+    "is_all_selected": {
+     "type": "boolean",
+     "description": "true to act on every contact matching fe_query"
+    },
+    "fe_query": {
+     "type": "object",
+     "description": "contact filter in the listing query format ({} = no filter)"
+    },
+    "searchBy": {
+     "type": "string",
+     "description": "free-text search applied to the listing, usually empty"
+    }
+   },
+   "required": [
+    "ids",
+    "is_all_selected"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions/copy",
+   "body": {
+    "action": "COPY_ATTRIBUTE_VALUES",
+    "source_attribute": "SMS",
+    "destination_attribute": "WHATSAPP",
+    "is_all_selected": "{{is_all_selected}}",
+    "ids": "{{ids}}",
+    "fe_query": "{{fe_query}}",
+    "searchBy": "{{searchBy}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "copySMSBulkAction:e.mutation({query:e=>({url:\"/actions/copy\",method:\"POST\",body:e})})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Body from the bulk-action modal (ActionsToRender chunk): {action:'COPY_ATTRIBUTE_VALUES', source_attribute:'SMS', destination_attribute:'WHATSAPP', is_all_selected, ids, fe_query, searchBy}; the three constants are fixed here."
+ },
+ {
+  "id": "inferred.contacts.update_consent_groups_settings",
+  "area": "Contacts",
+  "name": "Turn consent groups on or off",
+  "description": "Enables or disables the consent groups feature from Contacts > Settings > Consent groups.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "consent_group_enabled": {
+     "type": "boolean",
+     "description": "true to activate consent groups"
+    }
+   },
+   "required": [
+    "consent_group_enabled"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://contacts-api.brevo.com/contact/backend/consent-groups/settings",
+   "body": {
+    "consent_group_enabled": "{{consent_group_enabled}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "updateConsentGroupsSettings:e.mutation({query:e=>({url:\"/consent-groups/settings\",method:\"PATCH\",body:e})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Body {consent_group_enabled} taken from the settings toggle handler. The UI shows the toggle only on plans where consent groups are available (cdt_consent_group / has_ent_plan / is_pro flags)."
+ },
+ {
+  "id": "inferred.lists_segments.count_segment_contacts",
+  "area": "Lists, folders and segments",
+  "name": "Count the contacts of a saved segment",
+  "description": "Starts or reads the contact count of one saved segment from the segments page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "segment_id": {
+     "type": "integer",
+     "description": "segment id"
+    },
+    "requestId": {
+     "type": "string",
+     "description": "client-generated request id"
+    }
+   },
+   "required": [
+    "segment_id",
+    "requestId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/{segment_id}/count",
+   "query": {
+    "requestId": "{{requestId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "getContactsCountPerSegment:e.mutation({query:({segmentId:e,requestId:t})=>({url:`/segment/${e}/count?requestId=${t}`,method:\"GET\"})})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). requestId is a client-generated id used to correlate the asynchronous count."
+ },
+ {
+  "id": "inferred.lists_segments.split_segment_into_lists_legacy",
+  "area": "Lists, folders and segments",
+  "name": "Split a segment into lists (contacts-api)",
+  "description": "Splits the contacts of a segment into several static lists, from the segments page.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "split settings as the UI sends them"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/split",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "splitSegmentIntoLists:e.mutation({query:e=>({url:\"/segment/split\",method:\"POST\",body:e})})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Body is built elsewhere and passed through. The same action was captured live on segments-api /segment/split, so this contacts-api path may be the older route."
+ },
+ {
+  "id": "inferred.lists_segments.recreate_unengaged_segments",
+  "area": "Lists, folders and segments",
+  "name": "Recreate the default unengaged-contacts segments",
+  "description": "Recreates the built-in \"unengaged contacts\" filters/segments.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/recreate-unengaged"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "recreateUnengagedFilters:e.mutation({query:()=>({url:\"/segment/recreate-unengaged\",method:\"POST\"})})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). No body is sent."
+ },
+ {
+  "id": "inferred.lists_segments.list_segments_paginated_legacy",
+  "area": "Lists, folders and segments",
+  "name": "List saved segments page by page (contacts-api)",
+  "description": "Returns a page of saved segments, optionally limited to one folder and a search text, for the segments page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string",
+     "description": "segment folder id; omit for all folders"
+    },
+    "page": {
+     "type": "integer",
+     "description": "page number, starts at 1"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size, default 20"
+    },
+    "search_text": {
+     "type": "string",
+     "description": "search in segment names"
+    },
+    "sort_key": {
+     "type": "string",
+     "description": "sort field, default updated"
+    },
+    "sort_order": {
+     "type": "string",
+     "description": "asc or desc"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/listing",
+   "query": {
+    "category": "{{category}}",
+    "page": "{{page}}",
+    "limit": "{{limit}}",
+    "search_text": "{{search_text}}",
+    "sort_key": "{{sort_key}}",
+    "sort_order": "{{sort_order}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "getSegments",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "getPaginatedSegmentsList:e.query({query:({page:e=1,limit:t=20,folder_id:a,search_key:n,sort_key:o=\"updated\",sort_order:s=\"desc\"})=>({url:`${(\"all\"===a?\"/segment/listing?\":`/segment/listing?category="
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Defaults in code: page 1, limit 20, sort_key updated, sort_order desc; category is omitted for all folders. The same listing was captured on segments-api /segment/listing."
+ },
+ {
+  "id": "inferred.sms.get_transactional_sms_block_info",
+  "area": "SMS, WhatsApp and push",
+  "name": "Check whether a phone number is blocked for transactional SMS",
+  "description": "Returns the transactional SMS block entries of a phone number, shown on the contact details page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "phone_number": {
+     "type": "string",
+     "description": "contact SMS number, digits with country code"
+    }
+   },
+   "required": [
+    "phone_number"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/transactional/sms/{phone_number}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "getTransactionalSmsInfo:e.query({query:e=>`/transactional/sms/${e}`})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Returns an array of block records (reason, ts); empty when the number is not blocked."
+ },
+ {
+  "id": "inferred.sms.block_transactional_sms",
+  "area": "SMS, WhatsApp and push",
+  "name": "Block a phone number from transactional SMS",
+  "description": "Blocks transactional SMS to the phone number of a contact, from the contact details page.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "phoneNumber": {
+     "type": "string",
+     "description": "SMS number to block"
+    }
+   },
+   "required": [
+    "phoneNumber"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/transactional/sms/block",
+   "body": {
+    "phoneNumber": "{{phoneNumber}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "blockTransactionalSms:e.mutation({queryFn:async(e,t,a,n)=>n({url:\"/transactional/sms/block\",method:\"POST\",body:e})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Only phoneNumber is visible in the code (used for the optimistic cache update, reason ADMIN_SMS_BLOCKED); other body fields are unknown."
+ },
+ {
+  "id": "inferred.sms.unblock_transactional_sms",
+  "area": "SMS, WhatsApp and push",
+  "name": "Unblock a phone number for transactional SMS",
+  "description": "Removes the transactional SMS block of a phone number, from the contact details page.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "phone_number": {
+     "type": "string",
+     "description": "SMS number to unblock"
+    }
+   },
+   "required": [
+    "phone_number"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://contacts-api.brevo.com/contact/backend/transactional/sms/block/{phone_number}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "approveTransactionalSms:e.mutation({queryFn:async(e,t,a,n)=>n({url:`/transactional/sms/block/${e}`,method:\"DELETE\",body:e})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). The code also passes the phone number as the DELETE body; only the path parameter is templated here."
+ },
+ {
+  "id": "inferred.lists_segments.create_list_from_contact_page",
+  "area": "Lists, folders and segments",
+  "name": "Create a contact list (contact details page)",
+  "description": "Creates a new list from the \"add to list\" dialog of the contact details page.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "new list definition (name, folder)"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/lists",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": "createList",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "createList:e.mutation({queryFn:async(e,t,a,n)=>n({url:\"/lists\",method:\"POST\",body:e}),invalidatesTags:()=>[{type:\"allList\"}]})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Body is built in the dialog chunk and passed through (list name and folder). The lists page itself uses contacts-api-v2 /lists/create."
+ },
+ {
+  "id": "inferred.transactional.get_transactional_email_sent_info",
+  "area": "Transactional email and developer settings",
+  "name": "Get details of a transactional email sent to a contact",
+  "description": "Returns the details of one transactional email (by its UUID) for the activity timeline of the contact details page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "uuid": {
+     "type": "string",
+     "description": "transactional email UUID from the contact timeline"
+    }
+   },
+   "required": [
+    "uuid"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/transactional/emails/{uuid}"
+  },
+  "status": "inferred",
+  "public_equivalent": "getTransacEmailContent",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "getTransactionalEmailCampaignSentInfo:e.query({query:({uuid:e})=>`/transactional/emails/${e}`})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). uuid comes from a timeline activity. Response shape not seen."
+ },
+ {
+  "id": "inferred.email_campaigns.get_campaign_data_for_contact",
+  "area": "Email campaigns",
+  "name": "Get a campaign as it was sent to a contact",
+  "description": "Returns the data of an email campaign for one contact (preview link, events) for the activity timeline of the contact details page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "msg_id": {
+     "type": "integer",
+     "description": "campaign (message) id"
+    },
+    "contact_id": {
+     "type": "integer",
+     "description": "contact id"
+    }
+   },
+   "required": [
+    "msg_id",
+    "contact_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/campaign/{msg_id}/contact/{contact_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "getCampaignData:e.query({query:({msg_id:e,contact_id:t})=>`/campaign/${e}/contact/${t}`})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Response shape not seen."
+ },
+ {
+  "id": "inferred.contacts.resubscribe_contact_to_list",
+  "area": "Contacts",
+  "name": "Resubscribe a contact to a list",
+  "description": "Re-adds a contact to a list it had unsubscribed from, from the lists section of the contact details page.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "integer",
+     "description": "contact id"
+    },
+    "listId": {
+     "type": "integer",
+     "description": "list id"
+    },
+    "listName": {
+     "type": "string",
+     "description": "list name"
+    }
+   },
+   "required": [
+    "id",
+    "listId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/resubscribe-list",
+   "body": {
+    "listId": "{{listId}}",
+    "listName": "{{listName}}",
+    "id": "{{id}}",
+    "csrfName": "contact_resubscribed_list"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/e9d5444e13f3cdac.js",
+   "snippet": "async function l(e,t){const a={...t,csrfName:\"contact_resubscribed_list\"};...await n.A.put(\"/contacts/resubscribe-list\",{body:a,API_URL:e})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Body {listId, listName, id} built by the caller plus the constant csrfName."
+ },
+ {
+  "id": "inferred.contacts.list_contact_transactions",
+  "area": "Contacts",
+  "name": "List the transactions of a contact",
+  "description": "Returns the transactional attributes, the stored transactions (orders) of a contact and the date format, for the \"Manage transactions\" page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "contact id"
+    }
+   },
+   "required": [
+    "contact_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}/transactions"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/e9d5444e13f3cdac.js",
+   "snippet": "async function C(e,t){const a=`/contacts/${t}/transactions`;try{const{data:t}=await n.A.get(a,e);return t}"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Response: {attributes, transactions, dateFormat}. Transactions exist only when transactional attributes are defined."
+ },
+ {
+  "id": "inferred.contacts.create_contact_transaction",
+  "area": "Contacts",
+  "name": "Add a transaction to a contact",
+  "description": "Creates a transaction (order) with its transactional attribute values on a contact.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "contact id"
+    },
+    "idAttributeName": {
+     "type": "string",
+     "description": "name of the primary (id) transactional attribute, e.g. ORDER_ID"
+    },
+    "transaction": {
+     "type": "object",
+     "description": "transactional attribute name -> value"
+    }
+   },
+   "required": [
+    "contact_id",
+    "transaction",
+    "idAttributeName"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}/transactions",
+   "body": {
+    "transaction": "{{transaction}}",
+    "idAttributeName": "{{idAttributeName}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/e9d5444e13f3cdac.js",
+   "snippet": "async function v(e,t,a){const i=`/contacts/${t}/transactions`,...await n.A.post(i,{body:a,csrfPayload:s,config:o,API_URL:e})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Body {transaction, idAttributeName} from the create-transaction form; transaction maps each transactional attribute name to its value."
+ },
+ {
+  "id": "inferred.contacts.update_contact_transaction",
+  "area": "Contacts",
+  "name": "Edit a transaction of a contact",
+  "description": "Updates the attribute values of one transaction (order) of a contact.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "contact id"
+    },
+    "idAttributeName": {
+     "type": "string",
+     "description": "name of the primary (id) transactional attribute, e.g. ORDER_ID"
+    },
+    "transaction": {
+     "type": "object",
+     "description": "transactional attribute name -> new value"
+    },
+    "id": {
+     "type": "string",
+     "description": "value of the id attribute of the transaction to edit"
+    }
+   },
+   "required": [
+    "contact_id",
+    "transaction",
+    "idAttributeName",
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}/transactions",
+   "body": {
+    "csrfName": "contact_update_transaction",
+    "transaction": "{{transaction}}",
+    "idAttributeName": "{{idAttributeName}}",
+    "id": "{{id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/e9d5444e13f3cdac.js",
+   "snippet": "async function E(e,t,a){const i=`/contacts/${t}/transactions`,s={csrfName:\"contact_update_transaction\",...a};...await n.A.put(i,{body:s,API_URL:e})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Body {transaction, idAttributeName, id} from the form plus the constant csrfName."
+ },
+ {
+  "id": "inferred.contacts.delete_contact_transactions",
+  "area": "Contacts",
+  "name": "Delete transactions of a contact",
+  "description": "Deletes selected transactions (orders) of a contact, or all of them when no id list is given.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "contact id"
+    },
+    "idAttributeName": {
+     "type": "string",
+     "description": "name of the primary (id) transactional attribute, e.g. ORDER_ID"
+    },
+    "idsList": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "id-attribute values of the transactions to delete; omit to delete all"
+    }
+   },
+   "required": [
+    "contact_id",
+    "idAttributeName"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}/transactions",
+   "body": {
+    "idAttributeName": "{{idAttributeName}}",
+    "idsList": "{{idsList}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/e9d5444e13f3cdac.js",
+   "snippet": "async function w(e,t,a){const i=`/contacts/${t}/transactions`,...await n.A.del(i,{body:{payload:a},API_URL:e,csrfPayload:s})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). The wrapper sends the payload as the DELETE request body: {idAttributeName, idsList}. The list page omits idsList when every row is selected, which deletes all transactions."
+ },
+ {
+  "id": "inferred.lists_segments.list_unified_events_legacy",
+  "area": "Lists, folders and segments",
+  "name": "List event types available for segmentation (contacts-api)",
+  "description": "Returns the catalog of unified events (and optionally custom object events) that can be used as segment or trigger conditions.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "include_objects": {
+     "type": "boolean",
+     "description": "true to include custom-object events"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/events/unified",
+   "query": {
+    "include_objects": "{{include_objects}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "loyalty.brevo.com",
+   "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
+   "snippet": "reducerPath:\"unifiedEventAPI\",baseQuery:(0,r.Su)(i.NY),endpoints:e=>({getUnifiedEvent:e.query({query:()=>({url:\"/events/unified\",method:\"GET\"})})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). i.NY is CONTACTS_API_URL in the loyalty bundle; the older segment builder (crm, sms-campaign) adds ?include_objects=true. Newer builds read segments-api /segment/events/unified."
+ },
+ {
+  "id": "inferred.lists_segments.list_custom_events_legacy",
+  "area": "Lists, folders and segments",
+  "name": "List custom events available for segmentation (contacts-api)",
+  "description": "Returns the custom events tracked for the account, for the segment builder.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/events/custom"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "crm.brevo.com",
+   "file": "discovery/bundles/raw/11d02c4d2d5a1812.js",
+   "snippet": "la=(e,t,n)=>{const{...CONTACTS_API_URL:o,...}...default:return o}} ... sa(n,\"events/custom\")"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build (crm, sms-campaign, marketing-reports bundles); the fetch helper uses GET when no data is passed. Newer builds call segments-api /segment/events/custom."
+ },
+ {
+  "id": "inferred.lists_segments.get_event_top_properties_legacy",
+  "area": "Lists, folders and segments",
+  "name": "Suggest values for an event property (contacts-api)",
+  "description": "Returns the most frequent values of an event property, used for autocompletion in segment conditions.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "event_filter": {
+     "type": "object",
+     "description": "{condition, type, property:{field, value}, channel?, source?}"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "max suggestions, code sends 50"
+    }
+   },
+   "required": [
+    "event_filter"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/events/top-properties",
+   "body": {
+    "event_filter": "{{event_filter}}",
+    "limit": "{{limit}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "crm.brevo.com",
+   "file": "discovery/bundles/raw/11d02c4d2d5a1812.js",
+   "snippet": "ua=async(e,t,n)=>{const a=la(t,n);try{return await sa(a,\"events/top-properties\",e)} ... ua({data:t},d,p)"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; helper sends POST because data is present. Body {event_filter:{condition,type,property:{field,value},channel?,source?},limit:50}. Newer builds call segments-api."
+ },
+ {
+  "id": "inferred.lists_segments.list_message_tags_for_segments",
+  "area": "Lists, folders and segments",
+  "name": "List campaign tags usable in segment conditions",
+  "description": "Returns the tags of sent messages of a given type, to filter contacts by campaign tag in the segment builder.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string",
+     "description": "message type/channel, e.g. email or sms"
+    },
+    "name": {
+     "type": "string",
+     "description": "tag name search, may be empty"
+    }
+   },
+   "required": [
+    "type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/message/tags",
+   "query": {
+    "type": "{{type}}",
+    "name": "{{name}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "sms-campaign.brevo.com",
+   "file": "discovery/bundles/raw/80a481a88e6d6814.js",
+   "snippet": "const a=`segment/message/tags?type=${e}&name=${n}`;return await(0,o.uE)(t,a)"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build (sms-campaign, marketing-reports); GET because no data is passed. type is the message channel, name an optional search text."
+ },
+ {
+  "id": "inferred.lists_segments.list_contact_owners_for_segments",
+  "area": "Lists, folders and segments",
+  "name": "List contact owners usable in segment conditions",
+  "description": "Returns the users that can be chosen as \"contact owner\" in a segment condition.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/contact-owners"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "sms-campaign.brevo.com",
+   "file": "discovery/bundles/raw/80a481a88e6d6814.js",
+   "snippet": "l=async(e,n)=>{const t=r(e,n);try{return await(0,o.uE)(t,\"segment/contact-owners\")}"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; newer builds call segments-api /segment/all-contact-owners."
+ },
+ {
+  "id": "inferred.lists_segments.list_lists_for_segments",
+  "area": "Lists, folders and segments",
+  "name": "List contact lists for segment conditions (contacts-api)",
+  "description": "Returns the contact lists that can be used in a \"belongs to list\" segment condition.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/lists"
+  },
+  "status": "inferred",
+  "public_equivalent": "getLists",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "sms-campaign.brevo.com",
+   "file": "discovery/bundles/raw/80a481a88e6d6814.js",
+   "snippet": "p=async(e,n)=>{const t=r(e,n);try{return await(0,o.uE)(t,\"lists\")}"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; GET because no data is passed. Newer builds call segments-api /segment/lists."
+ },
+ {
+  "id": "inferred.lists_segments.get_segment_attribute_values",
+  "area": "Lists, folders and segments",
+  "name": "List the options of a category attribute for segment conditions",
+  "description": "Returns the possible values of a category / multiple-choice contact attribute for the segment builder.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "attribute_name": {
+     "type": "string",
+     "description": "contact attribute key"
+    },
+    "type": {
+     "type": "string",
+     "description": "attribute type, e.g. multi_category"
+    }
+   },
+   "required": [
+    "attribute_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/properties/attributes/{attribute_name}",
+   "query": {
+    "type": "{{type}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "sms-campaign.brevo.com",
+   "file": "discovery/bundles/raw/80a481a88e6d6814.js",
+   "snippet": "return await(0,o.uE)(t,`segment/properties/attributes/${e}?type=${n}`)"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; type defaults to the multi-category constant in code. Same path was captured on segments-api."
+ },
+ {
+  "id": "inferred.lists_segments.get_object_association_paths",
+  "area": "Lists, folders and segments",
+  "name": "List object association paths for segment conditions",
+  "description": "Returns the custom-object association paths from an object type to contacts, used to build segment conditions on related objects.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, default contact"
+    }
+   },
+   "required": [
+    "object_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/unified_object/paths/{object_type}/contacts"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "sms-campaign.brevo.com",
+   "file": "discovery/bundles/raw/80a481a88e6d6814.js",
+   "snippet": "return await(0,o.uE)(t,`segment/unified_object/paths/${n}/contacts`)"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; object_type defaults to \"contact\". Custom objects are plan-gated."
+ },
+ {
+  "id": "inferred.lists_segments.get_object_properties_for_segments",
+  "area": "Lists, folders and segments",
+  "name": "List attributes of an associated object for segment conditions",
+  "description": "Returns the attributes of a custom object type that can be used in segment conditions on contacts.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key"
+    }
+   },
+   "required": [
+    "object_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/unified_object/properties/{object_type}/contacts"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "crm.brevo.com",
+   "file": "discovery/bundles/raw/11d02c4d2d5a1812.js",
+   "snippet": "da=async(e,t)=>{const n=la(e,!0);try{return await sa(n,`segment/unified_object/properties/${t}/contacts`)}"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; response has data.attributes. Custom objects are plan-gated."
+ },
+ {
+  "id": "inferred.email_campaigns.list_campaigns_for_conditions",
+  "area": "Email campaigns",
+  "name": "List campaigns for a segment or automation condition",
+  "description": "Returns sent campaigns (id and name) by type, to pick a campaign in a segment condition or an automation step.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pageNumber": {
+     "type": "integer",
+     "description": "page number, starts at 1"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size, default 100"
+    },
+    "type": {
+     "type": "string",
+     "description": "campaign type, e.g. all, email, sms"
+    },
+    "name": {
+     "type": "string",
+     "description": "campaign name search"
+    },
+    "campaignIds": {
+     "type": "string",
+     "description": "comma-separated campaign ids to fetch"
+    }
+   },
+   "required": [
+    "type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/campaigns/list",
+   "query": {
+    "pageNumber": "{{pageNumber}}",
+    "limit": "{{limit}}",
+    "type": "{{type}}",
+    "name": "{{name}}",
+    "campaignIds": "{{campaignIds}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "getCampaignsList:`${i.A?.CONTACTS_API_URL}/campaigns/list` ... (0,c.buildUrl)(\"getCampaignsList\",null,{pageNumber:1,limit:100,type:\"all\",campaignIds:t})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Query from the workflow editor and the older segment builder: pageNumber, limit, type, optional name and campaignIds (comma separated)."
+ },
+ {
+  "id": "inferred.email_campaigns.list_clicked_links_by_campaigns",
+  "area": "Email campaigns",
+  "name": "List the links of campaigns for a \"clicked link\" condition",
+  "description": "Returns the tracked links of the given campaigns so that a segment condition can target contacts who clicked a specific link.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignIds": {
+     "type": "string",
+     "description": "comma-separated campaign ids"
+    },
+    "campaignType": {
+     "type": "string",
+     "description": "\"sms\" for SMS campaigns, omit for email"
+    }
+   },
+   "required": [
+    "campaignIds"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/campaign/clicked-links-by-campaigns",
+   "query": {
+    "campaignIds": "{{campaignIds}}",
+    "campaignType": "{{campaignType}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/36489a7373c236c7.js",
+   "snippet": "p=\"campaign/clicked-links-by-campaigns\" ... baseQuery:(0,n.B)(\"contacts\") ... getMarketingCampaigns:...url:T(p,{campaignIds:t,...r&&{campaignType:\"sms\"}})"
+  },
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Current segment-builder build (destination \"contacts\"). campaignType=sms is added only for SMS campaigns."
+ },
+ {
+  "id": "inferred.contacts.update_attribute_migration_status",
+  "area": "Contacts",
+  "name": "Mark contact preferences as migrated to the new storage",
+  "description": "Flags that the column-order or export preferences of the contact listing were migrated to the unified-objects metadata store.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "preference_type": {
+     "type": "string",
+     "description": "preferences_show_order or preferences_export"
+    },
+    "status": {
+     "type": "boolean",
+     "description": "true once migrated"
+    }
+   },
+   "required": [
+    "preference_type",
+    "status"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://contacts-api-v2.brevo.com/attributes/migration-status",
+   "body": {
+    "preference_type": "{{preference_type}}",
+    "status": "{{status}}"
+   }
+  },
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "updateMetadataMigrationStatus:e.mutation({query:({type:e=r.yg.SHOW_ORDER,isEnabled:t})=>({method:\"PATCH\",url:\"/attributes/migration-status\",body:{preference_type:e,status:t}})",
+   "captures": [
+    "c162982"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer"
+  },
+  "notes": "Base = CONTACTS_API_URL_VERSION_2. Called automatically after the preferences are created in unified-objects; preference_type is 'preferences_show_order' or 'preferences_export'."
+ },
+ {
+  "id": "inferred.contacts.suggest_import_mapping_from_file",
+  "area": "Contacts",
+  "name": "Suggest a column mapping for an import file",
+  "description": "Uploads the CSV/TXT file being imported and returns an AI-suggested mapping of its columns to contact attributes.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "file_path": {
+     "type": "string",
+     "description": "local path of the CSV/TXT file"
+    }
+   },
+   "required": [
+    "file_path"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/import/suggest-mapping-from-file",
+   "body": {},
+   "bodyType": "multipart",
+   "files": {
+    "file": "file_path"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-import.brevo.com",
+   "file": "discovery/bundles/raw/6085a881901bd770.js",
+   "snippet": "s=(0,d.Ay)(\"IMPORT_API_URL\")+\"/suggest-mapping-from-file\";return{promise:fetch(s,{credentials:\"include\",method:\"POST\",body:t,signal:a.signal})"
+  },
+  "notes": "Base = IMPORT_API_URL ('https://contacts-api-v2.brevo.com/import'). The body is a FormData with the file in the field \"file\" (StartCsvImport chunk: o.append(\"file\",e[0])). The helper returns null on a non-2xx answer."
+ },
+ {
+  "id": "inferred.contacts.suggest_import_mapping",
+  "area": "Contacts",
+  "name": "Suggest a column mapping for pasted import data",
+  "description": "Returns an AI-suggested mapping of the columns of copy-pasted contact data to contact attributes.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "import_headers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "column headers (empty ones become 'FIELD n'); send with sample_rows when the data has a header row"
+    },
+    "sample_rows": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     },
+     "description": "sample rows as {header: value} objects; used with import_headers"
+    },
+    "sample_rows_without_headers": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "description": "sample rows as arrays of cell values; send this alone when the data has no header row"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/import/suggest-mapping",
+   "body": {
+    "import_headers": "{{import_headers}}",
+    "sample_rows": "{{sample_rows}}",
+    "sample_rows_without_headers": "{{sample_rows_without_headers}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-import.brevo.com",
+   "file": "discovery/bundles/raw/6085a881901bd770.js",
+   "snippet": "const e=(0,d.Ay)(\"IMPORT_API_URL\")+\"/suggest-mapping\",t=S({headers:r,rows:i},n);...fetch(e,{credentials:\"include\",method:\"POST\",body:JSON.stringify(t)"
+  },
+  "notes": "Base = IMPORT_API_URL ('https://contacts-api-v2.brevo.com/import'). The code sends either {import_headers, sample_rows} (headers present) or {sample_rows_without_headers}, never both. Response has a mappings field. Called only when the paste-import flow asks for suggestions."
+ },
+ {
+  "id": "inferred.contacts.add_attribute_during_import",
+  "area": "Contacts",
+  "name": "Create a contact attribute from the import mapping step",
+  "description": "Creates a new contact attribute while mapping the columns of an import (older attribute flow).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "fieldName": {
+     "description": "attribute name, or [name, comma-separated options] for category attributes"
+    },
+    "attrtype": {
+     "type": "string",
+     "description": "attribute family, e.g. user_att (normal) or tran_att (transactional)"
+    },
+    "datatype": {
+     "type": "string",
+     "description": "text, float, date, boolean, category, multi_category..."
+    }
+   },
+   "required": [
+    "fieldName",
+    "attrtype",
+    "datatype"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/import/add-attribute",
+   "body": {
+    "fieldName": "{{fieldName}}",
+    "attrtype": "{{attrtype}}",
+    "datatype": "{{datatype}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-import.brevo.com",
+   "file": "discovery/bundles/raw/0977c7ae0e57b388.js",
+   "snippet": "const a=(0,d.Ay)(\"IMPORT_API_URL\")+\"/add-attribute\";fetch(a,{credentials:\"include\",method:\"POST\",body:JSON.stringify({fieldName:...,attrtype:t.attrType,datatype:"
+  },
+  "notes": "Base = IMPORT_API_URL ('https://contacts-api-v2.brevo.com/import'). Used when feature toggle 'contact-attribute-fe-v2' is off (otherwise POST /app/objects/contact/attributes). For category attributes fieldName is [name, 'opt1,opt2']. attrtype is e.g. user_att or tran_att."
+ },
+ {
+  "id": "inferred.contacts.format_import_phone_numbers",
+  "area": "Contacts",
+  "name": "Format phone numbers of an import column",
+  "description": "Normalises the SMS/phone values of a mapped import column for a chosen country code, in the import mapping step.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "language": {
+     "type": "string",
+     "description": "UI language code"
+    },
+    "countryCode": {
+     "type": "string",
+     "description": "country calling code chosen in the UI"
+    },
+    "smsData": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "phone values of the column"
+    }
+   },
+   "required": [
+    "countryCode",
+    "smsData"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/import/format-sms",
+   "body": {
+    "language": "{{language}}",
+    "countryCode": "{{countryCode}}",
+    "smsData": "{{smsData}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-import.brevo.com",
+   "file": "discovery/bundles/raw/fa7d70b4d911747a.js",
+   "snippet": "a=(0,v.Ay)(\"IMPORT_API_URL\")+\"/format-sms\";fetch(a,{credentials:\"include\",method:\"POST\",body:JSON.stringify({language:...,countryCode:t,smsData:"
+  },
+  "notes": "Base = IMPORT_API_URL ('https://contacts-api-v2.brevo.com/import'). smsData is the sample data of the mapped column; nothing is stored by this call."
+ },
+ {
+  "id": "inferred.contacts.create_consent_group",
+  "area": "Contacts",
+  "name": "Create a consent group",
+  "description": "Creates a consent group (a named communication preference contacts can subscribe to) from Contacts > Consent groups.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "consent group name"
+    },
+    "description": {
+     "type": "string",
+     "description": "optional description (omitted when empty)"
+    },
+    "signupMode": {
+     "type": "string",
+     "enum": [
+      "manual",
+      "automatic"
+     ],
+     "description": "how contacts join the group; the wizard defaults to manual"
+    },
+    "listIds": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "ids of the lists whose contacts are added to the group (may be empty)"
+    }
+   },
+   "required": [
+    "name",
+    "signupMode",
+    "listIds"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contact-service-api.brevo.com/v1/consent-groups",
+   "body": {
+    "name": "{{name}}",
+    "description": "{{description}}",
+    "signupMode": "{{signupMode}}",
+    "listIds": "{{listIds}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "createConsentGroup",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "s=\"v1/consent-groups\",...createConsentGroup:e.mutation({query:e=>({url:`/${s}`,method:\"POST\",body:e})"
+  },
+  "notes": "Base = CONTACTS_SERVICE_DOMAIN ('https://contact-service-api.brevo.com'). Consent groups are plan-gated (status flags cdt_consent_group, has_ent_plan, is_pro). Body from the creation wizard (ConsentGroupsCreate chunk): {name, description?, signupMode, listIds}. The response carries the new id."
+ },
+ {
+  "id": "inferred.contacts.update_consent_group",
+  "area": "Contacts",
+  "name": "Edit a consent group",
+  "description": "Renames a consent group, changes its description or its sign-up mode (edit dialog of Contacts > Consent groups).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "integer",
+     "description": "consent group id"
+    },
+    "name": {
+     "type": "string",
+     "description": "consent group name (max 255 characters in the form)"
+    },
+    "description": {
+     "type": "string",
+     "description": "optional description (omitted when empty)"
+    },
+    "signupMode": {
+     "type": "string",
+     "enum": [
+      "manual",
+      "automatic"
+     ],
+     "description": "how contacts join the group"
+    },
+    "caller": {
+     "type": "string",
+     "enum": [
+      "listing",
+      "detail"
+     ],
+     "description": "screen the edit dialog was opened from; the UI sends it with the body"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "signupMode"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://contact-service-api.brevo.com/v1/consent-groups/{id}",
+   "body": {
+    "name": "{{name}}",
+    "description": "{{description}}",
+    "signupMode": "{{signupMode}}",
+    "caller": "{{caller}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "updateConsentGroup",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "updateConsentGroup:e.mutation({query:({id:e,...t})=>({url:`/${s}/${e}`,method:\"PUT\",body:t})"
+  },
+  "notes": "Base = CONTACTS_SERVICE_DOMAIN ('https://contact-service-api.brevo.com'). Consent groups are plan-gated (status flags cdt_consent_group, has_ent_plan, is_pro). Every field except id goes into the body; the edit dialog sends {name, description?, signupMode, caller}."
+ },
+ {
+  "id": "inferred.contacts.delete_consent_group",
+  "area": "Contacts",
+  "name": "Delete a consent group",
+  "description": "Deletes a consent group; the UI asks for a typed confirmation and checks dependent campaigns/automations first.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "consent group id"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contact-service-api.brevo.com/v1/consent-groups/delete",
+   "body": {
+    "id": "{{id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "deleteConsentGroup",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "deleteConsentGroup:e.mutation({query:({id:e})=>({url:`/${s}/delete`,method:\"POST\",body:{id:e}})"
+  },
+  "notes": "Base = CONTACTS_SERVICE_DOMAIN ('https://contact-service-api.brevo.com'). Consent groups are plan-gated (status flags cdt_consent_group, has_ent_plan, is_pro). Deletion is a POST with the id in the body, not a DELETE."
+ },
+ {
+  "id": "inferred.contacts.delete_default_consent_groups",
+  "area": "Contacts",
+  "name": "Delete the default consent groups",
+  "description": "Removes the consent groups that Brevo created by default when the feature was activated.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contact-service-api.brevo.com/v1/consent-groups/delete-defaults"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "deleteDefaultConsentGroup:e.mutation({query:()=>({url:`/${s}/delete-defaults`,method:\"POST\"})"
+  },
+  "notes": "Base = CONTACTS_SERVICE_DOMAIN ('https://contact-service-api.brevo.com'). Consent groups are plan-gated (status flags cdt_consent_group, has_ent_plan, is_pro). No body is sent."
+ },
+ {
+  "id": "inferred.objects.list_object_types",
+  "area": "Contacts",
+  "name": "List object types (custom objects)",
+  "description": "Returns every object type of the account (system and custom) with optional attribute, record and association counts, for Contacts > Settings > Objects.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "attribute_count": {
+     "type": "boolean",
+     "description": "include the number of attributes"
+    },
+    "object_records_count": {
+     "type": "boolean",
+     "description": "include the number of records"
+    },
+    "include_associations_count": {
+     "type": "boolean",
+     "description": "include the number of associations"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/schema",
+   "query": {
+    "attribute_count": "{{attribute_count}}",
+    "object_records_count": "{{object_records_count}}",
+    "include_associations_count": "{{include_associations_count}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "getObjectConfigurations:...r.append(\"attribute_count\",t),...append(\"object_records_count\",a),...append(\"include_associations_count\",o),{url:`/app/objects/schema?${r.toString()}`"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). The three query flags are optional; without them the call returns labels only (objects[].object_type, singular_label, plural_label, is_system)."
+ },
+ {
+  "id": "inferred.objects.create_object_type",
+  "area": "Contacts",
+  "name": "Create a custom object type",
+  "description": "Creates a new custom object (labels, primary attribute and attributes) from the object creation wizard.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "body": {
+     "type": "object",
+     "description": "object definition: labels, attributes, primary attribute"
+    }
+   },
+   "required": [
+    "object_type",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/schema",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "createObjectConfiguration:e.mutation({query:e=>{let{objectType:t,body:a}=e;return{url:`/app/objects/${t}/schema`,method:\"POST\",body:a}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Body is assembled by the wizard and passed through (labels, attributes). The number of objects is limited by object_limit."
+ },
+ {
+  "id": "inferred.objects.update_object_type",
+  "area": "Contacts",
+  "name": "Edit a custom object type",
+  "description": "Changes the labels or settings of an existing custom object.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "body": {
+     "type": "object",
+     "description": "fields to change, e.g. labels"
+    }
+   },
+   "required": [
+    "object_type",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/schema",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "editObjectConfiguration:e.mutation({query:e=>{let{objectType:t,body:a}=e;return{url:`/app/objects/${t}/schema`,method:\"PATCH\",body:a}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Body passed through."
+ },
+ {
+  "id": "inferred.objects.delete_object_type",
+  "area": "Contacts",
+  "name": "Delete a custom object type",
+  "description": "Deletes a custom object definition together with its records.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    }
+   },
+   "required": [
+    "object_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/schema"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "deleteObjectConfiguration:e.mutation({query:e=>{let{objectType:t}=e;return{url:`/app/objects/${t}/schema`,method:\"DELETE\"}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). No body."
+ },
+ {
+  "id": "inferred.objects.list_object_attributes",
+  "area": "Contacts",
+  "name": "List the attributes of an object type",
+  "description": "Returns the attributes defined on an object type (custom object, or loyalty objects such as membership, balance and tier).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    }
+   },
+   "required": [
+    "object_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/attributes"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "reducerPath:\"attributesApi\",baseQuery:(0,r.A)(\"UNIFIED_OBJECTS_APP_DOMAIN\"),...getAttributes:...url:`/app/objects/${t}/attributes`,method:\"GET\""
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Response has an attributes array. Contact attributes use the contacts-api-v2 host instead."
+ },
+ {
+  "id": "inferred.objects.create_object_attribute",
+  "area": "Contacts",
+  "name": "Add an attribute to an object type",
+  "description": "Creates a new attribute on a custom object.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "body": {
+     "type": "object",
+     "description": "attribute definition, e.g. {label, type, key, options}"
+    }
+   },
+   "required": [
+    "object_type",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/attributes",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "createAttribute:e.mutation({query:e=>{let{body:t,objectType:a}=e;return{url:`/app/objects/${a}/attributes`,method:\"POST\",body:t}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Body passed through; for contacts the equivalent body is {label, type, key, options?}."
+ },
+ {
+  "id": "inferred.objects.update_object_attribute",
+  "area": "Contacts",
+  "name": "Edit an attribute of an object type",
+  "description": "Renames an attribute of a custom object or changes its options.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "attribute_key": {
+     "type": "string",
+     "description": "attribute key"
+    },
+    "body": {
+     "type": "object",
+     "description": "fields to change"
+    }
+   },
+   "required": [
+    "object_type",
+    "attribute_key",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/attributes/{attribute_key}",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "editAttribute:e.mutation({query:e=>{let{attributeKey:t,body:a,objectType:o}=e;return{url:`/app/objects/${o}/attributes/${t}`,method:\"PATCH\",body:a}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Body passed through."
+ },
+ {
+  "id": "inferred.objects.delete_object_attribute",
+  "area": "Contacts",
+  "name": "Delete an attribute of an object type",
+  "description": "Removes an attribute from a custom object; the values stored in records are lost.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "attribute_key": {
+     "type": "string",
+     "description": "attribute key"
+    }
+   },
+   "required": [
+    "object_type",
+    "attribute_key"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/attributes/{attribute_key}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "deleteAttribute:e.mutation({query:e=>{let{attributeKey:t,body:a,objectType:o}=e;return{url:`/app/objects/${o}/attributes/${t}`,method:\"DELETE\",body:a}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). The code can send an optional body with the DELETE; its content is not visible and is not templated here."
+ },
+ {
+  "id": "inferred.objects.get_attribute_visibility",
+  "area": "Contacts",
+  "name": "Get which object attributes are shown in the listing",
+  "description": "Returns the attribute visibility settings of the records table of an object type.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    }
+   },
+   "required": [
+    "object_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/views/listing/attribute_visibility"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "getAttributesVisibility:e.query({query:e=>{let{objectType:t}=e;return{url:`/app/objects/${t}/views/listing/attribute_visibility`,method:\"GET\"}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Response shape not seen."
+ },
+ {
+  "id": "inferred.objects.set_attribute_visibility",
+  "area": "Contacts",
+  "name": "Choose which object attributes are shown in the listing",
+  "description": "Saves the attributes shown as columns in the records table of an object type.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "body": {
+     "type": "object",
+     "description": "visibility settings"
+    }
+   },
+   "required": [
+    "object_type",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/views/listing/attribute_visibility",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "setAttributesVisibility:e.mutation({query:e=>{let{objectType:t,body:a}=e;return{url:`/app/objects/${t}/views/listing/attribute_visibility`,method:\"POST\",body:a}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Body passed through."
+ },
+ {
+  "id": "inferred.objects.upload_object_records_csv",
+  "area": "Contacts",
+  "name": "Upload a CSV of object records",
+  "description": "Uploads a CSV file of records for a custom object as the first step of the import; returns the detected columns for mapping.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "file_path": {
+     "type": "string",
+     "description": "local path of the CSV file"
+    }
+   },
+   "required": [
+    "object_type",
+    "file_path"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/import/upload",
+   "body": {},
+   "bodyType": "multipart",
+   "files": {
+    "file": "file_path"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "uploadCsv:...const o=new FormData;return o.append(\"file\",a),{url:`/app/objects/${t}/import/upload`,method:\"POST\",body:o}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Multipart with one field \"file\". Nothing is imported until the confirm step. Needs has_import_object_access."
+ },
+ {
+  "id": "inferred.objects.confirm_object_records_import",
+  "area": "Contacts",
+  "name": "Confirm the import of object records",
+  "description": "Starts the import of an uploaded CSV of custom object records with the chosen column mapping.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "body": {
+     "type": "object",
+     "description": "upload reference and column mapping"
+    }
+   },
+   "required": [
+    "object_type",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/import/confirm",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "confirmCsvImport:e.mutation({query:e=>{let{objectType:t,body:a}=e;return{url:`/app/objects/${t}/import/confirm`,method:\"PATCH\",body:a}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Body (upload reference and mapping) passed through; errors come back as mappingErrors."
+ },
+ {
+  "id": "inferred.objects.list_object_records",
+  "area": "Contacts",
+  "name": "List the records of an object type",
+  "description": "Returns a page of records of a custom object (or of a system object) for the records table or a record picker.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size"
+    },
+    "page_num": {
+     "type": "integer",
+     "description": "page number, starts at 1"
+    },
+    "search": {
+     "type": "string",
+     "description": "search text"
+    },
+    "last_seen_record": {
+     "type": "string",
+     "description": "cursor: id of the last record of the previous page"
+    }
+   },
+   "required": [
+    "object_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/records",
+   "query": {
+    "limit": "{{limit}}",
+    "page_num": "{{page_num}}",
+    "search": "{{search}}",
+    "last_seen_record": "{{last_seen_record}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "getrecords",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "getObjectRecordList:...i.append(\"limit\",a),...(\"page_num\",o),...(\"search\",r),...(\"last_seen_record\",s),{url:`/app/objects/${t}/records?${i.toString()}`,method:\"GET\"}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). The contact details page calls it with limit=1000&page_num=1 when no page is given."
+ },
+ {
+  "id": "inferred.objects.count_object_records",
+  "area": "Contacts",
+  "name": "Count the records of an object type",
+  "description": "Returns the number of records of an object type, with the same search as the records table.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size"
+    },
+    "page_num": {
+     "type": "integer",
+     "description": "page number, starts at 1"
+    },
+    "search": {
+     "type": "string",
+     "description": "search text"
+    },
+    "last_seen_record": {
+     "type": "string",
+     "description": "cursor: id of the last record of the previous page"
+    }
+   },
+   "required": [
+    "object_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/records/count",
+   "query": {
+    "limit": "{{limit}}",
+    "page_num": "{{page_num}}",
+    "search": "{{search}}",
+    "last_seen_record": "{{last_seen_record}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "getObjectRecordCount:...{url:`/app/objects/${t}/records/count?${i.toString()}`,method:\"GET\"}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Same optional query parameters as the records list."
+ },
+ {
+  "id": "inferred.objects.upsert_object_records",
+  "area": "Contacts",
+  "name": "Create or update a record of an object type",
+  "description": "Creates or updates a record of a custom object from the records table.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "body": {
+     "type": "object",
+     "description": "record payload (attributes, identifiers)"
+    }
+   },
+   "required": [
+    "object_type",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": "upsertrecords",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "updateRecords:e.mutation({query:e=>{let{objectType:t,record:a}=e;return{url:`/app/objects/${t}`,method:\"POST\",body:a}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). The record payload is built by the form and passed through. Available only when the plan response has crud_release."
+ },
+ {
+  "id": "inferred.objects.batch_delete_object_records",
+  "area": "Contacts",
+  "name": "Delete records of an object type",
+  "description": "Deletes the selected records of a custom object.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "record ids to delete"
+    }
+   },
+   "required": [
+    "object_type",
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/batch/delete",
+   "body": {
+    "identifiers": {
+     "ids": "{{ids}}"
+    }
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "batchDeleteObjectRecords",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "batchDeleteRecords:e.mutation({query:e=>{let{objectType:t,ids:a}=e;return{url:`/app/objects/${t}/batch/delete`,method:\"POST\",body:{identifiers:{ids:a}}}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Deletion is a POST with the record ids in identifiers.ids."
+ },
+ {
+  "id": "inferred.objects.list_object_associations",
+  "area": "Contacts",
+  "name": "List the associations of an object type",
+  "description": "Returns the object types an object is associated with (cardinality, labels, association key).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    }
+   },
+   "required": [
+    "object_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/associations/schema"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "getObjectsAssociations:e.query({query:e=>{let{objectType:t}=e;return{url:`/app/objects/${t}/associations/schema`,method:\"GET\"}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Response: associations[] with object_type, labels, is_system, cardinality, association_key."
+ },
+ {
+  "id": "inferred.objects.create_object_association",
+  "area": "Contacts",
+  "name": "Create an association between two object types",
+  "description": "Defines an association (relationship) between a custom object and another object type.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "associated_object_type": {
+     "type": "string",
+     "description": "object type key of the other side of the association"
+    },
+    "body": {
+     "type": "object",
+     "description": "association settings, e.g. cardinality and labels"
+    }
+   },
+   "required": [
+    "object_type",
+    "associated_object_type",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/associations/{associated_object_type}/schema",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "createAssociationConfiguration:...{url:`/app/objects/${t}/associations/${a}/schema`,method:\"POST\",body:o}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Body (cardinality, labels) passed through. Labeled associations depend on the labeled_associations plan flag."
+ },
+ {
+  "id": "inferred.objects.delete_object_association",
+  "area": "Contacts",
+  "name": "Delete an association between two object types",
+  "description": "Removes the association definition between two object types; existing links between records are lost.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key, e.g. contact, company, deal or a custom object key"
+    },
+    "associated_object_type": {
+     "type": "string",
+     "description": "object type key of the other side of the association"
+    }
+   },
+   "required": [
+    "object_type",
+    "associated_object_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/associations/{associated_object_type}/schema"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "deleteObjectAssociation:...{url:`/app/objects/${o}/associations/${t}/schema`,method:\"DELETE\",body:a}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). The code can send an optional body with the DELETE (content not visible, not templated here)."
+ },
+ {
+  "id": "inferred.objects.save_organization_metadata",
+  "area": "Contacts",
+  "name": "Save the object-setup answers of the organization",
+  "description": "Stores organization-level metadata collected by the custom objects onboarding stepper.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "metadata collected by the stepper"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-objects.brevo.com/app/objects/organization-metadata",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "objects-frontend.brevo.com",
+   "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
+   "snippet": "postOrganizationMetadata:e.mutation({query:e=>{let{body:t}=e;return{url:\"/app/objects/organization-metadata\",method:\"POST\",body:JSON.stringify(t)}}"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Body passed through (sent as a JSON string)."
+ },
+ {
+  "id": "inferred.objects.associate_records",
+  "area": "Contacts",
+  "name": "Link a record to another object record",
+  "description": "Associates a record (for example a contact) with a record of another object type, from the associations panel of the contact details page.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key of the record, e.g. contact"
+    },
+    "record_id": {
+     "type": "string",
+     "description": "object_id of the record"
+    },
+    "associated_object_type": {
+     "type": "string",
+     "description": "object type key of the other record"
+    },
+    "associated_record_id": {
+     "type": "string",
+     "description": "object_id of the other record"
+    }
+   },
+   "required": [
+    "object_type",
+    "record_id",
+    "associated_object_type",
+    "associated_record_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/object_id/{record_id}/associations/{associated_object_type}/object_id/{associated_record_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "associateRecord:...({method:\"PUT\",url:`/app/objects/${e}/object_id/${t}/associations/${a}/object_id/${n}`})"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). No body. Shown only when the plan response has crud_associations."
+ },
+ {
+  "id": "inferred.objects.remove_record_association",
+  "area": "Contacts",
+  "name": "Unlink a record from another object record",
+  "description": "Removes the association between a record (for example a contact) and a record of another object type.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "object type key of the record, e.g. contact"
+    },
+    "record_id": {
+     "type": "string",
+     "description": "object_id of the record"
+    },
+    "associated_object_type": {
+     "type": "string",
+     "description": "object type key of the other record"
+    },
+    "associated_record_id": {
+     "type": "string",
+     "description": "object_id of the other record"
+    }
+   },
+   "required": [
+    "object_type",
+    "record_id",
+    "associated_object_type",
+    "associated_record_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/object_id/{record_id}/associations/{associated_object_type}/object_id/{associated_record_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "removeRecordAssociation:...({method:\"DELETE\",url:`/app/objects/${e}/object_id/${t}/associations/${a}/object_id/${n}`})"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). No body; only the link is removed, both records stay."
+ },
+ {
+  "id": "inferred.objects.get_record_with_associations",
+  "area": "Contacts",
+  "name": "Get a deal or company with its associated object records",
+  "description": "Returns a deal or company record with the custom-object records associated to it, for the associations panel of the deal and company details pages.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "enum": [
+      "deal",
+      "company"
+     ],
+     "description": "deal or company"
+    },
+    "identifier_type": {
+     "type": "string",
+     "description": "ext_id (default) or object_id"
+    },
+    "record_id": {
+     "type": "string",
+     "description": "record identifier"
+    },
+    "include_association_attributes": {
+     "type": "string",
+     "description": "\"all\" in the code"
+    }
+   },
+   "required": [
+    "object_type",
+    "identifier_type",
+    "record_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/{object_type}/{identifier_type}/{record_id}",
+   "query": {
+    "include_association_attributes": "{{include_association_attributes}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "crm.brevo.com",
+   "file": "discovery/bundles/raw/79c9b855afa54dd4.js",
+   "snippet": "await(0,Ne.lx)(Ie,`app/objects/deal/${e}/${t}?include_association_attributes=all`,{enableRedirect:!0})"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). GET is inferred from the helper, which is the one that reads /app/objects/plan (captured live as GET). Seen for deal (crm bundle) and company (companies bundle), identifier_type ext_id by default, always with include_association_attributes=all; the contact variant (contact/object_id/{id}) was captured live and is not covered here. Custom objects are plan-gated."
+ },
+ {
+  "id": "inferred.contacts.get_attribute_grouping_preferences",
+  "area": "Contacts",
+  "name": "Get the attribute groups of the contact details page",
+  "description": "Returns how contact attributes are grouped and ordered on the contact details page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/contact/metadata/preferences_attribute_grouping"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "getMetadata:e.query({query:()=>({method:\"GET\",url:\"/app/objects/contact/metadata/preferences_attribute_grouping\"})"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN. Response {id, owner, data:{attribute_groups:[...]}}; same metadata store as preferences_show_order / preferences_export."
+ },
+ {
+  "id": "inferred.contacts.get_contact_loyalty_records",
+  "area": "Contacts",
+  "name": "Get the loyalty records associated with a contact",
+  "description": "Returns the loyalty memberships, balances, tiers and vouchers linked to a contact, for the loyalty section of the contact details page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "contact id"
+    },
+    "associated_object_types": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "object types to fetch: loyalty_membership, loyalty_balance, loyalty_tier, loyalty_voucher (the four the page always asks for)"
+    },
+    "fetch_attributes": {
+     "type": "object",
+     "description": "object type -> attribute names to return, e.g. {loyalty_membership:[program_id,program_name,code,created_at], loyalty_balance:[program_id,program_name,name,unit,value], loyalty_tier:[program_id,program_name,name], loyalty_voucher:[program_id,program_name,reward_name,code,expires_at]}"
+    }
+   },
+   "required": [
+    "contact_id",
+    "associated_object_types",
+    "fetch_attributes"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-objects.brevo.com/app/objects/contact/v2/associated-records",
+   "body": {
+    "ids": [
+     "{{contact_id}}"
+    ],
+    "associated_object_types": "{{associated_object_types}}",
+    "fetch_attributes": "{{fetch_attributes}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "getAssociatedRecords",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "getLoyaltyAssociatedRecords:...({method:\"POST\",url:\"/app/objects/contact/v2/associated-records\",body:{ids:[Number(e)],associated_object_types:m,fetch_attributes:p}})"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN. fetch_attributes maps each object type to the attribute names to return (e.g. program_id, program_name, code). Useful only when Loyalty is active."
+ },
+ {
+  "id": "inferred.contacts.count_contact_loyalty_records",
+  "area": "Contacts",
+  "name": "Count the loyalty records associated with a contact",
+  "description": "Returns how many loyalty memberships, balances, tiers and vouchers are linked to a contact.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "contact id"
+    },
+    "associated_object_types": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "object types to count: loyalty_membership, loyalty_balance, loyalty_tier, loyalty_voucher (the four the page always asks for)"
+    }
+   },
+   "required": [
+    "contact_id",
+    "associated_object_types"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-objects.brevo.com/app/objects/contact/v2/associated-records/counts",
+   "body": {
+    "ids": [
+     "{{contact_id}}"
+    ],
+    "associated_object_types": "{{associated_object_types}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "getLoyaltyAssociationCounts:...({method:\"POST\",url:\"/app/objects/contact/v2/associated-records/counts\",body:{ids:[Number(e)],associated_object_types:m}})"
+  },
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN. Useful only when Loyalty is active."
+ },
+ {
+  "id": "inferred.contacts.list_all_views",
+  "area": "Contacts",
+  "name": "List all saved views of the contact listing",
+  "description": "Returns every saved view (visible and hidden tabs) of an object listing, for the \"manage views\" panel.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "objectType": {
+     "type": "string",
+     "description": "object type, e.g. contact"
+    },
+    "resource": {
+     "type": "string",
+     "description": "optional resource scope"
+    }
+   },
+   "required": [
+    "objectType"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://views-manager-service.brevo.com/view/listing",
+   "query": {
+    "objectType": "{{objectType}}",
+    "resource": "{{resource}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/2cae97f4d9ab84f5.js",
+   "snippet": "reducerPath:\"viewListingApi\",baseQuery:o.D,...getViewsList:...r=`objectType=${t}`;return n&&(r+=`&resource=${n}`),`view/listing?${r}`"
+  },
+  "notes": "Base = OBJECT_VIEWS_API_URL ('https://views-manager-service.brevo.com'), resolved by the saved-views library of the contacts app. objectType is \"contact\" in the contacts app; resource is optional."
+ },
+ {
+  "id": "inferred.contacts.create_view",
+  "area": "Contacts",
+  "name": "Create a saved view of the contact listing",
+  "description": "Saves the current filter and columns of the contact listing as a new named view (tab).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "view name"
+    },
+    "object_type": {
+     "type": "string",
+     "description": "object the view lists; \"contact\" in the contacts app"
+    },
+    "resource": {
+     "type": "string",
+     "description": "optional sub-resource of the listing; null in the contacts app"
+    },
+    "config": {
+     "type": "object",
+     "description": "listing configuration of the view (columns, sort); {} for a view from scratch"
+    },
+    "query": {
+     "type": "object",
+     "description": "filter query of the view; {} for a view from scratch"
+    }
+   },
+   "required": [
+    "name",
+    "object_type",
+    "config",
+    "query"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://views-manager-service.brevo.com/view",
+   "body": {
+    "name": "{{name}}",
+    "object_type": "{{object_type}}",
+    "resource": "{{resource}}",
+    "config": "{{config}}",
+    "query": "{{query}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/2cae97f4d9ab84f5.js",
+   "snippet": "reducerPath:\"renderViewsApi\",baseQuery:o.D,...createView:e.mutation({query:e=>({url:\"view\",method:\"POST\",body:e})})"
+  },
+  "notes": "Base = OBJECT_VIEWS_API_URL ('https://views-manager-service.brevo.com'), resolved by the saved-views library of the contacts app. Body from the save-view dialog: {name, object_type, resource, config, query}. Response data has id and order_id; a duplicate name is refused."
+ },
+ {
+  "id": "inferred.contacts.update_view",
+  "area": "Contacts",
+  "name": "Update a saved view of the contact listing",
+  "description": "Renames a saved view or saves its current columns and filter query.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "view_id": {
+     "type": "string",
+     "description": "view id"
+    },
+    "name": {
+     "type": "string",
+     "description": "view name"
+    },
+    "config": {
+     "type": "object",
+     "description": "new listing configuration (sent only when changed)"
+    },
+    "query": {
+     "type": "object",
+     "description": "new filter query (sent only when changed)"
+    }
+   },
+   "required": [
+    "view_id",
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://views-manager-service.brevo.com/view/{view_id}",
+   "body": {
+    "name": "{{name}}",
+    "config": "{{config}}",
+    "query": "{{query}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/2cae97f4d9ab84f5.js",
+   "snippet": "updateView:e.mutation({query:e=>{let{id:t,body:n}=e;return{url:`view/${t}`,method:\"PATCH\",body:n}}})"
+  },
+  "notes": "Base = OBJECT_VIEWS_API_URL ('https://views-manager-service.brevo.com'), resolved by the saved-views library of the contacts app. Body from the save action of the view menu: {name, config?, query?}."
+ },
+ {
+  "id": "inferred.contacts.delete_view",
+  "area": "Contacts",
+  "name": "Delete a saved view of the contact listing",
+  "description": "Deletes a saved view (tab) of the contact listing.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "view_id": {
+     "type": "string",
+     "description": "view id"
+    }
+   },
+   "required": [
+    "view_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://views-manager-service.brevo.com/view/{view_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/2cae97f4d9ab84f5.js",
+   "snippet": "deleteView:e.mutation({query:e=>({url:`view/${e}`,method:\"DELETE\"})})"
+  },
+  "notes": "Base = OBJECT_VIEWS_API_URL ('https://views-manager-service.brevo.com'), resolved by the saved-views library of the contacts app. No body."
+ },
+ {
+  "id": "inferred.contacts.show_view_tab",
+  "area": "Contacts",
+  "name": "Show a saved view as a tab",
+  "description": "Adds a hidden saved view to the visible tabs of the contact listing.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "view_id": {
+     "type": "string",
+     "description": "view id"
+    },
+    "object_type": {
+     "type": "string",
+     "description": "object type, e.g. contact"
+    },
+    "resource": {
+     "type": "string",
+     "description": "optional resource scope"
+    }
+   },
+   "required": [
+    "view_id",
+    "object_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://views-manager-service.brevo.com/view/order/{view_id}/add",
+   "body": {
+    "object_type": "{{object_type}}",
+    "resource": "{{resource}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/2cae97f4d9ab84f5.js",
+   "snippet": "markViewAsVisible:...{url:`/view/order/${t}/add`,method:\"POST\",body:{object_type:n,resource:r}}"
+  },
+  "notes": "Base = OBJECT_VIEWS_API_URL ('https://views-manager-service.brevo.com'), resolved by the saved-views library of the contacts app. resource defaults to null."
+ },
+ {
+  "id": "inferred.contacts.hide_view_tab",
+  "area": "Contacts",
+  "name": "Hide a saved view tab",
+  "description": "Removes a saved view from the visible tabs of the contact listing without deleting it.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "view_id": {
+     "type": "string",
+     "description": "view id"
+    },
+    "order_id": {
+     "type": "string",
+     "description": "order entry id from the visible views list"
+    }
+   },
+   "required": [
+    "view_id",
+    "order_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://views-manager-service.brevo.com/view/{view_id}/order/{order_id}/remove"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/2cae97f4d9ab84f5.js",
+   "snippet": "markViewAsHidden:e.mutation({query:e=>{let{viewId:t,orderId:n}=e;return{url:`/view/${t}/order/${n}/remove`,method:\"DELETE\"}}"
+  },
+  "notes": "Base = OBJECT_VIEWS_API_URL ('https://views-manager-service.brevo.com'), resolved by the saved-views library of the contacts app. order_id is the id of the tab-order entry returned with the visible views; the view itself is kept."
+ },
+ {
+  "id": "inferred.templates.rename_folder",
+  "area": "Templates, media and brand",
+  "name": "Rename a campaign/template folder",
+  "description": "Renames a folder of the campaign or template listing.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "folder_id": {
+     "type": "string",
+     "description": "folder id"
+    },
+    "folder_name": {
+     "type": "string",
+     "description": "new folder name"
+    }
+   },
+   "required": [
+    "folder_id",
+    "folder_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://folder-engine.brevo.com/folders",
+   "body": {
+    "folder_name": "{{folder_name}}",
+    "folder_id": "{{folder_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/0b41b8be6dd26abf.js",
+   "snippet": "RENAME_FOLDER:\"folders\" ... await(0,a.uE)(i,r._x.RENAME_FOLDER,{data:{folder_name:t,folder_id:n},method:\"PUT\"})"
+  },
+  "notes": "Base = FOLDER_API_URL ('https://folder-engine.brevo.com'), shared folder library of the campaign and template listings; folders need a paid plan (UI shows an upgrade prompt). "
+ },
+ {
+  "id": "inferred.templates.delete_folder",
+  "area": "Templates, media and brand",
+  "name": "Delete a campaign/template folder",
+  "description": "Deletes a folder of the campaign or template listing, identified by its path.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "path of the folder as returned by /folders/layers"
+    }
+   },
+   "required": [
+    "path"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://folder-engine.brevo.com/folders",
+   "query": {
+    "path": "{{path}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/0b41b8be6dd26abf.js",
+   "snippet": "DELETE_FOLDER:\"folders\" ... i=`${r._x.DELETE_FOLDER}?path=${t}`;try{return await(0,a.uE)(n,i,{method:\"DELETE\"})"
+  },
+  "notes": "Base = FOLDER_API_URL ('https://folder-engine.brevo.com'), shared folder library of the campaign and template listings; folders need a paid plan (UI shows an upgrade prompt). What happens to the items inside the folder is not visible in the code."
+ },
+ {
+  "id": "inferred.templates.move_items_to_folder",
+  "area": "Templates, media and brand",
+  "name": "Move campaigns or templates to another folder",
+  "description": "Moves the selected campaigns or templates from their folder to another folder.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "description": "items to move (same objects as /folders/link: id, service, type...)"
+    },
+    "path": {
+     "type": "string",
+     "description": "destination folder path"
+    },
+    "type": {
+     "type": "string",
+     "description": "campaign or template"
+    }
+   },
+   "required": [
+    "ids",
+    "path",
+    "type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://folder-engine.brevo.com/folders/relocate",
+   "body": {
+    "ids": "{{ids}}",
+    "path": "{{path}}",
+    "type": "{{type}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/0b41b8be6dd26abf.js",
+   "snippet": "MOVE_TO_FOLDER:\"folders/relocate\" ... await(0,a.uE)(s,r._x.MOVE_TO_FOLDER,{data:{ids:n,path:i,type:e},method:\"PUT\"})"
+  },
+  "notes": "Base = FOLDER_API_URL ('https://folder-engine.brevo.com'), shared folder library of the campaign and template listings; folders need a paid plan (UI shows an upgrade prompt). type is \"campaign\" or \"template\"; ids has the same item shape as /folders/link."
+ },
+ {
+  "id": "inferred.templates.move_folder",
+  "area": "Templates, media and brand",
+  "name": "Move a folder into another folder",
+  "description": "Moves a campaign/template folder inside another folder (nested folders).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "source_path": {
+     "type": "string",
+     "description": "path of the folder to move"
+    },
+    "destination_path": {
+     "type": "string",
+     "description": "path of the new parent folder"
+    }
+   },
+   "required": [
+    "source_path",
+    "destination_path"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://folder-engine.brevo.com/folders/shift",
+   "query": {
+    "source_path": "{{source_path}}",
+    "destination_path": "{{destination_path}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/0b41b8be6dd26abf.js",
+   "snippet": "MOVEFOLDER_TO_ANOTHERFOLDER:\"folders/shift\" ... s=`${...}?source_path=${t}&destination_path=${n}`;...uE)(i,s,{method:\"PUT\"})"
+  },
+  "notes": "Base = FOLDER_API_URL ('https://folder-engine.brevo.com'), shared folder library of the campaign and template listings; folders need a paid plan (UI shows an upgrade prompt). Both values are folder paths; no body."
+ },
+ {
+  "id": "inferred.templates.get_folder_by_id",
+  "area": "Templates, media and brand",
+  "name": "Get a folder by id",
+  "description": "Returns the name/content details of one campaign/template folder from its id.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "folder_id": {
+     "type": "string",
+     "description": "folder id"
+    }
+   },
+   "required": [
+    "folder_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://folder-engine.brevo.com/folders/name",
+   "query": {
+    "folder_id": "{{folder_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/0b41b8be6dd26abf.js",
+   "snippet": "FETCH_FOLDER_CONTENT:\"folders/name\" ... i=`${r._x.FETCH_FOLDER_CONTENT}?folder_id=${t}`;...uE)(n,i,{method:\"GET\"})"
+  },
+  "notes": "Base = FOLDER_API_URL ('https://folder-engine.brevo.com'), shared folder library of the campaign and template listings; folders need a paid plan (UI shows an upgrade prompt). Response shape not seen."
+ },
+ {
+  "id": "inferred.templates.update_tag",
+  "area": "Templates, media and brand",
+  "name": "Edit a tag",
+  "description": "Renames a campaign/template tag or changes its group or colour, from the \"Edit tag\" dialog.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "tag_id": {
+     "type": "integer",
+     "description": "tag id"
+    },
+    "body": {
+     "type": "object",
+     "description": "tag fields, e.g. name, group id, colour"
+    }
+   },
+   "required": [
+    "tag_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://tag-engine.brevo.com/tag/{tag_id}",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/0395ae277bb9d860.js",
+   "snippet": "m=e=>{const t=e?\"PUT\":\"POST\";return h({mutationFn:n=>(...{const{TAG_API_URL:r}=(0,u.E)(t,!1),i=o?`tag/${o}`:\"tag\";return(0,a.uE)(r,i,{method:e,data:n})"
+  },
+  "notes": "Base = TAG_API_URL ('https://tag-engine.brevo.com'). Same hook as tag creation (POST /tag) with PUT when a tag id is given. The body is produced from the form state {name, group, color} by a helper not read here, so it is passed through."
+ },
+ {
+  "id": "inferred.templates.resolve_tag_ids",
+  "area": "Templates, media and brand",
+  "name": "Resolve tag names to tag ids",
+  "description": "Looks up the ids of existing tags by name without creating them, used when applying a tag to a campaign.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "tag names to look up"
+    }
+   },
+   "required": [
+    "tags"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://tag-engine.brevo.com/get-tags-ids",
+   "body": {
+    "tags": "{{tags}}",
+    "createNew": false
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/0b4d39a2363785f1.js",
+   "snippet": "const t={tags:[e],createNew:!1};let n=`${o.A.TAG_API_URL}/get-tags-ids`;const a=await i.z.post(n,t);return a?.data?.results?.[0]||{}"
+  },
+  "notes": "Base = TAG_API_URL ('https://tag-engine.brevo.com'). The code always sends createNew:false, so nothing is created; response {results:[...]}. Setting createNew to true would probably create missing tags."
+ },
+ {
+  "id": "inferred.lists_segments.list_tags_for_segments",
+  "area": "Lists, folders and segments",
+  "name": "List tags usable in segment conditions",
+  "description": "Returns the campaign tags (optionally only those of one event/message type) for the \"tag\" condition of the segment builder.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string",
+     "description": "message/event type to filter tags, omit for all"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://tag-engine.brevo.com/v1/tags",
+   "query": {
+    "type": "{{type}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "contacts.brevo.com",
+   "file": "discovery/bundles/raw/36489a7373c236c7.js",
+   "snippet": "f=\"v1/tags\" ... reducerPath:\"tagsApi\",baseQuery:(0,n.B)(\"tags_api\"),...getTagsByEventType:...return{url:T(f,r?{type:r}:{})}"
+  },
+  "notes": "Base = TAG_API_URL ('https://tag-engine.brevo.com'). type is omitted when the condition applies to any event type. Response is an array or {data:[...]}."
+ }
+]

@@ -1,0 +1,2911 @@
+[
+ {
+  "id": "meetings.get_my_profile",
+  "name": "Get my meetings profile and booking page settings",
+  "area": "Meetings",
+  "description": "Returns the signed-in user's Meetings profile: booking page slug, title, hash (needed by list_meeting_types), calendar sync flags and onboarding step.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/users/expert/"
+  },
+  "output": {
+   "id": "id",
+   "hash": "hash",
+   "slug": "slug"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c182622"
+   ],
+   "ui_path": "Conversations > Meetings",
+   "mark": "meetings.list_meeting_types",
+   "replay": "bin/brevo run with {} or the account hash/slug -> 200 with the same data the UI showed"
+  },
+  "notes": "meetings-api.brevo.com, called from app.brevo.com with the session cookie; the app also sends headers query_from and application_hash (a constant from the app bundle) which replay does not need.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 with id 523699, hash, slug account-owner, email_step 4, advance 28",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.get_plan",
+  "name": "Get the Meetings plan and features",
+  "area": "Meetings",
+  "description": "Returns whether the account has a paid Meetings plan and which features (round robin, remove Brevo branding, extra calendars) are enabled.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/plan/"
+  },
+  "output": {
+   "has_paid_plan": "has_paid_plan"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c182706"
+   ],
+   "ui_path": "Conversations > Meetings",
+   "mark": "meetings.list_meeting_types",
+   "replay": "bin/brevo run with {} or the account hash/slug -> 200 with the same data the UI showed"
+  },
+  "notes": "Free plan here: round_robin false, remove_brevo_brand false.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 has_paid_plan false, features object",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.update_onboarding_step",
+  "name": "Advance the Meetings onboarding step",
+  "area": "Meetings",
+  "description": "Activates Meetings for the user by recording the onboarding wizard step (1 = started, after the \"Get started with Brevo Meetings\" button).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "email_step": {
+     "type": "integer",
+     "description": "Onboarding step reached: 1 meeting type, 2 calendar sync, 3 availability",
+     "example": 1
+    }
+   },
+   "required": [
+    "email_step"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "POST",
+   "url": "https://meetings-api.brevo.com/users/update-step-registration/",
+   "bodyType": "form",
+   "body": {
+    "email_step": "{{email_step}}"
+   }
+  },
+  "output": {
+   "email_step": "user.email_step"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c182975"
+   ],
+   "ui_path": "Conversations > Meetings > Get started with Brevo Meetings",
+   "mark": "meetings.activate_meetings",
+   "replay": "bin/brevo run {\"email_step\":1} -> 200, user.email_step 1"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "set email_step to current value 4 (no regression of onboarding)",
+   "confirmed_by": "200 user.email_step 4; get_my_profile email_step 4",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.list_meeting_types",
+  "name": "List meeting types",
+  "area": "Meetings",
+  "description": "Lists the meeting (booking) types of a user's booking page with duration, price, location, questions and reminders.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "user_hash": {
+     "type": "string",
+     "description": "User hash, from meetings.get_my_profile output hash"
+    }
+   },
+   "required": [
+    "user_hash"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/public/users/lengths/",
+   "query": {
+    "user_hash": "{{user_hash}}"
+   }
+  },
+  "output": {
+   "first_id": "0.id",
+   "first_hash": "0.hash"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c183189"
+   ],
+   "ui_path": "Conversations > Meetings > Meeting types",
+   "mark": "meetings.create_meeting_type",
+   "replay": "created zz-agent-conversations_meetings-2 (45 min) via bin/brevo; list_meeting_types showed it and the booking page preview rendered it"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list with user_hash from get_my_profile before/after create, update, delete",
+   "confirmed_by": "returned [] initially, then zz-verify-conversations_meetings-1 (30 min), then -1b (45 min, is_public 0), then [] after deletes",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.create_meeting_type",
+  "name": "Create a meeting type",
+  "area": "Meetings",
+  "description": "Creates a bookable meeting type (name, duration, video call or in-person, price, reminders) on the user's booking page.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Meeting type name",
+     "example": "Discovery call"
+    },
+    "description": {
+     "type": "string",
+     "description": "Description shown on the booking page",
+     "example": ""
+    },
+    "duration_minutes": {
+     "type": "integer",
+     "description": "Duration in minutes",
+     "example": 30
+    },
+    "price": {
+     "type": "number",
+     "description": "Price, 0 for free (paid needs Stripe connected)",
+     "example": 0
+    }
+   },
+   "required": [
+    "name",
+    "description",
+    "duration_minutes",
+    "price"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "POST",
+   "url": "https://meetings-api.brevo.com/users/length/replace/",
+   "bodyType": "form",
+   "body": {
+    "length_name": "{{name}}",
+    "length_description": "{{description}}",
+    "length": "{{duration_minutes}}",
+    "length_price": "{{price}}",
+    "length_slug": "",
+    "length_category": 0,
+    "cancellation_policy_id": 1,
+    "sessionOptions": "online",
+    "is_offline": 0,
+    "meeting_provider": "",
+    "customized_call_link": "",
+    "is_public": 1,
+    "is_recorded": 0,
+    "compose_recordings": 0,
+    "intervalOptions": 0,
+    "break_between": 0,
+    "thankyou_page": "",
+    "questions": "[]",
+    "reminders": "[{\"advance\":60}]",
+    "has_reminders": 1,
+    "selectHours": 0,
+    "selectMinutes": "{{duration_minutes}}"
+   }
+  },
+  "output": {
+   "id": "id",
+   "hash": "hash",
+   "slug": "slug"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c183182"
+   ],
+   "ui_path": "Conversations > Meetings > Create a meeting type",
+   "mark": "meetings.create_meeting_type",
+   "replay": "created zz-agent-conversations_meetings-2 (45 min) via bin/brevo; list_meeting_types showed it and the booking page preview rendered it"
+  },
+  "notes": "Form-encoded. Video call with Brevo (sessionOptions online). questions and reminders are JSON strings. meetings-api.brevo.com, called from app.brevo.com with the session cookie; the app also sends headers query_from and application_hash (a constant from the app bundle) which replay does not need.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "created zz-verify-conversations_meetings-1 (30 min, free), later -2 and -3",
+   "confirmed_by": "list_meeting_types showed id 186035 with name/length/description; all deleted afterwards",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.update_meeting_type",
+  "name": "Update a meeting type",
+  "area": "Meetings",
+  "description": "Edits an existing meeting type: name, description, duration, price, visibility on the main booking page, URL slug.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "hash": {
+     "type": "string",
+     "description": "Meeting type hash, from meetings.list_meeting_types (field hash) or create_meeting_type output hash"
+    },
+    "name": {
+     "type": "string",
+     "description": "Meeting type name"
+    },
+    "description": {
+     "type": "string",
+     "description": "Description",
+     "example": ""
+    },
+    "duration_minutes": {
+     "type": "integer",
+     "description": "Duration in minutes",
+     "example": 30
+    },
+    "price": {
+     "type": "number",
+     "description": "Price, 0 for free",
+     "example": 0
+    },
+    "slug": {
+     "type": "string",
+     "description": "URL slug of the meeting type (length_slug from list_meeting_types)"
+    },
+    "is_public": {
+     "type": "integer",
+     "description": "1 = shown on the main booking page, 0 = hidden (link only)",
+     "example": 1
+    }
+   },
+   "required": [
+    "hash",
+    "name",
+    "description",
+    "duration_minutes",
+    "price",
+    "slug",
+    "is_public"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/users/length/replace/",
+   "bodyType": "form",
+   "body": {
+    "length_hash": "{{hash}}",
+    "length_name": "{{name}}",
+    "length_description": "{{description}}",
+    "length": "{{duration_minutes}}",
+    "length_price": "{{price}}",
+    "length_slug": "{{slug}}",
+    "length_category": 0,
+    "cancellation_policy_id": 1,
+    "sessionOptions": "online",
+    "is_offline": 0,
+    "meeting_provider": "",
+    "customized_call_link": "",
+    "is_public": "{{is_public}}",
+    "is_recorded": 0,
+    "compose_recordings": 1,
+    "intervalOptions": 0,
+    "break_between": 0,
+    "thankyou_page": "",
+    "questions": "[]",
+    "reminders": "[{\"advance\":60}]",
+    "has_reminders": 1,
+    "selectHours": 0,
+    "selectMinutes": "{{duration_minutes}}"
+   }
+  },
+  "output": {
+   "id": "id",
+   "hash": "hash"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c186227"
+   ],
+   "ui_path": "Conversations > Meetings > Meeting types > (type) > Save",
+   "mark": "meetings.update_meeting_type",
+   "replay": "renamed zz-agent-conversations_meetings-2 to -2b, 60 min, is_public 0; list_meeting_types showed the new values"
+  },
+  "notes": "Same endpoint as create but PUT with length_hash; the whole form is resent (it is a replace). Duplicate in the UI is just the create form prefilled (POST, c185548).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "renamed -1 to -1b, 45 min, is_public 0, description changed",
+   "confirmed_by": "list_meeting_types showed name -1b, length 45, is_public 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.delete_meeting_type",
+  "name": "Delete a meeting type",
+  "area": "Meetings",
+  "description": "Removes a meeting type from the user's booking page. Takes effect immediately, the UI asks no confirmation.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "hash": {
+     "type": "string",
+     "description": "Meeting type hash, from meetings.list_meeting_types (field hash)"
+    }
+   },
+   "required": [
+    "hash"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/users/length/remove/",
+   "bodyType": "form",
+   "body": {
+    "length_hash": "{{hash}}",
+    "length_category": 0
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c186467"
+   ],
+   "ui_path": "Conversations > Meetings > Meeting types > More > Delete",
+   "mark": "meetings.update_meeting_type",
+   "replay": "cleanup: deleted zz-agent-conversations_meetings-2b and -1 via bin/brevo --yes; list_meeting_types returned []"
+  },
+  "notes": "Returns an empty body with 200. Existing booked meetings are not cancelled by this.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "deleted fixtures 186035, 186036, 186037 with --yes",
+   "confirmed_by": "list_meeting_types returned [] (200, empty body)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.get_default_availability",
+  "name": "Get default weekly availability",
+  "area": "Meetings",
+  "description": "Returns the default weekly availability: 7 entries (index 0 = Monday) each a list of {from,to} ranges, in UTC.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/availability/default_schedule/"
+  },
+  "output": {
+   "monday": "0"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c185349"
+   ],
+   "ui_path": "Conversations > Meetings > Availability",
+   "mark": "meetings.duplicate_meeting_type",
+   "replay": "set Monday 10:00-16:00 local via bin/brevo; get_default_availability returned Monday 13:00-19:00 UTC"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200, 7 day arrays; Mon-Fri 12:00-20:00 UTC; reflected update_default_availability change",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.update_default_availability",
+  "name": "Set default weekly availability",
+  "area": "Meetings",
+  "description": "Replaces the default weekly hours used by meeting types that follow the default availability.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "schedules_json": {
+     "type": "string",
+     "description": "JSON string: array of 7 {day, ranges} where day 0 = Monday ... 6 = Sunday and ranges are [[\"HH:MM:SS\",\"HH:MM:SS\"]] in the user's time zone",
+     "example": "[{\"day\":0,\"ranges\":[[\"09:00:00\",\"17:00:00\"]]},{\"day\":1,\"ranges\":[[\"09:00:00\",\"17:00:00\"]]},{\"day\":2,\"ranges\":[[\"09:00:00\",\"17:00:00\"]]},{\"day\":3,\"ranges\":[[\"09:00:00\",\"17:00:00\"]]},{\"day\":4,\"ranges\":[[\"09:00:00\",\"17:00:00\"]]},{\"day\":5,\"ranges\":[]},{\"day\":6,\"ranges\":[]}]"
+    }
+   },
+   "required": [
+    "schedules_json"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/availability/default_schedule/",
+   "bodyType": "form",
+   "body": {
+    "schedules": "{{schedules_json}}"
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c184749"
+   ],
+   "ui_path": "Conversations > Meetings > onboarding step 3 Availability > Next",
+   "mark": "meetings.update_default_availability",
+   "replay": "set Monday 10:00-16:00 local via bin/brevo; get_default_availability returned Monday 13:00-19:00 UTC"
+  },
+  "notes": "Form-encoded, field schedules is a JSON string. Input times are local (America/Sao_Paulo here); get_default_availability returns them in UTC.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "set Monday 10:00-16:00 local (others 09-17) then restored 09:00-17:00",
+   "confirmed_by": "get_default_availability showed Monday 13:00-19:00 UTC, then back to 12:00-20:00 UTC on all weekdays",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.get_reminder_settings",
+  "name": "Get meeting reminder settings",
+  "area": "Meetings",
+  "description": "Returns which reminder and confirmation emails/SMS are sent to participants and to the host.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/users/reminders/"
+  },
+  "output": {
+   "auto_confirmation_email": "auto_confirmation_email"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c185351"
+   ],
+   "ui_path": "Conversations > Meetings > Meeting type editor",
+   "mark": "meetings.duplicate_meeting_type",
+   "replay": "bin/brevo run with {} or the account hash/slug -> 200 with the same data the UI showed"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 email reminders 1, sms 0, auto_confirmation_email 1",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.get_cancellation_policy",
+  "name": "Get the cancellation policy",
+  "area": "Meetings",
+  "description": "Returns the id of the cancellation policy applied to meeting types (1 = default).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/users/cancellation-policy/"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c185352"
+   ],
+   "ui_path": "Conversations > Meetings > Meeting type editor",
+   "mark": "meetings.duplicate_meeting_type",
+   "replay": "bin/brevo run with {} or the account hash/slug -> 200 with the same data the UI showed"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 data 1 (default policy)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.get_meeting_address_prefill",
+  "name": "Get the prefilled in-person meeting address",
+  "area": "Meetings",
+  "description": "Returns the address last used for in-person meetings, used to prefill the location field (empty string if none).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/users/length/prefill-address/"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c185350"
+   ],
+   "ui_path": "Conversations > Meetings > Meeting type editor",
+   "mark": "meetings.duplicate_meeting_type",
+   "replay": "bin/brevo run with {} or the account hash/slug -> 200 with the same data the UI showed"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 data null (no in-person address used; description says empty string)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.get_video_integrations",
+  "name": "Get connected video conferencing integrations",
+  "area": "Meetings",
+  "description": "Returns which video tools (Zoom, Google Meet, Teams) are connected for meeting locations; {} when none.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/integrations/"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c185047"
+   ],
+   "ui_path": "Conversations > Meetings > Meeting types",
+   "mark": "meetings.list_meetings",
+   "replay": "bin/brevo run with {} or the account hash/slug -> 200 with the same data the UI showed"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 {} (no integrations connected)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.get_team",
+  "name": "Get the meetings team booking page",
+  "area": "Meetings",
+  "description": "Returns the team booking page (slug, name, title, description, logo) for a team hash.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "team_hash": {
+     "type": "string",
+     "description": "Team hash (the app reads it from the user profile; on this account 9ceb9a70... from the captured call)"
+    }
+   },
+   "required": [
+    "team_hash"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/teams/",
+   "query": {
+    "team_hash": "{{team_hash}}"
+   }
+  },
+  "output": {
+   "slug": "slug",
+   "name": "name"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c185046"
+   ],
+   "ui_path": "Conversations > Meetings > Meeting types",
+   "mark": "meetings.list_meetings",
+   "replay": "bin/brevo run with {} or the account hash/slug -> 200 with the same data the UI showed"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "team_hash from get_my_profile teams[1 x int].hash",
+   "confirmed_by": "200 slug acme-15, name ACME",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.get_public_booking_page",
+  "name": "Get a public booking page",
+  "area": "Meetings",
+  "description": "Public (no sign-in) view of a booking page by slug, as meet.brevo.com shows it to invitees: title, description, colours, currency.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "slug": {
+     "type": "string",
+     "description": "Booking page slug, from meetings.get_my_profile output slug"
+    },
+    "locale": {
+     "type": "string",
+     "description": "Language code",
+     "example": "en"
+    }
+   },
+   "required": [
+    "slug"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/public/booking-pages/",
+   "query": {
+    "slug": "{{slug}}",
+    "booking_locale_code": "{{locale}}"
+   }
+  },
+  "output": {
+   "hash": "hash"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c184824"
+   ],
+   "ui_path": "Conversations > Meetings > onboarding preview (meet.brevo.com iframe)",
+   "mark": "meetings.update_default_availability",
+   "replay": "bin/brevo run with {} or the account hash/slug -> 200 with the same data the UI showed"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "slug account-owner, locale en",
+   "confirmed_by": "200 hash matches get_my_profile hash",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.get_public_availability",
+  "name": "Get bookable slots for a meeting type",
+  "area": "Meetings",
+  "description": "Returns the free time ranges per date (UTC) that invitees can book for a meeting type, for the coming weeks.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "user_hash": {
+     "type": "string",
+     "description": "from meetings.get_my_profile output hash"
+    },
+    "duration_minutes": {
+     "type": "integer",
+     "description": "meeting type length",
+     "example": 30
+    },
+    "length_id": {
+     "type": "integer",
+     "description": "meeting type id from meetings.list_meeting_types"
+    }
+   },
+   "required": [
+    "user_hash",
+    "duration_minutes",
+    "length_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/public/availability/",
+   "query": {
+    "user_hash": "{{user_hash}}",
+    "length": "{{duration_minutes}}",
+    "interval": 0,
+    "break_between": 0,
+    "length_id": "{{length_id}}",
+    "debug": 0,
+    "booked_by_expert": 1
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c184848"
+   ],
+   "ui_path": "Conversations > Meetings > onboarding preview (meet.brevo.com iframe)",
+   "mark": "meetings.update_default_availability",
+   "replay": "bin/brevo run with {} or the account hash/slug -> 200 with the same data the UI showed"
+  },
+  "notes": "The response body is a JSON document serialized as a string.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "user_hash, duration 45, length_id 186035 (fixture)",
+   "confirmed_by": "200, JSON string parsed to date -> slots dict (2026-12-03.. weekdays 12:00-20:00)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.list_timezones",
+  "name": "List time zones",
+  "area": "Meetings",
+  "description": "Lists the time zones (zone_id, country_code, zone_name) Meetings accepts.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/public/system/timezones/"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c184855"
+   ],
+   "ui_path": "Conversations > Meetings > booking page preview",
+   "mark": "meetings.update_default_availability",
+   "replay": "bin/brevo run with {} or the account hash/slug -> 200 with the same data the UI showed"
+  },
+  "notes": "The response body is a JSON document serialized as a string.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200, JSON-string array of zone_id/country_code/zone_name",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.list_meetings",
+  "name": "List scheduled meetings",
+  "area": "Meetings",
+  "description": "Lists booked meetings (appointments) by tab: upcoming, past or canceled, with guests, start time (UTC), meeting type and video link hash.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string",
+     "enum": [
+      "upcoming",
+      "past",
+      "canceled"
+     ],
+     "description": "Which tab",
+     "example": "upcoming"
+    },
+    "from": {
+     "type": "integer",
+     "description": "Page start, 1-based",
+     "example": 1
+    },
+    "amount": {
+     "type": "integer",
+     "description": "Page size",
+     "example": 15
+    }
+   },
+   "required": [
+    "type",
+    "from",
+    "amount"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/appointments/page/",
+   "query": {
+    "from": "{{from}}",
+    "amount": "{{amount}}",
+    "type": "{{type}}"
+   }
+  },
+  "output": {
+   "total": "total",
+   "first_hash": "appointments.0.hash"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c187948",
+    "c187949",
+    "c187950",
+    "c190894"
+   ],
+   "ui_path": "Conversations > Meetings > Scheduled meetings (list view)",
+   "mark": "meetings.list_meetings",
+   "replay": "create_guest (owner email) -> book_meeting 2026-12-15 11:00 -03 -> list_meetings upcoming showed it -> cancel_meeting -> list_meetings canceled showed it with the reason"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "types upcoming/past/canceled, from 1 amount 15",
+   "confirmed_by": "200; fixture booking appeared in upcoming (total 1) then in canceled after cancel_meeting",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.list_calendar_events",
+  "name": "List meetings in a date range (calendar view)",
+  "area": "Meetings",
+  "description": "Returns meetings between two dates, in the shape the calendar view uses.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "string",
+     "description": "Range start, YYYY-MM-DDTHH:MM:SS",
+     "example": "2026-11-29T00:00:00"
+    },
+    "end": {
+     "type": "string",
+     "description": "Range end, YYYY-MM-DDTHH:MM:SS",
+     "example": "2027-01-03T00:00:00"
+    }
+   },
+   "required": [
+    "start",
+    "end"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/appointments/fullcalendar/",
+   "query": {
+    "start": "{{start}}",
+    "end": "{{end}}"
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c188423"
+   ],
+   "ui_path": "Conversations > Meetings > Scheduled meetings > Calendar view",
+   "mark": "meetings.list_calendar_events",
+   "replay": "create_guest (owner email) -> book_meeting 2026-12-15 11:00 -03 -> list_meetings upcoming showed it -> cancel_meeting -> list_meetings canceled showed it with the reason"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "range 2026-12-14..2026-12-21",
+   "confirmed_by": "200; included fixture appointment d8eecb1d... at 2026-12-16T10:00-03:00 status 1",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.get_meeting_questionnaire_answers",
+  "name": "Get a meeting's questionnaire answers",
+  "area": "Meetings",
+  "description": "Returns the answers invitees gave to the meeting type's booking questions for one meeting.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "appointment_hash": {
+     "type": "string",
+     "description": "Meeting hash, from meetings.list_meetings appointments[].hash"
+    }
+   },
+   "required": [
+    "appointment_hash"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/appointments/questionnaire-answers/",
+   "query": {
+    "appointment_hash": "{{appointment_hash}}"
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c191155"
+   ],
+   "ui_path": "Conversations > Meetings > Scheduled meetings > Details",
+   "mark": "meetings.get_meeting_questionnaire_answers",
+   "replay": "create_guest (owner email) -> book_meeting 2026-12-15 11:00 -03 -> list_meetings upcoming showed it -> cancel_meeting -> list_meetings canceled showed it with the reason"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "appointment_hash of fixture booking d8eecb1d...",
+   "confirmed_by": "200 [] (fixture type has no questions)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.create_guest",
+  "name": "Create a meeting guest",
+  "area": "Meetings",
+  "description": "Registers an invitee (name, email, time zone) on a user's booking page; step 1 of scheduling a meeting. Returns the guest hash used by book_meeting.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "first_name": {
+     "type": "string",
+     "description": "Invitee first name"
+    },
+    "last_name": {
+     "type": "string",
+     "description": "Invitee last name"
+    },
+    "email": {
+     "type": "string",
+     "description": "Invitee email (receives the invitation)"
+    },
+    "phone": {
+     "type": "string",
+     "description": "Invitee phone, may be empty",
+     "example": ""
+    },
+    "timezone": {
+     "type": "string",
+     "description": "IANA time zone of the invitee",
+     "example": "America/Sao_Paulo"
+    },
+    "user_hash": {
+     "type": "string",
+     "description": "Host user hash, from meetings.get_my_profile output hash"
+    }
+   },
+   "required": [
+    "first_name",
+    "last_name",
+    "email",
+    "phone",
+    "timezone",
+    "user_hash"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA",
+    "long_locale_code": "en_US"
+   },
+   "method": "POST",
+   "url": "https://meetings-api.brevo.com/public/guests/",
+   "bodyType": "form",
+   "body": {
+    "first_name": "{{first_name}}",
+    "last_name": "{{last_name}}",
+    "phone": "{{phone}}",
+    "email": "{{email}}",
+    "timezone": "{{timezone}}",
+    "long_locale_code": "en_US",
+    "user_hash": "{{user_hash}}",
+    "primary_guest": "true"
+   }
+  },
+  "output": {
+   "guest_hash": "hash",
+   "guest_id": "guestId"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c190514"
+   ],
+   "ui_path": "Conversations > Meetings > Scheduled meetings > Schedule a meeting > (type, slot) > Send invite",
+   "mark": "meetings.schedule_meeting",
+   "replay": "create_guest (owner email) -> book_meeting 2026-12-15 11:00 -03 -> list_meetings upcoming showed it -> cancel_meeting -> list_meetings canceled showed it with the reason"
+  },
+  "notes": "Public booking API: the UI sends it from the meet.brevo.com iframe; it also links or creates a Brevo contact (sib_contact_id).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "guest zz-verify-conversations_meetings-1@example.com, tz America/Sao_Paulo",
+   "confirmed_by": "200 guest_hash + guestId; created Brevo contact 54 (seen with contacts.get_contact) which was then deleted with contacts.delete_contact (404 after)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.book_meeting",
+  "name": "Schedule a meeting",
+  "area": "Meetings",
+  "description": "Books a meeting of a given type at a start time for one or more guests; Brevo emails the invitation and calendar invite to the guests and the host.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "length_id": {
+     "type": "integer",
+     "description": "Meeting type id, from meetings.list_meeting_types id"
+    },
+    "start": {
+     "type": "string",
+     "description": "Start, ISO 8601 with offset; must be a free slot from meetings.get_public_availability",
+     "example": "2026-12-14T10:00:00-03:00"
+    },
+    "guest_hash": {
+     "type": "string",
+     "description": "from meetings.create_guest output guest_hash"
+    },
+    "user_hash": {
+     "type": "string",
+     "description": "from meetings.get_my_profile output hash"
+    },
+    "message": {
+     "type": "string",
+     "description": "Personal note to guests",
+     "example": ""
+    }
+   },
+   "required": [
+    "length_id",
+    "start",
+    "guest_hash",
+    "user_hash",
+    "message"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA",
+    "long_locale_code": "en_US"
+   },
+   "method": "POST",
+   "url": "https://meetings-api.brevo.com/public/appointments/guest/",
+   "bodyType": "form",
+   "body": {
+    "borderless": 1,
+    "users_experts_lengths_id": "{{length_id}}",
+    "length_important_update_count": 0,
+    "start": "{{start}}",
+    "client_message": "{{message}}",
+    "answers": "[]",
+    "all_meeting_guests": "[\"{{guest_hash}}\"]",
+    "user_hash": "{{user_hash}}",
+    "booked_by_expert": 1,
+    "guest_hash": "{{guest_hash}}"
+   }
+  },
+  "output": {
+   "appointment_hash": "appointment_hash"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c190545"
+   ],
+   "ui_path": "Conversations > Meetings > Scheduled meetings > Schedule a meeting > Send invite",
+   "mark": "meetings.schedule_meeting",
+   "replay": "create_guest (owner email) -> book_meeting 2026-12-15 11:00 -03 -> list_meetings upcoming showed it -> cancel_meeting -> list_meetings canceled showed it with the reason"
+  },
+  "notes": "Returns {appointment_hash}; read the new meeting with meetings.list_meetings type upcoming. booked_by_expert=1 means the host booked it from the dashboard. Sends emails: use only test addresses you own.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "booked fixture guest on fixture type 186036 at 2026-12-16T10:00-03:00 with --yes; guest is example.com, host notification goes to the account owner",
+   "confirmed_by": "list_meetings upcoming total 1 with hash 00000000-0000-0000-0000-000000000000; list_calendar_events showed it",
+   "error": "first attempt on type 186035 (already updated once): 400 \"The meeting type had an important update since the beginning of booking\"",
+   "diagnosis": "template hardcodes length_important_update_count 0; must equal the type important_update_count (from list_meeting_types). Fails on any meeting type that was edited. Should be an input.",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.cancel_meeting",
+  "name": "Cancel a meeting",
+  "area": "Meetings",
+  "description": "Cancels a scheduled meeting with an optional reason; guests are notified by email.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "appointment_hash": {
+     "type": "string",
+     "description": "Meeting hash, from meetings.list_meetings appointments[].hash"
+    },
+    "reason": {
+     "type": "string",
+     "description": "Message to participants",
+     "example": ""
+    }
+   },
+   "required": [
+    "appointment_hash",
+    "reason"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/appointments/",
+   "bodyType": "form",
+   "body": {
+    "appointment_hash": "{{appointment_hash}}",
+    "status": "cancel",
+    "reason": "{{reason}}"
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c191656"
+   ],
+   "ui_path": "Conversations > Meetings > Scheduled meetings > Details > Cancel meeting",
+   "mark": "meetings.cancel_meeting",
+   "replay": "create_guest (owner email) -> book_meeting 2026-12-15 11:00 -03 -> list_meetings upcoming showed it -> cancel_meeting -> list_meetings canceled showed it with the reason"
+  },
+  "notes": "The meeting moves to the canceled tab (list_meetings type canceled).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "canceled fixture appointment d8eecb1d... with reason, --yes",
+   "confirmed_by": "200 null; list_meetings canceled shows it with status 23 and reason; upcoming total 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.update_booking_page_settings",
+  "name": "Update the booking page",
+  "area": "Meetings",
+  "description": "Edits the main booking page: title, description, colour, URL slug, and whether the page is disabled.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "type": "string",
+     "description": "Page title"
+    },
+    "description": {
+     "type": "string",
+     "description": "Page description",
+     "example": ""
+    },
+    "color": {
+     "type": "string",
+     "description": "Hex colour",
+     "example": "#DBD9F7"
+    },
+    "slug": {
+     "type": "string",
+     "description": "URL slug after meet.brevo.com/, current one from meetings.get_my_profile output slug"
+    },
+    "disabled": {
+     "type": "integer",
+     "description": "1 disables the booking page",
+     "example": 0
+    }
+   },
+   "required": [
+    "title",
+    "description",
+    "color",
+    "slug",
+    "disabled"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/users/expert/",
+   "bodyType": "form",
+   "body": {
+    "page_title": "{{title}}",
+    "page_description": "{{description}}",
+    "client_dashboard_color": "{{color}}",
+    "slug": "{{slug}}",
+    "is_booking_page_disabled": "{{disabled}}"
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c192996"
+   ],
+   "ui_path": "Conversations > Meetings > Page editor > Save booking page",
+   "mark": "meetings.update_booking_page_settings",
+   "replay": "set description \"zz-agent replay description\" via bin/brevo; get_my_profile returned it"
+  },
+  "notes": "All fields are resent. Profile picture, logo and favicon uploads are separate calls (users/avatar|logo|favicon, not exercised). \"Remove Brevo branding\" is plan-gated (switch disabled on the free plan).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "resent all fields from get_my_profile with description zz-verify-..., then restored original (description \"\")",
+   "confirmed_by": "get_my_profile page_description changed then back to \"\"; title, color, slug, disabled unchanged",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.update_booking_window",
+  "name": "Set how far ahead meetings can be booked",
+  "area": "Meetings",
+  "description": "Sets the booking window: how many days ahead invitees can book (advance) and the minimum notice (advance_from).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "advance_days": {
+     "type": "integer",
+     "description": "Days ahead: UI offers 7, 14, 21, 28, ~90, ~180",
+     "example": 21
+    },
+    "advance_from": {
+     "type": "integer",
+     "description": "Minimum notice; 0 = now",
+     "example": 0
+    }
+   },
+   "required": [
+    "advance_days",
+    "advance_from"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/users/expert/booking-window/",
+   "bodyType": "form",
+   "body": {
+    "advance": "{{advance_days}}",
+    "advance_from": "{{advance_from}}"
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c193590"
+   ],
+   "ui_path": "Conversations > Meetings > Availability > Date range > Save date range",
+   "mark": "meetings.update_booking_window",
+   "replay": "set advance 28 via bin/brevo (UI had saved 21); get_my_profile returned advance 28"
+  },
+  "notes": "Read back with meetings.get_my_profile (field advance).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "advance 21 then restored 28 (advance_from 0), with fixture meeting type -3 present",
+   "confirmed_by": "get_my_profile advance 21 then 28",
+   "error": "with zero meeting types: 400 \"Error while updating lengths\" although advance was still saved",
+   "diagnosis": "endpoint also updates meeting types; returns 400 when the user has none even though the window is applied. Add a note.",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "meetings.connect_google_calendar",
+  "name": "Connect a Google or Outlook calendar",
+  "area": "Meetings",
+  "description": "Starts the OAuth flow that syncs the host's Google (or Microsoft) calendar to avoid double bookings.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/users/sync-calendar/google/"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Conversations > Meetings > onboarding step 2 Calendar sync > Connect Google calendar",
+   "mark": "meetings.skip_calendar_step",
+   "replay": ""
+  },
+  "notes": "observed, not executed: third-party OAuth connection is out of bounds. Endpoint from catalog/inferred/static-conversations_meetings_phone.json (also .../sync-calendar/microsoft/). Skipping the step posts update-step-registration email_step=2 (c184625).",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "phone.get_account",
+  "name": "Get the Phone organization and user account",
+  "area": "Phone",
+  "description": "Returns the Phone (cloud telephony) organization and the signed-in user's phone account: ids, onboarding state, default country, trial flags. Creates them on first visit.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/auth",
+   "headers": {
+    "query_from": "phone-dashboard-frontend"
+   }
+  },
+  "output": {
+   "organization_id": "organization.id",
+   "account_id": "organization_account.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c194327"
+   ],
+   "ui_path": "Conversations > Phone",
+   "mark": "phone.open_phone",
+   "replay": "bin/brevo run {} -> 200, same organization id and plan no_plan as the UI call"
+  },
+  "notes": "The app sends header query_from: phone-dashboard-frontend.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 organization.id and organization_account.id",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "phone.get_plan",
+  "name": "Get the Phone plan and features",
+  "area": "Phone",
+  "description": "Returns the Phone plan and which features are available (can_use_phone, call reports, call transfer, free phone line slots).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/plan",
+   "headers": {
+    "query_from": "phone-dashboard-frontend"
+   }
+  },
+  "output": {
+   "plan": "plan",
+   "can_use_phone": "features.can_use_phone"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c194336"
+   ],
+   "ui_path": "Conversations > Phone",
+   "mark": "phone.open_phone",
+   "replay": "bin/brevo run {} -> 200, same organization id and plan no_plan as the UI call"
+  },
+  "notes": "Here plan no_plan, can_use_phone false: Phone needs the Sales Advanced module (\"Add package\" leads to the pricing page).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 plan no_plan, can_use_phone false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "phone.list_phone_lines",
+  "name": "List phone lines",
+  "area": "Phone",
+  "description": "Lists the business phone numbers (lines) of the organization.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/endpoints",
+   "headers": {
+    "query_from": "phone-dashboard-frontend"
+   }
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Conversations > Phone",
+   "mark": "phone.open_phone",
+   "replay": ""
+  },
+  "notes": "plan-gated: Sales Advanced module (Phone page says \"Available in the Sales Advanced module\"; phone.get_plan features.can_use_phone false). Endpoint from catalog/inferred/static-conversations_meetings_phone.json, never run.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "phone.list_call_history",
+  "name": "List call history",
+  "area": "Phone",
+  "description": "Lists past inbound and outbound calls with user, line, duration and recording.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/history",
+   "headers": {
+    "query_from": "phone-dashboard-frontend"
+   }
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Conversations > Phone",
+   "mark": "phone.open_phone",
+   "replay": ""
+  },
+  "notes": "plan-gated: Sales Advanced module (Phone page says \"Available in the Sales Advanced module\"; phone.get_plan features.can_use_phone false). Endpoint from catalog/inferred/static-conversations_meetings_phone.json, never run.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "phone.get_calls_report",
+  "name": "Get the calls report",
+  "area": "Phone",
+  "description": "Call statistics per user and line over a period.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/report",
+   "headers": {
+    "query_from": "phone-dashboard-frontend"
+   }
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Conversations > Phone",
+   "mark": "phone.open_phone",
+   "replay": ""
+  },
+  "notes": "plan-gated: Sales Advanced module (Phone page says \"Available in the Sales Advanced module\"; phone.get_plan features.can_use_phone false). Endpoint from catalog/inferred/static-conversations_meetings_phone.json, never run.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "phone.search_available_phone_numbers",
+  "name": "Search phone numbers to buy",
+  "area": "Phone",
+  "description": "Searches numbers available for purchase by country.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/organizations/available_phone_numbers",
+   "headers": {
+    "query_from": "phone-dashboard-frontend"
+   }
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Conversations > Phone",
+   "mark": "phone.open_phone",
+   "replay": ""
+  },
+  "notes": "plan-gated: Sales Advanced module (Phone page says \"Available in the Sales Advanced module\"; phone.get_plan features.can_use_phone false). Endpoint from catalog/inferred/static-conversations_meetings_phone.json, never run.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "phone.buy_phone_number",
+  "name": "Buy a phone number",
+  "area": "Phone",
+  "description": "Purchases a new business phone number (paid).",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://phone-management-api.brevo.com/organizations/buy_phone_number",
+   "headers": {
+    "query_from": "phone-dashboard-frontend"
+   }
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Conversations > Phone",
+   "mark": "phone.open_phone",
+   "replay": ""
+  },
+  "notes": "observed, not executed: purchase. plan-gated: Sales Advanced module (Phone page says \"Available in the Sales Advanced module\"; phone.get_plan features.can_use_phone false). Endpoint from catalog/inferred/static-conversations_meetings_phone.json, never run.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred and kind billing",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "conversations.get_session_jwt",
+  "name": "Get the Conversations session token",
+  "area": "Conversations",
+  "description": "Exchanges the Brevo session cookie for the short-lived JWT the Conversations app uses to log in on its websocket.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "GET",
+   "url": "https://conversations-app.brevo.com/sib-auth-jwt"
+  },
+  "output": {
+   "logged_in": "loggedIn"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c181496"
+   ],
+   "ui_path": "Conversations > Inbox (page load)",
+   "mark": "conversations.list_conversations",
+   "replay": "bin/brevo run {} -> 200, loggedIn true"
+  },
+  "notes": "Response {loggedIn, loginToken}; the token is a credential: do not log or store it.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} (token not recorded)",
+   "confirmed_by": "200 loggedIn true, loginToken present",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "conversations.list_conversations",
+  "name": "List conversations in an inbox view",
+  "area": "Conversations",
+  "description": "Lists the conversations (chat clients) of an inbox view: 'myopen' (my open conversations), 'unassigned', or 'open' (all open). Each document's _id is the client_id other conversation actions need.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "box": {
+     "type": "string",
+     "enum": [
+      "myopen",
+      "unassigned",
+      "open"
+     ],
+     "description": "Inbox view: myopen = My messages, unassigned = Unassigned, open = All open messages",
+     "example": "unassigned"
+    },
+    "sort_direction": {
+     "type": "integer",
+     "description": "-1 newest first, 1 oldest first",
+     "example": -1
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Page size (the UI loads 25 and grows it on scroll)",
+     "example": 25
+    }
+   },
+   "required": [
+    "box",
+    "sort_direction",
+    "limit"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "sub",
+    "name": "chatClients",
+    "params": [
+     {
+      "box": "{{box}}",
+      "sortDirection": "{{sort_direction}}",
+      "limit": "{{limit}}"
+     }
+    ]
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c181592",
+    "c181990",
+    "c200010",
+    "c200012"
+   ],
+   "ui_path": "Conversations > Inbox > My messages / Unassigned / All messages",
+   "mark": "conversations.list_conversations",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "Documents arrive in collection 'Clients' (fields firstName, lastName, lastMessage, updatedAt epoch ms, opened, missed, online, sibContactId...). Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {documents: [{collection, id, ...fields}]}: every document the subscription published. Document ids are in the `id` field of each returned document (the web app calls it _id).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Ran box=open, unassigned, myopen (sort -1, limit 25).",
+   "confirmed_by": "open and unassigned each returned 1 'Clients' doc (id ZHW6wxPr5dXbtoJxe, the system Welcome Bot sample conversation, updatedAt 1796239380065); myopen returned 0 (nothing assigned to me). Consistent with get_inbox_counts.",
+   "error": "",
+   "diagnosis": "Real data. The id is in field 'id' (not '_id' as the descriptions of other actions say).",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.get_conversation",
+  "name": "Open a conversation",
+  "area": "Conversations",
+  "description": "Subscribes to one conversation (visitor/client record and live messages).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "client_id": {
+     "type": "string",
+     "description": "Conversation (client) id, the _id of a chatClients document from conversations.list_conversations"
+    }
+   },
+   "required": [
+    "client_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "sub",
+    "name": "chatClient",
+    "params": [
+     "{{client_id}}"
+    ]
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c200933",
+    "c200934"
+   ],
+   "ui_path": "Conversations > Inbox > (conversation)",
+   "mark": "conversations.get_conversation",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "The UI also subscribes to actualMessages [clientId, sinceTimestampMs] and deletedClients. Documents arrive in collection 'Clients' (the visitor record); live messages come from the separate actualMessages subscription [client_id, sinceTimestampMs]; use conversations.get_conversation_history to read past messages. Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {documents: [{collection, id, ...fields}]}: every document the subscription published. Document ids are in the `id` field of each returned document (the web app calls it _id). The returned document has its own id, different from the id conversations.list_conversations gives for the same visitor; match them by sibContactId or updatedAt.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Subscribed with client_id ZHW6wxPr5dXbtoJxe from list_conversations.",
+   "confirmed_by": "Returned 1 'Clients' doc for the same visitor (Welcome Bot, same updatedAt, readAt and contactsSyncDebug keyed by ZHW6wxPr5dXbtoJxe, sibContactId 53, hasHistory true).",
+   "error": "",
+   "diagnosis": "Plausible data, but the returned document id is gi5KMavSj8vKc5Wf7, not the requested ZHW6wxPr5dXbtoJxe, while list_conversations reports ZHW6wxPr5dXbtoJxe for the same client. Either the publication uses a different document id or the executor maps DDP ids oddly; a caller chaining on 'id' from this action would get a different id. No messages included (notes say messages need the actualMessages sub, which has no action).",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.get_conversation_history",
+  "name": "Get older messages of a conversation",
+  "area": "Conversations",
+  "description": "Returns a page of past messages of a conversation, newest first.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "client_id": {
+     "type": "string",
+     "description": "Conversation id: _id of a 'Clients' document from conversations.list_conversations"
+    },
+    "created_before_ms": {
+     "type": "integer",
+     "description": "Epoch ms upper bound: only messages created before it (use the current time for the latest page)"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Page size",
+     "example": 25
+    },
+    "skip": {
+     "type": "integer",
+     "description": "Offset",
+     "example": 0
+    }
+   },
+   "required": [
+    "client_id",
+    "created_before_ms",
+    "limit",
+    "skip"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "method",
+    "method": "getHistoryMessages",
+    "params": [
+     {
+      "clientId": "{{client_id}}",
+      "createdBefore": "{{created_before_ms}}",
+      "limit": "{{limit}}",
+      "skip": "{{skip}}"
+     }
+    ]
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c200942",
+    "c200950"
+   ],
+   "ui_path": "Conversations > Inbox > (conversation)",
+   "mark": "conversations.get_conversation",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "Method result is an array of messages {_id, message, clientId, hostId, createdAt epoch ms, ...}, newest first. Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {result}; an error comes back as status 400 with {error}. Document ids are in the `id` field of each returned document (the web app calls it _id).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "client_id ZHW6wxPr5dXbtoJxe, created_before_ms=now, limit 25, skip 0.",
+   "confirmed_by": "result = 2 messages (clientId ZHW6wxPr5dXbtoJxe, newest first: 1796239380065 then 1796239251920), Portuguese welcome texts.",
+   "error": "",
+   "diagnosis": "Real data, matches lastMessage of list_conversations.",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.mark_conversation_read",
+  "name": "Mark a conversation as read",
+  "area": "Conversations",
+  "description": "Marks a conversation as read for the current agent (the UI does it when the conversation is opened).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "client_id": {
+     "type": "string",
+     "description": "Conversation id: _id of a 'Clients' document from conversations.list_conversations"
+    },
+    "updated_at_ms": {
+     "type": "integer",
+     "description": "updatedAt (epoch ms) of the same 'Clients' document from conversations.list_conversations"
+    }
+   },
+   "required": [
+    "client_id",
+    "updated_at_ms"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "method",
+    "method": "markClientAsRead",
+    "params": [
+     {
+      "clientId": "{{client_id}}",
+      "updatedAt": "{{updated_at_ms}}",
+      "sendToSourceService": false
+     }
+    ]
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c200963"
+   ],
+   "ui_path": "Conversations > Inbox > (conversation)",
+   "mark": "conversations.get_conversation",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "Method result is empty on success. Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {result}; an error comes back as status 400 with {error}. Document ids are in the `id` field of each returned document (the web app calls it _id).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Ran on the existing Welcome Bot conversation ZHW6wxPr5dXbtoJxe with updated_at_ms 1796239380065 (its updatedAt). Effect is only a per-agent read flag.",
+   "confirmed_by": "Call returned result null; re-read via list_conversations shows readAt[<my agent id>] = 1796239380065 = updatedAt, i.e. read.",
+   "error": "",
+   "diagnosis": "The conversation was already marked read at that timestamp before the call (readAt was identical in the earlier read), so the post-state is the expected one but no state change was observable; there was no unread conversation to test a real transition.",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.get_chat_stats",
+  "name": "Get chat statistics",
+  "area": "Conversations",
+  "description": "Returns chat counts and satisfaction statistics for the given periods (Conversations > Statistics).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "period_start_ms": {
+     "type": "integer",
+     "description": "Period start, epoch ms (the UI sends the start of the current month)",
+     "example": 1796083200000
+    }
+   },
+   "required": [
+    "period_start_ms"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "method",
+    "method": "reports.getChatsStats",
+    "params": [
+     [
+      "{{period_start_ms}}"
+     ],
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c200600"
+   ],
+   "ui_path": "Conversations > Statistics (/reports/satisfaction)",
+   "mark": "conversations.view:/reports/satisfaction",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "Second array is not understood (UI sends [0]). The page also subscribes to hostStatsTemp. Method result is an array, one entry per period (empty array when there were no chats). Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {result}; an error comes back as status 400 with {error}. Document ids are in the `id` field of each returned document (the web app calls it _id).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "period_start_ms 1796083200000 (2026-12-01 UTC) and 1793491200000 (2026-11-01 UTC).",
+   "confirmed_by": "Both returned result [] (legitimately empty: notes say empty array when there were no chats; the only conversation is the system Welcome Bot sample).",
+   "error": "",
+   "diagnosis": "Legitimately empty answer, not real statistics; the shape of a non-empty entry was not observed and is not documented.",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.get_settings",
+  "name": "Get Conversations account settings",
+  "area": "Conversations",
+  "description": "Subscribes to the account (host) document: widget colour, languages, email forwarding, integrations flags.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "sub",
+    "name": "host",
+    "params": []
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c181535"
+   ],
+   "ui_path": "Conversations (any page load)",
+   "mark": "conversations.list_conversations",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "One document in collection 'Hosts': settings.color ('<text>/<main>' hex), settings.languages, settings.formFields, settings.bot, planLevel, featureFlags, integrations... Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {documents: [{collection, id, ...fields}]}: every document the subscription published. Document ids are in the `id` field of each returned document (the web app calls it _id). The answer is large (about 190 KB): run with --out <file> and query the file.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Subscribed with no inputs.",
+   "confirmed_by": "1 'Hosts' doc: settings.color '#ffffff/#0d8bcd', settings.languages {pt:true,en:false}, planLevel 0, integrations.replyNotifications {enabled:true,sendTranscripts:true}. Used as the read-back for 3 writes.",
+   "error": "",
+   "diagnosis": "Real data. Response is ~190 KB (triggered actions with all translations); needs --full/--out. The visitor-reply-email setting lives in integrations.replyNotifications, which neither this record's notes nor set_visitor_reply_emails mention. Doc id is '-6b106dd7...' (Meteor-stringified) while hostId fields are '6b106dd7...'.",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.list_agents",
+  "name": "List chat agents",
+  "area": "Conversations",
+  "description": "Subscribes to the agents (operators) of the account with online/away status and profile; includes the AI bot.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "sub",
+    "name": "agents",
+    "params": []
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c181536"
+   ],
+   "ui_path": "Conversations > Settings > Agents",
+   "mark": "conversations.list_conversations",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "Documents in collection 'users': _id '<hostId>_<accountId>' (the user_id of conversations.update_agent_profile), profile {name, username, title, titleLocalized}, online, away, isAiBot (true for the AI bot). Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {documents: [{collection, id, ...fields}]}: every document the subscription published. Document ids are in the `id` field of each returned document (the web app calls it _id).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Subscribed with no inputs.",
+   "confirmed_by": "2 'users' docs: the human agent 000000000000000000000000_000000000000000000000001 (profile.title '', titleLocalized {pt:'',en:''}, online) and the Brevo AI bot (isAiBot true).",
+   "error": "",
+   "diagnosis": "Real data.",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.list_saved_replies",
+  "name": "List saved replies",
+  "area": "Conversations",
+  "description": "Subscribes to the saved (canned) replies of the account.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "sub",
+    "name": "savedReplies",
+    "params": []
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c181537"
+   ],
+   "ui_path": "Conversations > Settings > Saved replies",
+   "mark": "conversations.list_conversations",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "Documents in the saved replies collection (none existed in the test account). Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {documents: [{collection, id, ...fields}]}: every document the subscription published. Document ids are in the `id` field of each returned document (the web app calls it _id).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Subscribed with no inputs.",
+   "confirmed_by": "documents [] (legitimately empty: notes say no saved replies exist in the test account; there is no action to create one).",
+   "error": "",
+   "diagnosis": "Legitimately empty answer; the collection name/fields of a saved reply are not documented.",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.get_inbox_counts",
+  "name": "Get inbox counters",
+  "area": "Conversations",
+  "description": "Subscribes to the unread/open counters shown next to each inbox view.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "sub",
+    "name": "counts",
+    "params": []
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c181538"
+   ],
+   "ui_path": "Conversations > Inbox (menu badges)",
+   "mark": "conversations.list_conversations",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "Documents in collection 'Counts' (one per counter shown next to the inbox views). Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {documents: [{collection, id, ...fields}]}: every document the subscription published. Document ids are in the `id` field of each returned document (the web app calls it _id).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Subscribed with no inputs.",
+   "confirmed_by": "9 'Counts' docs (totalAlertedCount, unassignedCount, openCount, alertedOpenCount contain ZHW6wxPr5dXbtoJxe:'chat'; myCount etc. empty), consistent with list_conversations (1 open/unassigned, 0 mine).",
+   "error": "",
+   "diagnosis": "Real data. Counters are maps of client ids, not numbers; the record does not say how to read a count.",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.update_support_languages",
+  "name": "Set the chat support languages",
+  "area": "Conversations",
+  "description": "Turns a language on or off among the languages agents support (used by the chat widget and emails).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "language": {
+     "type": "string",
+     "enum": [
+      "en",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "nl",
+      "ru"
+     ],
+     "description": "Language code",
+     "example": "en"
+    },
+    "enabled": {
+     "type": "boolean",
+     "description": "true to support it",
+     "example": true
+    }
+   },
+   "required": [
+    "language",
+    "enabled"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "method",
+    "method": "updateHostSettings",
+    "params": [
+     {
+      "settings": {
+       "languages.{{language}}": "{{enabled}}"
+      }
+     }
+    ]
+   }
+  },
+  "output": {},
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c198551",
+    "c198584"
+   ],
+   "ui_path": "Conversations > Settings > Preferences > Support languages",
+   "mark": "conversations.update_preferences",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "Toggled English on then off again (state restored). Method result is empty on success; check with conversations.get_settings (settings.languages). Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {result}; an error comes back as status 400 with {error}. Document ids are in the `id` field of each returned document (the web app calls it _id). A fresh agent got 400 \"Match failed\" because the executor did not fill the placeholder inside the key languages.<code>; the executor was fixed afterwards and this record was re-run once (same value written back), not verified again by a fresh agent.",
+  "verification": {
+   "result": "fail",
+   "status": 400,
+   "test": "Read languages first ({pt:true,en:false}); ran language=en enabled=true, then language=en enabled=false.",
+   "confirmed_by": "Both calls rejected; get_settings afterwards still shows {pt:true,en:false} (unchanged, nothing to restore).",
+   "error": "Meteor.Error 'Match failed [1 x int]'",
+   "diagnosis": "--dry-run shows the frame sends settings {languages.{{language}}: bool}: the executor substitutes placeholders in values but not in object keys, so the literal key 'languages.{{language}}' reaches the server. Record/executor defect; the action cannot work as catalogued.",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.update_widget_color",
+  "name": "Set the chat widget colours",
+  "area": "Conversations",
+  "description": "Sets the chat widget palette (header text colour / main colour).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "text_color": {
+     "type": "string",
+     "description": "Header text colour hex",
+     "example": "#ffffff"
+    },
+    "main_color": {
+     "type": "string",
+     "description": "Main colour hex",
+     "example": "#0d8bcd"
+    }
+   },
+   "required": [
+    "text_color",
+    "main_color"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "method",
+    "method": "updateHostSettings",
+    "params": [
+     {
+      "settings": {
+       "color": "{{text_color}}/{{main_color}}"
+      }
+     }
+    ]
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c199350",
+    "c199830"
+   ],
+   "ui_path": "Conversations > Settings > Chat widget > Install chat widget > Appearance",
+   "mark": "conversations.update_widget_appearance",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "Changed to #336699 then restored #0d8bcd. Button style and position are other keys of the same settings object (not captured). Method result is empty on success; check with conversations.get_settings (settings.color, stored as '<text_color>/<main_color>'). Sending undefined values gives 'Match failed [400]'. Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {result}; an error comes back as status 400 with {error}. Document ids are in the `id` field of each returned document (the web app calls it _id).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read color '#ffffff/#0d8bcd'; set main_color #336699 (text #ffffff); read back; restored #0d8bcd; read back.",
+   "confirmed_by": "get_settings showed settings.color '#ffffff/#336699' after the write and '#ffffff/#0d8bcd' after the restore.",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.set_visitor_reply_emails",
+  "name": "Choose what is emailed to visitors",
+  "area": "Conversations",
+  "description": "Chooses whether visitors get their unread replies only or the full conversation transcript by email after a chat.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "send_transcripts": {
+     "type": "boolean",
+     "description": "true = full transcript, false = unread replies only",
+     "example": true
+    }
+   },
+   "required": [
+    "send_transcripts"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "method",
+    "method": "replyNotifications.enable",
+    "params": [
+     {
+      "sendTranscripts": "{{send_transcripts}}"
+     }
+    ]
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c198614",
+    "c198655"
+   ],
+   "ui_path": "Conversations > Settings > Preferences > Email forwarding > Send unread replies or full transcripts to visitors",
+   "mark": "conversations.update_preferences_2",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "\"Send nothing\" is presumably replyNotifications.disable (not captured). Restored to transcripts (true). Method result is empty on success. Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {result}; an error comes back as status 400 with {error}. Document ids are in the `id` field of each returned document (the web app calls it _id). The current value is integrations.replyNotifications.sendTranscripts in the conversations.get_settings document.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read integrations.replyNotifications {enabled:true,sendTranscripts:true}; set send_transcripts=false; read back; restored true; read back.",
+   "confirmed_by": "get_settings showed sendTranscripts false after the write and true after the restore (enabled stayed true). No email sent.",
+   "error": "",
+   "diagnosis": "Works, but the read-back field (integrations.replyNotifications.sendTranscripts in get_settings) is not named in either record; had to search the 190 KB settings document for it.",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.update_agent_profile",
+  "name": "Update my agent title",
+  "area": "Conversations",
+  "description": "Sets the title shown under the agent's name in the chat widget welcome screen.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "user_id": {
+     "type": "string",
+     "description": "Agent id '<hostId>_<accountId>': _id of the 'users' document from conversations.list_agents whose isAiBot is not true"
+    },
+    "lang": {
+     "type": "string",
+     "description": "Language of the title",
+     "example": "en"
+    },
+    "title": {
+     "type": "string",
+     "description": "Title text",
+     "example": "Support"
+    }
+   },
+   "required": [
+    "user_id",
+    "lang",
+    "title"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "method",
+    "method": "updateUserPreferences",
+    "params": [
+     {
+      "userId": "{{user_id}}",
+      "titleLocalized": {
+       "lang": "{{lang}}",
+       "value": "{{title}}"
+      },
+      "title": "{{title}}"
+     }
+    ]
+   }
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c199520",
+    "c199817"
+   ],
+   "ui_path": "Conversations > Settings > Chat widget > Install chat widget > Who will visitors meet",
+   "mark": "conversations.update_agent_profile",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "Set to a zz-agent title then cleared again. Method result is empty on success; check with conversations.list_agents (profile.title and profile.titleLocalized.<lang>). Send an empty title to clear it. Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {result}; an error comes back as status 400 with {error}. Document ids are in the `id` field of each returned document (the web app calls it _id).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "user_id = human agent id from list_agents; original title '' / titleLocalized {pt:'',en:''}; set lang en title 'zz-verify-attempt3'; read back; set title '' to restore; read back.",
+   "confirmed_by": "list_agents showed title and titleLocalized.en = 'zz-verify-attempt3' after the write, and title '' / {pt:'',en:''} after the restore.",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.start_trial_if_eligible",
+  "name": "Start the Conversations trial if eligible",
+  "area": "Conversations",
+  "description": "Called by the app when the chat widget setup opens; starts the free Conversations trial when the account is eligible.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket",
+   "body": {
+    "msg": "method",
+    "method": "startTrialIfEligible",
+    "params": []
+   }
+  },
+  "output": {},
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c198875"
+   ],
+   "ui_path": "Conversations > Settings > Chat widget > Install chat widget",
+   "mark": "conversations.setup_widget",
+   "replay": "re-run through bin/brevo after it learned the DDP transport (2026-12-02)"
+  },
+  "notes": "Fired automatically by the UI, result empty. Not a purchase. Fired automatically by the UI when the chat widget setup opens; result empty. Not a purchase, but it can change the account's Conversations plan state, so it was not re-run. Sent as a Meteor DDP frame over the websocket, inside the signed-in browser. The answer is {result}; an error comes back as status 400 with {error}. Document ids are in the `id` field of each returned document (the web app calls it _id).",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run, as instructed.",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Skipped: it can change the account's Conversations plan state (trial start); not safe to run in verification.",
+   "ts": "2026-12-03T01:52:00Z",
+   "file": "verification/conversations_meetings.attempt3.jsonl"
+  }
+ },
+ {
+  "id": "conversations.create_saved_reply",
+  "name": "Create a saved reply",
+  "area": "Conversations",
+  "description": "Create a saved reply (Conversations settings).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Conversations > Settings > Saved replies > Create saved reply",
+   "mark": "conversations.list_saved_replies",
+   "replay": ""
+  },
+  "notes": "plan-gated: Sales Essentials or Sales Advanced module (page banner \"Available with Sales Essentials and Sales Advanced modules\"; the create button opens app.brevo.com/billing/account/sales-packages). DDP method name unknown.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ },
+ {
+  "id": "conversations.create_agent_group",
+  "name": "Create an agent group",
+  "area": "Conversations",
+  "description": "Create an agent group (Conversations settings).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://conversations-app.brevo.com",
+   "method": "DDP",
+   "url": "wss://conversations-app.brevo.com/websocket"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Conversations > Settings > Groups > New group",
+   "mark": "conversations.list_saved_replies",
+   "replay": ""
+  },
+  "notes": "plan-gated: Sales Essentials or Sales Advanced module (page banner \"Available with Sales Essentials and Sales Advanced modules\"; the create button opens app.brevo.com/billing/account/sales-packages). DDP method name unknown.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred",
+   "ts": "2026-12-03T01:37:12+00:00",
+   "file": "verification/conversations_meetings.jsonl"
+  }
+ }
+]

@@ -1,0 +1,15 @@
+[
+ "sms_campaigns.sms_campaigns.list_sms_campaigns_by_status",
+ "email_templates.manage_templates.rename_a_template",
+ "email_templates.manage_templates.set_the_template_sender",
+ "email_templates.manage_templates.set_template_subject_and_preview_text",
+ "social_media.social_posts.connect_social_account",
+ "integrations.app_store.browse_the_integrations_app_store",
+ "integrations.webhooks.deactivate_an_outbound_webhook",
+ "integrations.webhooks.reactivate_an_outbound_webhook",
+ "integrations.webhooks.regenerate_an_inbound_webhook_s_authentication_token",
+ "integrations.webhooks.deactivate_an_inbound_webhook",
+ "integrations.webhooks.reactivate_an_inbound_webhook",
+ "deliverability.domains.authenticate_domain_automatically",
+ "deliverability.senders.edit_sender"
+]

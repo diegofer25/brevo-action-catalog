@@ -1,0 +1,61 @@
+[
+ {
+  "id": "inferred.crm.link_unlink_contact_companies",
+  "area": "Sales CRM",
+  "name": "Link or unlink companies on a contact",
+  "description": "Associates a contact with one or more companies and/or removes existing company associations in one call, as the contact creation side panel does after the contact is saved.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contactId": {
+     "type": "integer",
+     "description": "id of the contact",
+     "example": 1
+    },
+    "newLinkedCompanyIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "ids of companies to link to the contact, [] for none",
+     "example": []
+    },
+    "unlinkedCompanyIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "ids of companies to unlink from the contact, [] for none",
+     "example": []
+    }
+   },
+   "required": [
+    "contactId",
+    "newLinkedCompanyIds",
+    "unlinkedCompanyIds"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/contact/link-unlink",
+   "body": {
+    "contactId": "{{contactId}}",
+    "newLinkedCompanyIds": "{{newLinkedCompanyIds}}",
+    "unlinkedCompanyIds": "{{unlinkedCompanyIds}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "reducerPath:\"companiesApi\",baseQuery:(0,o.A)(\"COMPANIES_API_URL\")...associateCompaniesWithContact:e.mutation({queryFn:async(e,t,a,n)=>n({url:\"/contact/link-unlink\",method:\"PATCH\",body:e})})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Body fields come from the only caller found (3c8ca16da3c91527.js: {contactId, unlinkedCompanyIds:[], newLinkedCompanyIds}); id types are guessed (company ids are probably 24-char object ids). The public API only has the per-company PATCH /companies/link-unlink/{id}."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "account.get_header_info",
+  "name": "Get signed-in user, organization and enabled apps",
+  "area": "Account and settings",
+  "kind": "read",
+  "visibility": "private",
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://sidebar-backend.brevo.com/sidebar/api/header/info",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "organization": "organization.name"
+  },
+  "status": "captured",
+  "evidence": {
+   "captures": [
+    "c000282"
+   ],
+   "ui_path": "loaded by every app page (sidebar header)"
+  },
+  "description": "Signed-in user, organization, plan visibility flags and the apps enabled for the account. Use it to read the account owner email and which products are active."
+ }
+]

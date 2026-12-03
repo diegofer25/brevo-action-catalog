@@ -1,0 +1,3 @@
+#!/bin/sh
+# Agent entry point: bin/brevo search|describe|run|session (see SKILL.md)
+exec node --experimental-strip-types --disable-warning=ExperimentalWarning "$(dirname "$0")/../tools/brevo.ts" "$@"

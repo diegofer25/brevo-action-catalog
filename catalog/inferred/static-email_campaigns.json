@@ -1,0 +1,2701 @@
+[
+ {
+  "id": "inferred.email_campaigns.search_campaigns_legacy",
+  "area": "Email campaigns",
+  "name": "Search email campaigns (campaign API listing)",
+  "description": "Lists or searches email campaigns by name, status, folder and tags, as the unified campaign listing page does through the older campaign API.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pageNumber": {
+     "type": "integer",
+     "description": "page number, from 1"
+    },
+    "pagingLimit": {
+     "type": "integer",
+     "description": "campaigns per page"
+    },
+    "searchText": {
+     "type": "string",
+     "description": "campaign name search"
+    },
+    "status": {
+     "type": "string",
+     "description": "campaign status filter"
+    },
+    "folderPath": {
+     "type": "string",
+     "description": "folder path filter"
+    },
+    "tagIds": {
+     "type": "string",
+     "description": "tag ids filter"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/search-campaign/",
+   "query": {
+    "pageNumber": "{{pageNumber}}",
+    "pagingLimit": "{{pagingLimit}}",
+    "searchText": "{{searchText}}",
+    "status": "{{status}}",
+    "folderPath": "{{folderPath}}",
+    "tagIds": "{{tagIds}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "getEmailCampaigns",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "o=e=>({url:`/search-campaign/?${(0,s.eA)(e)}`}) ... reducerPath:\"emailAPI\",baseQuery:(0,i.Ay)(\"MARKETING_CAMPAIGN_API_URL\") ... getEmailCampaignList:e.query({query:o"
+  },
+  "notes": "RTK Query endpoint on baseQuery('MARKETING_CAMPAIGN_API_URL'), which the bundle's config proxy suffixes with '/marketing-campaign/api'. Query keys come from the listing helper (pageNumber, searchText, status, pagingLimit, folderPath, tagIds); the newer listing uses email-campaigns-backend /campaigns instead. Defined in the listing API slice but not dispatched anywhere in the downloaded listing chunks, so the endpoint may be retired."
+ },
+ {
+  "id": "inferred.email_campaigns.get_campaigns_stats_legacy",
+  "area": "Email campaigns",
+  "name": "Get statistics for several email campaigns (campaign API)",
+  "description": "Fetches delivery and engagement statistics for a set of email campaigns shown in the campaign listing.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignIds": {
+     "type": "string",
+     "description": "comma-separated email campaign ids"
+    },
+    "startEndTime": {
+     "type": "string",
+     "description": "optional time range filter"
+    }
+   },
+   "required": [
+    "campaignIds"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/get-campaigns-stats",
+   "query": {
+    "campaignIds": "{{campaignIds}}",
+    "startEndTime": "{{startEndTime}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "r=({ids:e,startEndTime:a})=>{let t=`/get-campaigns-stats?campaignIds=${e}`;return a&&(t+=`&startEndTime=${a}`),{url:t}} ... getCampaignStats:e.query({query:r})"
+  },
+  "notes": "RTK Query endpoint on baseQuery('MARKETING_CAMPAIGN_API_URL'), which the bundle's config proxy suffixes with '/marketing-campaign/api'. Format of startEndTime not seen. Defined in the listing API slice but not dispatched anywhere in the downloaded listing chunks, so the endpoint may be retired."
+ },
+ {
+  "id": "inferred.email_campaigns.save_social_media_details_legacy",
+  "area": "Email campaigns",
+  "name": "Save the social sharing details of an email campaign (campaign API)",
+  "description": "Saves the title, description and image used when an email campaign is shared on social networks (Share campaign dialog of the campaign listing).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "title": {
+     "type": "string",
+     "description": "social share title"
+    },
+    "description": {
+     "type": "string",
+     "description": "social share description"
+    },
+    "image": {
+     "type": "string",
+     "description": "social share image URL"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/{campaign_id}/social-media-details",
+   "body": {
+    "title": "{{title}}",
+    "description": "{{description}}",
+    "image": "{{image}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "updateSocialInfo:e.mutation({query:e=>({url:`/save-campaign/${e.campaignId}/social-media-details`,method:\"POST\",body:e.payload})})"
+  },
+  "notes": "RTK Query endpoint on baseQuery('MARKETING_CAMPAIGN_API_URL'), which the bundle's config proxy suffixes with '/marketing-campaign/api'. Body fields taken from the share dialog caller ({description, image, title}); the newer code path PATCHes email-campaigns-backend /social-share/{id}. Defined in the listing API slice but not dispatched anywhere in the downloaded listing chunks, so the endpoint may be retired."
+ },
+ {
+  "id": "inferred.email_campaigns.delete_campaigns_legacy",
+  "area": "Email campaigns",
+  "name": "Delete email campaigns (campaign API)",
+  "description": "Deletes one or more email campaigns selected in the campaign listing.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "description": "email campaign ids to delete",
+     "items": {
+      "type": "integer"
+     }
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/delete-campaigns",
+   "body": {
+    "ids": "{{ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "deleteEmailCampaign",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "deleteCampaigns:e.mutation({query:e=>({url:\"/delete-campaigns\",method:\"POST\",body:{ids:e}})})"
+  },
+  "notes": "RTK Query endpoint on baseQuery('MARKETING_CAMPAIGN_API_URL'), which the bundle's config proxy suffixes with '/marketing-campaign/api'. The newer listing code deletes through email-campaigns-backend DELETE /campaigns instead. Defined in the listing API slice but not dispatched anywhere in the downloaded listing chunks, so the endpoint may be retired."
+ },
+ {
+  "id": "inferred.email_campaigns.list_test_emails",
+  "area": "Email campaigns",
+  "name": "List the saved test email recipients",
+  "description": "Returns the addresses saved as test recipients for the Preview & test / Send a test dialog of email campaigns.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/client/testEmails"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/ae3b83444bb5547e.js",
+   "snippet": "function Ae(){return async e=>{try{e((0,c.An)());let n=await i.z.get(\"/client/testEmails\");return e((0,o._g)(n?.data)),n?.data}"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. Response has a test_emails array. Same list is edited in Settings > Test list through marketing-common-api. The builder function itself is not called in the downloaded build; the live caller is the external-feeds preview (previewContactApi.getContacts)."
+ },
+ {
+  "id": "inferred.email_campaigns.add_test_email",
+  "area": "Email campaigns",
+  "name": "Add a test email recipient",
+  "description": "Adds an address to the saved test recipients used when sending a test of an email campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "description": "email address to add as test recipient"
+    }
+   },
+   "required": [
+    "email"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/client/add-test-email/{email}",
+   "body": {
+    "test_email": "{{email}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/ae3b83444bb5547e.js",
+   "snippet": "function U(e,n){return async t=>{let a=`/client/add-test-email/${e}`;const r={test_email:e};try{return await i.z.post(a,r)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. The builder sends the address both in the path and as test_email; the listing page calls the same path without a body. Neither the builder function nor the listing slice endpoint is invoked in the downloaded build (Settings > Test list uses marketing-common-api), so the endpoint may be retired."
+ },
+ {
+  "id": "inferred.email_campaigns.delete_test_email",
+  "area": "Email campaigns",
+  "name": "Remove a test email recipient",
+  "description": "Removes an address from the saved test recipients of email campaigns.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "description": "test recipient address to remove"
+    }
+   },
+   "required": [
+    "email"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/client/delete-test-email/{email}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/ae3b83444bb5547e.js",
+   "snippet": "function B(e,n){return async t=>{let a=`/client/delete-test-email/${e}`;t($(e));try{return await i.z.del(a)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. No body. Neither the builder function nor the listing slice endpoint is invoked in the downloaded build (Settings > Test list uses marketing-common-api), so the endpoint may be retired."
+ },
+ {
+  "id": "inferred.email_campaigns.get_ab_campaign_details",
+  "area": "Email campaigns",
+  "name": "Get A/B test campaign details",
+  "description": "Fetches the A/B test part of an email campaign: the two subject or content versions, split rules and winner criteria.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/ax-campaign-details/{campaign_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
+   "snippet": "function Ae(e,n){return async a=>{let t=`/ax-campaign-details/${e}`;try{let e=await i.z.get(t);if(e?.data){let t=e.data,r={};if(\"content\"===n&&t?.ax_cam"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. Also defined as getAxCampaign in the campaign listing bundle. Only meaningful for A/B campaigns."
+ },
+ {
+  "id": "inferred.email_campaigns.get_ab_content_html",
+  "area": "Email campaigns",
+  "name": "Get the HTML of an A/B content version",
+  "description": "Returns the HTML of one content version (A or B) of an A/B test email campaign, for the preview dialog.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "content_id": {
+     "type": "integer",
+     "description": "A/B content version id"
+    }
+   },
+   "required": [
+    "content_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/ax-campaign-content/{content_id}/html"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/ae3b83444bb5547e.js",
+   "snippet": "function K(e,n,t){return async a=>{let r=null;r=n?`ax-campaign-content/${e}/html`:`campaign/${e}/html`,a(ee());try{const e=await i.z.get(r)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. Path and method are in the code (getPreviewForCampaign); that the id is the A/B content id rather than the campaign id is a guess, its caller is not in the downloaded chunks. Response has html_content. The builder function making this call is not exported or called in the downloaded build (old preview-and-test modal), so the endpoint may be retired."
+ },
+ {
+  "id": "inferred.email_campaigns.preview_campaign_for_contact",
+  "area": "Email campaigns",
+  "name": "Preview an email campaign as a contact",
+  "description": "Renders the subject and content of an email campaign personalised for one contact (Preview & test dialog).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "contact_id": {
+     "type": "integer",
+     "description": "contact id to personalise for"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "contact_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}/preview/contact/{contact_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/ae3b83444bb5547e.js",
+   "snippet": "r=t?`campaign/${n}/preview/contact/${e.id}/${t.versionId}`:`campaign/${n}/preview/contact/${e.id}`,a(Z()),a(ee());try{const n=await i.z.get(r);if(n?.data?.preview)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. Response has a preview object. The builder function making this call is not exported or called in the downloaded build (old preview-and-test modal), so the endpoint may be retired."
+ },
+ {
+  "id": "inferred.email_campaigns.preview_ab_version_for_contact",
+  "area": "Email campaigns",
+  "name": "Preview an A/B version of an email campaign as a contact",
+  "description": "Renders one A/B version of an email campaign personalised for one contact (Preview & test dialog of an A/B campaign).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "contact_id": {
+     "type": "integer",
+     "description": "contact id to personalise for"
+    },
+    "version_id": {
+     "type": "integer",
+     "description": "A/B version id"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "contact_id",
+    "version_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}/preview/contact/{contact_id}/{version_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/ae3b83444bb5547e.js",
+   "snippet": "r=t?`campaign/${n}/preview/contact/${e.id}/${t.versionId}`:`campaign/${n}/preview/contact/${e.id}`,a(Z()),a(ee());try{const n=await i.z.get(r)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. version_id is the id of the A/B version being previewed. The builder function making this call is not exported or called in the downloaded build (old preview-and-test modal), so the endpoint may be retired."
+ },
+ {
+  "id": "inferred.email_campaigns.reset_design_legacy",
+  "area": "Email campaigns",
+  "name": "Reset the design of an email campaign (campaign API)",
+  "description": "Clears the design of an email campaign so that another template or editor can be chosen.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "variant_id": {
+     "type": "integer",
+     "description": "language variant id of a multi-language campaign"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/{campaign_id}/reset-design",
+   "body": {
+    "variant_id": "{{variant_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/ae3b83444bb5547e.js",
+   "snippet": "d=m?`${g.A.EMAIL_TEMPLATE_API_URL}/email-campaign/api/${e}/reset-design`:`/save-campaign/${e}/reset-design`,l={};t&&(l.variant_id=t);try{await i.z.post(d,l)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. Used when the 'enable-custom-utms' feature toggle is off; with the toggle on the app posts to email-campaigns-backend instead. The translation modal sends variant_id as a query parameter on the same path."
+ },
+ {
+  "id": "inferred.email_campaigns.save_ab_content_plain_text",
+  "area": "Email campaigns",
+  "name": "Save the plain-text version of an A/B content version",
+  "description": "Saves the plain-text alternative of one content version (A or B) of an A/B test email campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "content_id": {
+     "type": "integer",
+     "description": "A/B content version id"
+    },
+    "plain_text": {
+     "type": "string",
+     "description": "plain-text body"
+    },
+    "version_id": {
+     "type": "integer",
+     "description": "A/B version number (1 = A, 2 = B)"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "content_id",
+    "plain_text"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/{campaign_id}/ax-content-save-plain-text/{content_id}",
+   "body": {
+    "plain_text": "{{plain_text}}",
+    "version_id": "{{version_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/ae3b83444bb5547e.js",
+   "snippet": "s={plain_text:n,version_id:r.version};return async p=>{const c=`/save-campaign/${e}/ax-content-save-plain-text/${r.content_id}`;try{await i.z.post(c,s)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. version_id is the version number of the A/B content."
+ },
+ {
+  "id": "inferred.email_campaigns.reset_ab_content_design",
+  "area": "Email campaigns",
+  "name": "Reset the design of an A/B content version",
+  "description": "Clears the design of one content version (A or B) of an A/B test email campaign.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "content_id": {
+     "type": "integer",
+     "description": "A/B content version id"
+    },
+    "editor_type": {
+     "type": "integer",
+     "description": "numeric editor type of the version"
+    },
+    "version_id": {
+     "type": "integer",
+     "description": "A/B version number"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "content_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/{campaign_id}/ax-content-reset-design/{content_id}",
+   "body": {
+    "editor_type": "{{editor_type}}",
+    "version_id": "{{version_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/ae3b83444bb5547e.js",
+   "snippet": "r={editor_type:Number(a.editor_type),version_id:a.version};return async p=>{let m=`/save-campaign/${e}/ax-content-reset-design/${a.content_id}`;try{await i.z.post(m,r)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. editor_type is the numeric editor id stored on the version."
+ },
+ {
+  "id": "inferred.email_campaigns.get_campaigns_stats_summary",
+  "area": "Email campaigns",
+  "name": "Get email campaign counters (campaign API)",
+  "description": "Returns the campaign_stats counters the campaign builder and the automation template picker show when choosing an existing campaign as a starting design.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaigns/stats"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f1263b276295d5a8.js",
+   "snippet": "function w(){return async e=>{e((0,i.P8)());try{const n=await o.z.get(\"/campaigns/stats\");if(n?.data?.campaign_stats){"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. No parameters. Different host from the captured email-campaigns-backend /campaigns/stats. The workflow bundle calls the same URL (getCampaignsStats)."
+ },
+ {
+  "id": "inferred.email_campaigns.save_ab_split_rules_legacy",
+  "area": "Email campaigns",
+  "name": "Save the A/B split rules of an email campaign (campaign API)",
+  "description": "Saves how an A/B test email campaign is split between version A, version B and the winning version, and how the winner is picked.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "percentage_distribution": {
+     "type": "array",
+     "description": "percentages [winner, version A, version B]",
+     "items": {
+      "type": "number"
+     }
+    },
+    "winner_criteria": {
+     "type": "string",
+     "description": "criterion used to pick the winner (opens or clicks)"
+    },
+    "winner_delay": {
+     "type": "integer",
+     "description": "delay before picking the winner"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "percentage_distribution"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/{campaign_id}/ax-split-rules",
+   "body": {
+    "percentage_distribution": "{{percentage_distribution}}",
+    "tooltip_status": false,
+    "winner_criteria": "{{winner_criteria}}",
+    "winner_delay": "{{winner_delay}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f1263b276295d5a8.js",
+   "snippet": "f=p?`${c.A.EMAIL_TEMPLATE_API_URL}/email-campaign/api/${m}/save-ax-split-rules`:`save-campaign/${m}/ax-split-rules`,b={...p?{...}:{percentage_distribution:[t,e,n]},tooltip_status:!1"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. Used when the 'enable-custom-utms' toggle is off. percentage_distribution order is [winner, version A, version B]; winner_criteria and winner_delay are omitted in one branch."
+ },
+ {
+  "id": "inferred.email_campaigns.create_regular_campaign_legacy",
+  "area": "Email campaigns",
+  "name": "Create a regular email campaign draft (campaign API)",
+  "description": "Creates a new regular email campaign draft from its name, folder and tags (first step of the campaign builder).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "camp_name": {
+     "type": "string",
+     "description": "campaign name"
+    },
+    "folder_path": {
+     "type": "string",
+     "description": "folder path"
+    },
+    "tag_ids": {
+     "type": "array",
+     "description": "tag ids",
+     "items": {
+      "type": "integer"
+     }
+    }
+   },
+   "required": [
+    "camp_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/regular/setup",
+   "body": {
+    "camp_name": "{{camp_name}}",
+    "folder_path": "{{folder_path}}",
+    "tag_ids": "{{tag_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "createEmailCampaign",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
+   "snippet": "t={camp_name:e,folder_path:n,tag_ids:a||[]} ... r=a?`${l.A.EMAIL_TEMPLATE_API_URL}/email-campaign/api/regular/setup`:\"/save-campaign/regular/setup\";try{let e=await i.z.post(r,t)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. Used when the 'enable-custom-utms' toggle is off; with it on the same body goes to email-campaigns-backend /regular/setup (captured)."
+ },
+ {
+  "id": "inferred.email_campaigns.rename_campaign_legacy",
+  "area": "Email campaigns",
+  "name": "Rename an email campaign (campaign API)",
+  "description": "Changes the name, and optionally the category, of an email campaign from the campaign builder header.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "camp_name": {
+     "type": "string",
+     "description": "new campaign name"
+    },
+    "category": {
+     "type": "string",
+     "description": "optional category"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "camp_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/{campaign_id}/setup",
+   "body": {
+    "camp_name": "{{camp_name}}",
+    "category": "{{category}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "updateEmailCampaign",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
+   "snippet": "t={camp_name:n};return a?.trim().length&&(t.category=a.trim()) ... p=c?`.../email-campaign/api/${e}/metadata`:`/save-campaign/${e}/setup` ... i.z.post(p,t)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. Used when the 'enable-custom-utms' toggle is off; otherwise the app PATCHes email-campaigns-backend /{id}/metadata."
+ },
+ {
+  "id": "inferred.email_campaigns.create_ab_campaign_legacy",
+  "area": "Email campaigns",
+  "name": "Create an A/B test email campaign draft (campaign API)",
+  "description": "Creates a new A/B test email campaign draft (test on subject or on content) from its name, folder and tags.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "camp_name": {
+     "type": "string",
+     "description": "campaign name"
+    },
+    "ax_type_variable": {
+     "type": "string",
+     "description": "what the A/B test varies (subject or content)"
+    },
+    "folder_path": {
+     "type": "string",
+     "description": "folder path"
+    },
+    "tag_ids": {
+     "type": "array",
+     "description": "tag ids",
+     "items": {
+      "type": "integer"
+     }
+    }
+   },
+   "required": [
+    "camp_name",
+    "ax_type_variable"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/ax-campaign/setup",
+   "body": {
+    "camp_name": "{{camp_name}}",
+    "ax_type_variable": "{{ax_type_variable}}",
+    "folder_path": "{{folder_path}}",
+    "tag_ids": "{{tag_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "createEmailCampaign",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
+   "snippet": "r={camp_name:e,ax_type_variable:n,folder_path:a,tag_ids:t||[]} ... t=a?`.../email-campaign/api/ax-campaign/setup`:\"/save-campaign/ax-campaign/setup\";try{let e=await i.z.post(t,r)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. Used when the 'enable-custom-utms' toggle is off. ax_type_variable selects what is tested (subject or content); exact values not seen."
+ },
+ {
+  "id": "inferred.email_campaigns.save_advanced_settings_legacy",
+  "area": "Email campaigns",
+  "name": "Save the additional settings of an email campaign (campaign API)",
+  "description": "Saves the Additional settings step of an email campaign: tracking, tag, attachment, mirror link, unsubscribe page, header and footer, expiry and similar options.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "body": {
+     "type": "object",
+     "description": "settings object as built by the Additional settings form"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/{campaign_id}/settings",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
+   "snippet": "c=d?`${m.A.EMAIL_TEMPLATE_API_URL}/email-campaign/api/${e}/save-settings`:`/save-campaign/${e}/settings`;a&&(t.variant_id=a),r((0,s.Ci)());try{await i.z.post(c,t)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. Used when the 'enable-custom-utms' toggle is off. The body is assembled elsewhere from the settings form, so it is passed through as one object (same shape as the captured save-settings call, plus optional variant_id)."
+ },
+ {
+  "id": "inferred.email_campaigns.upload_campaign_attachment",
+  "area": "Email campaigns",
+  "name": "Attach a file to an email campaign",
+  "description": "Uploads the file sent as attachment with an email campaign (Additional settings > Attachment).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "file_path": {
+     "type": "string",
+     "description": "local path of the file to attach"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "file_path"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/{campaign_id}/attachment",
+   "bodyType": "multipart",
+   "files": {
+    "attachment": "file_path"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
+   "snippet": "function ne(e,n){let a=new FormData;return a.append(\"attachment\",n.file),async t=>{let r=`${e}/attachment`;t(me());try{const e=await i.z.post(r,a)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. The path prefix is the campaign id from the route (useParams) in the caller. Multipart with one file field 'attachment'; the UI enforces a size limit."
+ },
+ {
+  "id": "inferred.email_campaigns.delete_campaign_attachment",
+  "area": "Email campaigns",
+  "name": "Remove the attachment of an email campaign",
+  "description": "Removes the file attached to an email campaign (Additional settings > Attachment).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "file": {
+     "type": "string",
+     "description": "file name of the attachment to remove"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "file"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/{campaign_id}/attachment",
+   "body": {
+    "file": "{{file}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
+   "snippet": "function ae(e,n){const a={data:{file:n}};return async n=>{let t=`${e}/attachment`;try{await i.z.del(t,a),n(pe({file:null,fileName:\"\"}))"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. The path prefix is the campaign id from the route. DELETE with a JSON body holding the stored file name."
+ },
+ {
+  "id": "inferred.email_campaigns.send_campaign_now",
+  "area": "Email campaigns",
+  "name": "Send an email campaign now",
+  "description": "Sends an email campaign immediately to its recipients (Schedule dialog > Send now), optionally with IP or domain warm-up quotas.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "limit_enable": {
+     "type": "boolean",
+     "description": "enable warm-up sending limits"
+    },
+    "initial_quota": {
+     "type": "integer",
+     "description": "emails sent on the first day of warm-up"
+    },
+    "increase_rate": {
+     "type": "number",
+     "description": "daily increase as a fraction (0.2 = 20%)"
+    },
+    "domain_warmup": {
+     "type": "boolean",
+     "description": "true for domain warm-up"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}/send-now",
+   "body": {
+    "limit_enable": "{{limit_enable}}",
+    "initial_quota": "{{initial_quota}}",
+    "increase_rate": "{{increase_rate}}",
+    "domain_warmup": "{{domain_warmup}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "sendEmailCampaignNow",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
+   "snippet": "function O(e,n,a,t,r=!1){const o={};return t&&Object.assign(o,P(n,a,r)),async n=>{let a=`campaign/${e}/send-now`;n(b());try{return await i.z.post(a,o)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. Body is empty unless warm-up is enabled, in which case it carries limit_enable, initial_quota, increase_rate (a fraction) and domain_warmup. The backend validates the campaign first and answers with field errors."
+ },
+ {
+  "id": "inferred.email_campaigns.schedule_campaign_best_time",
+  "area": "Email campaigns",
+  "name": "Schedule an email campaign at the best time",
+  "description": "Schedules an email campaign with Send at best time: each contact receives it at the time they are most likely to open, starting from the chosen date.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "schedule_date_time": {
+     "type": "string",
+     "description": "date (and time) the best-time sending starts"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "schedule_date_time"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}/sabt",
+   "body": {
+    "schedule_date_time": "{{schedule_date_time}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
+   "snippet": "function W(e,n){const a={schedule_date_time:n};return async n=>{let t=`campaign/${e}/sabt`;n(b());try{return await i.z.post(t,a)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. 'sabt' = send at best time, a paid-plan feature. Date-time format is the one produced by the schedule form (not seen)."
+ },
+ {
+  "id": "inferred.email_campaigns.schedule_campaign_in_batches",
+  "area": "Email campaigns",
+  "name": "Schedule an email campaign in batches",
+  "description": "Schedules an email campaign to be sent in several batches separated by a time interval, starting at the chosen date and time.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "schedule_date_time": {
+     "type": "string",
+     "description": "date and time of the first batch"
+    },
+    "no_of_batches": {
+     "type": "integer",
+     "description": "number of batches"
+    },
+    "time_interval": {
+     "type": "integer",
+     "description": "interval between batches"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "schedule_date_time",
+    "no_of_batches",
+    "time_interval"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}/send-in-batch",
+   "body": {
+    "schedule_date_time": "{{schedule_date_time}}",
+    "is_raw_schedule_date_time": true,
+    "no_of_batches": "{{no_of_batches}}",
+    "time_interval": "{{time_interval}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
+   "snippet": "r={schedule_date_time:n,is_raw_schedule_date_time:!0,no_of_batches:+a[0].key,time_interval:+t[0].key};return async n=>{let a=`campaign/${e}/send-in-batch`;...i.z.post(a,r)"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. Batch sending is plan-gated in the UI. Unit of time_interval comes from a dropdown and was not seen."
+ },
+ {
+  "id": "inferred.email_campaigns.suspend_campaign_legacy",
+  "area": "Email campaigns",
+  "name": "Suspend a scheduled email campaign (campaign API)",
+  "description": "Suspends a scheduled or queued email campaign from the campaign builder so that it can be edited again.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}/suspend-campaign"
+  },
+  "status": "inferred",
+  "public_equivalent": "updateCampaignStatus",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
+   "snippet": "function Y(e){return async n=>{let a=`campaign/${e}/suspend-campaign`;n(b());try{await i.z.post(a),n((0,s.d$)({process:{current_status:\"suspended\"}}))"
+  },
+  "notes": "Relative URL on the campaign builder's axios client, whose baseURL is MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix its config proxy appends. No body. The campaign listing suspends through email-campaigns-backend PUT /{id}/suspend instead."
+ },
+ {
+  "id": "inferred.templates.get_saved_template_html",
+  "area": "Templates, media and brand",
+  "name": "Get the HTML of a saved email template",
+  "description": "Returns the HTML of one of the account's saved email templates (My templates), for the preview shown in the template picker.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "saved email template id"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/my-template/{template_id}/html"
+  },
+  "status": "inferred",
+  "public_equivalent": "getSmtpTemplate",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/42793fed929efd6d.js",
+   "snippet": "case ut.SAVED:case ut.RTE_SAVED_TEMPLATES:a=`marketing-campaign/api/my-template/${r}/html`}return o(n,a,{env:t})"
+  },
+  "notes": "Shared template-picker library called with base MARKETING_CAMPAIGN_API_URL; the workflow bundle has the same URL as myTemplateHtml. GET by default."
+ },
+ {
+  "id": "inferred.templates.list_template_tags",
+  "area": "Templates, media and brand",
+  "name": "List email template categories",
+  "description": "Lists the categories (tags) of email templates used to filter the template picker of the automation editor.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/templates/tags"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "getTemplateTags:`${i.A?.MARKETING_CAMPAIGN_API_URL}/marketing-campaign/api/templates/tags` ... const t=(0,l.buildUrl)(\"getTemplateTags\");return(0,o.useQuery)({...queryFn:async()=>(0,n.client)(t)"
+  },
+  "notes": "Absolute URL from the automation (workflow) bundle URL map; the client defaults to GET. Response shape not seen."
+ },
+ {
+  "id": "inferred.lists_segments.create_predictive_lists",
+  "area": "Lists, folders and segments",
+  "name": "Create predictive lists for an email campaign",
+  "description": "Starts the generation of predictive lists: contacts most likely to buy the chosen products or categories, split into tiers, to use as recipients of an email campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "name": {
+     "type": "string",
+     "description": "name given to the generated lists"
+    },
+    "folderId": {
+     "type": "integer",
+     "description": "folder the lists are created in"
+    },
+    "filters": {
+     "type": "object",
+     "description": "product filters: ids (product ids), categories (category ids) and/or metaInfo ({key: [values]})"
+    },
+    "tierLabels": {
+     "type": "object",
+     "description": "labels of the likelihood tiers"
+    },
+    "audienceSize": {
+     "type": "integer",
+     "description": "maximum number of contacts"
+    }
+   },
+   "required": [
+    "campaignId",
+    "name",
+    "folderId",
+    "filters"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/predictive-lists",
+   "body": {
+    "campaignId": "{{campaignId}}",
+    "name": "{{name}}",
+    "folderId": "{{folderId}}",
+    "filters": "{{filters}}",
+    "tierLabels": "{{tierLabels}}",
+    "audienceSize": "{{audienceSize}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f1263b276295d5a8.js",
+   "snippet": "const i=async e=>{const n=`${o.A.EMAIL_TEMPLATE_API_URL}/email-campaign/api/predictive-lists`,{data:t}=await r.z.post(n,e);return t}"
+  },
+  "notes": "Feature of the campaign builder recipients step (ecommerce purchase predictions); probably plan- or feature-gated (the builder checks marketing-common-api /predictive-segment/status first). Body built by the form helper: {campaignId, name, folderId, filters:{ids, categories, metaInfo}, tierLabels, audienceSize}."
+ },
+ {
+  "id": "inferred.lists_segments.get_predictive_lists",
+  "area": "Lists, folders and segments",
+  "name": "Get the predictive lists of an email campaign",
+  "description": "Returns the status (in progress, ready, failed) and the generated tier lists of the predictive lists attached to an email campaign.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/predictive-lists/{campaign_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f1263b276295d5a8.js",
+   "snippet": "s=async e=>{const n=`${o.A.EMAIL_TEMPLATE_API_URL}/email-campaign/api/predictive-lists/${e}`,{data:t}=await r.z.get(n);return t}"
+  },
+  "notes": "Feature of the campaign builder recipients step (ecommerce purchase predictions); probably plan- or feature-gated (the builder checks marketing-common-api /predictive-segment/status first). The path id is the campaign id (the hook passes CampaignSetup.campaignData.id)."
+ },
+ {
+  "id": "inferred.lists_segments.delete_predictive_lists",
+  "area": "Lists, folders and segments",
+  "name": "Delete the predictive lists of an email campaign",
+  "description": "Removes the predictive lists generated for an email campaign.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/predictive-lists/{campaign_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f1263b276295d5a8.js",
+   "snippet": "l=async e=>{const n=`${o.A.EMAIL_TEMPLATE_API_URL}/email-campaign/api/predictive-lists/${e}`,{data:t}=await r.z.del(n);return t}"
+  },
+  "notes": "Feature of the campaign builder recipients step (ecommerce purchase predictions); probably plan- or feature-gated (the builder checks marketing-common-api /predictive-segment/status first). No body."
+ },
+ {
+  "id": "inferred.lists_segments.select_predictive_lists",
+  "area": "Lists, folders and segments",
+  "name": "Choose which predictive lists an email campaign targets",
+  "description": "Saves which of the generated predictive tier lists are used as recipients of the email campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "selectedListIds": {
+     "type": "array",
+     "description": "ids of the predictive lists to target",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "campaign_id",
+    "selectedListIds"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/predictive-lists/{campaign_id}/selection",
+   "body": {
+    "selectedListIds": "{{selectedListIds}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f1263b276295d5a8.js",
+   "snippet": "c=async(e,n)=>{const t=`${o.A.EMAIL_TEMPLATE_API_URL}/email-campaign/api/predictive-lists/${e}/selection`,{data:a}=await r.z.put(t,{selectedListIds:n});return a}"
+  },
+  "notes": "Feature of the campaign builder recipients step (ecommerce purchase predictions); probably plan- or feature-gated (the builder checks marketing-common-api /predictive-segment/status first). "
+ },
+ {
+  "id": "inferred.email_campaigns.unlink_deprecated_categories",
+  "area": "Email campaigns",
+  "name": "Remove deprecated categories from email campaigns",
+  "description": "Unlinks the old category (tag) mapping from the selected email campaigns in the campaign listing.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_ids": {
+     "type": "array",
+     "description": "email campaign ids",
+     "items": {
+      "type": "integer"
+     }
+    }
+   },
+   "required": [
+    "campaign_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/unlink-tag-mapping",
+   "body": {
+    "campaign_ids": "{{campaign_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "h=({ids:e})=>({url:\"/unlink-tag-mapping\",method:\"POST\",body:{campaign_ids:e}}) ... reducerPath:\"emailCampaignAPI\",baseQuery:(0,i.Ay)(\"EMAIL_TEMPLATE_API_URL\") ... removeDeprecatedCategories"
+  },
+  "notes": "RTK Query endpoint on baseQuery('EMAIL_TEMPLATE_API_URL'), which the listing bundle's config proxy suffixes with '/email-campaign/api'. Effect inferred from the endpoint name removeDeprecatedCategories."
+ },
+ {
+  "id": "inferred.email_campaigns.count_items_with_deprecated_categories",
+  "area": "Email campaigns",
+  "name": "Count campaigns or templates still using deprecated categories",
+  "description": "Returns how many email campaigns or email templates still carry an old-style category, which drives a migration banner in the listing pages.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string",
+     "description": "what to count, e.g. 'template' (campaign value not seen)"
+    }
+   },
+   "required": [
+    "type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/count-rnb",
+   "query": {
+    "type": "{{type}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "b=e=>({url:`/count-rnb?type=${e}`,method:\"GET\"}) ... getRnbCampaignCount:e.query({query:b})"
+  },
+  "notes": "RTK Query endpoint on baseQuery('EMAIL_TEMPLATE_API_URL') + '/email-campaign/api'; the template listing calls it with type=template. Meaning of 'rnb' is a guess from the surrounding code (response has a count)."
+ },
+ {
+  "id": "inferred.email_campaigns.upload_social_share_image",
+  "area": "Email campaigns",
+  "name": "Upload the social sharing image of an email campaign",
+  "description": "Uploads the image shown when an email campaign is shared on social networks (Share campaign dialog).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "file_path": {
+     "type": "string",
+     "description": "local path of the image file"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "file_path"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaign_id}/upload-image-for-social-media",
+   "bodyType": "multipart",
+   "files": {
+    "attachment": "file_path"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "uploadSocialImage:e.mutation({query:e=>{let a=new FormData;return a.append(\"attachment\",e.imageFile),{url:`/${e.campaignId}/upload-image-for-social-media`,method:\"POST\",body:a,formData:!0}}})"
+  },
+  "notes": "RTK Query endpoint on baseQuery('EMAIL_TEMPLATE_API_URL') + '/email-campaign/api'. Multipart with one file field 'attachment'; the returned image URL is then saved with the social-share PATCH."
+ },
+ {
+  "id": "inferred.email_campaigns.log_ai_campaign_created",
+  "area": "Email campaigns",
+  "name": "Log an AI-generated campaign creation",
+  "description": "Records that the AI campaign generator finished (or failed) creating an email campaign, with the time it took. Usage log sent by the Generate campaign with AI dialog.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of the generated campaign (0 when generation failed)"
+    },
+    "aiGenerated": {
+     "type": "boolean",
+     "description": "true for AI generation"
+    },
+    "success": {
+     "type": "boolean",
+     "description": "whether generation succeeded"
+    },
+    "totalTimeSecs": {
+     "type": "number",
+     "description": "generation time in seconds"
+    }
+   },
+   "required": [
+    "campaignId",
+    "success"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/log-campaign-created",
+   "body": {
+    "campaignId": "{{campaignId}}",
+    "aiGenerated": "{{aiGenerated}}",
+    "success": "{{success}}",
+    "totalTimeSecs": "{{totalTimeSecs}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-localization.brevo.com",
+   "file": "discovery/bundles/raw/64c745e24d81611a.js",
+   "snippet": "const n=`${Ae.Ho}email-campaign/api/log-campaign-created`,a=new Blob([JSON.stringify(e)],{type:\"application/json\"});navigator.sendBeacon(n,a)"
+  },
+  "notes": "Sent with navigator.sendBeacon (always POST) to `${EMAIL_TEMPLATE_API_URL}/email-campaign/api/...`. Telemetry only: it does not create anything. campaignId is 0 on failure."
+ },
+ {
+  "id": "inferred.email_campaigns.recalculate_global_stats",
+  "area": "Email campaigns",
+  "name": "Recalculate the global calculated values",
+  "description": "Asks Brevo to recompute the account-wide calculated values (totals such as number of subscribers) shown on the Global calculated values settings page.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://campaign-common-api.brevo.com/update-global-stats"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/7ebea445d4f3ba72.js",
+   "snippet": "await i.zG.post(`${s.Ay.CAMPAIGN_COMMON_API}/update-global-stats`),v((0,c.hh)({show:!0,type:\"success\",text:\"GlobalCalculatedValues.LastUpdated.SuccesMsg\""
+  },
+  "notes": "No body. The page refuses to call it again when the values were refreshed recently (UI message GlobalCalculatedValues.LastUpdated.ErrorMsg), so the backend may rate-limit."
+ },
+ {
+  "id": "inferred.contacts.list_settings_calculated_values",
+  "area": "Contacts",
+  "name": "List calculated values",
+  "description": "Lists the calculated values (formula-based contact attributes such as COUNT or SUM over other attributes), the attributes usable in formulas and the allowed maximum.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/settings/calculated-values"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/a874f4a51d488388.js",
+   "snippet": "Te=()=>`${he.Ay.MARKETING_COMMON_API_URL}/settings/calculated-values` ... Ne=()=>xe(()=>ye.Ay.get(Te()),\"Failed to load calculated values\")"
+  },
+  "notes": "Response has values, attributes and limit. Settings page GenerateCalculatedValues of the marketing settings app; may answer 403 FORBIDDEN without the permission."
+ },
+ {
+  "id": "inferred.contacts.create_settings_calculated_value",
+  "area": "Contacts",
+  "name": "Create a calculated value",
+  "description": "Creates a calculated value: a contact attribute whose content is computed from a formula over other attributes.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "field": {
+     "type": "string",
+     "description": "name of the calculated value (letters, digits, space, _ and -)"
+    },
+    "formula": {
+     "type": "string",
+     "description": "formula, e.g. COUNT[...], SUM[...] or IF(...)"
+    },
+    "is_user": {
+     "type": "boolean",
+     "description": "flag kept from the edit form (meaning not seen)"
+    },
+    "is_recurring": {
+     "type": "boolean",
+     "description": "recalculate on a recurring basis"
+    }
+   },
+   "required": [
+    "field",
+    "formula"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-common-api.brevo.com/settings/calculated-values",
+   "body": {
+    "field": "{{field}}",
+    "formula": "{{formula}}",
+    "is_user": "{{is_user}}",
+    "is_recurring": "{{is_recurring}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/a874f4a51d488388.js",
+   "snippet": "await(e=>xe(()=>ye.Ay.post(Te(),e),\"Failed to create calculated value\"))(l) ... p({field:e,formula:a,is_user:g.is_user,is_recurring:g.is_recurring})"
+  },
+  "notes": "Body is the form object {field, formula, is_user, is_recurring}. The UI validates the formula syntax before sending and enforces the limit returned by the list call."
+ },
+ {
+  "id": "inferred.contacts.update_settings_calculated_value",
+  "area": "Contacts",
+  "name": "Update a calculated value",
+  "description": "Changes the name, formula or recurrence of an existing calculated value.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "process_id": {
+     "type": "integer",
+     "description": "calculated value id (process_id)"
+    },
+    "field": {
+     "type": "string",
+     "description": "name of the calculated value (letters, digits, space, _ and -)"
+    },
+    "formula": {
+     "type": "string",
+     "description": "formula, e.g. COUNT[...], SUM[...] or IF(...)"
+    },
+    "is_user": {
+     "type": "boolean",
+     "description": "flag kept from the edit form (meaning not seen)"
+    },
+    "is_recurring": {
+     "type": "boolean",
+     "description": "recalculate on a recurring basis"
+    }
+   },
+   "required": [
+    "process_id",
+    "field",
+    "formula"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://marketing-common-api.brevo.com/settings/calculated-values/{process_id}",
+   "body": {
+    "field": "{{field}}",
+    "formula": "{{formula}}",
+    "is_user": "{{is_user}}",
+    "is_recurring": "{{is_recurring}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/a874f4a51d488388.js",
+   "snippet": "v?await(t=v.process_id,r=l,xe(()=>ye.Ay.put(`${Te()}/${t}`,r),\"Failed to update calculated value\"))"
+  },
+  "notes": "process_id is the id of the calculated value in the list response. Same body as creation."
+ },
+ {
+  "id": "inferred.contacts.delete_settings_calculated_value",
+  "area": "Contacts",
+  "name": "Delete a calculated value",
+  "description": "Deletes a calculated value.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "process_id": {
+     "type": "integer",
+     "description": "calculated value id (process_id)"
+    }
+   },
+   "required": [
+    "process_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://marketing-common-api.brevo.com/settings/calculated-values/{process_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/a874f4a51d488388.js",
+   "snippet": "await(l=y.process_id,xe(()=>ye.Ay.delete(`${Te()}/${l}`),\"Failed to delete calculated value\"))"
+  },
+  "notes": "No body. Reserved values cannot be deleted in the UI."
+ },
+ {
+  "id": "inferred.email_campaigns.list_cadence_rules",
+  "area": "Email campaigns",
+  "name": "List email cadence rules",
+  "description": "Lists the sending cadence rules that cap how many marketing emails a contact can receive in a period, per audience.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/settings/cadence-rules"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "SM={FEATURE_TOGGLES:\"/client/feature-toggles\",RULES:\"/settings/cadence-rules\",RULES_ORDER:\"/settings/cadence-rules/order\"} ... await n.Ay.get(b(m.SM.RULES))"
+  },
+  "notes": "Sending cadence (marketing pressure) page of the ip-management micro-frontend; shown only when the feature toggle new_marketing_pressure_enabled is on, and the UI caps the number of rules at 10. Response has a rules array."
+ },
+ {
+  "id": "inferred.email_campaigns.create_cadence_rule",
+  "area": "Email campaigns",
+  "name": "Create an email cadence rule",
+  "description": "Creates a sending cadence rule: a maximum number of marketing emails per period for all contacts or for chosen lists, segments or contacts.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "rule name"
+    },
+    "status_mode": {
+     "type": "string",
+     "description": "'active' or 'inactive'"
+    },
+    "audience": {
+     "type": "object",
+     "description": "who the rule applies to: {all, lists, segments, contacts}"
+    },
+    "total_caps": {
+     "type": "array",
+     "description": "caps as [{count, unit}] with unit days, weeks or months",
+     "items": {
+      "type": "object"
+     }
+    },
+    "periods": {
+     "type": "array",
+     "description": "optional date periods during which the rule applies",
+     "items": {
+      "type": "object"
+     }
+    },
+    "repeat_yearly": {
+     "type": "boolean",
+     "description": "repeat the periods every year"
+    }
+   },
+   "required": [
+    "name",
+    "status_mode",
+    "audience",
+    "total_caps"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-common-api.brevo.com/settings/cadence-rules",
+   "body": {
+    "name": "{{name}}",
+    "status_mode": "{{status_mode}}",
+    "audience": "{{audience}}",
+    "total_caps": "{{total_caps}}",
+    "periods": "{{periods}}",
+    "repeat_yearly": "{{repeat_yearly}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "const{data:t}=await n.Ay.post(b(m.SM.RULES),e);return a({type:i.SC,payload:t}),f(a,\"createCadenceRule\",t?.name||e.name),!0"
+  },
+  "notes": "Sending cadence (marketing pressure) page of the ip-management micro-frontend; shown only when the feature toggle new_marketing_pressure_enabled is on, and the UI caps the number of rules at 10. Body shape from the rule form: {name, status_mode, audience, total_caps:[{count, unit}], periods?, repeat_yearly?}."
+ },
+ {
+  "id": "inferred.email_campaigns.update_cadence_rule",
+  "area": "Email campaigns",
+  "name": "Update an email cadence rule",
+  "description": "Changes an email cadence rule, including activating or deactivating it.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "rule_id": {
+     "type": "string",
+     "description": "cadence rule id"
+    },
+    "name": {
+     "type": "string",
+     "description": "rule name"
+    },
+    "status_mode": {
+     "type": "string",
+     "description": "'active' or 'inactive'"
+    },
+    "audience": {
+     "type": "object",
+     "description": "who the rule applies to: {all, lists, segments, contacts}"
+    },
+    "total_caps": {
+     "type": "array",
+     "description": "caps as [{count, unit}] with unit days, weeks or months",
+     "items": {
+      "type": "object"
+     }
+    },
+    "periods": {
+     "type": "array",
+     "description": "optional date periods during which the rule applies",
+     "items": {
+      "type": "object"
+     }
+    },
+    "repeat_yearly": {
+     "type": "boolean",
+     "description": "repeat the periods every year"
+    }
+   },
+   "required": [
+    "rule_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://marketing-common-api.brevo.com/settings/cadence-rules/{rule_id}",
+   "body": {
+    "name": "{{name}}",
+    "status_mode": "{{status_mode}}",
+    "audience": "{{audience}}",
+    "total_caps": "{{total_caps}}",
+    "periods": "{{periods}}",
+    "repeat_yearly": "{{repeat_yearly}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "v=e=>b(`${m.SM.RULES}/${encodeURIComponent(e)}`) ... const{data:o}=await n.Ay.patch(v(e),a) ... a(N(e.id,{status_mode:t?m.eK:m.FY}))"
+  },
+  "notes": "Sending cadence (marketing pressure) page of the ip-management micro-frontend; shown only when the feature toggle new_marketing_pressure_enabled is on, and the UI caps the number of rules at 10. Partial update: send only the keys to change, e.g. {status_mode:'inactive'} to deactivate."
+ },
+ {
+  "id": "inferred.email_campaigns.delete_cadence_rule",
+  "area": "Email campaigns",
+  "name": "Delete an email cadence rule",
+  "description": "Deletes an email cadence rule.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "rule_id": {
+     "type": "string",
+     "description": "cadence rule id"
+    }
+   },
+   "required": [
+    "rule_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://marketing-common-api.brevo.com/settings/cadence-rules/{rule_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "P=(e,a)=>async t=>{try{return t({type:i.u1}),await n.Ay.delete(v(e)),t({type:i.tq,payload:e}),f(t,\"deleteCadenceRule\",a),!0}"
+  },
+  "notes": "Sending cadence (marketing pressure) page of the ip-management micro-frontend; shown only when the feature toggle new_marketing_pressure_enabled is on, and the UI caps the number of rules at 10. No body."
+ },
+ {
+  "id": "inferred.email_campaigns.reorder_cadence_rules",
+  "area": "Email campaigns",
+  "name": "Reorder email cadence rules",
+  "description": "Saves the priority order of the email cadence rules (the first matching rule applies).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "rule_order": {
+     "type": "array",
+     "description": "all rule ids in the new order",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "rule_order"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://marketing-common-api.brevo.com/settings/cadence-rules/order",
+   "body": {
+    "rule_order": "{{rule_order}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "A=e=>async a=>{try{return a({type:i.Gy}),await n.Ay.put(b(m.SM.RULES_ORDER),{rule_order:e}),a({type:i.pj}),f(a,\"updateCadenceRulesOrder\"),!0}"
+  },
+  "notes": "Sending cadence (marketing pressure) page of the ip-management micro-frontend; shown only when the feature toggle new_marketing_pressure_enabled is on, and the UI caps the number of rules at 10. rule_order is the full list of rule ids in the new order."
+ },
+ {
+  "id": "inferred.email_campaigns.update_frequency_cap",
+  "area": "Email campaigns",
+  "name": "Update the frequency cap",
+  "description": "Saves the frequency cap of the sending cadence settings: the maximum number of marketing emails a contact can receive in a period.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "enabled": {
+     "type": "boolean",
+     "description": "turn the frequency cap on or off"
+    },
+    "duration": {
+     "type": "integer",
+     "description": "number of emails per period"
+    },
+    "unit": {
+     "type": "string",
+     "description": "period unit: days, weeks or months"
+    }
+   },
+   "required": [
+    "enabled"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://marketing-common-api.brevo.com/settings/sending-cadence/frequency_cap",
+   "body": {
+    "enabled": "{{enabled}}",
+    "duration": "{{duration}}",
+    "unit": "{{unit}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "await n.Ay.put(`${r.A.MARKETING_COMMON_API_URL}/settings/sending-cadence/${\"frequencyCap\"===t?\"frequency_cap\":\"email_overload\"}`,e)"
+  },
+  "notes": "Sending cadence settings of the ip-management micro-frontend (Enterprise-oriented in the UI). Body built by helpers in the same chunk: {enabled:true, duration:<number>, unit} to save, {enabled:false} to switch off. The settings GET reports the saved cap as frequency_cap.count, but the save helper sends the number as duration."
+ },
+ {
+  "id": "inferred.email_campaigns.update_email_overload",
+  "area": "Email campaigns",
+  "name": "Update the email overload protection",
+  "description": "Saves the email overload protection of the sending cadence settings: the minimum delay enforced between two marketing emails to the same contact.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "enabled": {
+     "type": "boolean",
+     "description": "turn the email overload protection on or off"
+    },
+    "duration": {
+     "type": "integer",
+     "description": "minimum delay between two emails"
+    },
+    "unit": {
+     "type": "string",
+     "description": "period unit: hours or days"
+    }
+   },
+   "required": [
+    "enabled"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://marketing-common-api.brevo.com/settings/sending-cadence/email_overload",
+   "body": {
+    "enabled": "{{enabled}}",
+    "duration": "{{duration}}",
+    "unit": "{{unit}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "await n.Ay.put(`${r.A.MARKETING_COMMON_API_URL}/settings/sending-cadence/${\"frequencyCap\"===t?\"frequency_cap\":\"email_overload\"}`,e)"
+  },
+  "notes": "Sending cadence settings of the ip-management micro-frontend (Enterprise-oriented in the UI). Body built by helpers in the same chunk: {enabled:true, duration:<number>, unit} to save, {enabled:false} to switch off."
+ },
+ {
+  "id": "inferred.email_campaigns.get_carbon_footprint_report",
+  "area": "Email campaigns",
+  "name": "Get the email carbon footprint report",
+  "description": "Returns the estimated carbon footprint of the emails sent by the account, per month and per year (Carbon footprint page).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/reports/carbon-footprint"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/9ebbb11dcf02f03d.js",
+   "snippet": "const t=`${v.Ay.MARKETING_COMMON_API_URL}/reports/carbon-footprint`;let a={};return e||(a=await b.zG.get(t)),!e&&a?.data?.monthly&&a?.data?.yearly||(a=await b.zG.post(t))"
+  },
+  "notes": "Response has monthly and yearly. When it is empty the page falls back to the POST that computes it."
+ },
+ {
+  "id": "inferred.email_campaigns.refresh_carbon_footprint_report",
+  "area": "Email campaigns",
+  "name": "Recompute the email carbon footprint report",
+  "description": "Asks Brevo to (re)compute the carbon footprint report of the account and returns the result (Refresh button of the Carbon footprint page).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-common-api.brevo.com/reports/carbon-footprint"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/9ebbb11dcf02f03d.js",
+   "snippet": "!e&&a?.data?.monthly&&a?.data?.yearly||(a=await b.zG.post(t)),a?.data?.monthly||a.data?.yearly?n(a.data):m(l,_)"
+  },
+  "notes": "No body. Same URL as the GET."
+ },
+ {
+  "id": "inferred.email_campaigns.export_carbon_footprint_csv",
+  "area": "Email campaigns",
+  "name": "Export the email carbon footprint report as CSV",
+  "description": "Downloads the carbon footprint report of the account as a CSV file.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/reports/carbon-footprint/csv"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/9ebbb11dcf02f03d.js",
+   "snippet": "onClick:()=>{window.open(`${v.Ay.MARKETING_COMMON_API_URL}/reports/carbon-footprint/csv`)}"
+  },
+  "notes": "Opened with window.open, so it is a plain GET that answers with a file download (CSV text)."
+ },
+ {
+  "id": "inferred.lists_segments.get_predictive_segment_status",
+  "area": "Lists, folders and segments",
+  "name": "Check whether predictive lists are available",
+  "description": "Returns whether the account can use predictive lists/segments (enough ecommerce data, feature enabled), which decides if the campaign builder offers them.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/predictive-segment/status"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/066134c59bb5e597.js",
+   "snippet": "const i=async()=>{const e=`${o.A.MARKETING_COMMON_API_URL}/predictive-segment/status`,{data:t}=await r.z.get(e);return t} ... register(i,\"getPredictiveSegmentStatus\""
+  },
+  "notes": "Response shape not seen. Called by the campaign builder before showing the predictive lists entry."
+ },
+ {
+  "id": "inferred.ecommerce.search_catalog_products",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Search ecommerce catalog products",
+  "description": "Searches the products of the ecommerce catalog by name, ids, categories or meta-information, to pick products in the campaign builder.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "search": {
+     "type": "string",
+     "description": "text search"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size"
+    },
+    "offset": {
+     "type": "integer",
+     "description": "offset"
+    },
+    "ids": {
+     "type": "string",
+     "description": "product ids filter"
+    },
+    "categories": {
+     "type": "string",
+     "description": "category ids filter"
+    },
+    "sort": {
+     "type": "string",
+     "description": "sort direction"
+    },
+    "sortByField": {
+     "type": "string",
+     "description": "field to sort by"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/catalog/products",
+   "query": {
+    "search": "{{search}}",
+    "limit": "{{limit}}",
+    "offset": "{{offset}}",
+    "ids": "{{ids}}",
+    "categories": "{{categories}}",
+    "sort": "{{sort}}",
+    "sortByField": "{{sortByField}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "getProducts",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/066134c59bb5e597.js",
+   "snippet": "d={search:e,limit:t,offset:a,ids:n,categories:o,sort:l,sortByField:c};...d[`meta_info.${e}`]=JSON.stringify(a)...const u=s(\"/catalog/products\",d),{data:m}=await r.z.get(u)"
+  },
+  "notes": "Helper builds `${MARKETING_COMMON_API_URL}${path}?${query}` and the builder's axios client GETs it. Product picker of the predictive lists form in the campaign builder. Array parameters are serialised by a helper not shown here; meta_info.<key> filters are also accepted."
+ },
+ {
+  "id": "inferred.ecommerce.get_catalog_products_metainfo",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Get the meta-information keys of catalog products",
+  "description": "Returns the meta-information fields available on ecommerce catalog products, used as extra product filters.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/catalog/products-metainfo"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/066134c59bb5e597.js",
+   "snippet": "d=async()=>{const e=s(\"/catalog/products-metainfo\",{}),{data:t}=await r.z.get(e);return t}"
+  },
+  "notes": "Helper builds `${MARKETING_COMMON_API_URL}${path}?${query}` and the builder's axios client GETs it. Product picker of the predictive lists form in the campaign builder. No parameters."
+ },
+ {
+  "id": "inferred.ecommerce.search_catalog_categories",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Search ecommerce catalog categories",
+  "description": "Searches the categories of the ecommerce catalog, to pick categories in the campaign builder.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "search": {
+     "type": "string",
+     "description": "text search"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size"
+    },
+    "offset": {
+     "type": "integer",
+     "description": "offset"
+    },
+    "ids": {
+     "type": "string",
+     "description": "category ids filter"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/catalog/categories",
+   "query": {
+    "search": "{{search}}",
+    "limit": "{{limit}}",
+    "offset": "{{offset}}",
+    "ids": "{{ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "getCategories",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/066134c59bb5e597.js",
+   "snippet": "u=async({search:e=\"\",limit:t,offset:a=0,ids:n=[]}={})=>{const o=s(\"/catalog/categories\",{search:e,limit:t,offset:a,ids:n}),{data:i}=await r.z.get(o);return i}"
+  },
+  "notes": "Helper builds `${MARKETING_COMMON_API_URL}${path}?${query}` and the builder's axios client GETs it. Product picker of the predictive lists form in the campaign builder. "
+ },
+ {
+  "id": "inferred.email_campaigns.delete_utm_parameter",
+  "area": "Email campaigns",
+  "name": "Delete a custom UTM parameter",
+  "description": "Deletes a custom UTM parameter from the account UTM settings (Settings > UTM parameters).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "name of the UTM parameter to delete"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://marketing-common-api.brevo.com/settings/utm-settings",
+   "body": {
+    "name": "{{name}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/797604f9300ed548.js",
+   "snippet": "await(async e=>{const a=`${ne.Ay.MARKETING_COMMON_API_URL}/settings/utm-settings`;return(await te.zG.del(a,{data:{name:e}})).data})(t)"
+  },
+  "notes": "DELETE with a JSON body {name}; name is the key of the parameter in the utm-settings list."
+ },
+ {
+  "id": "inferred.account.mark_notifications_read",
+  "area": "Account and settings",
+  "name": "Mark notifications as read",
+  "description": "Marks the notifications of the bell menu in the app header as seen, which clears the unread badge.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://marketing-notification.brevo.com/marketing/update-notification"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-common-apps.brevo.com",
+   "file": "discovery/bundles/raw/5333713db9222ba1.js",
+   "snippet": "m=async t=>{const{NOTIFICATIONS_API_URL:e}=(0,r.E)(t);try{return await s(e,\"marketing/update-notification\",{method:\"PUT\"}),!0}catch(t){return!1}}"
+  },
+  "notes": "Shared header client called with base NOTIFICATIONS_API_URL; no body. Effect (mark as read) inferred from where the header calls it."
+ },
+ {
+  "id": "inferred.email_campaigns.get_total_conversion_count",
+  "area": "Email campaigns",
+  "name": "Get the number of conversion goals defined",
+  "description": "Returns how many conversions are tracked for the account, which decides whether campaign reports show the Conversions tab.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-conversion-count"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-reports.brevo.com",
+   "file": "discovery/bundles/raw/e7821e6215d9b211.js",
+   "snippet": "c=()=>\"/get-conversion-count\" ... reducerPath:\"conversionsAPI\",baseQuery:(0,r.A)(\"MARKETING_REPORTS_API_URL\"),endpoints:e=>({getConversionCount:e.query({query:c"
+  },
+  "notes": "RTK Query endpoint on baseQuery('MARKETING_REPORTS_API_URL') = https://reports.brevo.com/email/api. A shared (public link) report adds a 'token' query parameter. Response has conversion_count. Also called by the SMS report and the automation apps."
+ },
+ {
+  "id": "inferred.email_campaigns.get_report_conversions",
+  "area": "Email campaigns",
+  "name": "Get the conversions attributed to an email campaign",
+  "description": "Returns the conversions attributed to an email campaign: count, total revenue, unique contacts and the list of conversions (Conversions tab of the campaign report).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    },
+    "model": {
+     "type": "integer",
+     "description": "attribution model: 1 linear, 2 cooperative"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "model"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/conversions-data/{campaign_id}",
+   "query": {
+    "model": "{{model}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-reports.brevo.com",
+   "file": "discovery/bundles/raw/e7821e6215d9b211.js",
+   "snippet": "m=e=>{let{id:t,model:a}=e;return`/conversions-data/${t}?model=${d[a]}`} ... getConversionDetails:e.query({query:m,transformResponse:p})"
+  },
+  "notes": "RTK Query endpoint on baseQuery('MARKETING_REPORTS_API_URL') = https://reports.brevo.com/email/api. A shared (public link) report adds a 'token' query parameter. model is the attribution model number: 1 = linear, 2 = cooperative (last touch)."
+ },
+ {
+  "id": "inferred.email_campaigns.get_report_list_details",
+  "area": "Email campaigns",
+  "name": "Get details of lists shown in a campaign report",
+  "description": "Returns the names and sizes of the given contact lists, used for the excluded lists block of a campaign report.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_ids": {
+     "type": "string",
+     "description": "comma-separated list ids"
+    }
+   },
+   "required": [
+    "list_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-list-details",
+   "query": {
+    "list_ids": "{{list_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-reports.brevo.com",
+   "file": "discovery/bundles/raw/e7821e6215d9b211.js",
+   "snippet": "u=e=>`/get-list-details?list_ids=${e}` ... getExcludedListsData:e.query({query:u})"
+  },
+  "notes": "RTK Query endpoint on baseQuery('MARKETING_REPORTS_API_URL') = https://reports.brevo.com/email/api. A shared (public link) report adds a 'token' query parameter. "
+ },
+ {
+  "id": "inferred.email_campaigns.get_report_segment_details",
+  "area": "Email campaigns",
+  "name": "Get details of segments shown in a campaign report",
+  "description": "Returns the names of the given segments, used for the recipients block of a campaign report.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "segment_ids": {
+     "type": "string",
+     "description": "comma-separated segment ids"
+    }
+   },
+   "required": [
+    "segment_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-segment-details",
+   "query": {
+    "segment_ids": "{{segment_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-reports.brevo.com",
+   "file": "discovery/bundles/raw/e7821e6215d9b211.js",
+   "snippet": "c=e=>`/get-segment-details?segment_ids=${e}` ... getSegmentData:e.query({query:c})"
+  },
+  "notes": "RTK Query endpoint on baseQuery('MARKETING_REPORTS_API_URL') = https://reports.brevo.com/email/api. A shared (public link) report adds a 'token' query parameter. "
+ },
+ {
+  "id": "inferred.email_campaigns.get_report_orders_count",
+  "area": "Email campaigns",
+  "name": "Get the number of orders attributed to an email campaign",
+  "description": "Returns how many ecommerce orders are attributed to an email campaign (revenue block of the campaign report).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/orders-count",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-reports.brevo.com",
+   "file": "discovery/bundles/raw/e7821e6215d9b211.js",
+   "snippet": "reducerPath:\"revenueAPI\",baseQuery:(0,r.A)(\"MARKETING_REPORTS_API_URL\"),endpoints:e=>({getOrderCount:e.query({query:e=>`/orders-count?campaign_id=${e}`})"
+  },
+  "notes": "RTK Query endpoint on baseQuery('MARKETING_REPORTS_API_URL') = https://reports.brevo.com/email/api. A shared (public link) report adds a 'token' query parameter. Ecommerce tab of the email campaign report; needs an ecommerce integration with tracked orders. "
+ },
+ {
+  "id": "inferred.email_campaigns.get_report_revenue_details",
+  "area": "Email campaigns",
+  "name": "Get the revenue attributed to an email campaign",
+  "description": "Returns the revenue and orders attributed to an email campaign (revenue block of the campaign report).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-revenue-details",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "getDetailedAttributionMetricsForASingleBrevoCampaignOrWorkflow",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-reports.brevo.com",
+   "file": "discovery/bundles/raw/e7821e6215d9b211.js",
+   "snippet": "getOrderDetails:e.query({query:e=>`/get-revenue-details?campaign_id=${e}`})"
+  },
+  "notes": "RTK Query endpoint on baseQuery('MARKETING_REPORTS_API_URL') = https://reports.brevo.com/email/api. A shared (public link) report adds a 'token' query parameter. Ecommerce tab of the email campaign report; needs an ecommerce integration with tracked orders. "
+ },
+ {
+  "id": "inferred.email_campaigns.get_report_product_details",
+  "area": "Email campaigns",
+  "name": "Get the products sold through an email campaign",
+  "description": "Returns the products bought in orders attributed to an email campaign (revenue block of the campaign report).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-product-details",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "getAttributedProductSalesForASingleBrevoCampaignOrWorkflow",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-reports.brevo.com",
+   "file": "discovery/bundles/raw/e7821e6215d9b211.js",
+   "snippet": "getProducts:e.query({query:e=>`/get-product-details?campaign_id=${e}`})"
+  },
+  "notes": "RTK Query endpoint on baseQuery('MARKETING_REPORTS_API_URL') = https://reports.brevo.com/email/api. A shared (public link) report adds a 'token' query parameter. Ecommerce tab of the email campaign report; needs an ecommerce integration with tracked orders. "
+ }
+]

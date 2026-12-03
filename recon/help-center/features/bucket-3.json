@@ -1,0 +1,6405 @@
+[
+ {
+  "area": "Enterprise admin",
+  "capabilities": [
+   {
+    "capability": "Sub-organizations",
+    "actions": [
+     {
+      "id": "enterprise_admin.sub_organizations.list_sub_organizations",
+      "name": "List sub-organizations",
+      "kind": "read",
+      "public_api": [
+       "getTheListOfAllTheSubAccountsOfTheMasterAccount"
+      ],
+      "ui_hint": "Admin account homepage (corporate.brevo.com)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:9003097317138",
+       "hc:20177076275346",
+       "hc:20177109468946"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sub_organizations.view_sub_organization_details",
+      "name": "View sub-organization details",
+      "kind": "read",
+      "public_api": [
+       "getSubAccountDetails"
+      ],
+      "ui_hint": "Admin account homepage (corporate.brevo.com)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:20177076275346",
+       "hc:8999563717906"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sub_organizations.view_admin_consumption_overview",
+      "name": "View Admin consumption overview",
+      "kind": "read",
+      "public_api": [
+       "getTheDetailsOfRequestedMasterAccount"
+      ],
+      "ui_hint": "Admin homepage > Overview",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:20177109468946"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sub_organizations.create_a_sub_organization",
+      "name": "Create a sub-organization",
+      "kind": "write",
+      "public_api": [
+       "createANewSubAccountUnderAMasterAccount"
+      ],
+      "ui_hint": "Admin homepage > Add sub-organization > General settings > Continue (classic: dashboard > Add an account > Add)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:8999563717906",
+       "hc:20177109468946"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sub_organizations.delete_a_sub_organization",
+      "name": "Delete a sub-organization",
+      "kind": "destructive",
+      "public_api": [
+       "deleteASubAccount"
+      ],
+      "ui_hint": "Manage sub-organization > General settings (https://corporate.brevo.com/sub-account/general-settings) > Delete sub-organization > type DELETE",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:20177109468946"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sub_organizations.access_a_sub_organization_from_the_admin_account",
+      "name": "Access a sub-organization from the Admin account",
+      "kind": "account_security",
+      "public_api": [
+       "generateSsoTokenToAccessSubAccount"
+      ],
+      "ui_hint": "Admin account homepage (corporate.brevo.com)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:9003097317138",
+       "hc:20177076275346"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sub_organizations.configure_sms_credit_threshold_notification_for_a_sub_organization",
+      "name": "Configure SMS credit threshold notification for a sub-organization",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Manage sub-organization > Notifications > Save",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:20177109468946"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Groups",
+    "actions": [
+     {
+      "id": "enterprise_admin.groups.list_sub_organization_groups",
+      "name": "List sub-organization groups",
+      "kind": "read",
+      "public_api": [
+       "getSubAccountGroups"
+      ],
+      "ui_hint": "https://corporate.brevo.com/groups",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:8999563717906",
+       "hc:20177109468946"
+      ]
+     },
+     {
+      "id": "enterprise_admin.groups.create_a_group",
+      "name": "Create a group",
+      "kind": "write",
+      "public_api": [
+       "createANewGroupOfSubAccounts"
+      ],
+      "ui_hint": "https://corporate.brevo.com/groups > + Create a group > Add",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:8999563717906",
+       "hc:20177109468946"
+      ]
+     },
+     {
+      "id": "enterprise_admin.groups.edit_a_group",
+      "name": "Edit a group",
+      "kind": "write",
+      "public_api": [
+       "updateAGroupOfSubAccounts"
+      ],
+      "ui_hint": "https://corporate.brevo.com/groups > pen and sheet icon",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:8999563717906",
+       "hc:20177109468946"
+      ]
+     },
+     {
+      "id": "enterprise_admin.groups.delete_a_group",
+      "name": "Delete a group",
+      "kind": "destructive",
+      "public_api": [
+       "deleteAGroup"
+      ],
+      "ui_hint": "https://corporate.brevo.com/groups > cross icon",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:8999563717906",
+       "hc:20177109468946"
+      ]
+     },
+     {
+      "id": "enterprise_admin.groups.assign_an_admin_user_to_a_group",
+      "name": "Assign an admin user to a group",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/groups",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:8999563717906",
+       "hc:20177109468946"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Credits and limits",
+    "actions": [
+     {
+      "id": "enterprise_admin.credits_and_limits.allocate_monthly_credits_to_a_sub_account",
+      "name": "Allocate monthly credits to a sub-account",
+      "kind": "billing",
+      "public_api": [
+       "updateSubAccountPlan"
+      ],
+      "ui_hint": "Classic Admin dashboard > Update plan > Apply",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:8999563717906"
+      ]
+     },
+     {
+      "id": "enterprise_admin.credits_and_limits.set_consumption_limitations_for_a_sub_organization",
+      "name": "Set consumption limitations for a sub-organization",
+      "kind": "billing",
+      "public_api": [
+       "updateSubAccountPlan"
+      ],
+      "ui_hint": "Manage sub-organization > Consumption limitations > Apply",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:20177109468946",
+       "hc:14168458923154"
+      ]
+     },
+     {
+      "id": "enterprise_admin.credits_and_limits.estimate_sms_and_whatsapp_credits",
+      "name": "Estimate SMS and WhatsApp credits",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Consumption limitations > Estimate credits",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:20177109468946",
+       "hc:14168458923154"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Apps",
+    "actions": [
+     {
+      "id": "enterprise_admin.apps.enable_or_disable_apps_for_a_sub_organization",
+      "name": "Enable or disable apps for a sub-organization",
+      "kind": "write",
+      "public_api": [
+       "enableDisableSubAccountApplicationS"
+      ],
+      "ui_hint": "Admin homepage > gear icon next to Apps activated (classic: dashboard > Manage my apps > Done)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:11729786733586",
+       "hc:20177115088274",
+       "hc:20177109468946"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Users",
+    "actions": [
+     {
+      "id": "enterprise_admin.users.list_admin_account_users",
+      "name": "List Admin account users",
+      "kind": "read",
+      "public_api": [
+       "getCorporateInvitedUsersList"
+      ],
+      "ui_hint": "https://corporate.brevo.com/organization/invited/users",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:7722006087314",
+       "hc:20177127347730",
+       "hc:11729786733586",
+       "hc:20177115088274"
+      ]
+     },
+     {
+      "id": "enterprise_admin.users.invite_an_admin_user",
+      "name": "Invite an admin user",
+      "kind": "account_security",
+      "public_api": [
+       "inviteAdminUser"
+      ],
+      "ui_hint": "Users > Add a user > Admin user > groups > permissions > Send invitation",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:7722006087314",
+       "hc:20177127347730",
+       "hc:11729786733586",
+       "hc:20177115088274"
+      ]
+     },
+     {
+      "id": "enterprise_admin.users.invite_a_sub_organization_user",
+      "name": "Invite a sub-organization user",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Users > Add a user > Sub-organization user > All access or Custom access > Confirm permissions > select sub-organizations > Send invitation",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:7722006087314",
+       "hc:20177127347730",
+       "hc:11729786733586",
+       "hc:20177115088274"
+      ]
+     },
+     {
+      "id": "enterprise_admin.users.resend_a_pending_invitation",
+      "name": "Resend a pending invitation",
+      "kind": "account_security",
+      "public_api": [
+       "resendCancelAdminUserInvitation"
+      ],
+      "ui_hint": "Users > Invite again",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:7722006087314",
+       "hc:20177127347730",
+       "hc:11729786733586",
+       "hc:20177115088274"
+      ]
+     },
+     {
+      "id": "enterprise_admin.users.cancel_a_pending_invitation",
+      "name": "Cancel a pending invitation",
+      "kind": "account_security",
+      "public_api": [
+       "resendCancelAdminUserInvitation"
+      ],
+      "ui_hint": "https://corporate.brevo.com/organization/invited/users",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:7722006087314",
+       "hc:20177127347730",
+       "hc:11729786733586",
+       "hc:20177115088274"
+      ]
+     },
+     {
+      "id": "enterprise_admin.users.edit_an_admin_user_s_permissions",
+      "name": "Edit an admin user's permissions",
+      "kind": "account_security",
+      "public_api": [
+       "changeAdminUserPermissions"
+      ],
+      "ui_hint": "Users > Admin users tab > Edit > Personalized access > Confirm",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:7722006087314",
+       "hc:20177127347730",
+       "hc:11729786733586",
+       "hc:20177115088274"
+      ]
+     },
+     {
+      "id": "enterprise_admin.users.revoke_an_admin_user_s_access",
+      "name": "Revoke an admin user's access",
+      "kind": "account_security",
+      "public_api": [
+       "revokeAnAdminUser"
+      ],
+      "ui_hint": "Users > Admin users tab > backward arrow",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:7722006087314",
+       "hc:20177127347730",
+       "hc:11729786733586",
+       "hc:20177115088274"
+      ]
+     },
+     {
+      "id": "enterprise_admin.users.edit_a_sub_organization_user_s_permissions",
+      "name": "Edit a sub-organization user's permissions",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Users > Sub-organizations users tab > Edit permissions",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:7722006087314",
+       "hc:20177127347730",
+       "hc:11729786733586",
+       "hc:20177115088274"
+      ]
+     },
+     {
+      "id": "enterprise_admin.users.revoke_a_user_s_access_to_a_sub_organization",
+      "name": "Revoke a user's access to a sub-organization",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Users > Sub-organizations users tab > Revoke access",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:7722006087314",
+       "hc:20177127347730",
+       "hc:11729786733586",
+       "hc:20177115088274"
+      ]
+     },
+     {
+      "id": "enterprise_admin.users.view_a_user_s_permissions",
+      "name": "View a user's permissions",
+      "kind": "read",
+      "public_api": [
+       "getCorporateUserPermission"
+      ],
+      "ui_hint": "https://corporate.brevo.com/organization/invited/users",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:7722006087314",
+       "hc:20177127347730",
+       "hc:11729786733586",
+       "hc:20177115088274"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "API keys",
+    "actions": [
+     {
+      "id": "enterprise_admin.api_keys.generate_an_admin_account_api_key",
+      "name": "Generate an Admin account API key",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/manage/api > Generate new API key > Generate (classic: profile > API > Create a new API key)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:9978246405778",
+       "hc:20177177554194"
+      ]
+     },
+     {
+      "id": "enterprise_admin.api_keys.delete_an_admin_account_api_key",
+      "name": "Delete an Admin account API key",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/manage/api > select key > Delete API key > confirm",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:9978246405778",
+       "hc:20177177554194"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Dedicated IPs and domains",
+    "actions": [
+     {
+      "id": "enterprise_admin.dedicated_ips_and_domains.view_dedicated_ips_and_their_assignments",
+      "name": "View dedicated IPs and their assignments",
+      "kind": "read",
+      "public_api": [
+       "listOfAllIPs"
+      ],
+      "ui_hint": "https://corporate.brevo.com/ip/assignment (classic: IP management tab)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:10834606929810",
+       "hc:22133255975186",
+       "hc:20177150011410",
+       "hc:22135465350290"
+      ]
+     },
+     {
+      "id": "enterprise_admin.dedicated_ips_and_domains.assign_dedicated_ips_to_a_sub_organization",
+      "name": "Assign dedicated IPs to a sub-organization",
+      "kind": "write",
+      "public_api": [
+       "associateAnIpToSubAccounts"
+      ],
+      "ui_hint": "IPs assignment > Assign (or homepage gear next to IPs assigned > Confirm)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:10834606929810",
+       "hc:22133255975186",
+       "hc:20177150011410",
+       "hc:22135465350290"
+      ]
+     },
+     {
+      "id": "enterprise_admin.dedicated_ips_and_domains.remove_a_dedicated_ip_from_a_sub_organization",
+      "name": "Remove a dedicated IP from a sub-organization",
+      "kind": "write",
+      "public_api": [
+       "dissociateAnIpToSubAccounts"
+      ],
+      "ui_hint": "https://corporate.brevo.com/ip/assignment",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:10834606929810",
+       "hc:22133255975186",
+       "hc:20177150011410",
+       "hc:22135465350290"
+      ]
+     },
+     {
+      "id": "enterprise_admin.dedicated_ips_and_domains.add_a_domain_from_the_admin_account",
+      "name": "Add a domain from the Admin account",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "IPs management > Domains (https://corporate.brevo.com/ip/domains) > Add a domain > Associate",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:20177150011410",
+       "hc:22014587732882"
+      ]
+     },
+     {
+      "id": "enterprise_admin.dedicated_ips_and_domains.authenticate_a_domain_from_the_admin_account",
+      "name": "Authenticate a domain from the Admin account",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/ip/domains > Authenticate",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:20177150011410"
+      ]
+     },
+     {
+      "id": "enterprise_admin.dedicated_ips_and_domains.associate_a_subdomain_with_a_dedicated_ip",
+      "name": "Associate a subdomain with a dedicated IP",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/ip/configuration > Associate a domain (classic: Settings > Senders, Domains, IPs > Dedicated IPs https://app.brevo.com/senders/ip/list)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:10834606929810",
+       "hc:22133255975186",
+       "hc:20177150011410",
+       "hc:22135465350290"
+      ]
+     },
+     {
+      "id": "enterprise_admin.dedicated_ips_and_domains.configure_a_dedicated_ip",
+      "name": "Configure a dedicated IP",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "IPs configuration > Edit configuration > simple or advanced",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:10834606929810",
+       "hc:22133255975186",
+       "hc:20177150011410",
+       "hc:22135465350290"
+      ]
+     },
+     {
+      "id": "enterprise_admin.dedicated_ips_and_domains.verify_dedicated_ip_dns_records",
+      "name": "Verify dedicated IP DNS records",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "IPs configuration > Verify and associate",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:10834606929810",
+       "hc:22133255975186",
+       "hc:20177150011410",
+       "hc:22135465350290"
+      ]
+     },
+     {
+      "id": "enterprise_admin.dedicated_ips_and_domains.assign_dedicated_ips_to_a_sender",
+      "name": "Assign dedicated IPs to a sender",
+      "kind": "write",
+      "public_api": [
+       "updateSender"
+      ],
+      "ui_hint": "Settings > Senders, Domains, IPs > Senders (https://app.brevo.com/senders/list) > Manage the pool of IPs > Save",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:10834606929810",
+       "hc:22133255975186",
+       "hc:20177150011410",
+       "hc:22135465350290"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Authorized IPs",
+    "actions": [
+     {
+      "id": "enterprise_admin.authorized_ips.view_authorized_ips",
+      "name": "View authorized IPs",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Security > Authorized IPs (https://corporate.brevo.com/manage/authorised-ips)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:31867208854674"
+      ]
+     },
+     {
+      "id": "enterprise_admin.authorized_ips.authorize_ip_addresses",
+      "name": "Authorize IP addresses",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Authorized IPs > paste list or upload .csv/.txt (up to 1,000)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:31867208854674"
+      ]
+     },
+     {
+      "id": "enterprise_admin.authorized_ips.enforce_ip_authorization_for_api_keys",
+      "name": "Enforce IP authorization for API keys",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Security > Authorized IPs (https://corporate.brevo.com/manage/authorised-ips)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:31867208854674"
+      ]
+     },
+     {
+      "id": "enterprise_admin.authorized_ips.enforce_ip_authorization_for_smtp_keys",
+      "name": "Enforce IP authorization for SMTP keys",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Security > Authorized IPs (https://corporate.brevo.com/manage/authorised-ips)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:31867208854674"
+      ]
+     },
+     {
+      "id": "enterprise_admin.authorized_ips.share_authorized_ips_with_sub_organizations",
+      "name": "Share authorized IPs with sub-organizations",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Authorized IPs > Share IP addresses > Start sharing",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:31867208854674"
+      ]
+     },
+     {
+      "id": "enterprise_admin.authorized_ips.stop_sharing_authorized_ips",
+      "name": "Stop sharing authorized IPs",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Security > Authorized IPs (https://corporate.brevo.com/manage/authorised-ips)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:31867208854674"
+      ]
+     },
+     {
+      "id": "enterprise_admin.authorized_ips.export_authorized_ips_as_csv",
+      "name": "Export authorized IPs as CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Security > Authorized IPs (https://corporate.brevo.com/manage/authorised-ips)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:31867208854674"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "SAML SSO",
+    "actions": [
+     {
+      "id": "enterprise_admin.saml_sso.activate_saml_authentication",
+      "name": "Activate SAML authentication",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SAML > Allow SAML Authentication",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:32653812599058",
+       "hc:32653848266258"
+      ]
+     },
+     {
+      "id": "enterprise_admin.saml_sso.configure_saml_sso_settings",
+      "name": "Configure SAML SSO settings",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SAML > Metadata address, Sign-on URL, Entity ID, Email fieldname, User ID, Certificate > Save the settings",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:32653812599058",
+       "hc:32653848266258"
+      ]
+     },
+     {
+      "id": "enterprise_admin.saml_sso.verify_saml_configuration",
+      "name": "Verify SAML configuration",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SAML > Verify",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:32653812599058",
+       "hc:32653848266258"
+      ]
+     },
+     {
+      "id": "enterprise_admin.saml_sso.generate_and_download_brevo_s_saml_certificate_and_metadata",
+      "name": "Generate and download Brevo's SAML certificate and metadata",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Admin: Security > SAML (https://corporate.brevo.com/saml/configure); account: Settings > Security > SAML (https://app.brevo.com/security/saml)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32653812599058",
+       "hc:32653848266258"
+      ]
+     },
+     {
+      "id": "enterprise_admin.saml_sso.force_sub_organization_users_to_log_in_with_the_master_idp",
+      "name": "Force sub-organization users to log in with the master IDP",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Admin: Security > SAML (https://corporate.brevo.com/saml/configure); account: Settings > Security > SAML (https://app.brevo.com/security/saml)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32653812599058",
+       "hc:32653848266258"
+      ]
+     },
+     {
+      "id": "enterprise_admin.saml_sso.add_a_user_to_saml_exempted_users",
+      "name": "Add a user to SAML exempted users",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SAML > Fallback Access Control > Add > Save the settings",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:32653812599058",
+       "hc:32653848266258"
+      ]
+     },
+     {
+      "id": "enterprise_admin.saml_sso.remove_a_user_from_saml_exempted_users",
+      "name": "Remove a user from SAML exempted users",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SAML > Fallback Access Control > bin icon",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:32653812599058",
+       "hc:32653848266258"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Billing",
+    "actions": [
+     {
+      "id": "enterprise_admin.billing.add_a_payment_method",
+      "name": "Add a payment method",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/billing/payment-methods",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:22853299659282"
+      ]
+     },
+     {
+      "id": "enterprise_admin.billing.update_billing_information",
+      "name": "Update billing information",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/billing/billing-information",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:22853299659282"
+      ]
+     },
+     {
+      "id": "enterprise_admin.billing.add_a_tax_number",
+      "name": "Add a tax number",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/billing/billing-information",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:22853299659282"
+      ]
+     },
+     {
+      "id": "enterprise_admin.billing.set_invoice_email_recipient",
+      "name": "Set invoice email recipient",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/billing/billing-information",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:22853299659282"
+      ]
+     },
+     {
+      "id": "enterprise_admin.billing.view_billing_history_and_download_invoices",
+      "name": "View billing history and download invoices",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/billing/invoices",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:22853299659282"
+      ]
+     },
+     {
+      "id": "enterprise_admin.billing.add_a_po_number_to_a_pending_invoice",
+      "name": "Add a PO number to a pending invoice",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/billing/invoices",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:22853299659282"
+      ]
+     },
+     {
+      "id": "enterprise_admin.billing.view_plan_and_overage_limits",
+      "name": "View plan and overage limits",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/billing/my-plan",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:22853299659282"
+      ]
+     },
+     {
+      "id": "enterprise_admin.billing.update_an_overage_limit",
+      "name": "Update an overage limit",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "https://corporate.brevo.com/billing/my-plan > pen icon",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:22853299659282"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Sharing across sub-organizations",
+    "actions": [
+     {
+      "id": "enterprise_admin.sharing_across_sub_organizations.share_an_automation_with_sub_organizations",
+      "name": "Share an automation with sub-organizations",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows (https://app.brevo.com/automation/automations) > three-dot > Share > Share automation",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:36426631085202"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sharing_across_sub_organizations.complete_incomplete_steps_of_a_received_shared_automation",
+      "name": "Complete incomplete steps of a received shared automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:36426631085202"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sharing_across_sub_organizations.activate_a_received_shared_automation",
+      "name": "Activate a received shared automation",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflowStatus"
+      ],
+      "ui_hint": "",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:36426631085202"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sharing_across_sub_organizations.share_an_email_template_with_sub_organizations",
+      "name": "Share an email template with sub-organizations",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Templates > Email (https://app.brevo.com/templates/listing) > three-dot > Share > Share template",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:26108648027410"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sharing_across_sub_organizations.review_a_shared_template_update",
+      "name": "Review a shared template update",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Templates > View updates",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:26108648027410"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sharing_across_sub_organizations.accept_a_shared_template_update_as_a_detached_local_version",
+      "name": "Accept a shared template update as a detached local version",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:26108648027410"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sharing_across_sub_organizations.accept_a_shared_template_update_and_overwrite",
+      "name": "Accept a shared template update and overwrite",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:26108648027410"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sharing_across_sub_organizations.share_a_saved_section_with_sub_organizations",
+      "name": "Share a saved section with sub-organizations",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Email editor > Content > Saved > three-dot > Share > Share section",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:33912221075986"
+      ]
+     },
+     {
+      "id": "enterprise_admin.sharing_across_sub_organizations.review_and_apply_a_saved_section_update",
+      "name": "Review and apply a saved section update",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Saved section > Review changes > Next > Update",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:33912221075986"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Customer Data Platform",
+  "capabilities": [
+   {
+    "capability": "Legacy CDP setup",
+    "actions": [
+     {
+      "id": "customer_data_platform.legacy_cdp_setup.create_a_data_connection",
+      "name": "Create a data connection",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Connections (https://brevo.partner.octolis.cloud/connections)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:18621484869778",
+       "hc:23950081516050"
+      ]
+     },
+     {
+      "id": "customer_data_platform.legacy_cdp_setup.add_a_source_to_the_source_catalog",
+      "name": "Add a source to the source catalog",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Sources (https://brevo.partner.octolis.cloud/source-catalog) > Add a source",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:18621484869778",
+       "hc:23950081516050"
+      ]
+     },
+     {
+      "id": "customer_data_platform.legacy_cdp_setup.configure_source_settings",
+      "name": "Configure source settings",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Source > record keys, relationships, columns, computed columns",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:18621484869778",
+       "hc:23950081516050"
+      ]
+     },
+     {
+      "id": "customer_data_platform.legacy_cdp_setup.create_a_dataset",
+      "name": "Create a dataset",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Datasets (https://brevo.partner.octolis.cloud/datasets)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:18621484869778",
+       "hc:23950081516050"
+      ]
+     },
+     {
+      "id": "customer_data_platform.legacy_cdp_setup.configure_dataset_deduplication",
+      "name": "Configure dataset deduplication",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Datasets > Configuration (https://brevo.partner.octolis.cloud/datasets#configuration)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:18621484869778",
+       "hc:23950081516050"
+      ]
+     },
+     {
+      "id": "customer_data_platform.legacy_cdp_setup.map_dataset_columns_to_sources",
+      "name": "Map dataset columns to sources",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://brevo.partner.octolis.cloud/datasets#sources",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:18621484869778",
+       "hc:23950081516050"
+      ]
+     },
+     {
+      "id": "customer_data_platform.legacy_cdp_setup.apply_normalization_rules_to_a_dataset",
+      "name": "Apply normalization rules to a dataset",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:18621484869778",
+       "hc:23950081516050"
+      ]
+     },
+     {
+      "id": "customer_data_platform.legacy_cdp_setup.add_computed_columns_to_a_dataset",
+      "name": "Add computed columns to a dataset",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:18621484869778",
+       "hc:23950081516050"
+      ]
+     },
+     {
+      "id": "customer_data_platform.legacy_cdp_setup.create_a_sync_from_a_dataset_to_a_destination",
+      "name": "Create a sync from a dataset to a destination",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:18621484869778",
+       "hc:23950081516050"
+      ]
+     },
+     {
+      "id": "customer_data_platform.legacy_cdp_setup.create_a_custom_entity",
+      "name": "Create a custom entity",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Entities > Add a custom entity > Save",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:18566819914514"
+      ]
+     },
+     {
+      "id": "customer_data_platform.legacy_cdp_setup.delete_contacts_manually_from_the_cdp",
+      "name": "Delete contacts manually from the CDP",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Contact deletion > Delete contacts manually > upload CSV > Next > Request deletion",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:33595658162194"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Data import connectors",
+    "actions": [
+     {
+      "id": "customer_data_platform.data_import_connectors.set_up_a_data_source_integration",
+      "name": "Set up a data source integration",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Integrations (https://app.brevo.com/app-store) > Setup integration > name > credentials > Add integration (FTP, PostgreSQL, MongoDB, BigQuery, Snowflake)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32516224854802"
+      ]
+     },
+     {
+      "id": "customer_data_platform.data_import_connectors.test_an_integration_connection",
+      "name": "Test an integration connection",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Integration setup > Test integration",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32516224854802"
+      ]
+     },
+     {
+      "id": "customer_data_platform.data_import_connectors.create_an_import_source",
+      "name": "Create an import source",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/app-store/manage-integrations > Create source > object, file, update field, frequency > fields, formulas, mapping",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32516224854802"
+      ]
+     },
+     {
+      "id": "customer_data_platform.data_import_connectors.list_import_sources_and_their_status",
+      "name": "List import sources and their status",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/app-store/manage-integrations",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32516224854802"
+      ]
+     },
+     {
+      "id": "customer_data_platform.data_import_connectors.trigger_an_import_manually",
+      "name": "Trigger an import manually",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/app-store/manage-integrations",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32516224854802"
+      ]
+     },
+     {
+      "id": "customer_data_platform.data_import_connectors.view_import_alerts_and_download_error_reports",
+      "name": "View import alerts and download error reports",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/app-store/manage-integrations",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32516224854802"
+      ]
+     },
+     {
+      "id": "customer_data_platform.data_import_connectors.edit_an_import_source",
+      "name": "Edit an import source",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/app-store/manage-integrations",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32516224854802"
+      ]
+     },
+     {
+      "id": "customer_data_platform.data_import_connectors.delete_an_import_source",
+      "name": "Delete an import source",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/app-store/manage-integrations",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:32516224854802"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Scores and visible attributes",
+    "actions": [
+     {
+      "id": "customer_data_platform.scores_and_visible_attributes.change_a_score_s_calculation_window",
+      "name": "Change a score's calculation window",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Scores (https://app.brevo.com/contact/settings/scores)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:30841377605010"
+      ]
+     },
+     {
+      "id": "customer_data_platform.scores_and_visible_attributes.choose_attributes_visible_on_contact_details_pages",
+      "name": "Choose attributes visible on contact details pages",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/contact/settings/visible-attributes",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30841377605010"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Analytics",
+  "capabilities": [
+   {
+    "capability": "Dashboards and explorations",
+    "actions": [
+     {
+      "id": "analytics.dashboards_and_explorations.view_a_default_dashboard",
+      "name": "View a default dashboard",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/analytics (Admin: https://corporate.brevo.com/analytics/looks)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082",
+       "hc:33456241984914"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.filter_dashboard_data",
+      "name": "Filter dashboard data",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/analytics",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.start_an_exploration",
+      "name": "Start an exploration",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Analytics > New > topic",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.ask_an_ai_powered_query",
+      "name": "Ask an AI-powered query",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/analytics",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.save_an_exploration",
+      "name": "Save an exploration",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Analytics > File > Save (My documents or Hub)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.download_explored_data",
+      "name": "Download explored data",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Exploration > Tab > Download",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.share_an_exploration_with_users_or_groups",
+      "name": "Share an exploration with users or groups",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Exploration > Share",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.schedule_a_dashboard_or_chart_delivery",
+      "name": "Schedule a dashboard or chart delivery",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Analytics > File > Deliveries & Alerts > email, SFTP or webhook > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.create_an_alert_on_a_dashboard_or_chart",
+      "name": "Create an alert on a dashboard or chart",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Analytics > File > Deliveries & Alerts",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.test_a_delivery_or_alert",
+      "name": "Test a delivery or alert",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Deliveries & Alerts > Test now",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.edit_a_custom_dashboard",
+      "name": "Edit a custom dashboard",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Dashboard > Edit > Publish",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.delete_a_custom_dashboard",
+      "name": "Delete a custom dashboard",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Dashboard > File > Move to trash",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.download_dashboard_data",
+      "name": "Download dashboard data",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Dashboard > File > Download > Create file",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.download_chart_data",
+      "name": "Download chart data",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Chart three-dot > Download",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     },
+     {
+      "id": "analytics.dashboards_and_explorations.explore_from_a_chart",
+      "name": "Explore from a chart",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Chart three-dot > Explore",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20931843176082"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Conversions",
+    "actions": [
+     {
+      "id": "analytics.conversions.set_the_attribution_model",
+      "name": "Set the attribution model",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Marketing > Conversions > Save settings",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:35522456867474"
+      ]
+     },
+     {
+      "id": "analytics.conversions.set_the_revenue_currency",
+      "name": "Set the revenue currency",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Marketing > Conversions > Save settings",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:35522456867474"
+      ]
+     },
+     {
+      "id": "analytics.conversions.set_custom_attribution_windows",
+      "name": "Set custom attribution windows",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Marketing > Conversions > Save settings",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:35522456867474"
+      ]
+     },
+     {
+      "id": "analytics.conversions.create_a_conversion_metric",
+      "name": "Create a conversion metric",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Analytics > Conversions (https://app.brevo.com/conversions/listing) > Create metric",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:35522456867474"
+      ]
+     },
+     {
+      "id": "analytics.conversions.list_conversion_metrics",
+      "name": "List conversion metrics",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Analytics > Conversions (https://app.brevo.com/conversions/listing)",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:35522456867474"
+      ]
+     },
+     {
+      "id": "analytics.conversions.view_a_conversion_metric_s_advanced_statistics",
+      "name": "View a conversion metric's advanced statistics",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Analytics > Conversions (https://app.brevo.com/conversions/listing)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:35522456867474"
+      ]
+     },
+     {
+      "id": "analytics.conversions.update_a_conversion_metric",
+      "name": "Update a conversion metric",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Analytics > Conversions (https://app.brevo.com/conversions/listing)",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:35522456867474"
+      ]
+     },
+     {
+      "id": "analytics.conversions.delete_a_conversion_metric",
+      "name": "Delete a conversion metric",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Analytics > Conversions (https://app.brevo.com/conversions/listing)",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:35522456867474"
+      ]
+     },
+     {
+      "id": "analytics.conversions.export_historical_conversion_data",
+      "name": "Export historical conversion data",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Analytics > Conversions > Download conversion data > Export as CSV > notifications > Download the file",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:33622733360146"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "UTM parameters",
+    "actions": [
+     {
+      "id": "analytics.utm_parameters.activate_global_utm_tracking",
+      "name": "Activate global UTM tracking",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > UTM parameters > Activate UTM tracking",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209580405"
+      ]
+     },
+     {
+      "id": "analytics.utm_parameters.edit_a_standard_utm_parameter_s_default_value",
+      "name": "Edit a standard UTM parameter's default value",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > UTM parameters > pen icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209580405"
+      ]
+     },
+     {
+      "id": "analytics.utm_parameters.activate_optional_utm_parameters",
+      "name": "Activate optional UTM parameters",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > UTM parameters > utm_content, utm_term, utm_id toggles",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209580405"
+      ]
+     },
+     {
+      "id": "analytics.utm_parameters.create_a_custom_utm_parameter",
+      "name": "Create a custom UTM parameter",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > UTM parameters > + Add UTM parameter > name and values > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:209580405"
+      ]
+     },
+     {
+      "id": "analytics.utm_parameters.override_utm_tracking_for_an_email_template",
+      "name": "Override UTM tracking for an email template",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Template settings > Show advanced settings > Activate UTM tracking",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209580405"
+      ]
+     },
+     {
+      "id": "analytics.utm_parameters.override_utm_tracking_for_an_automation_email",
+      "name": "Override UTM tracking for an automation email",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Send an email step > Additional settings > Edit > Activate UTM tracking > Save options",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209580405"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Statistics and tracking settings",
+    "actions": [
+     {
+      "id": "analytics.statistics_and_tracking_settings.view_campaign_statistics_for_a_period",
+      "name": "View campaign statistics for a period",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Statistics (https://my.brevo.com/camp/message/stats/sms) > timeframe > Show Statistics",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208828089"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.export_campaign_statistics_for_a_period_as_csv",
+      "name": "Export campaign statistics for a period as CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Statistics > Show Statistics > Export (.csv file)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208828089"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.view_global_computed_values_on_the_dashboard",
+      "name": "View global computed values on the dashboard",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://my.brevo.com/dashboard",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208714669"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.add_a_global_computed_value",
+      "name": "Add a global computed value",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaigns > Settings > Global Calculated Values > Configure (https://my.brevo.com/lists/global-computed-values) > + Add a new global computation value > OK",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208714669",
+       "hc:209558545"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.edit_a_global_computed_value",
+      "name": "Edit a global computed value",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://my.brevo.com/lists/global-computed-values > pen icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208714669"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.delete_a_global_computed_value",
+      "name": "Delete a global computed value",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "https://my.brevo.com/lists/global-computed-values > cross icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208714669"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.exclude_apple_mpp_opens_from_campaign_reports",
+      "name": "Exclude Apple MPP opens from campaign reports",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Default settings (https://my.brevo.com/advanced/config) > Default report settings > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4406537065618"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.exclude_bot_activity_from_campaign_reports",
+      "name": "Exclude bot activity from campaign reports",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Default settings (https://my.brevo.com/advanced/config) > Default report settings > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4406537065618"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.include_apple_mpp_opens_in_segments",
+      "name": "Include Apple MPP opens in segments",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts (https://app.brevo.com/contact/settings) > Apple MPP opens in segments",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4406537065618"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.customize_unengaged_contact_filters",
+      "name": "Customize unengaged contact filters",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/contact/settings/unengaged-segment",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4406537065618"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.activate_anonymous_email_tracking_for_campaigns",
+      "name": "Activate anonymous email tracking for campaigns",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Default settings > Tracking (https://my.brevo.com/advanced/config) > Yes > Activate > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:11643306229906"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.activate_anonymous_email_tracking_for_transactional_emails",
+      "name": "Activate anonymous email tracking for transactional emails",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Automations > Transactional emails > Tracking (https://app-smtp.brevo.com/advanced) > Yes > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:11643306229906"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.activate_per_contact_pixel_tracking_consent",
+      "name": "Activate per-contact pixel tracking consent",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Per-contact pixel tracking consent (https://app.brevo.com/contact/settings/pixel-tracking-consent) > Yes > default for unknown consent > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:37114682102162"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.download_the_carbon_footprint_report",
+      "name": "Download the carbon footprint report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Account name > Carbon footprint (https://app.brevo.com/global/carbon-footprint) > Download your carbon report",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:18062005041298"
+      ]
+     },
+     {
+      "id": "analytics.statistics_and_tracking_settings.refresh_carbon_footprint_info",
+      "name": "Refresh carbon footprint info",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/global/carbon-footprint > Refresh carbon footprint info",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:18062005041298"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Ad Studio",
+  "capabilities": [
+   {
+    "capability": "Setup",
+    "actions": [
+     {
+      "id": "ad_studio.setup.add_a_product",
+      "name": "Add a product",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Ad Studio account dropdown > Your products > Create product > Fetch details or manual > Save",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.setup.create_a_brand_kit",
+      "name": "Create a brand kit",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Ad Studio > Brand kits > Create brand kit > Save",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.setup.generate_an_avatar",
+      "name": "Generate an avatar",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Ad Studio > Avatars > New avatar",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.setup.rename_an_avatar",
+      "name": "Rename an avatar",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.setup.attach_a_voice_to_an_avatar",
+      "name": "Attach a voice to an avatar",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.setup.clone_a_voice",
+      "name": "Clone a voice",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Ad Studio > Voice cloning > Clone new voice > Clone voice",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Ad Radar",
+    "actions": [
+     {
+      "id": "ad_studio.ad_radar.browse_search_and_filter_ad_radar_ads",
+      "name": "Browse, search and filter Ad Radar ads",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ad_radar.view_an_ad_radar_ad",
+      "name": "View an Ad Radar ad",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ad_radar.bookmark_an_ad",
+      "name": "Bookmark an ad",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ad_radar.view_bookmarked_ads",
+      "name": "View bookmarked ads",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Ads",
+    "actions": [
+     {
+      "id": "ad_studio.ads.create_a_static_ad_from_scratch",
+      "name": "Create a static ad from scratch",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Ad Studio > New ad > Static ad > products > format > Create ad",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.create_a_static_ad_from_a_reference_ad",
+      "name": "Create a static ad from a reference ad",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Ad Radar ad > Clone for my product",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.create_a_video_ad_from_your_own_idea",
+      "name": "Create a video ad from your own idea",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.create_a_video_ad_from_a_shortcut",
+      "name": "Create a video ad from a shortcut",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.turn_a_static_ad_into_a_video_ad",
+      "name": "Turn a static ad into a video ad",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Ad > More options > Make video",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.view_your_ad_library",
+      "name": "View your ad library",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Ad Studio > Your library",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.generate_ad_copy",
+      "name": "Generate ad copy",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.copy_an_ad_link",
+      "name": "Copy an ad link",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.clone_an_ad",
+      "name": "Clone an ad",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.edit_a_static_ad_image",
+      "name": "Edit a static ad image",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.upscale_an_ad",
+      "name": "Upscale an ad",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.translate_a_video_ad",
+      "name": "Translate a video ad",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.delete_an_ad",
+      "name": "Delete an ad",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.download_an_ad",
+      "name": "Download an ad",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ads.share_feedback_on_a_generated_ad",
+      "name": "Share feedback on a generated ad",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Ad Studio billing",
+    "actions": [
+     {
+      "id": "ad_studio.ad_studio_billing.purchase_an_ad_studio_credit_top_up_pack",
+      "name": "Purchase an Ad Studio credit top-up pack",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ad_studio_billing.upgrade_the_ad_studio_plan",
+      "name": "Upgrade the Ad Studio plan",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     },
+     {
+      "id": "ad_studio.ad_studio_billing.cancel_the_ad_studio_plan",
+      "name": "Cancel the Ad Studio plan",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/ads",
+      "plan_gated": "Ad Studio plan (billed separately)",
+      "sources": [
+       "hc:39772555732498"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Account and settings",
+  "capabilities": [
+   {
+    "capability": "General",
+    "actions": [
+     {
+      "id": "account_and_settings.general.view_the_home_dashboard",
+      "name": "View the Home dashboard",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33456241984914"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.submit_a_support_ticket",
+      "name": "Submit a support ticket",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://account-app.brevo.com/account/zendesk-support",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33456241984914"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.view_usage_and_plan",
+      "name": "View usage and plan",
+      "kind": "read",
+      "public_api": [
+       "getAccount"
+      ],
+      "ui_hint": "",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33456241984914"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.add_channels_or_manage_the_subscription",
+      "name": "Add channels or manage the subscription",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/billing/account/plans/subscriptions",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33456241984914"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.view_billing_history_and_invoices",
+      "name": "View billing history and invoices",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/billing/account/plans/billing-history",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33456241984914"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.view_notifications_and_all_activity",
+      "name": "View notifications and all activity",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/notifications",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33456241984914"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.edit_profile",
+      "name": "Edit profile",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/profile/information",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33456241984914",
+       "hc:360017299259"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.view_the_carbon_footprint_report",
+      "name": "View the carbon footprint report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Account name > Carbon footprint (https://app.brevo.com/global/carbon-footprint)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33456241984914",
+       "hc:18062005041298"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.switch_account",
+      "name": "Switch account",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33456241984914"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.log_out",
+      "name": "Log out",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33456241984914"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.customize_contacts_page_columns",
+      "name": "Customize Contacts page columns",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33456241984914"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.view_smtp_and_api_keys_page",
+      "name": "View SMTP and API keys page",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > SMTP & API (https://app.brevo.com/settings/keys/smtp)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019789080"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.view_email_sending_status_in_the_deliverability_center",
+      "name": "View email sending status in the Deliverability center",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/compliance",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017299259"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.download_an_export_file_from_notifications",
+      "name": "Download an export file from notifications",
+      "kind": "read",
+      "public_api": [
+       "getProcesses",
+       "getProcess"
+      ],
+      "ui_hint": "https://app.brevo.com/notifications",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000454424"
+      ]
+     },
+     {
+      "id": "account_and_settings.general.purchase_the_remove_brevo_logo_add_on",
+      "name": "Purchase the remove Brevo logo add-on",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:209429285"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Localization",
+    "actions": [
+     {
+      "id": "account_and_settings.localization.view_localization_settings",
+      "name": "View localization settings",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Localization (https://app.brevo.com/localization)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36491306574866"
+      ]
+     },
+     {
+      "id": "account_and_settings.localization.set_up_languages",
+      "name": "Set up languages",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Localization > Set up languages > language attribute and default language > Continue",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36491306574866"
+      ]
+     },
+     {
+      "id": "account_and_settings.localization.add_a_translation_language",
+      "name": "Add a translation language",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Localization (https://app.brevo.com/localization)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:36491306574866"
+      ]
+     },
+     {
+      "id": "account_and_settings.localization.edit_a_language",
+      "name": "Edit a language",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Localization (https://app.brevo.com/localization)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36491306574866"
+      ]
+     },
+     {
+      "id": "account_and_settings.localization.delete_a_language",
+      "name": "Delete a language",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Localization (https://app.brevo.com/localization)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36491306574866"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Tags",
+    "actions": [
+     {
+      "id": "account_and_settings.tags.list_tags",
+      "name": "List tags",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/global/tags",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.create_a_tag",
+      "name": "Create a tag",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/global/tags > + Create tag > Save tag",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.edit_a_tag",
+      "name": "Edit a tag",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/global/tags",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.delete_a_tag",
+      "name": "Delete a tag",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/global/tags",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.reorder_tags",
+      "name": "Reorder tags",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/global/tags",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.create_a_tag_group",
+      "name": "Create a tag group",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/global/tags",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.add_a_tag_to_a_group",
+      "name": "Add a tag to a group",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/global/tags > drag and drop",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.delete_a_tag_group",
+      "name": "Delete a tag group",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/global/tags",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.assign_tags_to_a_campaign",
+      "name": "Assign tags to a campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign settings, or campaign listing three dots > Assign tag > Continue",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.assign_tags_to_multiple_campaigns",
+      "name": "Assign tags to multiple campaigns",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/global/tags",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.assign_tags_to_an_automation",
+      "name": "Assign tags to an automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor top bar or automation listing",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.remove_a_tag_from_a_campaign_or_automation",
+      "name": "Remove a tag from a campaign or automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Tag cross icon",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.filter_campaigns_by_tags",
+      "name": "Filter campaigns by tags",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/global/tags",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.filter_automations_by_tags",
+      "name": "Filter automations by tags",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/global/tags",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.filter_contacts_by_campaign_tag_interactions",
+      "name": "Filter contacts by campaign-tag interactions",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Add filter",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4593649769490"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.add_a_classic_tag_to_an_email_campaign",
+      "name": "Add a classic tag to an email campaign",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Additional settings > Edit settings > Add a tag",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27526310646162"
+      ]
+     },
+     {
+      "id": "account_and_settings.tags.create_a_segment_filtering_by_email_tag",
+      "name": "Create a segment filtering by email tag",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments (https://app.brevo.com/contact/segment) > Create a segment > + Add a filter > Save as segment",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27526310646162"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Data feeds",
+    "actions": [
+     {
+      "id": "account_and_settings.data_feeds.list_data_feeds",
+      "name": "List data feeds",
+      "kind": "read",
+      "public_api": [
+       "getAllExternalFeeds"
+      ],
+      "ui_hint": "Settings > Data management > Data feeds (https://app.brevo.com/external-feeds/listing)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:24603889506450"
+      ]
+     },
+     {
+      "id": "account_and_settings.data_feeds.create_a_global_data_feed",
+      "name": "Create a global data feed",
+      "kind": "integration",
+      "public_api": [
+       "createExternalFeed"
+      ],
+      "ui_hint": "Data feeds > Add data feed > name > URL > auth > Continue > preview > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:24603889506450"
+      ]
+     },
+     {
+      "id": "account_and_settings.data_feeds.create_a_personalized_data_feed",
+      "name": "Create a personalized data feed",
+      "kind": "integration",
+      "public_api": [
+       "createExternalFeed"
+      ],
+      "ui_hint": "Settings > Data management > Data feeds (https://app.brevo.com/external-feeds/listing)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:24603889506450"
+      ]
+     },
+     {
+      "id": "account_and_settings.data_feeds.preview_feed_data_for_a_test_contact",
+      "name": "Preview feed data for a test contact",
+      "kind": "read",
+      "public_api": [
+       "getExternalFeedByUUID"
+      ],
+      "ui_hint": "Settings > Data management > Data feeds (https://app.brevo.com/external-feeds/listing)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:24603889506450"
+      ]
+     },
+     {
+      "id": "account_and_settings.data_feeds.edit_a_data_feed",
+      "name": "Edit a data feed",
+      "kind": "integration",
+      "public_api": [
+       "updateExternalFeed"
+      ],
+      "ui_hint": "Settings > Data management > Data feeds (https://app.brevo.com/external-feeds/listing)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:24603889506450"
+      ]
+     },
+     {
+      "id": "account_and_settings.data_feeds.delete_a_data_feed",
+      "name": "Delete a data feed",
+      "kind": "destructive",
+      "public_api": [
+       "deleteExternalFeed"
+      ],
+      "ui_hint": "Settings > Data management > Data feeds (https://app.brevo.com/external-feeds/listing)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:24603889506450"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Sending cadence",
+    "actions": [
+     {
+      "id": "account_and_settings.sending_cadence.enable_the_frequency_cap",
+      "name": "Enable the frequency cap",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Sending cadence > Save frequency cap",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7428460876690"
+      ]
+     },
+     {
+      "id": "account_and_settings.sending_cadence.include_or_exclude_an_automation_email_in_the_frequency_cap",
+      "name": "Include or exclude an automation email in the frequency cap",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Send an email action > Additional settings > Frequency cap > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7428460876690"
+      ]
+     },
+     {
+      "id": "account_and_settings.sending_cadence.include_or_exclude_an_email_campaign_in_the_frequency_cap",
+      "name": "Include or exclude an email campaign in the frequency cap",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign Recipients step checkbox",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:7428460876690",
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "account_and_settings.sending_cadence.enable_email_overload_prevention",
+      "name": "Enable email overload prevention",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/senders/email-overload-prevention > Save period",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7428460876690"
+      ]
+     },
+     {
+      "id": "account_and_settings.sending_cadence.mark_a_classic_automation_email_to_be_skipped_under_overload_prevention",
+      "name": "Mark a classic automation email to be skipped under overload prevention",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7428460876690"
+      ]
+     },
+     {
+      "id": "account_and_settings.sending_cadence.view_automation_logs_for_skipped_contacts",
+      "name": "View automation logs for skipped contacts",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Logs (https://automation.brevo.com/log/scenarios)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7428460876690"
+      ]
+     },
+     {
+      "id": "account_and_settings.sending_cadence.enable_a_delay_time_between_campaigns",
+      "name": "Enable a delay time between campaigns",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Default settings (https://my.brevo.com/advanced/config)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7428460876690"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Campaign default settings",
+    "actions": [
+     {
+      "id": "account_and_settings.campaign_default_settings.set_the_default_reply_to_address",
+      "name": "Set the default Reply-to address",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Default settings (https://my.brevo.com/advanced/config)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209429225"
+      ]
+     },
+     {
+      "id": "account_and_settings.campaign_default_settings.change_the_campaign_sending_time_zone",
+      "name": "Change the campaign sending time zone",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Default settings (https://my.brevo.com/advanced/config)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208699769"
+      ]
+     },
+     {
+      "id": "account_and_settings.campaign_default_settings.enable_the_view_in_browser_link_by_default",
+      "name": "Enable the View in browser link by default",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Default settings > Yes > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5316043391122"
+      ]
+     },
+     {
+      "id": "account_and_settings.campaign_default_settings.set_the_default_footer_for_html_and_simple_editor_campaigns",
+      "name": "Set the default footer for HTML and Simple editor campaigns",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Default settings > Default campaign settings > [DEFAULT_FOOTER] > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209553645"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Unsubscribe pages",
+    "actions": [
+     {
+      "id": "account_and_settings.unsubscribe_pages.list_unsubscribe_pages",
+      "name": "List unsubscribe pages",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208772629"
+      ]
+     },
+     {
+      "id": "account_and_settings.unsubscribe_pages.create_a_custom_unsubscribe_page",
+      "name": "Create a custom unsubscribe page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Unsubscribe pages > Create an unsubscription page > name > Next > design > settings > Done",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208772629"
+      ]
+     },
+     {
+      "id": "account_and_settings.unsubscribe_pages.edit_an_unsubscribe_page_design",
+      "name": "Edit an unsubscribe page design",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208772629"
+      ]
+     },
+     {
+      "id": "account_and_settings.unsubscribe_pages.set_the_unsubscribe_survey_language",
+      "name": "Set the unsubscribe survey language",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208772629"
+      ]
+     },
+     {
+      "id": "account_and_settings.unsubscribe_pages.configure_unsubscribe_confirmation",
+      "name": "Configure unsubscribe confirmation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Unsubscribe page settings > redirect URL or message",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208772629"
+      ]
+     },
+     {
+      "id": "account_and_settings.unsubscribe_pages.view_unsubscribe_reasons_in_a_campaign_report",
+      "name": "View unsubscribe reasons in a campaign report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Campaign report > Unsubscribes tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208772629",
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "account_and_settings.unsubscribe_pages.view_contacts_for_an_unsubscribe_reason",
+      "name": "View contacts for an unsubscribe reason",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Campaign report > Unsubscribes tab > View contacts",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208772629"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Canva integration",
+    "actions": [
+     {
+      "id": "account_and_settings.canva_integration.set_up_the_canva_integration",
+      "name": "Set up the Canva integration",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Integrations > Canva > Set up integration",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33309707338002"
+      ]
+     },
+     {
+      "id": "account_and_settings.canva_integration.connect_a_canva_account",
+      "name": "Connect a Canva account",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Asset synchronization > Log in to Canva > Authorize > Save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33309707338002"
+      ]
+     },
+     {
+      "id": "account_and_settings.canva_integration.deactivate_the_canva_integration",
+      "name": "Deactivate the Canva integration",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "My Integrations (https://app.brevo.com/app-store/manage-integrations)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33309707338002"
+      ]
+     },
+     {
+      "id": "account_and_settings.canva_integration.delete_the_canva_integration",
+      "name": "Delete the Canva integration",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "My Integrations (https://app.brevo.com/app-store/manage-integrations)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33309707338002"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Email campaigns",
+  "capabilities": [
+   {
+    "capability": "Create and configure",
+    "actions": [
+     {
+      "id": "email_campaigns.create_and_configure.list_email_campaigns",
+      "name": "List email campaigns",
+      "kind": "read",
+      "public_api": [
+       "getEmailCampaigns"
+      ],
+      "ui_hint": "Marketing > Campaigns (https://app.brevo.com/campaigns/listing/email)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:360016175440"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.filter_the_campaign_listing_by_status",
+      "name": "Filter the campaign listing by status",
+      "kind": "read",
+      "public_api": [
+       "getEmailCampaigns"
+      ],
+      "ui_hint": "Marketing > Campaigns > Email > status dropdown",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4411394977810"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.create_an_email_campaign",
+      "name": "Create an email campaign",
+      "kind": "write",
+      "public_api": [
+       "createEmailCampaign"
+      ],
+      "ui_hint": "Marketing > Campaigns > Create campaign > Email > Regular > name > folder > Create campaign",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:360016175440"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.set_the_campaign_sender",
+      "name": "Set the campaign sender",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Select sender > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.set_campaign_recipients",
+      "name": "Set campaign recipients",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Recipients > lists, segments or up to 10 contacts > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.select_consent_groups_to_target",
+      "name": "Select consent groups to target",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign > Recipients",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.exclude_unengaged_contacts_from_a_campaign",
+      "name": "Exclude unengaged contacts from a campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign > Recipients",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.exclude_lists_segments_or_contacts_from_a_campaign",
+      "name": "Exclude lists, segments or contacts from a campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign > Recipients > Advanced options > Don't send to",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:15152720243730"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.filter_campaign_recipients_with_conditions",
+      "name": "Filter campaign recipients with conditions",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign > Recipients > Advanced options > + Add a condition > Apply condition",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:15152720243730",
+       "hc:4526670078610"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.set_subject_line_and_preview_text",
+      "name": "Set subject line and preview text",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Subject",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.personalize_the_send_to_field",
+      "name": "Personalize the Send To field",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Additional settings > Edit settings > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:360001008200"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.use_a_different_reply_to_address_for_a_campaign",
+      "name": "Use a different Reply-to address for a campaign",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Additional settings > Edit settings > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:209429225"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.activate_or_override_utm_tracking_for_a_campaign",
+      "name": "Activate or override UTM tracking for a campaign",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Additional settings > Edit settings > Activate UTM tracking > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:209580405"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.ignore_list_custom_settings",
+      "name": "Ignore list custom settings",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign > Additional settings > Edit settings > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:12175602448274"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.embed_images_in_the_email",
+      "name": "Embed images in the email",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Additional settings > Edit settings > Save",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.add_an_attachment_to_a_campaign",
+      "name": "Add an attachment to a campaign",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Additional settings > Edit settings > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:11098615382802"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.set_a_campaign_expiration_date",
+      "name": "Set a campaign expiration date",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Additional settings > Edit settings > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:18062005041298"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.use_a_custom_unsubscribe_page_for_a_campaign",
+      "name": "Use a custom unsubscribe page for a campaign",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Additional settings > Subscription > Use a custom unsubscribe page > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:209553645"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.use_a_profile_update_form_for_a_campaign",
+      "name": "Use a profile update form for a campaign",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Additional settings > Subscription > Use an update profile form > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:360003644360"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.edit_the_default_header_or_footer_for_a_campaign",
+      "name": "Edit the default header or footer for a campaign",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Additional settings > Design > Edit default footer > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:209553645"
+      ]
+     },
+     {
+      "id": "email_campaigns.create_and_configure.enable_or_disable_the_mirror_link_for_a_campaign",
+      "name": "Enable or disable the mirror link for a campaign",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Additional settings > Edit settings > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298",
+       "hc:5316043391122"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Schedule and send",
+    "actions": [
+     {
+      "id": "email_campaigns.schedule_and_send.send_a_campaign_now",
+      "name": "Send a campaign now",
+      "kind": "sends_messages",
+      "public_api": [
+       "sendEmailCampaignNow"
+      ],
+      "ui_hint": "Campaign > Schedule",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_campaigns.schedule_and_send.schedule_a_campaign_for_later",
+      "name": "Schedule a campaign for later",
+      "kind": "sends_messages",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Schedule",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_campaigns.schedule_and_send.send_a_campaign_at_best_time",
+      "name": "Send a campaign at best time",
+      "kind": "sends_messages",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Schedule > Send at best time > date > Send at best time",
+      "plan_gated": "Standard",
+      "sources": [
+       "hc:4413566705298",
+       "hc:4887607089810"
+      ]
+     },
+     {
+      "id": "email_campaigns.schedule_and_send.send_a_campaign_in_batches",
+      "name": "Send a campaign in batches",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Campaign > Schedule",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4413566705298"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Resend and manage",
+    "actions": [
+     {
+      "id": "email_campaigns.resend_and_manage.duplicate_an_email_campaign",
+      "name": "Duplicate an email campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign listing > More action > Duplicate > choose elements > Duplicate campaign",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4411394977810",
+       "hc:4526670078610"
+      ]
+     },
+     {
+      "id": "email_campaigns.resend_and_manage.send_a_sent_campaign_to_new_contacts",
+      "name": "Send a sent campaign to new contacts",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Campaign listing > Sent > More action > Send to new contacts > Confirm",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4411394977810",
+       "hc:4526670078610"
+      ]
+     },
+     {
+      "id": "email_campaigns.resend_and_manage.resend_a_campaign_to_non_openers",
+      "name": "Resend a campaign to non-openers",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Campaign listing > three-dot > Resend campaign > date and time > optional new subject > Schedule resend",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4411394977810",
+       "hc:4526670078610"
+      ]
+     },
+     {
+      "id": "email_campaigns.resend_and_manage.resume_a_suspended_campaign",
+      "name": "Resume a suspended campaign",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Campaign listing > Suspended > reload icon or More action > Resume campaign > Confirm",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4411394977810"
+      ]
+     },
+     {
+      "id": "email_campaigns.resend_and_manage.archive_email_campaigns",
+      "name": "Archive email campaigns",
+      "kind": "write",
+      "public_api": [
+       "updateCampaignStatus"
+      ],
+      "ui_hint": "Campaign listing > Sent, Suspended or Canceled > select > Archive > Confirm",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4411394977810"
+      ]
+     },
+     {
+      "id": "email_campaigns.resend_and_manage.bulk_archive_campaigns_exceeding_the_limit",
+      "name": "Bulk-archive campaigns exceeding the limit",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign listing > Archive all campaigns exceeding the limit",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4411394977810"
+      ]
+     },
+     {
+      "id": "email_campaigns.resend_and_manage.edit_links_in_a_sent_campaign",
+      "name": "Edit links in a sent campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Sent campaign three-dot > Edit links > check icon > Save (within 24 hours)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30213433225618"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "A/B test",
+    "actions": [
+     {
+      "id": "email_campaigns.a_b_test.create_an_a_b_test_campaign",
+      "name": "Create an A/B test campaign",
+      "kind": "write",
+      "public_api": [
+       "createEmailCampaign"
+      ],
+      "ui_hint": "Create an email campaign > A/B test tab > Create A/B campaign",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4523165348626"
+      ]
+     },
+     {
+      "id": "email_campaigns.a_b_test.set_subject_lines_a_and_b",
+      "name": "Set subject lines A and B",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Marketing > Campaigns > Create campaign > A/B test",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4523165348626"
+      ]
+     },
+     {
+      "id": "email_campaigns.a_b_test.design_a_b_versions",
+      "name": "Design A/B versions",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "A/B campaign > Design > version A, version B or duplicate A to B",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4523165348626"
+      ]
+     },
+     {
+      "id": "email_campaigns.a_b_test.define_a_b_split_rules",
+      "name": "Define A/B split rules",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "A/B campaign > test group size, winner criteria, duration",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4523165348626"
+      ]
+     },
+     {
+      "id": "email_campaigns.a_b_test.view_the_a_b_test_report",
+      "name": "View the A/B test report",
+      "kind": "read",
+      "public_api": [
+       "getAbTestCampaignResult"
+      ],
+      "ui_hint": "Campaign report > A/B testing details",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4523165348626",
+       "hc:19764406559506"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Folders",
+    "actions": [
+     {
+      "id": "email_campaigns.folders.create_a_folder_or_sub_folder",
+      "name": "Create a folder or sub-folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns or Templates listing",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14155432847250"
+      ]
+     },
+     {
+      "id": "email_campaigns.folders.open_a_folder",
+      "name": "Open a folder",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns or Templates listing",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14155432847250"
+      ]
+     },
+     {
+      "id": "email_campaigns.folders.rename_a_folder",
+      "name": "Rename a folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns or Templates listing",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14155432847250"
+      ]
+     },
+     {
+      "id": "email_campaigns.folders.move_a_folder_into_another_folder",
+      "name": "Move a folder into another folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns or Templates listing",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14155432847250"
+      ]
+     },
+     {
+      "id": "email_campaigns.folders.delete_a_folder",
+      "name": "Delete a folder",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns or Templates listing",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14155432847250"
+      ]
+     },
+     {
+      "id": "email_campaigns.folders.move_campaigns_or_templates_to_a_folder",
+      "name": "Move campaigns or templates to a folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns or Templates listing",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14155432847250"
+      ]
+     },
+     {
+      "id": "email_campaigns.folders.remove_a_campaign_or_template_from_a_folder",
+      "name": "Remove a campaign or template from a folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns or Templates listing",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14155432847250"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Multi-language campaigns",
+    "actions": [
+     {
+      "id": "email_campaigns.multi_language_campaigns.add_languages_to_a_campaign",
+      "name": "Add languages to a campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign > Add languages > Manage languages > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:34009382005138",
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_campaigns.multi_language_campaigns.generate_a_translation_with_aura",
+      "name": "Generate a translation with Aura",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign language > Generate translation > confirm",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:34009382005138",
+       "hc:11994642550674"
+      ]
+     },
+     {
+      "id": "email_campaigns.multi_language_campaigns.reset_a_translation",
+      "name": "Reset a translation",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Campaign > Add languages",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:34009382005138"
+      ]
+     },
+     {
+      "id": "email_campaigns.multi_language_campaigns.customize_additional_settings_per_language",
+      "name": "Customize additional settings per language",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign > Add languages",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:34009382005138"
+      ]
+     },
+     {
+      "id": "email_campaigns.multi_language_campaigns.deactivate_multi_language_for_a_campaign",
+      "name": "Deactivate multi-language for a campaign",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Campaign > Add languages",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:34009382005138"
+      ]
+     },
+     {
+      "id": "email_campaigns.multi_language_campaigns.remove_a_language_from_a_campaign",
+      "name": "Remove a language from a campaign",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Campaign > Add languages",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:34009382005138"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Aura AI content",
+    "actions": [
+     {
+      "id": "email_campaigns.aura_ai_content.generate_a_full_email_campaign_with_ai",
+      "name": "Generate a full email campaign with AI",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns > Generate campaign with AI > prompt > Generate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:11994642550674"
+      ]
+     },
+     {
+      "id": "email_campaigns.aura_ai_content.generate_a_subject_line_with_ai",
+      "name": "Generate a subject line with AI",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign > Subject > Write with AI",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:11994642550674"
+      ]
+     },
+     {
+      "id": "email_campaigns.aura_ai_content.generate_or_refine_text_with_ai_in_the_editor",
+      "name": "Generate or refine text with AI in the editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:11994642550674",
+       "hc:31066128953746"
+      ]
+     },
+     {
+      "id": "email_campaigns.aura_ai_content.generate_or_refine_sms_content_with_ai",
+      "name": "Generate or refine SMS content with AI",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:11994642550674"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Preview and test",
+    "actions": [
+     {
+      "id": "email_campaigns.preview_and_test.preview_an_email_as_a_contact",
+      "name": "Preview an email as a contact",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Preview & test > Preview tab > Select a contact",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4741964626066",
+       "hc:9854758414098"
+      ]
+     },
+     {
+      "id": "email_campaigns.preview_and_test.preview_an_email_with_transactional_json_data",
+      "name": "Preview an email with transactional JSON data",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Preview & test",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:22933728350482"
+      ]
+     },
+     {
+      "id": "email_campaigns.preview_and_test.generate_inbox_previews_across_email_clients",
+      "name": "Generate inbox previews across email clients",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Preview & test > View in inbox > Generate previews",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:4741964626066"
+      ]
+     },
+     {
+      "id": "email_campaigns.preview_and_test.send_a_test_email_to_test_recipients",
+      "name": "Send a test email to test recipients",
+      "kind": "sends_messages",
+      "public_api": [
+       "sendTestEmail"
+      ],
+      "ui_hint": "Preview & test > Send test email > Recipients > Send test",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4741964626066",
+       "hc:9854758414098"
+      ]
+     },
+     {
+      "id": "email_campaigns.preview_and_test.manage_the_test_list",
+      "name": "Manage the test list",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Preview & test > Send test email > Manage test list (https://my.brevo.com/advanced/batlist)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4741964626066"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Share and export a campaign",
+    "actions": [
+     {
+      "id": "email_campaigns.share_and_export_a_campaign.view_the_plain_text_version_of_an_email",
+      "name": "View the plain-text version of an email",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Design > ... > View the plain text version",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000486460"
+      ]
+     },
+     {
+      "id": "email_campaigns.share_and_export_a_campaign.edit_the_plain_text_version_of_an_email",
+      "name": "Edit the plain-text version of an email",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Plain text version > Edit > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000486460"
+      ]
+     },
+     {
+      "id": "email_campaigns.share_and_export_a_campaign.view_the_html_code_of_an_email",
+      "name": "View the HTML code of an email",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Design > ... > View the HTML Code",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360018421540"
+      ]
+     },
+     {
+      "id": "email_campaigns.share_and_export_a_campaign.create_a_social_share_preview_for_a_sent_campaign",
+      "name": "Create a social share preview for a sent campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "More action > Share on Social Media > Create preview",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208824329"
+      ]
+     },
+     {
+      "id": "email_campaigns.share_and_export_a_campaign.update_social_share_content",
+      "name": "Update social share content",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns > Email > More action",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208824329"
+      ]
+     },
+     {
+      "id": "email_campaigns.share_and_export_a_campaign.copy_the_public_share_url_of_a_campaign",
+      "name": "Copy the public share URL of a campaign",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns > Email > More action",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208824329"
+      ]
+     },
+     {
+      "id": "email_campaigns.share_and_export_a_campaign.share_a_campaign_on_facebook_or_x",
+      "name": "Share a campaign on Facebook or X",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "More action > Share on Social Media",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208824329"
+      ]
+     },
+     {
+      "id": "email_campaigns.share_and_export_a_campaign.get_a_share_link_for_a_sent_campaign_s_design",
+      "name": "Get a share link for a sent campaign's design",
+      "kind": "read",
+      "public_api": [
+       "getSharedTemplateUrl"
+      ],
+      "ui_hint": "More action > Share template > Copy",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360005857519"
+      ]
+     },
+     {
+      "id": "email_campaigns.share_and_export_a_campaign.download_a_draft_campaign_as_pdf",
+      "name": "Download a draft campaign as PDF",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Editor three-dot > Save as PDF",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4495632336146",
+       "hc:360016831820"
+      ]
+     },
+     {
+      "id": "email_campaigns.share_and_export_a_campaign.download_a_sent_campaign_as_pdf",
+      "name": "Download a sent campaign as PDF",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "More action > Download PDF",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4495632336146"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Campaign report",
+    "actions": [
+     {
+      "id": "email_campaigns.campaign_report.open_an_email_campaign_report",
+      "name": "Open an email campaign report",
+      "kind": "read",
+      "public_api": [
+       "getEmailCampaign"
+      ],
+      "ui_hint": "Campaign listing > report icon (or More action > Report)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.view_the_report_overview_tab",
+      "name": "View the report Overview tab",
+      "kind": "read",
+      "public_api": [
+       "getEmailCampaign"
+      ],
+      "ui_hint": "Campaign report > Overview (performance, audience, timeline)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.select_the_report_language_for_a_multi_language_campaign",
+      "name": "Select the report language for a multi-language campaign",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Emails (https://app.brevo.com/campaigns/listing/email) > report icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.view_the_deliverability_tab",
+      "name": "View the Deliverability tab",
+      "kind": "read",
+      "public_api": [
+       "getEmailCampaign"
+      ],
+      "ui_hint": "Campaign report > Deliverability",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.view_deliverability_breakdown_by_lists_or_domains",
+      "name": "View deliverability breakdown by lists or domains",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Campaign report > Deliverability > Lists dropdown",
+      "plan_gated": "Standard",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.view_the_opens_tab",
+      "name": "View the Opens tab",
+      "kind": "read",
+      "public_api": [
+       "getEmailCampaign"
+      ],
+      "ui_hint": "Campaign report > Opens",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.view_opens_by_hour_distribution_and_breakdown",
+      "name": "View opens by hour, distribution and breakdown",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Campaign report > Opens",
+      "plan_gated": "Standard",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.view_the_clicks_tab",
+      "name": "View the Clicks tab",
+      "kind": "read",
+      "public_api": [
+       "getEmailCampaign"
+      ],
+      "ui_hint": "Campaign report > Clicks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.view_the_clicks_heatmap_distribution_and_breakdown",
+      "name": "View the clicks heatmap, distribution and breakdown",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Campaign report > Clicks",
+      "plan_gated": "Standard",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.view_the_conversions_tab",
+      "name": "View the Conversions tab",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Campaign report > Conversions",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.view_the_revenue_tab",
+      "name": "View the Revenue tab",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Campaign report > Revenue",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.view_the_unsubscribes_tab",
+      "name": "View the Unsubscribes tab",
+      "kind": "read",
+      "public_api": [
+       "getEmailCampaign"
+      ],
+      "ui_hint": "Campaign report > Unsubscribes",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.view_contacts_behind_a_report_metric",
+      "name": "View contacts behind a report metric",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Campaign report > View contacts icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.share_a_campaign_report_by_email",
+      "name": "Share a campaign report by email",
+      "kind": "sends_messages",
+      "public_api": [
+       "sendReport"
+      ],
+      "ui_hint": "Campaign report > Share icon > recipients > message > Share",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.download_a_campaign_report_as_pdf",
+      "name": "Download a campaign report as PDF",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Campaign report > Export report > Download PDF",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.export_a_campaign_report_as_csv",
+      "name": "Export a campaign report as CSV",
+      "kind": "read",
+      "public_api": [
+       "emailExportRecipients"
+      ],
+      "ui_hint": "Campaign report > Export report > Export CSV > Contact, List or Domain > Export CSV",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506",
+       "hc:360000454424",
+       "hc:208828089"
+      ]
+     },
+     {
+      "id": "email_campaigns.campaign_report.export_a_report_section_as_csv",
+      "name": "Export a report section as CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Campaign report > Export icon next to a section",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19764406559506"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Email design editor",
+  "capabilities": [
+   {
+    "capability": "Start a design",
+    "actions": [
+     {
+      "id": "email_design_editor.start_a_design.start_a_design_from_one_of_your_emails",
+      "name": "Start a design from one of your emails",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign or template > Design",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016831820",
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_design_editor.start_a_design.start_a_design_from_a_pre_built_template",
+      "name": "Start a design from a pre-built template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign or template > Design",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016831820",
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_design_editor.start_a_design.preview_a_pre_built_template",
+      "name": "Preview a pre-built template",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Campaign or template > Design",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016831820",
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_design_editor.start_a_design.start_a_design_from_scratch_with_the_drag_drop_editor",
+      "name": "Start a design from scratch with the Drag & Drop editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign or template > Design",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016831820",
+       "hc:4413566705298"
+      ]
+     },
+     {
+      "id": "email_design_editor.start_a_design.start_a_design_from_scratch_with_the_simple_editor",
+      "name": "Start a design from scratch with the Simple editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign or template > Design",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31134190810898"
+      ]
+     },
+     {
+      "id": "email_design_editor.start_a_design.start_a_design_from_scratch_with_the_html_custom_code_editor",
+      "name": "Start a design from scratch with the HTML custom code editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Campaign or template > Design",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4672127581074"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Editor shell",
+    "actions": [
+     {
+      "id": "email_design_editor.editor_shell.rename_an_email_design",
+      "name": "Rename an email design",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Drag & Drop editor top bar",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016831820"
+      ]
+     },
+     {
+      "id": "email_design_editor.editor_shell.view_version_history",
+      "name": "View version history",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Drag & Drop editor top bar",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016831820"
+      ]
+     },
+     {
+      "id": "email_design_editor.editor_shell.restore_a_previous_version",
+      "name": "Restore a previous version",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Drag & Drop editor top bar",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016831820"
+      ]
+     },
+     {
+      "id": "email_design_editor.editor_shell.switch_between_desktop_and_mobile_view",
+      "name": "Switch between desktop and mobile view",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Drag & Drop editor top bar",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016831820"
+      ]
+     },
+     {
+      "id": "email_design_editor.editor_shell.save_an_email_design",
+      "name": "Save an email design",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Save or Save & quit",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016831820"
+      ]
+     },
+     {
+      "id": "email_design_editor.editor_shell.save_a_design_as_a_template",
+      "name": "Save a design as a template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > More actions > Save as a template",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016831820",
+       "hc:360019787120",
+       "hc:4672127581074"
+      ]
+     },
+     {
+      "id": "email_design_editor.editor_shell.open_developer_mode",
+      "name": "Open developer mode",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor three-dot > Developer Mode",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360013295520"
+      ]
+     },
+     {
+      "id": "email_design_editor.editor_shell.edit_design_yaml_in_developer_mode",
+      "name": "Edit design YAML in developer mode",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor three-dot > Developer Mode",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360013295520"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Sections",
+    "actions": [
+     {
+      "id": "email_design_editor.sections.insert_a_pre_designed_section",
+      "name": "Insert a pre-designed section",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Sections",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016873319",
+       "hc:17646293890834"
+      ]
+     },
+     {
+      "id": "email_design_editor.sections.customize_section_layout_spacing_and_background",
+      "name": "Customize section layout, spacing and background",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Sections",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016873319",
+       "hc:17646293890834"
+      ]
+     },
+     {
+      "id": "email_design_editor.sections.add_resize_or_delete_a_column",
+      "name": "Add, resize or delete a column",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Sections",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27609932197522"
+      ]
+     },
+     {
+      "id": "email_design_editor.sections.duplicate_a_section",
+      "name": "Duplicate a section",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Sections",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016873319",
+       "hc:17646293890834"
+      ]
+     },
+     {
+      "id": "email_design_editor.sections.move_a_section",
+      "name": "Move a section",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Sections",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016873319",
+       "hc:17646293890834"
+      ]
+     },
+     {
+      "id": "email_design_editor.sections.delete_a_section_or_block",
+      "name": "Delete a section or block",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Sections",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016873319",
+       "hc:17646293890834"
+      ]
+     },
+     {
+      "id": "email_design_editor.sections.set_mobile_content_orientation",
+      "name": "Set mobile content orientation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Sections",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017383919"
+      ]
+     },
+     {
+      "id": "email_design_editor.sections.enable_full_width_on_mobile",
+      "name": "Enable full width on mobile",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Sections",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017383919"
+      ]
+     },
+     {
+      "id": "email_design_editor.sections.resize_content_for_mobile",
+      "name": "Resize content for mobile",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Sections",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017383919"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Saved sections",
+    "actions": [
+     {
+      "id": "email_design_editor.saved_sections.save_a_section_for_reuse",
+      "name": "Save a section for reuse",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Section > Save for reuse icon > name > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016580440"
+      ]
+     },
+     {
+      "id": "email_design_editor.saved_sections.insert_a_saved_section",
+      "name": "Insert a saved section",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Saved",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016580440"
+      ]
+     },
+     {
+      "id": "email_design_editor.saved_sections.edit_a_saved_section_independently",
+      "name": "Edit a saved section independently",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Saved",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016580440"
+      ]
+     },
+     {
+      "id": "email_design_editor.saved_sections.edit_a_saved_section_across_emails",
+      "name": "Edit a saved section across emails",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Saved section > Edit > Save & sync",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:360016580440"
+      ]
+     },
+     {
+      "id": "email_design_editor.saved_sections.view_where_a_saved_section_is_used",
+      "name": "View where a saved section is used",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Saved",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016580440"
+      ]
+     },
+     {
+      "id": "email_design_editor.saved_sections.rename_a_saved_section",
+      "name": "Rename a saved section",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Saved",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016580440"
+      ]
+     },
+     {
+      "id": "email_design_editor.saved_sections.delete_a_saved_section",
+      "name": "Delete a saved section",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Saved",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016580440"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Content blocks",
+    "actions": [
+     {
+      "id": "email_design_editor.content_blocks.insert_a_title_or_text_block",
+      "name": "Insert a Title or Text block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31066128953746"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.configure_text_block_alignment_and_spacing",
+      "name": "Configure text block alignment and spacing",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31066128953746"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.format_text_with_the_toolbar",
+      "name": "Format text with the toolbar",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31066128953746"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.create_a_list_in_a_text_block",
+      "name": "Create a list in a text block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31066128953746"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.add_a_link_to_text",
+      "name": "Add a link to text",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Text toolbar > Add link > Type > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31066128953746",
+       "hc:30996856846610"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.add_an_unsubscribe_link_pointing_to_a_custom_unsubscribe_page",
+      "name": "Add an unsubscribe link pointing to a custom unsubscribe page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Add link > Type: Unsubscribe link (global) > Use a custom page > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209553645"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.add_a_link_to_a_profile_update_form",
+      "name": "Add a link to a profile update form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Button or text > Add link > Type: Link to contact's profile > Use an update profile form",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003644360",
+       "hc:208689229"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.add_a_revoke_pixel_tracking_consent_link",
+      "name": "Add a revoke pixel tracking consent link",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Button > Link settings > Type of link > Revoke pixel tracking consent link",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:37114682102162"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.add_a_double_opt_in_link_to_a_button",
+      "name": "Add a double opt-in link to a button",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Button > Link settings > Type > Double opt-in link",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019540880"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.insert_a_button_block",
+      "name": "Insert a Button block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30996856846610"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.customize_a_button",
+      "name": "Customize a button",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30996856846610"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.insert_an_image_block",
+      "name": "Insert an Image block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Image block > drag-drop, content library, URL, variable or Use AI",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30252419144978"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.resize_an_image",
+      "name": "Resize an image",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30252419144978"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.add_alt_text_to_an_image",
+      "name": "Add alt text to an image",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30252419144978"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.add_a_link_to_an_image",
+      "name": "Add a link to an image",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30252419144978",
+       "hc:6632412983186"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.add_borders_or_rounded_corners_to_an_image",
+      "name": "Add borders or rounded corners to an image",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30252419144978"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.edit_an_image_in_the_image_editor",
+      "name": "Edit an image in the image editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30252419144978"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.insert_a_video_block",
+      "name": "Insert a Video block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Video block > Video URL",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208692209"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.edit_a_video_thumbnail_and_play_button",
+      "name": "Edit a video thumbnail and play button",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208692209"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.insert_a_social_block",
+      "name": "Insert a Social block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:15849761749266"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.add_social_icons",
+      "name": "Add social icons",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:15849761749266"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.add_a_custom_social_icon",
+      "name": "Add a custom social icon",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:15849761749266"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.customize_social_icon_style",
+      "name": "Customize social icon style",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:15849761749266"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.insert_a_navigation_block",
+      "name": "Insert a Navigation block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30254730443026"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.create_an_anchor",
+      "name": "Create an anchor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30254730443026"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.link_text_or_an_image_to_an_anchor",
+      "name": "Link text or an image to an anchor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:30254730443026"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.insert_a_divider_block",
+      "name": "Insert a Divider block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016873319"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.insert_a_spacer_block",
+      "name": "Insert a Spacer block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016873319"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.insert_a_logo_block",
+      "name": "Insert a Logo block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360016831820"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.insert_an_html_block",
+      "name": "Insert an HTML block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31611992483346",
+       "hc:6632412983186"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.insert_a_product_block_with_manual_selection",
+      "name": "Insert a Product block with manual selection",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021214299"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.insert_a_product_block_with_dynamic_display",
+      "name": "Insert a Product block with dynamic display",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Product block > Dynamic display > product feed",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:360021214299"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.configure_product_block_content_order_and_cta_label",
+      "name": "Configure product block content, order and CTA label",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021214299"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.edit_the_product_list_in_a_product_block",
+      "name": "Edit the product list in a product block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Content > Blocks",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021214299"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_blocks.set_product_block_layout",
+      "name": "Set product block layout",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Product block > list or grid",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021214299"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Dynamic content and personalization",
+    "actions": [
+     {
+      "id": "email_design_editor.dynamic_content_and_personalization.insert_a_dynamic_content_block_bound_to_a_data_feed",
+      "name": "Insert a Dynamic content block bound to a data feed",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Drag & Drop editor",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:9854758414098"
+      ]
+     },
+     {
+      "id": "email_design_editor.dynamic_content_and_personalization.insert_a_dynamic_content_block_bound_to_event_data",
+      "name": "Insert a Dynamic content block bound to event data",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Drag & Drop editor",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:22933728350482"
+      ]
+     },
+     {
+      "id": "email_design_editor.dynamic_content_and_personalization.insert_a_dynamic_content_block_bound_to_a_custom_data_source",
+      "name": "Insert a Dynamic content block bound to a custom data source",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Drag & Drop editor",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31611992483346",
+       "hc:20932599276690"
+      ]
+     },
+     {
+      "id": "email_design_editor.dynamic_content_and_personalization.set_the_number_of_items_and_index_of_a_dynamic_block",
+      "name": "Set the number of items and index of a dynamic block",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Drag & Drop editor",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:9854758414098"
+      ]
+     },
+     {
+      "id": "email_design_editor.dynamic_content_and_personalization.enable_repeatable_content_on_a_section",
+      "name": "Enable repeatable content on a section",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Content visibility > + Add condition > Repeat for, Variable alias, Limit > Add conditions",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000591680"
+      ]
+     },
+     {
+      "id": "email_design_editor.dynamic_content_and_personalization.insert_a_personalization_variable",
+      "name": "Insert a personalization variable",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Text, image URL, link, subject or preview text > variable picker > Value if empty",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360001008200",
+       "hc:9854758414098",
+       "hc:24630251167250",
+       "hc:22933728350482"
+      ]
+     },
+     {
+      "id": "email_design_editor.dynamic_content_and_personalization.set_content_visibility_conditions_on_a_block_or_section",
+      "name": "Set content visibility conditions on a block or section",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Block or section > Content visibility > Add conditions",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000591660"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Style",
+    "actions": [
+     {
+      "id": "email_design_editor.style.set_body_width_and_color",
+      "name": "Set body width and color",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Style tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017636539"
+      ]
+     },
+     {
+      "id": "email_design_editor.style.set_email_padding",
+      "name": "Set email padding",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Style tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017636539"
+      ]
+     },
+     {
+      "id": "email_design_editor.style.set_background_color_or_image",
+      "name": "Set background color or image",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Style tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017636539"
+      ]
+     },
+     {
+      "id": "email_design_editor.style.toggle_the_view_in_browser_link_in_the_design",
+      "name": "Toggle the View in Browser link in the design",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Style tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017636539",
+       "hc:5316043391122"
+      ]
+     },
+     {
+      "id": "email_design_editor.style.set_text_styles",
+      "name": "Set text styles",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Style tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017636539"
+      ]
+     },
+     {
+      "id": "email_design_editor.style.set_link_styles",
+      "name": "Set link styles",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Style tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017636539"
+      ]
+     },
+     {
+      "id": "email_design_editor.style.set_button_styles",
+      "name": "Set button styles",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Style tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017636539"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Fonts",
+    "actions": [
+     {
+      "id": "email_design_editor.fonts.add_google_fonts",
+      "name": "Add Google fonts",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Style > Manage web fonts",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017970099"
+      ]
+     },
+     {
+      "id": "email_design_editor.fonts.add_a_custom_font",
+      "name": "Add a custom font",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Manage web fonts > Custom font tab > link > Add font",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017970099"
+      ]
+     },
+     {
+      "id": "email_design_editor.fonts.set_fallback_fonts",
+      "name": "Set fallback fonts",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Style > Manage web fonts",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017970099"
+      ]
+     },
+     {
+      "id": "email_design_editor.fonts.remove_a_google_font",
+      "name": "Remove a Google font",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Style > Manage web fonts",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017970099"
+      ]
+     },
+     {
+      "id": "email_design_editor.fonts.edit_a_custom_font",
+      "name": "Edit a custom font",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Style > Manage web fonts",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017970099"
+      ]
+     },
+     {
+      "id": "email_design_editor.fonts.delete_a_custom_font",
+      "name": "Delete a custom font",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Editor > Style > Manage web fonts",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017970099"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Brand library",
+    "actions": [
+     {
+      "id": "email_design_editor.brand_library.set_up_brand_assets_automatically",
+      "name": "Set up brand assets automatically",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Style > Setup brand > website URL > Fetch brand > Import brand assets",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7868807168274"
+      ]
+     },
+     {
+      "id": "email_design_editor.brand_library.set_up_brand_assets_manually",
+      "name": "Set up brand assets manually",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Style > Setup brand > logo, colors, fonts, social links > Save & apply brand",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7868807168274"
+      ]
+     },
+     {
+      "id": "email_design_editor.brand_library.edit_brand_assets",
+      "name": "Edit brand assets",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Style > Edit in brand library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7868807168274"
+      ]
+     },
+     {
+      "id": "email_design_editor.brand_library.add_a_brand_color_from_the_color_picker",
+      "name": "Add a brand color from the color picker",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > Style > Setup brand",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7868807168274"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Content library",
+    "actions": [
+     {
+      "id": "email_design_editor.content_library.upload_images_to_the_content_library",
+      "name": "Upload images to the content library",
+      "kind": "write",
+      "public_api": [
+       "uploadImageToGallery"
+      ],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786",
+       "hc:30252419144978"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.browse_my_files",
+      "name": "Browse My files",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.search_stock_and_gif_images",
+      "name": "Search stock and GIF images",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.insert_an_image_from_the_content_library",
+      "name": "Insert an image from the content library",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.edit_an_image_from_the_content_library",
+      "name": "Edit an image from the content library",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.create_an_image",
+      "name": "Create an image",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Content library > Create image",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.view_image_details",
+      "name": "View image details",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.download_an_image",
+      "name": "Download an image",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.rename_an_image",
+      "name": "Rename an image",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.move_images_to_a_folder",
+      "name": "Move images to a folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.delete_images",
+      "name": "Delete images",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.create_an_image_folder",
+      "name": "Create an image folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.rename_an_image_folder",
+      "name": "Rename an image folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.delete_an_image_folder_with_its_images",
+      "name": "Delete an image folder with its images",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Editor > image picker > Content library",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4504463584786"
+      ]
+     },
+     {
+      "id": "email_design_editor.content_library.use_a_canva_design_in_an_email",
+      "name": "Use a Canva design in an email",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Content library > Canva tab > Use design > Convert to JPG/PNG and insert",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33309707338002"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Simple editor",
+    "actions": [
+     {
+      "id": "email_design_editor.simple_editor.edit_the_html_version_in_the_simple_editor",
+      "name": "Edit the HTML version in the Simple editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Design > Simple editor",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31134190810898"
+      ]
+     },
+     {
+      "id": "email_design_editor.simple_editor.format_text_in_the_simple_editor",
+      "name": "Format text in the Simple editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Design > Simple editor",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31134190810898"
+      ]
+     },
+     {
+      "id": "email_design_editor.simple_editor.add_a_link_in_the_simple_editor",
+      "name": "Add a link in the Simple editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Simple editor > Insert link icon (placeholders such as {{ mirror }}, {{ unsubscribe }}, {{ update_profile }})",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31134190810898",
+       "hc:5316043391122",
+       "hc:209553645",
+       "hc:360003644360"
+      ]
+     },
+     {
+      "id": "email_design_editor.simple_editor.insert_an_image_in_the_simple_editor",
+      "name": "Insert an image in the Simple editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Design > Simple editor",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31134190810898"
+      ]
+     },
+     {
+      "id": "email_design_editor.simple_editor.insert_a_variable_in_the_simple_editor",
+      "name": "Insert a variable in the Simple editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Design > Simple editor",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31134190810898"
+      ]
+     },
+     {
+      "id": "email_design_editor.simple_editor.insert_a_table_in_the_simple_editor",
+      "name": "Insert a table in the Simple editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Design > Simple editor",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31134190810898"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "HTML editor",
+    "actions": [
+     {
+      "id": "email_design_editor.html_editor.paste_custom_html_code_as_the_design",
+      "name": "Paste custom HTML code as the design",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign",
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Design > HTML custom code editor",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4672127581074",
+       "hc:6632412983186"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Email templates",
+  "capabilities": [
+   {
+    "capability": "Manage templates",
+    "actions": [
+     {
+      "id": "email_templates.manage_templates.list_email_templates",
+      "name": "List email templates",
+      "kind": "read",
+      "public_api": [
+       "getSmtpTemplates"
+      ],
+      "ui_hint": "Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019876839",
+       "hc:360019787120"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.create_an_email_template",
+      "name": "Create an email template",
+      "kind": "write",
+      "public_api": [
+       "createSmtpTemplate"
+      ],
+      "ui_hint": "Templates > Create template > Email template",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019787120"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.rename_a_template",
+      "name": "Rename a template",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019787120"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.set_the_template_sender",
+      "name": "Set the template sender",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019787120"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.set_template_subject_and_preview_text",
+      "name": "Set template subject and preview text",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019787120"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.configure_template_advanced_settings",
+      "name": "Configure template advanced settings",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Template > Show advanced settings (tag, folder, reply-to, To field, profile update form, tracking, attachment)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019787120"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.save_a_template_as_inactive",
+      "name": "Save a template as inactive",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Template > Save > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019787120"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.save_and_activate_a_template",
+      "name": "Save and activate a template",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019787120"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.edit_a_template",
+      "name": "Edit a template",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019787120"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.activate_a_template",
+      "name": "Activate a template",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Templates > More action > Activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019787120",
+       "hc:360019782260"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.deactivate_a_template",
+      "name": "Deactivate a template",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019787120",
+       "hc:360019782260"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.duplicate_a_template",
+      "name": "Duplicate a template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Templates > Email (https://app.brevo.com/templates/listing/email)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019787120"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.get_a_share_link_for_a_template",
+      "name": "Get a share link for a template",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Templates > More action > Share > Copy link",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360005857519"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.import_a_template_from_a_shared_url",
+      "name": "Import a template from a shared URL",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Shared template page > Import this template > Save and Activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360005857519"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.create_a_campaign_from_a_template",
+      "name": "Create a campaign from a template",
+      "kind": "write",
+      "public_api": [
+       "createEmailCampaign"
+      ],
+      "ui_hint": "Campaign > Design > Your templates > Use template",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019787120"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.list_automation_messages",
+      "name": "List automation messages",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "https://app.brevo.com/automation/messages",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019789080"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.create_a_custom_double_opt_in_confirmation_template",
+      "name": "Create a custom double opt-in confirmation template",
+      "kind": "write",
+      "public_api": [
+       "createSmtpTemplate"
+      ],
+      "ui_hint": "Templates > Create Template > Email template > Show advanced settings > Tag: optin > Double opt-in link button",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019540880"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.edit_the_default_double_opt_in_template",
+      "name": "Edit the default double opt-in template",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Marketing > Templates (https://my.brevo.com/camp/lists/template)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000454204",
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "email_templates.manage_templates.personalize_a_form_notification_template",
+      "name": "Personalize a form notification template",
+      "kind": "write",
+      "public_api": [
+       "updateSmtpTemplate"
+      ],
+      "ui_hint": "Templates > Default template - Notification Template > Edit > save and activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4406337619474"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Forms",
+  "capabilities": [
+   {
+    "capability": "Sign-up forms",
+    "actions": [
+     {
+      "id": "forms.sign_up_forms.list_sign_up_forms_with_submission_counts",
+      "name": "List sign-up forms with submission counts",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms (https://app.brevo.com/contact/forms/subscription)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.create_a_full_page_or_embedded_sign_up_form",
+      "name": "Create a full page or embedded sign-up form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms > Sign-up tab > Create sign-up form > Full page/embedded > name > Create form",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.edit_an_existing_sign_up_form",
+      "name": "Edit an existing sign-up form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms (https://app.brevo.com/contact/forms/subscription)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.enable_the_opt_in_field_on_a_sign_up_form",
+      "name": "Enable the Opt-in field on a sign-up form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form setup > Enable Opt-in field > Next",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869",
+       "hc:360000454204"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.add_title_text_image_or_divider_blocks_to_a_form",
+      "name": "Add Title, Text, Image or Divider blocks to a form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form builder > Build tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.add_an_attribute_field_to_a_form",
+      "name": "Add an Attribute field to a form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form builder > Build tab > Attribute",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.add_a_single_choice_multiple_choice_or_checkbox_field_to_a_form",
+      "name": "Add a Single choice, Multiple choice or Checkbox field to a form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form builder > Build tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.add_a_multi_list_subscription_block_to_a_form",
+      "name": "Add a Multi-list subscription block to a form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form builder > Multi-list subscription > Select your lists > Apply > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000545200",
+       "hc:208771869",
+       "hc:360000454204"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.add_a_consent_groups_block_to_a_form",
+      "name": "Add a Consent groups block to a form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form builder > Build tab > Consent groups",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.add_opt_in_field_and_gdpr_statement_blocks_to_a_form",
+      "name": "Add Opt-in field and GDPR statement blocks to a form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form builder > Build tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869",
+       "hc:360000454204"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.add_a_captcha_block_to_a_form",
+      "name": "Add a Captcha block to a form",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Form builder > Captcha > Captcha Type (reCAPTCHA v2, v3 or Cloudflare) > Site Key and Secret Key",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019551939",
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.add_a_pixel_tracking_consent_checkbox_to_a_form",
+      "name": "Add a Pixel tracking consent checkbox to a form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form builder > Build tab > Pixel tracking",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:37114682102162",
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.customize_form_design",
+      "name": "Customize form design",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form builder > Form design tab (text, writing direction, background, container, button, alerts, spacing) > Next",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.preview_a_form_in_mobile_view",
+      "name": "Preview a form in mobile view",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms (https://app.brevo.com/contact/forms/subscription)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.select_the_lists_subscribers_are_added_to",
+      "name": "Select the lists subscribers are added to",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Lists step > Next",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869",
+       "hc:360000545200",
+       "hc:360000454204"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.set_double_confirmation_for_a_form",
+      "name": "Set double confirmation for a form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Settings step > Double confirmation email > Select a template",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869",
+       "hc:360019540880",
+       "hc:360000454204",
+       "hc:208733449"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.configure_confirmation_pages_and_final_confirmation_email",
+      "name": "Configure confirmation pages and final confirmation email",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Settings step",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.set_simple_confirmation_for_a_form",
+      "name": "Set simple confirmation for a form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Settings step > Simple confirmation email > Select a template",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.set_no_confirmation_for_a_form",
+      "name": "Set no confirmation for a form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Settings step > No confirmation email",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.block_sign_ups_from_free_or_disposable_email_addresses",
+      "name": "Block sign-ups from free or disposable email addresses",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Settings step > Show advanced settings > Block sign-ups",
+      "plan_gated": "Standard",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.hide_a_form_after_submission",
+      "name": "Hide a form after submission",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Settings step > Show advanced settings > Completed form behavior",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.configure_form_success_and_error_messages",
+      "name": "Configure form success and error messages",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Messages step > Next",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.copy_a_sign_up_form_url",
+      "name": "Copy a sign-up form URL",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Form > Share step",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.preview_a_sign_up_form_page",
+      "name": "Preview a sign-up form page",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Form > Share step > Preview your form",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.download_a_sign_up_form_qr_code",
+      "name": "Download a sign-up form QR code",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Form > Share step",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.copy_a_sign_up_form_embed_code",
+      "name": "Copy a sign-up form embed code",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Form > Share step > Iframe, HTML or Simple HTML",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.save_a_sign_up_form",
+      "name": "Save a sign-up form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Share step > Done",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.view_form_submission_event_logs",
+      "name": "View form submission event logs",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Automations > Logs > Event logs (https://automation.brevo.com/log/events) > Forms",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208771869",
+       "hc:20791391306770",
+       "hc:208733449"
+      ]
+     },
+     {
+      "id": "forms.sign_up_forms.view_double_opt_in_emails_in_transactional_logs",
+      "name": "View double opt-in emails in transactional logs",
+      "kind": "read",
+      "public_api": [
+       "getTransacEmailsList"
+      ],
+      "ui_hint": "https://app.brevo.com/transactional/email/logs",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208733449"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Pop-up forms",
+    "actions": [
+     {
+      "id": "forms.pop_up_forms.add_a_website_for_pop_up_forms",
+      "name": "Add a website for pop-up forms",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Create sign-up form > Pop-up > Website > + Add website > Add website",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770"
+      ]
+     },
+     {
+      "id": "forms.pop_up_forms.install_brevo_pop_ups_setup_files_and_verify",
+      "name": "Install Brevo Pop-ups setup files and verify",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Complete the set-up > installation option > Verify setup files",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770"
+      ]
+     },
+     {
+      "id": "forms.pop_up_forms.verify_the_brevo_tracker_for_pop_ups",
+      "name": "Verify the Brevo tracker for pop-ups",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Complete the set-up > Verify Brevo tracker",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770"
+      ]
+     },
+     {
+      "id": "forms.pop_up_forms.create_a_pop_up_sign_up_form",
+      "name": "Create a pop-up sign-up form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Create sign-up form > Pop-up > website > name > Create form",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770"
+      ]
+     },
+     {
+      "id": "forms.pop_up_forms.design_a_pop_up_form",
+      "name": "Design a pop-up form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Create design > Form tab (Text, Input field, GDPR opt-in, GDPR declaration, Captcha)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770",
+       "hc:360019551939"
+      ]
+     },
+     {
+      "id": "forms.pop_up_forms.design_the_pop_up_sign_up_confirmation",
+      "name": "Design the pop-up sign-up confirmation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Create design > Sign-up confirmation",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770"
+      ]
+     },
+     {
+      "id": "forms.pop_up_forms.customize_the_pop_up_window_and_background_overlay",
+      "name": "Customize the pop-up window and background overlay",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Create design > Save and exit",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770"
+      ]
+     },
+     {
+      "id": "forms.pop_up_forms.configure_who_sees_a_pop_up",
+      "name": "Configure who sees a pop-up",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Pop-up configuration > Who > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770"
+      ]
+     },
+     {
+      "id": "forms.pop_up_forms.configure_when_a_pop_up_appears",
+      "name": "Configure when a pop-up appears",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Pop-up configuration > When > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770"
+      ]
+     },
+     {
+      "id": "forms.pop_up_forms.configure_where_a_pop_up_appears",
+      "name": "Configure where a pop-up appears",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Pop-up configuration > Where > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770"
+      ]
+     },
+     {
+      "id": "forms.pop_up_forms.configure_pop_up_consent_management",
+      "name": "Configure pop-up consent management",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Pop-up configuration > Consent management > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770"
+      ]
+     },
+     {
+      "id": "forms.pop_up_forms.configure_pop_up_contact_management",
+      "name": "Configure pop-up contact management",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Pop-up configuration > Contact management > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770"
+      ]
+     },
+     {
+      "id": "forms.pop_up_forms.activate_a_pop_up_form",
+      "name": "Activate a pop-up form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Pop-up > Activate > Activate form",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:20791391306770"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Unsubscribe forms",
+    "actions": [
+     {
+      "id": "forms.unsubscribe_forms.list_unsubscribe_forms",
+      "name": "List unsubscribe forms",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms > Unsubscribe (https://app.brevo.com/forms/unsubscription)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360022160120"
+      ]
+     },
+     {
+      "id": "forms.unsubscribe_forms.create_an_unsubscribe_form",
+      "name": "Create an unsubscribe form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Unsubscribe > Create a new unsubscribe form > name > Next",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360022160120"
+      ]
+     },
+     {
+      "id": "forms.unsubscribe_forms.design_an_unsubscribe_form",
+      "name": "Design an unsubscribe form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms > Unsubscribe (https://app.brevo.com/forms/unsubscription)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360022160120"
+      ]
+     },
+     {
+      "id": "forms.unsubscribe_forms.manage_unsubscribe_form_confirmation_settings",
+      "name": "Manage unsubscribe form confirmation settings",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms > Unsubscribe (https://app.brevo.com/forms/unsubscription)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360022160120"
+      ]
+     },
+     {
+      "id": "forms.unsubscribe_forms.customize_unsubscribe_form_state_messages",
+      "name": "Customize unsubscribe form state messages",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms > Unsubscribe (https://app.brevo.com/forms/unsubscription)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360022160120"
+      ]
+     },
+     {
+      "id": "forms.unsubscribe_forms.copy_an_unsubscribe_form_url_or_embed_code",
+      "name": "Copy an unsubscribe form URL or embed code",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms > Unsubscribe (https://app.brevo.com/forms/unsubscription)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360022160120"
+      ]
+     },
+     {
+      "id": "forms.unsubscribe_forms.save_an_unsubscribe_form",
+      "name": "Save an unsubscribe form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Unsubscribe form > Done",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360022160120"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Profile update forms",
+    "actions": [
+     {
+      "id": "forms.profile_update_forms.list_profile_update_forms",
+      "name": "List profile update forms",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms > Profile update (https://app.brevo.com/contact/forms-app/update)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003644360"
+      ]
+     },
+     {
+      "id": "forms.profile_update_forms.create_a_profile_update_form",
+      "name": "Create a profile update form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Profile update tab > Create profile update form > name > Next",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003644360"
+      ]
+     },
+     {
+      "id": "forms.profile_update_forms.edit_the_default_profile_update_form",
+      "name": "Edit the default profile update form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms > Profile update (https://app.brevo.com/contact/forms-app/update)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003644360"
+      ]
+     },
+     {
+      "id": "forms.profile_update_forms.design_a_profile_update_form",
+      "name": "Design a profile update form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms > Profile update (https://app.brevo.com/contact/forms-app/update)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003644360"
+      ]
+     },
+     {
+      "id": "forms.profile_update_forms.set_the_email_field_to_read_only",
+      "name": "Set the email field to read only",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms > Profile update (https://app.brevo.com/contact/forms-app/update)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003644360"
+      ]
+     },
+     {
+      "id": "forms.profile_update_forms.manage_profile_update_form_confirmation_settings",
+      "name": "Manage profile update form confirmation settings",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Settings step",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003644360"
+      ]
+     },
+     {
+      "id": "forms.profile_update_forms.block_temporary_emails_on_a_profile_update_form",
+      "name": "Block temporary emails on a profile update form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Settings step > Show advanced settings > Temporary emails",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003644360"
+      ]
+     },
+     {
+      "id": "forms.profile_update_forms.hide_a_profile_update_form_after_submission",
+      "name": "Hide a profile update form after submission",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Settings step > Show advanced settings > Completed form behavior",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003644360"
+      ]
+     },
+     {
+      "id": "forms.profile_update_forms.configure_profile_update_form_messages",
+      "name": "Configure profile update form messages",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Forms > Profile update (https://app.brevo.com/contact/forms-app/update)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360003644360"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Contacts",
+  "capabilities": [
+   {
+    "capability": "Filters and bulk edits",
+    "actions": [
+     {
+      "id": "contacts.filters_and_bulk_edits.filter_contacts_by_link_clicked_in_an_email",
+      "name": "Filter contacts by link clicked in an email",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Add filter > Marketing > Email > Link clicked in an email",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000454424"
+      ]
+     },
+     {
+      "id": "contacts.filters_and_bulk_edits.add_selected_contacts_to_a_new_list",
+      "name": "Add selected contacts to a new list",
+      "kind": "write",
+      "public_api": [
+       "createList",
+       "addContactToList"
+      ],
+      "ui_hint": "Contacts > Select all > Add to a list(s) > Add a new list > Create > Add",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000454424"
+      ]
+     },
+     {
+      "id": "contacts.filters_and_bulk_edits.filter_contacts_by_soft_or_hard_bounce",
+      "name": "Filter contacts by soft or hard bounce",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Add filter > Marketing > Email > Email classed as soft bounce or hard bounce",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209435165"
+      ]
+     },
+     {
+      "id": "contacts.filters_and_bulk_edits.view_bounce_details_in_a_contact_s_history",
+      "name": "View bounce details in a contact's history",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Contact details > History > bounce event > Show details",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209435165"
+      ]
+     },
+     {
+      "id": "contacts.filters_and_bulk_edits.bulk_update_the_pixel_tracking_consent_attribute",
+      "name": "Bulk-update the pixel tracking consent attribute",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Contacts > Select all contacts > More actions > Edit > PIXEL TRACKING CONSENT > Update",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:37114682102162"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Automations",
+  "capabilities": [
+   {
+    "capability": "Workflows",
+    "actions": [
+     {
+      "id": "automations.workflows.create_an_automation",
+      "name": "Create an automation",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow"
+      ],
+      "ui_hint": "Automations > Workflows > Create an automation",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14611647354002",
+       "hc:27278282993682",
+       "hc:4406337619474"
+      ]
+     },
+     {
+      "id": "automations.workflows.activate_an_automation",
+      "name": "Activate an automation",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflowStatus"
+      ],
+      "ui_hint": "Automation editor > Activate automation > Allow contact re-entry after exit > Activate automation",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14611647354002",
+       "hc:27278282993682"
+      ]
+     },
+     {
+      "id": "automations.workflows.view_automation_statistics",
+      "name": "View automation statistics",
+      "kind": "read",
+      "public_api": [
+       "getWorkflowMetrics"
+      ],
+      "ui_hint": "Automations > Workflows (https://app.brevo.com/automation/automations)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14611647354002"
+      ]
+     },
+     {
+      "id": "automations.workflows.add_a_form_submitted_trigger_to_an_automation",
+      "name": "Add a Form submitted trigger to an automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Triggers > Forms - Form submitted > select form > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27278282993682",
+       "hc:4406337619474"
+      ]
+     },
+     {
+      "id": "automations.workflows.add_contact_filters_to_an_automation_trigger",
+      "name": "Add contact filters to an automation trigger",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Trigger > Contact filters > Add filter > Add filters > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27278282993682"
+      ]
+     },
+     {
+      "id": "automations.workflows.add_a_notify_by_email_step_to_an_automation",
+      "name": "Add a Notify by email step to an automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automation editor > Actions > Messaging - Notify by email > From, recipients, subject, content > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27278282993682",
+       "hc:4406337619474"
+      ]
+     },
+     {
+      "id": "automations.workflows.test_automation_messages",
+      "name": "Test automation messages",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Automation editor > Test > Contact to test > Test messages",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27278282993682"
+      ]
+     },
+     {
+      "id": "automations.workflows.set_an_automation_email_to_send_at_best_time",
+      "name": "Set an automation email to send at best time",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Send an email action > Additional settings > Edit settings > Email sending time > At best time > Save options",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4887607089810"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Sales CRM",
+  "capabilities": [
+   {
+    "capability": "Deals",
+    "actions": [
+     {
+      "id": "sales_crm.deals.create_a_deal",
+      "name": "Create a deal",
+      "kind": "write",
+      "public_api": [
+       "createADeal"
+      ],
+      "ui_hint": "Deals > Create deal > Create",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16896790383762"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.move_a_deal_to_another_stage",
+      "name": "Move a deal to another stage",
+      "kind": "write",
+      "public_api": [
+       "updateADeal"
+      ],
+      "ui_hint": "Deals pipeline > drag and drop",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16896790383762"
+      ]
+     },
+     {
+      "id": "sales_crm.deals.view_deal_details",
+      "name": "View deal details",
+      "kind": "read",
+      "public_api": [
+       "getADeal"
+      ],
+      "ui_hint": "",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16896790383762"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

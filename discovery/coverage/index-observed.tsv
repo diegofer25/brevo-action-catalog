@@ -1,0 +1,647 @@
+account.get_header_info	captured	read	Get signed-in user, organization and enabled apps	GET https://sidebar-backend.brevo.com/sidebar/api/header/info
+account_settings.add_domain	verified	write	Add a sending domain	POST https://sdm-backend.brevo.com/api/domain/add
+account_settings.create_sender	verified	write	Add a sender	POST https://sdm-backend.brevo.com/api/sender/add
+account_settings.delete_domain	verified	destructive	Delete a sending domain	DELETE https://sdm-backend.brevo.com/api/domain/{domain_id}
+account_settings.delete_sender	verified	destructive	Delete a sender	DELETE https://sdm-backend.brevo.com/api/sender/{sender_id}
+account_settings.get_account_validation_status	verified	read	Get account sending-compliance status	GET https://onboarding-backend-api.brevo.com/compliance/validation-info
+account_settings.get_app	verified	read	Get an integration app details	GET https://app-store-backend.brevo.com/apps/{app_id}
+account_settings.get_app_store_account_info	verified	read	Get app store account context	GET https://app-store-backend.brevo.com/account-info
+account_settings.get_billing_account_info	verified	read	Get billing account context	GET https://pricing-backend.brevo.com/public/pricing/api/account/information
+account_settings.get_billing_address	verified	read	Get billing information	GET https://pricing-backend.brevo.com/public/pricing/api/address
+account_settings.get_billing_currency	verified	read	Get billing currency	GET https://pricing-backend.brevo.com/public/pricing/api/organization/currency
+account_settings.get_content_localization_settings	verified	read	Get multi-language content settings	GET https://editor-api.brevo.com/editor-api/localization/settings
+account_settings.get_credit_balance	verified	read	Get account credit balance	GET https://pricing-backend.brevo.com/public/pricing/api/organization/credits
+account_settings.get_credits_usage	verified	read	Get credits and usage	GET https://pricing-backend.brevo.com/public/pricing/api/credits/usage
+account_settings.get_current_plan	verified	read	Get the current plan	GET https://pricing-backend.brevo.com/public/pricing/api/package
+account_settings.get_dedicated_ip_count	verified	read	Get number of dedicated IPs owned	GET https://pricing-backend.brevo.com/public/pricing/api/organization/ip
+account_settings.get_dedicated_ip_price	verified	read	Get dedicated IP price	GET https://pricing-backend.brevo.com/public/pricing/api/plans/ip
+account_settings.get_deliverability_score	verified	read	Get deliverability score breakdown	GET https://onboarding-backend-api.brevo.com/scores-days
+account_settings.get_deliverability_score_history	verified	read	Get deliverability score history	GET https://onboarding-backend-api.brevo.com/scores-history
+account_settings.get_deliverability_support_data	captured	read	Get deliverability support eligibility	GET https://pricing-backend.brevo.com/public/pricing/api/get-deliverability-data
+account_settings.get_domain_config	verified	read	Get a domain's full DNS configuration	GET https://sdm-backend.brevo.com/api/domain/config/{domain}
+account_settings.get_domain_dns_records	verified	read	Get the DNS records to publish for a domain	GET https://sdm-backend.brevo.com/api/domain/get-dns-config/{provider}
+account_settings.get_general_settings	verified	read	Get general account settings	GET https://account-management-backend.brevo.com/api/settings
+account_settings.get_ip_protection_settings	verified	read	Get authorised-IP protection settings	GET https://ato-manager.brevo.com/user/feature-toggle
+account_settings.get_profile	verified	read	Get my profile	GET https://onboarding-backend-api.brevo.com/profile/information
+account_settings.get_sender	verified	read	Get a sender	GET https://sdm-backend.brevo.com/api/sender/{sender_id}
+account_settings.get_sender_settings_permissions	verified	read	Get sender/IP feature flags and permissions	GET https://ip-management-api.brevo.com/api/account/permissions
+account_settings.get_sending_cadence	verified	read	Get sending cadence settings	GET https://marketing-common-api.brevo.com/settings/sending-cadence
+account_settings.get_special_discount_info	verified	read	Get special discount offer	GET https://pricing-backend.brevo.com/public/pricing/api/get-special-discount-info
+account_settings.get_two_factor_setup	verified	read	Get two-factor authentication setup	GET https://account-app.brevo.com/account/api/two-factor-authentication/setup
+account_settings.get_upcoming_invoice	verified	read	Get the upcoming invoice estimate	GET https://pricing-backend.brevo.com/public/pricing/api/estimate/upcoming-invoice
+account_settings.get_user_invitation_limit	verified	read	Get how many users can be invited	GET https://user-management-api.brevo.com/user/invitation/limit
+account_settings.get_user_management_info	verified	read	Get my user-management context	GET https://user-management-api.brevo.com/user/account/information
+account_settings.list_active_dedicated_ips	verified	read	List active dedicated IPs	GET https://sdm-backend.brevo.com/api/ip/list/active
+account_settings.list_activity_log_members	verified	read	List members for the activity log filter	GET https://user-activity.brevo.com/api/org-members
+account_settings.list_app_categories	verified	read	List app store categories	GET https://app-store-backend.brevo.com/categories
+account_settings.list_authorized_ips	verified	read	List authorised IP addresses	GET https://ato-manager.brevo.com/ips/list
+account_settings.list_available_dedicated_ips	verified	read	List dedicated IPs available to senders	GET https://sdm-backend.brevo.com/api/ip/list/available
+account_settings.list_credit_notes	verified	read	List credit notes and refunds	GET https://pricing-backend.brevo.com/public/pricing/api/credit-notes/list
+account_settings.list_dedicated_ips	verified	read	List dedicated IPs	GET https://sdm-backend.brevo.com/api/ip/list
+account_settings.list_dns_providers	verified	read	List supported DNS providers	GET https://sdm-backend.brevo.com/api/domain/domain-provider-list
+account_settings.list_domains	verified	read	List sending domains	GET https://sdm-backend.brevo.com/api/domain/list
+account_settings.list_installed_integrations	verified	read	List installed integrations	GET https://app-store-backend.brevo.com/apps/installed
+account_settings.list_integry_integrations	verified	read	List embedded (Integry) integrations	GET https://app-store-backend.brevo.com/integry/integrations
+account_settings.list_invoices	verified	read	List invoices	GET https://billing-v2.brevo.com/billing/api/v2/invoices/list
+account_settings.list_partner_users	verified	read	List partner (agency) users	GET https://user-management-api.brevo.com/user/invited/list
+account_settings.list_payment_methods	verified	read	List payment methods	GET https://billing-v2.brevo.com/billing/api/v2/payment-methods/list
+account_settings.list_plans	verified	read	List available plans and prices	GET https://pricing-backend.brevo.com/public/pricing/api/plans
+account_settings.list_senders	verified	read	List senders	GET https://sdm-backend.brevo.com/api/sender/list
+account_settings.list_timezones	verified	read	List timezones	GET https://account-management-backend.brevo.com/api/settings/list-timezone
+account_settings.list_user_plans	verified	read	List plans for a product and term	GET https://pricing-backend.brevo.com/public/pricing/api/user-plans
+account_settings.list_users	verified	read	List users of the organization	GET https://user-management-api.brevo.com/user/invited/list
+account_settings.list_virtual_bank_accounts	verified	read	List virtual bank accounts for transfers	GET https://pricing-backend.brevo.com/public/pricing/api/vba/list
+account_settings.search_activity_logs	verified	read	Search the user activity (audit) log	POST https://user-activity.brevo.com/api/logs
+account_settings.send_sender_verification_code	verified	sends_messages	Send a sender verification code	PUT https://sdm-backend.brevo.com/api/sender/{sender_id}/verify
+account_settings.set_domain_config_option	verified	write	Choose how a domain is authenticated	PUT https://sdm-backend.brevo.com/api/domain/{domain_id}/config-option
+account_settings.update_general_settings	verified	write	Update general settings and notification preferences	PUT https://account-management-backend.brevo.com/api/settings
+account_settings.update_localization	verified	write	Change interface language and timezone	PUT https://account-app.brevo.com/account/api/settings/localization
+account_settings.update_profile	verified	write	Update my profile and company details	POST https://onboarding-backend-api.brevo.com/profile/update
+account_settings.update_sender	verified	write	Rename a sender	PUT https://sdm-backend.brevo.com/api/sender/{sender_id}
+account_settings.validate_sender	verified	read	Pre-check a sender address	POST https://sdm-backend.brevo.com/api/sender/validate
+account_settings.verify_domain_records	verified	read	Check a domain's DNS records	GET https://sdm-backend.brevo.com/api/domain/{domain_id}/validate-record/all
+inferred.app_store.list_plugin_connections	replayed	read	List the plugin connections of the account	GET https://plugin.brevo.com/integrations/api/user_connections
+inferred.billing.get_billing_account_information	replayed	read	Get billing account information	GET https://billing.brevo.com/billing/api/account/information
+inferred.billing.get_billing_currency	replayed	read	Get the account's billing currency	GET https://billing.brevo.com/billing/api/organization/currency
+automations.add_step	verified	write	Add a step to an automation	POST https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step
+automations.add_trigger	verified	write	Add an entry trigger to an automation	POST https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/trigger
+automations.ai_chat	captured	write	Ask the AI automation builder	POST https://workflow-apis.brevo.com/v1/workflow/ai/chat
+automations.check_tracker_installed	verified	read	Check whether website tracking is installed	GET https://workflow-apis.brevo.com/v1/workflow/tracker-check
+automations.create_custom_workflow	verified	write	Create a blank automation	POST https://workflow-apis.brevo.com/v1/workflow/createcustom
+automations.create_workflow_from_template	verified	write	Create an automation from a template	POST https://workflow-apis.brevo.com/v1/workflow/create
+automations.delete_step	verified	destructive	Delete an automation step	DELETE https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step
+automations.delete_trigger	verified	destructive	Delete an automation trigger	DELETE https://workflow-apis.brevo.com/v1/workflow/trigger
+automations.delete_workflow	verified	destructive	Delete an automation	PUT https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/status
+automations.duplicate_step	verified	write	Duplicate an automation step	PUT https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/duplicatestep
+automations.duplicate_trigger	verified	write	Duplicate an automation trigger	POST https://workflow-apis.brevo.com/v1/workflow/duplicatetrigger
+automations.duplicate_workflow	verified	write	Duplicate an automation	POST https://workflow-apis.brevo.com/v1/workflow/cloneScenario
+automations.get_action_form	verified	read	Get the form definition of an action type	GET https://workflow-apis.brevo.com/v1/workflow/actiondata/{internal_action_id}/0
+automations.get_activation_status	verified	read	Check whether an automation can be activated	GET https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/activatestatus
+automations.get_ai_state	verified	read	Get the state of an AI automation session	POST https://workflow-apis.brevo.com/v1/workflow/ai/state
+automations.get_automation_contact_usage	verified	read	Get automation contact usage	GET https://workflow-apis.brevo.com/v1/sidebar/contactCount
+automations.get_automation_meta	verified	read	Get automation feature flags and privileges	GET https://workflow-apis.brevo.com/v1/workflow/metaInfo
+automations.get_automation_ui_options	verified	read	Get automation editor option flags	GET https://workflow-apis.brevo.com/v1/workflow/option-info
+automations.get_banner_details	verified	read	Get automation page banner details	GET https://workflow-apis.brevo.com/v1/workflow/bannerDetails
+automations.get_breakdown_by_device	verified	read	Get automation email clicks by device	GET https://workflow-apis.brevo.com/v1/reporting/breakdown-by-device
+automations.get_breakdown_by_domain	verified	read	Get automation email report by recipient domain	GET https://workflow-apis.brevo.com/v1/reporting/breakdown-by-domain
+automations.get_breakdown_by_link	verified	read	Get automation clicks by link	GET https://workflow-apis.brevo.com/v1/reporting/breakdown-by-link
+automations.get_breakdown_by_step	verified	read	Get automation report by step	GET https://workflow-apis.brevo.com/v1/reporting/breakdown-by-step
+automations.get_channel_performance	verified	read	Get automation performance by channel	GET https://workflow-apis.brevo.com/v1/reporting/channel-performance
+automations.get_deferred_emails	verified	read	Get the automation sending backlog	GET https://workflow-apis.brevo.com/v1/sidebar/deferredCount
+automations.get_goto_mapping	verified	read	Count automations linked to an automation	GET https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/goto-mapping
+automations.get_messages_workflow_usage	verified	read	Get which automations use given messages	POST https://workflow-apis.brevo.com/v1/workflow/listing/messages/lazy
+automations.get_processing_details	verified	read	Get automation engine processing details	GET https://automation-engine-http-public.brevo.com/processing-details
+automations.get_step_stats	verified	read	Get the contact counts of each automation step	GET https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/steps-stats
+automations.get_trigger_and_action_types	verified	read	List automation trigger, action and condition types	GET https://workflow-apis.brevo.com/v1/workflow/getCategoryData
+automations.get_trigger_form	verified	read	Get the form definition of a trigger type	GET https://workflow-apis.brevo.com/v1/workflow/triggerdata/{internal_action_id}/0
+automations.get_unsubscribes_report	verified	read	Get automation unsubscribes and spam complaints	GET https://workflow-apis.brevo.com/v1/reporting/unsubscribes
+automations.get_workflow	verified	read	Get an automation (triggers and steps)	GET https://workflow-apis.brevo.com/v1/workflow/{workflow_id}
+automations.get_workflow_audience	verified	read	Get the audience settings of an automation	GET https://workflow-apis.brevo.com/v1/workflow/{workflow_id}
+automations.get_workflow_description	verified	read	Get the readable description of an automation	GET https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/description
+automations.list_active_contacts	verified	read	List contacts currently in automations	GET https://workflow-apis.brevo.com/v1/log/activecontacts
+automations.list_ai_sessions	verified	read	List AI automation assistant sessions	GET https://workflow-apis.brevo.com/v1/workflow/ai/sessions
+automations.list_all_steps	verified	read	List every automation with its steps	GET https://automation.brevo.com/scenarios/getAllSteps
+automations.list_automation_messages	verified	read	List messages used in automations	POST https://workflow-apis.brevo.com/v1/workflow/listing/messages
+automations.list_category_events	verified	read	List event names of an event-log category	GET https://events-management-http.brevo.com/category/{category}
+automations.list_contact_attributes	verified	read	List contact attributes for automation steps	GET https://workflow-apis.brevo.com/v1/settings/get-attributes
+automations.list_event_log_categories	verified	read	List event log categories	GET https://events-management-http.brevo.com/categories
+automations.list_scenario_logs	verified	read	List automation logs (events per contact)	POST https://automation.brevo.com/default/getEventData
+automations.list_unified_events	verified	read	List events usable as automation triggers	GET https://workflow-apis.brevo.com/v1/events/unified
+automations.list_workflow_names	verified	read	List automation names for filters	GET https://workflow-apis.brevo.com/v1/workflow/listing/filter
+automations.list_workflow_steps	verified	read	List the steps of automations (report filter)	GET https://workflow-apis.brevo.com/v1/workflow/getAllSteps
+automations.list_workflow_templates	verified	read	List automation templates	GET https://workflow-apis.brevo.com/v1/workflow/categories
+automations.list_workflows	verified	read	List automations	GET https://workflow-apis.brevo.com/v1/workflow/listing
+automations.pause_step	verified	write	Deactivate or reactivate an automation step	PUT https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step/pause
+automations.rename_workflow	verified	write	Rename an automation	PUT https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/metadata
+automations.save_audience_settings	verified	write	Save entry and exit settings of an automation	POST https://workflow-apis.brevo.com/v1/workflow/audience-management
+automations.search_event_logs	verified	read	Search the event log	POST https://events-management-http.brevo.com/event-logs/search
+automations.search_test_contacts	verified	read	Search contacts for an automation test	GET https://workflow-apis.brevo.com/v1/workflow/testautomation/contact/listing
+automations.set_workflow_status	verified	write	Activate, pause or resume an automation	PUT https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/status
+automations.test_workflow_messages	verified	sends_messages	Test the messages of an automation	POST https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/testautomation
+automations.update_contact_attribute_step	verified	write	Configure an update-contact-attribute step	PUT https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step
+automations.update_delay_step	verified	write	Set the wait time of a delay step	PUT https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step
+automations.update_send_email_step	verified	write	Configure a send-email step	PUT https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step
+automations.update_trigger	verified	write	Configure an automation trigger	PUT https://workflow-apis.brevo.com/v1/workflow/update/trigger
+inferred.automations.send_workflow_event	captured	write	Record an automation usage event	POST https://workflow-apis.brevo.com/v1/workflow/sendEvent
+contacts.add_contact_note	verified	write	Add a note to a contact	POST https://crm-backend-api.brevo.com/crm/backend/notes
+contacts.assign_contact_owner	verified	write	Assign an owner to contacts	POST https://contacts-api.brevo.com/contact/backend/actions
+contacts.block_transactional_emails	verified	write	Block transactional emails to a contact	POST https://contacts-api.brevo.com/contact/backend/transactional/senders/block
+contacts.blocklist_contact	verified	write	Blocklist a contact from email campaigns	PATCH https://contacts-api.brevo.com/contact/backend/contacts/update
+contacts.bulk_add_contacts_to_lists	verified	write	Add several contacts to lists	POST https://contacts-api.brevo.com/contact/backend/actions/list
+contacts.bulk_blocklist_contacts	verified	write	Blocklist several contacts from email campaigns	POST https://contacts-api.brevo.com/contact/backend/actions
+contacts.bulk_delete_contacts	verified	destructive	Delete several contacts	POST https://contacts-api.brevo.com/contact/backend/actions
+contacts.bulk_update_attribute	verified	write	Set an attribute value on several contacts	POST https://contacts-api.brevo.com/contact/backend/actions
+contacts.cancel_import	captured	write	Cancel a staged contact import	DELETE https://contacts-api-v2.brevo.com/import/delete-import-process/id/{process_id}
+contacts.check_daily_export_limit	verified	read	Check the daily export limit	GET https://contacts-api.brevo.com/contact/backend/check-daily-export-limit
+contacts.check_duplicate_contact	verified	read	Check whether a contact already exists	GET https://contacts-api.brevo.com/contact/backend/contacts/is_duplicate_contact
+contacts.configure_listing_columns	verified	write	Customize contacts table columns	PUT https://contacts-api.brevo.com/contact/backend/settings/configure-listing-attributes
+contacts.count_contacts	verified	read	Count contacts	POST https://segments-api.brevo.com/segment/count
+contacts.create_attribute	verified	write	Create a contact attribute	POST https://contacts-api-v2.brevo.com/app/objects/contact/attributes
+contacts.create_calculated_attribute	verified	write	Create a calculated attribute	POST https://my.brevo.com/lists/add-attribute
+contacts.create_contact	verified	write	Create a contact	POST https://contacts-api.brevo.com/contact/backend/contacts/add-contact
+contacts.create_transactional_attribute	verified	write	Create a transactional attribute	POST https://my.brevo.com/lists/add-attribute
+contacts.delete_attribute	verified	destructive	Delete a contact attribute	DELETE https://contacts-api-v2.brevo.com/app/objects/contact/attributes/{key}
+contacts.delete_calculated_attribute	verified	destructive	Delete a calculated attribute	POST https://my.brevo.com/lists/delete-attributes
+contacts.delete_contact	verified	destructive	Delete a contact	DELETE https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}
+contacts.delete_contact_note	verified	destructive	Delete a contact note	DELETE https://crm-backend-api.brevo.com/crm/backend/notes/{note_id}
+contacts.delete_transactional_attribute	verified	destructive	Delete a transactional attribute	POST https://my.brevo.com/lists/delete-attributes
+contacts.export_contacts	verified	sends_messages	Export contacts to CSV	POST https://contacts-api.brevo.com/contact/backend/actions/export
+contacts.filter_contacts	verified	read	Filter contacts by attribute	POST https://segments-api.brevo.com/segment/query
+contacts.get_attribute_settings_token	verified	read	Get the legacy attributes page (token and attribute lists)	GET https://my.brevo.com/lists/add-attributes
+contacts.get_calculated_attribute_process	verified	read	Get a calculated attribute computation status	POST https://my.brevo.com/lists/get-attribute-process
+contacts.get_consent_groups_status	verified	read	Get consent groups feature status	GET https://contact-service-api.brevo.com/v1/consent-groups/status
+contacts.get_contact	verified	read	Get a contact's details	GET https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}
+contacts.get_contact_header	verified	read	Get a contact's header summary	GET https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}/header
+contacts.get_contact_settings	verified	read	Get contacts app settings	GET https://contacts-api.brevo.com/contact/backend/settings
+contacts.get_contact_transactional_senders	verified	read	Get a contact's transactional sender block status	GET https://contacts-api.brevo.com/contact/backend/transactional/senders/{email}
+contacts.get_export_preferences	verified	read	Get saved contact export settings	GET https://contacts-api-v2.brevo.com/export/preferences
+contacts.get_import_export_status	verified	read	Get running contact import/export processes	GET https://contacts-api.brevo.com/contact/backend/contacts/get-import-notification
+contacts.get_listing_columns	verified	read	Get the contact table columns	GET https://contacts-api.brevo.com/contact/backend/settings/get-attributes
+contacts.get_lists_by_ids	verified	read	Get list names for list ids	POST https://contacts-api.brevo.com/contact/backend/contacts/lists
+contacts.get_pixel_tracking_consent	verified	read	Get pixel tracking consent settings	GET https://contact-service-api.brevo.com/v1/contact-settings/pixel-tracking-consent
+contacts.get_scores_settings	verified	read	List contact scores settings	GET https://scoring-engine-api-bff.brevo.com/app/scores/settings
+contacts.get_sms_subscriber_count	verified	read	Count SMS subscribers	GET https://contacts-api.brevo.com/contact/backend/sms/subscriber-count
+contacts.get_unengaged_definition	verified	read	Get the unengaged contacts definition	GET https://segments-api.brevo.com/segment/unengaged
+contacts.list_blocklisted_contacts	verified	read	List contacts blocklisted from email campaigns	POST https://segments-api.brevo.com/segment/query
+contacts.list_contact_activities	verified	read	List a contact's activity timeline	GET https://contacts-api.brevo.com/contact/backend/contacts/activities
+contacts.list_contact_attributes	verified	read	List contact attributes	GET https://contacts-api-v2.brevo.com/v3/app/objects/contact/attributes
+contacts.list_contact_list_options	verified	read	List folders and lists for contact assignment	GET https://contacts-api.brevo.com/contact/backend/settings/lists
+contacts.list_contact_timeline_filters	verified	read	List contact history filter options	GET https://events-timeline-http.brevo.com/organizations/{organization_id}/objects/contacts/filters
+contacts.list_contact_visited_pages	verified	read	List web pages a contact visited	GET https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}/visited-webpages
+contacts.list_contacts	verified	read	List contacts	POST https://segments-api.brevo.com/segment/query
+contacts.list_process_notifications	verified	read	List contact import/export notifications	GET https://marketing-notification.brevo.com/marketing/notification-list
+contacts.reset_unengaged_definition	verified	write	Restore the default unengaged contacts definition	PUT https://segments-api.brevo.com/segment/unengaged
+contacts.save_export_preferences	verified	write	Save contact export settings	PUT https://contacts-api-v2.brevo.com/export/preferences
+contacts.search_contacts	verified	read	Search contacts	POST https://segments-api.brevo.com/segment/query
+contacts.set_last_location_sync	verified	write	Turn last detected location tracking on or off	PUT https://segments-api.brevo.com/segment/geo-location-sync
+contacts.set_pixel_tracking_consent	verified	write	Set pixel tracking consent per contact	PUT https://contact-service-api.brevo.com/v1/contact-settings/pixel-tracking-consent
+contacts.start_paste_import	verified	write	Stage a copy-paste contact import	POST https://contacts-api-v2.brevo.com/import/import-copy-paste-contacts
+contacts.toggle_apple_mpp_opens	verified	write	Toggle Apple MPP opens in segments	PATCH https://segments-api.brevo.com/segment/settings/apple-mpp
+contacts.unblock_transactional_emails	verified	write	Unblock transactional emails to a contact	POST https://contacts-api.brevo.com/contact/backend/transactional/senders/unblock
+contacts.unblocklist_contact	verified	write	Resubscribe a blocklisted contact to email campaigns	PATCH https://contacts-api.brevo.com/contact/backend/contacts/update
+contacts.update_attribute	verified	write	Edit a contact attribute's categories	PATCH https://contacts-api-v2.brevo.com/app/objects/contact/attributes/{key}
+contacts.update_calculated_attribute	verified	write	Update a calculated attribute	POST https://my.brevo.com/lists/add-attribute
+contacts.update_contact	verified	write	Update a contact	PATCH https://contacts-api.brevo.com/contact/backend/contacts/update
+contacts.update_contact_lists	verified	write	Add or remove a contact from lists	PATCH https://contacts-api.brevo.com/contact/backend/contacts/update
+contacts.update_contact_note	verified	write	Edit or pin a contact note	PATCH https://crm-backend-api.brevo.com/crm/backend/notes/{note_id}
+contacts.update_unengaged_definition	verified	write	Change the unengaged contacts definition	POST https://segments-api.brevo.com/segment/unengaged
+contacts.upload_import_file	verified	write	Upload a contact import file	POST https://contacts-api-v2.brevo.com/import/index
+contacts.validate_paste_import	verified	read	Check pasted contact data	POST https://contacts-api-v2.brevo.com/import/validate-copy-paste-content
+inferred.contacts.create_contact_column_preferences	captured	write	Save the columns shown in the contacts table (first time)	POST https://unified-objects.brevo.com/app/objects/contact/metadata/preferences_show_order
+inferred.contacts.get_contact_column_preferences	replayed	read	Get the columns shown in the contacts table	GET https://unified-objects.brevo.com/app/objects/contact/metadata/preferences_show_order
+inferred.contacts.update_attribute_migration_status	captured	write	Mark contact preferences as migrated to the new storage	PATCH https://contacts-api-v2.brevo.com/attributes/migration-status
+conversations.get_chat_stats	captured	read	Get chat statistics	DDP wss://conversations-app.brevo.com/websocket
+conversations.get_conversation	captured	read	Open a conversation	DDP wss://conversations-app.brevo.com/websocket
+conversations.get_conversation_history	captured	read	Get older messages of a conversation	DDP wss://conversations-app.brevo.com/websocket
+conversations.get_inbox_counts	captured	read	Get inbox counters	DDP wss://conversations-app.brevo.com/websocket
+conversations.get_session_jwt	verified	read	Get the Conversations session token	GET https://conversations-app.brevo.com/sib-auth-jwt
+conversations.get_settings	captured	read	Get Conversations account settings	DDP wss://conversations-app.brevo.com/websocket
+conversations.list_agents	captured	read	List chat agents	DDP wss://conversations-app.brevo.com/websocket
+conversations.list_conversations	captured	read	List conversations in an inbox view	DDP wss://conversations-app.brevo.com/websocket
+conversations.list_saved_replies	captured	read	List saved replies	DDP wss://conversations-app.brevo.com/websocket
+conversations.mark_conversation_read	captured	write	Mark a conversation as read	DDP wss://conversations-app.brevo.com/websocket
+conversations.set_visitor_reply_emails	captured	write	Choose what is emailed to visitors	DDP wss://conversations-app.brevo.com/websocket
+conversations.start_trial_if_eligible	captured	write	Start the Conversations trial if eligible	DDP wss://conversations-app.brevo.com/websocket
+conversations.update_agent_profile	captured	write	Update my agent title	DDP wss://conversations-app.brevo.com/websocket
+conversations.update_support_languages	captured	write	Set the chat support languages	DDP wss://conversations-app.brevo.com/websocket
+conversations.update_widget_color	captured	write	Set the chat widget colours	DDP wss://conversations-app.brevo.com/websocket
+inferred.phone.get_calls_report	replayed	read	Get the calls report	GET https://phone-management-api.brevo.com/report
+inferred.phone.list_phone_lines	replayed	read	List phone lines	GET https://phone-management-api.brevo.com/endpoints
+commerce_analytics.add_home_widget	replayed	write	Add a widget to the home dashboard	POST https://onboarding-backend-api.brevo.com/homepage/user/widget/manage
+commerce_analytics.detect_store	verified	read	Detect the account's online store platform	GET https://analytics-api.brevo.com/store/detection
+commerce_analytics.export_sms_statistics_csv	verified	read	Export SMS campaign statistics (CSV)	GET https://marketing-report-statistics.brevo.com/campaigns/sms/csv
+commerce_analytics.get_analytics_studio_account	verified	read	Get Analytics Studio plan status	GET https://cdp-analytics-api.brevo.com/account
+commerce_analytics.get_conversions_config	verified	read	Get conversions plan configuration	GET https://conversions-backend.brevo.com/conversions-goals/config
+commerce_analytics.get_deliverability_score_days	verified	read	Get email deliverability score by day	GET https://onboarding-backend-api.brevo.com/scores-days
+commerce_analytics.get_deliverability_score_history	verified	read	Get email deliverability score history	GET https://onboarding-backend-api.brevo.com/scores-history
+commerce_analytics.get_ecommerce_onboarding	verified	read	Get ecommerce onboarding state	GET https://analytics-api.brevo.com/v1/ecommerce-onboarding
+commerce_analytics.get_ecommerce_settings	verified	read	Get ecommerce app settings	GET https://analytics-api.brevo.com/settings
+commerce_analytics.get_feature_gates	verified	read	Get which sidebar features are plan-gated	GET https://sidebar-backend.brevo.com/sidebar/api/v2/brevo/config/listing
+commerce_analytics.get_home_campaign_status	verified	read	Check whether a campaign is scheduled	GET https://onboarding-api-v2.brevo.com/dashboard-campaign-status
+commerce_analytics.get_home_contacts_summary	verified	read	Get contacts summary for the home dashboard	GET https://onboarding-api-v2.brevo.com/dashboard-contacts
+commerce_analytics.get_home_dashboard_info	verified	read	Get home dashboard account summary	GET https://onboarding-api-v2.brevo.com/dashboard-information
+commerce_analytics.get_home_transactional_summary	verified	read	Get transactional email summary for the home dashboard	GET https://onboarding-api-v2.brevo.com/dashboard-transactional-stats
+commerce_analytics.get_loyalty_permissions	verified	read	Get my loyalty permissions	GET https://loyalty-api.brevo.com/loyalty/get-user-permissions
+commerce_analytics.get_missions_organization	verified	read	Get Missions (AI sales agent) status	GET https://ai-assistant-backend.brevo.com/organization
+commerce_analytics.get_payments_account	verified	read	Get Brevo Payments account status	GET https://finance-service.brevo.com/account
+commerce_analytics.list_calendar_event_dates	verified	read	List days with planned events in the home calendar	GET https://onboarding-backend-api.brevo.com/events/dates
+commerce_analytics.list_calendar_events	verified	read	List planned events for a day in the home calendar	GET https://onboarding-backend-api.brevo.com/events/list
+commerce_analytics.list_home_widget_catalog	verified	read	List available home dashboard widgets	GET https://onboarding-backend-api.brevo.com/homepage/widget/list
+commerce_analytics.list_home_widgets	verified	read	List the widgets on my home dashboard	GET https://onboarding-backend-api.brevo.com/homepage/user/widget/list
+commerce_analytics.list_loyalty_programs	verified	read	List loyalty programs	GET https://loyalty-api.brevo.com/loyalty/programs
+commerce_analytics.list_store_plugins	verified	read	List ecommerce store plugins	GET https://app-store-backend.brevo.com/apps
+commerce_analytics.remove_home_widget	replayed	write	Remove a widget from the home dashboard	POST https://onboarding-backend-api.brevo.com/homepage/user/widget/manage
+inferred.wallet.list_passes	replayed	read	List wallet passes	GET https://wallet-app.brevo.com/passes
+mcp.agent_insight_invoke_agent	verified	read	Answer an analytics question about email, SMS or WhatsApp performance	POST https://mcp.brevo.com/v1/brevo/mcp
+email_campaigns.add_test_emails	verified	write	Add test list addresses	POST https://marketing-common-api.brevo.com/settings/test-list
+email_campaigns.archive_campaigns	verified	write	Archive email campaigns	POST https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns/archive
+email_campaigns.count_recipients	verified	read	Count recipients for a recipient selection	POST https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/recipient-count
+email_campaigns.create_campaign	verified	write	Create an email campaign draft	POST https://email-campaigns-backend.brevo.com/email-campaign/api/regular/setup
+email_campaigns.delete_campaigns	verified	destructive	Delete email campaigns	DELETE https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns
+email_campaigns.download_campaign_pdf	verified	read	Download a campaign email as PDF	GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaignId}/download-pdf
+email_campaigns.download_report_pdf	verified	read	Download a campaign report as PDF	POST https://reports.brevo.com/email/api/pdf-report
+email_campaigns.duplicate_campaign	verified	write	Duplicate an email campaign	PUT https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/duplicate
+email_campaigns.export_marketing_statistics_csv	verified	read	Export email campaign statistics (CSV)	GET https://marketing-report-statistics.brevo.com/campaigns/email/csv
+email_campaigns.export_report_csv	verified	read	Export a campaign report as CSV (emailed)	POST https://reports.brevo.com/email/api/export-csv
+email_campaigns.generate_inbox_previews	verified	write	Generate inbox previews across email clients	POST https://editor-api.brevo.com/editor-api/inbox-preview
+email_campaigns.get_campaign	verified	read	Get an email campaign	GET https://email-campaigns-backend.brevo.com/email-campaign/api/campaign/{campaignId}
+email_campaigns.get_campaign_calendar	verified	read	Get campaign send-date calendar	GET https://marketing-report-statistics.brevo.com/campaigns/calendar
+email_campaigns.get_campaign_count	verified	read	Count email campaigns	GET https://email-campaigns-backend.brevo.com/email-campaign/api/campaign-count
+email_campaigns.get_campaign_timeline	verified	read	Get a campaign's activity timeline	GET https://marketing-notification.brevo.com/marketing/notification-list
+email_campaigns.get_campaigns_click_stats	verified	read	Get click statistics for campaigns in the listing	GET https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns/stats
+email_campaigns.get_campaigns_config	verified	read	Get email campaign settings and plan limits	GET https://email-campaigns-backend.brevo.com/email-campaign/api/config
+email_campaigns.get_content	verified	read	Get campaign email content (HTML and text)	GET https://editor-api.brevo.com/editor-api/classic/content/{campaignId}
+email_campaigns.get_default_settings	verified	read	Get default campaign settings	GET https://marketing-common-api.brevo.com/settings/default-settings
+email_campaigns.get_editor_account	verified	read	Get email editor account context	GET https://editor-api.brevo.com/editor-api/classic/account
+email_campaigns.get_inbox_preview_status	verified	read	Check if inbox previews are available	GET https://editor-api.brevo.com/editor-api/inbox-preview/status
+email_campaigns.get_inbox_previews	verified	read	Get inbox preview results	GET https://editor-api.brevo.com/editor-api/inbox-preview/{previewId}
+email_campaigns.get_language_settings	verified	read	Get multi-language feature settings	GET https://editor-api.brevo.com/editor-api/localization/settings
+email_campaigns.get_marketing_statistics	verified	read	Get marketing campaign statistics	GET https://marketing-report-statistics.brevo.com/campaigns/statistics
+email_campaigns.get_report_bounces	verified	read	Get campaign bounce breakdown (deliverability)	GET https://reports.brevo.com/email/api/get-bounce-data
+email_campaigns.get_report_by_list	verified	read	Get campaign statistics per recipient list	GET https://reports.brevo.com/email/api/get-list-data
+email_campaigns.get_report_details	verified	read	Get campaign report header details	GET https://reports.brevo.com/email/api/get-campaign-details
+email_campaigns.get_report_plan	verified	read	Get campaign-report plan limits	GET https://reports.brevo.com/email/api/get-plan-data
+email_campaigns.get_report_stats	verified	read	Get campaign statistics (report overview)	GET https://reports.brevo.com/email/api/campaign-event-stats
+email_campaigns.get_sending_health	verified	read	Get email sending health verdict	GET https://email-campaigns-backend.brevo.com/email-campaign/api/sending-health
+email_campaigns.get_social_share	verified	read	Get a campaign's social share preview	GET https://email-campaigns-backend.brevo.com/email-campaign/api/social-share/{campaignId}
+email_campaigns.get_template_share_link	verified	read	Get a share link for a campaign's design	GET https://email-campaigns-backend.brevo.com/email-campaign/api/generate-share-link/{campaignId}
+email_campaigns.get_test_list	verified	read	Get test list (settings)	GET https://marketing-common-api.brevo.com/settings/test-list
+email_campaigns.get_upgrade_flags	verified	read	Get folder/tag upgrade flags	GET https://marketing-common-api.brevo.com/client/upgrade-flags
+email_campaigns.get_utm_settings	verified	read	Get account UTM tracking defaults	GET https://marketing-common-api.brevo.com/settings/utm-settings
+email_campaigns.list_campaign_designs	verified	read	List past campaigns to reuse their design	GET https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns
+email_campaigns.list_campaigns	verified	read	List and search email campaigns	GET https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns
+email_campaigns.list_folders	verified	read	List campaign folders	GET https://folder-engine.brevo.com/folders/layers
+email_campaigns.list_gallery_templates	verified	read	List ready-to-use template gallery	GET https://editor-api.brevo.com/editor-api/gallery-templates
+email_campaigns.list_languages	verified	read	List languages for multi-language campaigns	GET https://editor-api.brevo.com/editor-api/localization/languages
+email_campaigns.list_layout_templates	verified	read	List basic layout templates	GET https://editor-api.brevo.com/editor-api/layout-templates
+email_campaigns.list_profile_update_forms	verified	read	List profile update forms	GET https://editor-api.brevo.com/editor-api/profile-forms
+email_campaigns.list_recent_recipients	verified	read	List recently used campaign recipients	GET https://email-campaigns-backend.brevo.com/email-campaign/api/recent-recipient
+email_campaigns.list_recipient_lists	verified	read	List contact lists available as campaign recipients	GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/lists/details
+email_campaigns.list_recipient_segments	verified	read	List segments available as campaign recipients	GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/advance_segments
+email_campaigns.list_saved_templates	verified	read	List saved email templates for a campaign design	GET https://email-campaigns-backend.brevo.com/email-template/api/templates
+email_campaigns.list_senders	verified	read	List active senders	GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/active
+email_campaigns.list_tags	verified	read	List campaign tags	GET https://tag-engine.brevo.com/tags
+email_campaigns.list_tags_paged	verified	read	List tags (paged)	GET https://tag-engine.brevo.com/v2/tags
+email_campaigns.list_template_tags	verified	read	List template gallery categories	GET https://editor-api.brevo.com/editor-api/template-tags
+email_campaigns.list_test_emails	verified	read	List test recipients	GET https://editor-api.brevo.com/editor-api/test-emails
+email_campaigns.list_unsubscribe_pages	verified	read	List unsubscribe pages	GET https://editor-api.brevo.com/editor-api/unsubscribe-forms
+email_campaigns.mark_as_sent	verified	write	Mark a suspended campaign as sent	PUT https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/mark-as-sent
+email_campaigns.preview_campaign	verified	read	Preview a campaign email	POST https://editor-api.brevo.com/editor-api/newsletters/{campaignId}/preview
+email_campaigns.remove_test_emails	verified	destructive	Remove test list addresses	DELETE https://marketing-common-api.brevo.com/settings/test-list
+email_campaigns.rename_campaign	verified	write	Rename an email campaign	PATCH https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/metadata
+email_campaigns.resend_to_non_openers	verified	sends_messages	Resend a campaign to non-openers	POST https://email-campaigns-backend.brevo.com/email-campaign/api/resend
+email_campaigns.reset_design	verified	destructive	Reset a campaign's design	POST https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/reset-design
+email_campaigns.schedule_campaign	verified	sends_messages	Schedule an email campaign	POST https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaignId}/schedule
+email_campaigns.search_preview_contacts	verified	read	Search contacts to preview a campaign as	GET https://editor-api.brevo.com/editor-api/contacts
+email_campaigns.send_test_email	captured	sends_messages	Send a test email of a campaign	POST https://editor-api.brevo.com/editor-api/newsletters/{campaignId}/sendtest
+email_campaigns.suspend_campaign	verified	write	Suspend (unschedule) a scheduled campaign	PUT https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/suspend
+email_campaigns.unarchive_campaigns	verified	write	Unarchive email campaigns	POST https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns/unarchive
+email_campaigns.update_content_html	verified	write	Set campaign content from HTML	POST https://editor-api.brevo.com/editor-api/campaign/{campaignId}/store
+email_campaigns.update_plain_text	verified	write	Edit the campaign's plain-text version	POST https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/{campaignId}/save-plain-text
+email_campaigns.update_recipients	verified	write	Set campaign recipients	POST https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/save-recipient
+email_campaigns.update_sender	verified	write	Set campaign sender	POST https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/{campaignId}/from
+email_campaigns.update_settings	verified	write	Edit campaign additional settings	POST https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/save-settings
+email_campaigns.update_social_share	verified	write	Create or update a campaign's social share preview	PATCH https://email-campaigns-backend.brevo.com/email-campaign/api/social-share/{campaignId}
+email_campaigns.update_subject	verified	write	Set campaign subject and preview text	POST https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/save-subject
+email_campaigns.use_template	verified	write	Use a saved template as campaign content	GET https://editor-api.brevo.com/editor-api/campaign/{templateId}/clone
+email_campaigns.validate_campaign	verified	read	Check a campaign is ready to send	GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaignId}/validate
+email_campaigns.validate_content	verified	read	Validate campaign content	GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaignId}/validate-content
+email_campaigns.validate_sender	verified	read	Check a sender's deliverability status	GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/{sender_mongo_id}/{email}/validate
+forms_pages.create_list_for_form	verified	write	Create a contact list from the form wizard	POST https://forms-api.brevo.com/forms-api/contact-lists
+forms_pages.create_profile_update_form	verified	write	Create a profile update form	POST https://forms-api.brevo.com/forms-api/forms
+forms_pages.create_subscription_form	verified	write	Create a sign-up (subscription) form	POST https://forms-api.brevo.com/forms-api/forms
+forms_pages.create_unsubscribe_form	verified	write	Create an unsubscribe form	POST https://forms-api.brevo.com/forms-api/forms
+forms_pages.create_unsubscription_page	verified	write	Create an unsubscribe page	POST https://forms-api.brevo.com/forms-api/unsubscription-pages
+forms_pages.delete_form	verified	destructive	Delete a form	DELETE https://forms-api.brevo.com/forms-api/forms/{form_id}
+forms_pages.delete_unsubscription_pages	verified	destructive	Delete unsubscribe pages	DELETE https://forms-api.brevo.com/forms-api/unsubscription-pages
+forms_pages.duplicate_form	verified	write	Duplicate a form	POST https://forms-api.brevo.com/forms-api/forms/{form_id}/duplicate
+forms_pages.duplicate_unsubscription_page	verified	write	Duplicate an unsubscribe page	POST https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}/duplicate
+forms_pages.finalize_unsubscription_page	verified	write	Finalize an unsubscribe page	PATCH https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}/finalize
+forms_pages.get_consent_groups_status	verified	read	Get consent groups feature status	GET https://contact-service-api.brevo.com/v1/consent-groups/status
+forms_pages.get_form	verified	read	Get a form with all its configuration	GET https://forms-api.brevo.com/forms-api/forms/{form_id}/data
+forms_pages.get_form_share_code	verified	read	Get a form's public URL and embed code	GET https://forms-api.brevo.com/forms-api/share/{form_id}
+forms_pages.get_forms_account_config	verified	read	Get the forms app account configuration	GET https://forms-api.brevo.com/forms-api/account
+forms_pages.get_unsubscribe_survey_reasons	verified	read	Get unsubscribe survey reasons for a language	GET https://forms-api.brevo.com/forms-api/unsub-reasons
+forms_pages.get_unsubscription_page	verified	read	Get an unsubscribe page	GET https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}
+forms_pages.list_consent_groups	verified	read	List consent groups for forms	GET https://contact-service-api.brevo.com/v1/consent-groups
+forms_pages.list_custom_fonts	verified	read	List custom web fonts for form design	GET https://editor-api.brevo.com/editor-api/fonts
+forms_pages.list_form_attributes	verified	read	List contact and company attributes usable as form fields	GET https://forms-api.brevo.com/forms-api/attributes
+forms_pages.list_form_contact_lists	verified	read	List contact lists and folders available to forms	GET https://forms-api.brevo.com/forms-api/contact-lists
+forms_pages.list_form_email_templates	verified	read	List confirmation templates and pages usable by forms	GET https://forms-api.brevo.com/forms-api/email-templates
+forms_pages.list_forms	verified	read	List forms	GET https://forms-api.brevo.com/forms-api/forms
+forms_pages.list_unsubscription_pages	verified	read	List unsubscribe pages	GET https://forms-api.brevo.com/forms-api/unsubscription-pages
+forms_pages.rename_form	verified	write	Rename a form	POST https://forms-api.brevo.com/forms-api/setup/{form_id}
+forms_pages.rename_unsubscription_page	verified	write	Rename an unsubscribe page	PATCH https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}/setup
+forms_pages.set_form_default_country	verified	write	Set a form's default phone country	POST https://forms-api.brevo.com/forms-api/config/country/{country}
+forms_pages.set_form_lists	verified	write	Choose the lists a sign-up form subscribes contacts to	PATCH https://forms-api.brevo.com/forms-api/forms/{form_id}/lists
+forms_pages.submit_form	verified	sends_messages	Submit a sign-up form (subscribe a contact through a form)	POST https://{account_subdomain}.sibforms.com/serve/{form_token}
+forms_pages.update_form_design	verified	write	Save a form's fields and design	PATCH https://forms-api.brevo.com/forms-api/forms/{form_id}/design
+forms_pages.update_form_messages	verified	write	Update a form's success and error messages	PATCH https://forms-api.brevo.com/forms-api/forms/{form_id}/messages
+forms_pages.update_form_settings	verified	write	Update a form's confirmation and advanced settings	PATCH https://forms-api.brevo.com/forms-api/forms/{form_id}/settings
+forms_pages.update_unsubscription_page_design	verified	write	Save an unsubscribe page design	PATCH https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}/design
+forms_pages.update_unsubscription_page_settings	verified	write	Set unsubscribe page confirmation and survey language	PATCH https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}/settings
+inferred.segments.list_custom_events	replayed	read	List custom events for the segment builder	GET https://segments-api.brevo.com/segment/events/custom
+lists_segments.add_contacts_to_lists	verified	write	Add contacts to lists	POST https://contacts-api.brevo.com/contact/backend/actions/list
+lists_segments.check_folder_dependencies	verified	read	Check automations that use a list or folder	GET https://automation-engine-http-public.brevo.com/dependency/check/list-folder
+lists_segments.check_list_dependencies	verified	read	Check automations that use a list	GET https://automation-engine-http-public.brevo.com/dependency/check/list
+lists_segments.check_segment_dependencies	verified	read	Check automations that use a segment	GET https://automation-engine-http-public.brevo.com/dependency/check/segment
+lists_segments.count_list_contacts	verified	read	Count the contacts of a list	POST https://segments-api.brevo.com/segment/count
+lists_segments.create_folder	verified	write	Create a list folder	POST https://contacts-api-v2.brevo.com/lists/create
+lists_segments.create_list	verified	write	Create a contact list	POST https://contacts-api-v2.brevo.com/lists/create
+lists_segments.create_segment	verified	write	Create a segment	POST https://segments-api.brevo.com/segment
+lists_segments.create_segment_folder	verified	write	Create a segment folder	POST https://segments-api.brevo.com/segment/folder
+lists_segments.delete_folder	verified	destructive	Delete a list folder and its lists	DELETE https://contacts-api-v2.brevo.com/lists/folder/{folder_id}
+lists_segments.delete_list	verified	destructive	Delete a contact list	DELETE https://contacts-api-v2.brevo.com/lists/{list_id}
+lists_segments.delete_segment	verified	destructive	Delete a segment	DELETE https://segments-api.brevo.com/segment/{segment_id}
+lists_segments.delete_segment_folder	verified	destructive	Delete a segment folder and its segments	DELETE https://segments-api.brevo.com/segment/folder/{folder_id}
+lists_segments.duplicate_list	verified	write	Duplicate a contact list	POST https://contacts-api-v2.brevo.com/lists/duplicate
+lists_segments.duplicate_segment	verified	write	Duplicate a segment	POST https://segments-api.brevo.com/segment/duplicate/{segment_id}
+lists_segments.export_list_contacts	verified	write	Export the contacts of a list	POST https://contacts-api.brevo.com/contact/backend/actions/export
+lists_segments.get_list_details	verified	read	Get list details (legacy)	POST https://my.brevo.com/list/listdetails
+lists_segments.get_list_settings_page	verified	read	Get list settings page (legacy, with tokens)	GET https://my.brevo.com/lists/settings/id/{list_id}
+lists_segments.get_segment_counts	verified	read	Get segment contact counts	POST https://segments-api.brevo.com/segment/contact/get-refreshed-count
+lists_segments.get_segment_settings	verified	read	Get segment editor settings	GET https://contacts-api.brevo.com/contact/backend/settings/segment
+lists_segments.get_unengaged_definition	verified	read	Get the unengaged contacts definition	GET https://segments-api.brevo.com/segment/unengaged
+lists_segments.list_folders	verified	read	List list folders	GET https://contacts-api-v2.brevo.com/lists/get-folders
+lists_segments.list_list_contacts	verified	read	List the contacts of a list	POST https://segments-api.brevo.com/segment/query
+lists_segments.list_lists	verified	read	List contact lists	GET https://contacts-api-v2.brevo.com/lists/get-lists
+lists_segments.list_lists_and_segments	verified	read	List all folders, lists and segments	GET https://contacts-api.brevo.com/contact/backend/contacts/lists_and_segments
+lists_segments.list_lists_by_folder	verified	read	List lists grouped by folder	GET https://segments-api.brevo.com/segment/lists
+lists_segments.list_segment_associations	verified	read	List associated objects usable in segment conditions	GET https://segments-api.brevo.com/segment/unified_object/paths/contact/associations
+lists_segments.list_segment_campaigns	verified	read	List campaigns usable in segment conditions	GET https://segments-api.brevo.com/segment/campaign/list
+lists_segments.list_segment_contact_owners	verified	read	List contact owners for segment conditions	GET https://segments-api.brevo.com/segment/all-contact-owners
+lists_segments.list_segment_event_property_values	verified	read	List top values of an event property	POST https://segments-api.brevo.com/segment/events/top-properties
+lists_segments.list_segment_event_types	verified	read	List events usable in segment conditions	GET https://segments-api.brevo.com/segment/events/unified
+lists_segments.list_segment_filter_properties	verified	read	List segment filter fields	GET https://contacts-api.brevo.com/contact/backend/segment/properties
+lists_segments.list_segment_folders	verified	read	List segment folders	GET https://segments-api.brevo.com/segment/folder/listing
+lists_segments.list_segments	verified	read	List segments	GET https://segments-api.brevo.com/segment/listing
+lists_segments.move_contacts_to_list	verified	write	Move contacts from one list to another	POST https://contacts-api.brevo.com/contact/backend/actions/list
+lists_segments.move_list	verified	write	Move a list to another folder	PUT https://contacts-api-v2.brevo.com/lists/update
+lists_segments.move_segment	verified	write	Move a segment to another folder	PUT https://segments-api.brevo.com/segment/{segment_id}
+lists_segments.preview_segment_count	verified	read	Count contacts matching segment conditions	POST https://segments-api.brevo.com/segment/count
+lists_segments.recalculate_list_counts	verified	write	Recalculate list contact counts	POST https://contacts-api-v2.brevo.com/lists/list-count-sync
+lists_segments.refresh_segment_count	verified	write	Refresh segment contact counts	POST https://segments-api.brevo.com/segment/contact/count-refresh
+lists_segments.remove_contacts_from_all_lists	verified	write	Remove contacts from all lists	POST https://contacts-api.brevo.com/contact/backend/actions/list
+lists_segments.remove_contacts_from_list	verified	write	Remove contacts from a list	POST https://contacts-api.brevo.com/contact/backend/actions/list
+lists_segments.remove_contacts_in_other_lists_from_list	verified	destructive	Remove from a list the contacts that are in other lists	POST https://my.brevo.com/users/processrequest
+lists_segments.remove_list_contacts_from_other_lists	verified	destructive	Remove this list's contacts from all other lists	POST https://my.brevo.com/users/processrequest
+lists_segments.rename_folder	verified	write	Rename a list folder	PUT https://contacts-api-v2.brevo.com/lists/folder-update
+lists_segments.rename_list	verified	write	Rename a contact list	PUT https://contacts-api-v2.brevo.com/lists/update
+lists_segments.rename_segment	verified	write	Rename a segment	PUT https://segments-api.brevo.com/segment/{segment_id}
+lists_segments.rename_segment_folder	verified	write	Rename a segment folder	PUT https://segments-api.brevo.com/segment/folder/{folder_id}
+lists_segments.update_list_settings	verified	write	Update list campaign settings	POST https://my.brevo.com/lists/processrequest
+lists_segments.update_segment	verified	write	Edit segment conditions	PUT https://segments-api.brevo.com/segment/{segment_id}
+meetings.book_meeting	verified	sends_messages	Schedule a meeting	POST https://meetings-api.brevo.com/public/appointments/guest/
+meetings.cancel_meeting	verified	sends_messages	Cancel a meeting	PUT https://meetings-api.brevo.com/appointments/
+meetings.create_guest	verified	write	Create a meeting guest	POST https://meetings-api.brevo.com/public/guests/
+meetings.create_meeting_type	verified	write	Create a meeting type	POST https://meetings-api.brevo.com/users/length/replace/
+meetings.delete_meeting_type	verified	destructive	Delete a meeting type	PUT https://meetings-api.brevo.com/users/length/remove/
+meetings.get_cancellation_policy	verified	read	Get the cancellation policy	GET https://meetings-api.brevo.com/users/cancellation-policy/
+meetings.get_default_availability	verified	read	Get default weekly availability	GET https://meetings-api.brevo.com/availability/default_schedule/
+meetings.get_meeting_address_prefill	verified	read	Get the prefilled in-person meeting address	GET https://meetings-api.brevo.com/users/length/prefill-address/
+meetings.get_meeting_questionnaire_answers	verified	read	Get a meeting's questionnaire answers	GET https://meetings-api.brevo.com/appointments/questionnaire-answers/
+meetings.get_my_profile	verified	read	Get my meetings profile and booking page settings	GET https://meetings-api.brevo.com/users/expert/
+meetings.get_plan	verified	read	Get the Meetings plan and features	GET https://meetings-api.brevo.com/plan/
+meetings.get_public_availability	verified	read	Get bookable slots for a meeting type	GET https://meetings-api.brevo.com/public/availability/
+meetings.get_public_booking_page	verified	read	Get a public booking page	GET https://meetings-api.brevo.com/public/booking-pages/
+meetings.get_reminder_settings	verified	read	Get meeting reminder settings	GET https://meetings-api.brevo.com/users/reminders/
+meetings.get_team	verified	read	Get the meetings team booking page	GET https://meetings-api.brevo.com/teams/
+meetings.get_video_integrations	verified	read	Get connected video conferencing integrations	GET https://meetings-api.brevo.com/integrations/
+meetings.list_calendar_events	verified	read	List meetings in a date range (calendar view)	GET https://meetings-api.brevo.com/appointments/fullcalendar/
+meetings.list_meeting_types	verified	read	List meeting types	GET https://meetings-api.brevo.com/public/users/lengths/
+meetings.list_meetings	verified	read	List scheduled meetings	GET https://meetings-api.brevo.com/appointments/page/
+meetings.list_timezones	verified	read	List time zones	GET https://meetings-api.brevo.com/public/system/timezones/
+meetings.update_booking_page_settings	verified	write	Update the booking page	PUT https://meetings-api.brevo.com/users/expert/
+meetings.update_booking_window	verified	write	Set how far ahead meetings can be booked	PUT https://meetings-api.brevo.com/users/expert/booking-window/
+meetings.update_default_availability	verified	write	Set default weekly availability	PUT https://meetings-api.brevo.com/availability/default_schedule/
+meetings.update_meeting_type	verified	write	Update a meeting type	PUT https://meetings-api.brevo.com/users/length/replace/
+meetings.update_onboarding_step	verified	write	Advance the Meetings onboarding step	POST https://meetings-api.brevo.com/users/update-step-registration/
+phone.get_account	verified	read	Get the Phone organization and user account	GET https://phone-management-api.brevo.com/auth
+phone.get_plan	verified	read	Get the Phone plan and features	GET https://phone-management-api.brevo.com/plan
+inferred.push.get_organization_banner_info	replayed	read	Get push banners for the campaign listing	GET https://push-api.brevo.com/v1/organizations/{organization_id}/brevo/banner-info
+inferred.push.webpush_get_client_info	replayed	read	Get web push account info	GET https://push-campaign-api.brevo.com/api/client/info
+inferred.sms.track_compliance_event	captured	write	Record an SMS compliance funnel event	POST https://compliance-centre.brevo.com/sms/events
+sms_whatsapp_push.count_sms_recipients	verified	read	Count SMS campaign recipients	POST https://unified-campaign-creation.brevo.com/marketing-sms/recipient-count
+sms_whatsapp_push.create_push_application	captured	write	Create the push application	POST https://push-api.brevo.com/brevo/createApplicationFromPushSettings
+sms_whatsapp_push.create_sms_campaign	verified	write	Create an SMS campaign draft	POST https://unified-campaign-creation.brevo.com/marketing-sms/create
+sms_whatsapp_push.delete_sms_campaigns	verified	destructive	Delete SMS campaigns	DELETE https://unified-campaign-creation.brevo.com/sms-campaigns/api/campaigns
+sms_whatsapp_push.duplicate_sms_campaign	verified	write	Duplicate an SMS campaign	POST https://unified-campaign-creation.brevo.com/sms-campaigns/api/duplicate
+sms_whatsapp_push.get_sender_id_status	verified	read	Get SMS sender ID summary	GET https://compliance-centre.brevo.com/sms/sender-id-status
+sms_whatsapp_push.get_sms_account_details	verified	read	Get SMS marketing account flags	GET https://unified-campaign-creation.brevo.com/sms-campaigns/api/account-details
+sms_whatsapp_push.get_sms_campaign	verified	read	Get an SMS campaign	GET https://unified-campaign-creation.brevo.com/marketing-sms/get-campaign/{campaign_id}
+sms_whatsapp_push.get_sms_campaign_config	verified	read	Get SMS campaign client config	GET https://campaign-common-api.brevo.com/client/config
+sms_whatsapp_push.get_sms_compliance_status	verified	read	Get SMS sending setup status	GET https://compliance-centre.brevo.com/sms/client/{client_id}/status
+sms_whatsapp_push.get_sms_creation_flow	verified	read	Get SMS campaign creation flow settings	GET https://unified-campaign-creation.brevo.com/marketing-sms/flow/status
+sms_whatsapp_push.get_sms_link_subdomain	verified	read	Get SMS short-link subdomain	GET https://unified-campaign-creation.brevo.com/marketing-sms/sub-domain
+sms_whatsapp_push.get_sms_recipient_breakdown	verified	read	Get SMS recipient and credit breakdown	POST https://unified-campaign-creation.brevo.com/marketing-sms/recipient-breakdown
+sms_whatsapp_push.get_sms_sender_id_request	verified	read	Get an SMS sender ID request	GET https://compliance-centre.brevo.com/sms/senders
+sms_whatsapp_push.get_sms_sender_registration_form	verified	read	Get the SMS sender ID form for a country	GET https://compliance-centre.brevo.com/sms/country/{country}
+sms_whatsapp_push.get_transactional_sms_realtime_activity	verified	read	Get transactional SMS real-time activity	GET https://transactional-app-backend-sms.brevo.com/api/sms/realtime/activity
+sms_whatsapp_push.get_transactional_sms_realtime_totals	verified	read	Get transactional SMS real-time totals	GET https://transactional-app-backend-sms.brevo.com/api/sms/realtime/totals
+sms_whatsapp_push.get_transactional_sms_setup_status	verified	read	Get transactional SMS setup status	GET https://transactional-app-backend-sms.brevo.com/api/sms/realtime/wizard/status
+sms_whatsapp_push.get_transactional_sms_statistics	verified	read	Get transactional SMS statistics	POST https://transactional-app-backend-sms.brevo.com/api/sms/statistics
+sms_whatsapp_push.get_web_push_client_config	verified	read	Get web push onboarding status	GET https://push-campaign-api.brevo.com/api/client/config
+sms_whatsapp_push.get_whatsapp_client_info	verified	read	Get WhatsApp account info	GET https://whatsapp-api.brevo.com/whatsapp-campaign/api/client/info
+sms_whatsapp_push.get_whatsapp_config	verified	read	Get WhatsApp account configuration	GET https://whatsapp-api.brevo.com/whatsapp-campaign/api/config
+sms_whatsapp_push.get_whatsapp_upsell_eligibility	verified	read	Check eligibility for the WhatsApp promotion banner	GET https://whatsapp-api.brevo.com/whatsapp-campaign/api/nudge-eligibility
+sms_whatsapp_push.list_blocked_shortener_domains	verified	read	List third-party link shortener domains	GET https://unified-campaign-creation.brevo.com/marketing-sms/shortener-domains
+sms_whatsapp_push.list_push_applications	verified	read	List push applications	GET https://push-api.brevo.com/v1/applications
+sms_whatsapp_push.list_push_campaigns	verified	read	List push notification campaigns	GET https://push-api.brevo.com/v1/campaigns
+sms_whatsapp_push.list_sms_campaigns	verified	read	List SMS campaigns	GET https://unified-campaign-creation.brevo.com/sms-campaigns/api/campaigns
+sms_whatsapp_push.list_sms_registration_countries	verified	read	List SMS sender registration countries	GET https://compliance-centre.brevo.com/sms/country-list
+sms_whatsapp_push.list_sms_sender_ids	verified	read	List SMS sender ID requests	GET https://compliance-centre.brevo.com/sms/sender-ids
+sms_whatsapp_push.list_transactional_sms_blocked_contacts	verified	read	List blocked transactional SMS numbers	GET https://transactional-app-backend-sms.brevo.com/api/sms/blocked-contacts
+sms_whatsapp_push.list_transactional_sms_tags	verified	read	List transactional SMS tags	GET https://transactional-app-backend-sms.brevo.com/api/sms/tags
+sms_whatsapp_push.list_verified_sender_ids	verified	read	List approved SMS sender IDs	GET https://compliance-centre.brevo.com/sms/verified-sender-ids
+sms_whatsapp_push.list_whatsapp_business_accounts	verified	read	List connected WhatsApp Business accounts	GET https://whatsapp-api.brevo.com/whatsapp-campaign/api/waba-ids
+sms_whatsapp_push.list_whatsapp_campaigns	verified	read	List WhatsApp campaigns	GET https://whatsapp-api.brevo.com/whatsapp-campaign/api/campaign-list
+sms_whatsapp_push.list_whatsapp_templates	verified	read	List WhatsApp templates	GET https://whatsapp-api.brevo.com/whatsapp-campaign/api/template-list
+sms_whatsapp_push.rename_sms_campaign	verified	write	Rename an SMS campaign	PATCH https://unified-campaign-creation.brevo.com/marketing-sms/update-campaign
+sms_whatsapp_push.save_sms_sender_id_draft	verified	write	Save an SMS sender ID request as draft	POST https://compliance-centre.brevo.com/sms/senders
+sms_whatsapp_push.search_transactional_sms_logs	verified	read	Search transactional SMS logs	POST https://transactional-app-backend-sms.brevo.com/api/sms/logs
+sms_whatsapp_push.set_push_frequency_caps	replayed	write	Set push frequency caps	PATCH https://push-api.brevo.com/v1/applications/{application_id}
+sms_whatsapp_push.set_push_tracking_and_contact_sync	replayed	write	Set push tracker integration and contact sync	PATCH https://push-api.brevo.com/v1/applications/{application_id}
+sms_whatsapp_push.set_push_utm_parameters	replayed	write	Set push UTM parameters	PATCH https://push-api.brevo.com/v1/applications/{application_id}
+sms_whatsapp_push.update_push_web_settings	replayed	write	Update push website name and subscription prompts	PATCH https://push-api.brevo.com/v1/applications/{application_id}
+sms_whatsapp_push.update_sms_campaign_content	verified	write	Edit SMS campaign message	PATCH https://unified-campaign-creation.brevo.com/marketing-sms/update-campaign
+sms_whatsapp_push.update_sms_campaign_recipients	verified	write	Set SMS campaign recipients	PATCH https://unified-campaign-creation.brevo.com/marketing-sms/update-campaign
+sms_whatsapp_push.update_sms_sender_id_draft	verified	write	Edit an SMS sender ID draft	PATCH https://compliance-centre.brevo.com/sms/senders
+crm.add_note	verified	write	Add a note to a deal, company or contact	POST https://crm-backend-api.brevo.com/crm/backend/notes
+crm.complete_crm_onboarding	captured	write	Complete Sales CRM onboarding	PATCH https://crm-backend-api.brevo.com/crm/backend/organizations/current/complete/onboarding-done
+crm.complete_task	verified	write	Mark a task as done (or reopen it)	PATCH https://crm-backend-api.brevo.com/crm/backend/tasks/{task_id}
+crm.count_deals_by_stage	verified	read	Count deals per stage	GET https://crm-backend-api.brevo.com/crm/backend/pipeline/{pipeline_id}/deals-counts-by-stages
+crm.create_attribute	verified	write	Create a deal or company attribute	POST https://crm-backend-api.brevo.com/crm/backend/attribute
+crm.create_company	verified	write	Create a company	POST https://crm-backend-api.brevo.com/crm/backend/company
+crm.create_deal	verified	write	Create a deal	POST https://crm-backend-api.brevo.com/crm/backend/deals
+crm.create_task	verified	write	Create a task	POST https://crm-backend-api.brevo.com/crm/backend/tasks/
+crm.delete_attribute	verified	destructive	Delete a deal or company attribute	DELETE https://crm-backend-api.brevo.com/crm/backend/attribute/{internal_name}
+crm.delete_company	verified	destructive	Delete a company	DELETE https://crm-backend-api.brevo.com/crm/backend/company/{company_id}
+crm.delete_deal	verified	destructive	Delete a deal	DELETE https://crm-backend-api.brevo.com/crm/backend/deals/{deal_id}
+crm.delete_note	verified	destructive	Delete a note	DELETE https://crm-backend-api.brevo.com/crm/backend/notes/{note_id}
+crm.delete_task	verified	destructive	Delete a task	DELETE https://crm-backend-api.brevo.com/crm/backend/tasks/{task_id}
+crm.find_duplicate_companies	verified	read	Find companies by name or domain (duplicate check)	GET https://crm-backend-api.brevo.com/crm/backend/attribute/companies
+crm.get_api_rate_limit_status	verified	read	Get CRM rate limit status	GET https://crm-backend-api.brevo.com/crm/backend/rate-limit-status
+crm.get_attribute_group_layout	verified	read	Get details-page attribute groups	GET https://crm-backend-api.brevo.com/crm/backend/object-config/attribute-group-view
+crm.get_company	verified	read	Get a company	GET https://crm-backend-api.brevo.com/crm/backend/company/{company_id}
+crm.get_company_record	verified	read	Get a company with associations (unified objects)	GET https://unified-objects.brevo.com/app/objects/company/ext_id/{company_id}
+crm.get_company_timeline	verified	read	Get company activity timeline	GET https://crm-backend-api.brevo.com/crm/backend/companies/timeline
+crm.get_custom_objects_access	verified	read	Get custom objects access for the user	GET https://unified-objects.brevo.com/app/objects/user/info
+crm.get_deal	verified	read	Get a deal with associations	GET https://unified-objects.brevo.com/app/objects/deal/ext_id/{deal_id}
+crm.get_deal_timeline	verified	read	Get deal activity timeline	GET https://crm-backend-api.brevo.com/crm/backend/deals/timeline
+crm.get_my_crm_settings	verified	read	Get my CRM user settings	GET https://crm-backend-api.brevo.com/crm/backend/account-settings
+crm.get_objects_plan	verified	read	Get custom objects plan	GET https://unified-objects.brevo.com/app/objects/plan
+crm.get_organization_config	verified	read	Get CRM organization config	GET https://crm-backend-api.brevo.com/crm/backend/organization/config
+crm.get_organization_info	verified	read	Get CRM organization info	GET https://crm-backend-api.brevo.com/crm/backend/organization-info
+crm.get_pipelines_and_deal_config	verified	read	Get pipelines, stages and deal configuration	GET https://crm-backend-api.brevo.com/crm/backend/pipeline/details
+crm.get_sales_plan_info	verified	read	Get Sales CRM plan and limits	GET https://crm-backend-api.brevo.com/crm/backend/plan-manager-info
+crm.get_task	verified	read	Get a task	GET https://crm-backend-api.brevo.com/crm/backend/tasks/{task_id}
+crm.get_tickets_access	verified	read	Get ticketing access info	GET https://ai-support-saas-api-tickets.brevo.com/api/v1/userInfo
+crm.list_attribute_rules	verified	read	List stage rules (important/required attributes)	GET https://crm-backend-api.brevo.com/crm/backend/attributes/rules
+crm.list_companies	verified	read	List companies	GET https://crm-backend-api.brevo.com/crm/backend/companies
+crm.list_company_contacts	verified	read	List contacts linked to a company	GET https://crm-backend-api.brevo.com/crm/backend/company/{company_id}/contacts
+crm.list_crm_attributes	verified	read	List CRM attributes (deals and companies)	GET https://crm-backend-api.brevo.com/crm/backend/attributes
+crm.list_crm_contact_attributes	verified	read	List contact attributes as seen by the CRM	GET https://crm-backend-api.brevo.com/crm/backend/contact-attributes
+crm.list_crm_users	verified	read	List CRM users	GET https://crm-backend-api.brevo.com/crm/backend/accounts
+crm.list_deal_attributes	verified	read	List deal attributes	GET https://crm-backend-api.brevo.com/crm/backend/attributes/deals
+crm.list_deals	verified	read	List deals	GET https://crm-backend-api.brevo.com/crm/backend/deals/
+crm.list_saved_views	verified	read	List saved views	GET https://views-manager-service.brevo.com/view/listing/{visibility}
+crm.list_task_types	verified	read	List task types	GET https://crm-backend-api.brevo.com/crm/backend/tasktypes
+crm.list_tasks	verified	read	List tasks	GET https://crm-backend-api.brevo.com/crm/backend/tasks
+crm.mark_deal_lost	verified	write	Mark a deal as lost	PATCH https://crm-backend-api.brevo.com/crm/backend/deals-bulk/update-stage
+crm.mark_deal_won	verified	write	Mark a deal as won	PATCH https://crm-backend-api.brevo.com/crm/backend/deals-bulk/update-stage
+crm.move_deal_stage	verified	write	Move deals to another stage	PATCH https://crm-backend-api.brevo.com/crm/backend/deals-bulk/update-stage
+crm.reopen_deal	verified	write	Reopen a closed deal	PATCH https://crm-backend-api.brevo.com/crm/backend/deals-bulk/update-stage
+crm.search_contacts	verified	read	Search contacts (CRM picker)	GET https://crm-backend-api.brevo.com/crm/backend/contacts/preview
+crm.set_company_contacts	verified	write	Link contacts to a company	PATCH https://crm-backend-api.brevo.com/crm/backend/company/{company_id}
+crm.set_deal_currency	verified	write	Set default deal currency	PATCH https://crm-backend-api.brevo.com/crm/backend/update-currency
+crm.update_attribute	verified	write	Rename a deal or company attribute	PATCH https://crm-backend-api.brevo.com/crm/backend/attribute/{internal_name}
+crm.update_company	verified	write	Edit company attributes	PATCH https://crm-backend-api.brevo.com/crm/backend/company/{company_id}
+crm.update_deal	verified	write	Edit deal attributes	PATCH https://crm-backend-api.brevo.com/crm/backend/deals/{deal_id}
+crm.update_note	verified	write	Edit or pin a note	PATCH https://crm-backend-api.brevo.com/crm/backend/notes/{note_id}
+crm.update_task	verified	write	Edit a task	PATCH https://crm-backend-api.brevo.com/crm/backend/tasks/{task_id}
+inferred.crm.check_crm_database	replayed	read	Check that the CRM database exists	GET https://crm-backend-api.brevo.com/crm/backend/check-crm-db
+inferred.crm.get_csrf_token	replayed	read	Get a CSRF token for a CRM form	GET https://crm-backend-api.brevo.com/crm/backend/csrf/token
+inferred.crm.get_user_reminder_settings	replayed	read	Get a user's CRM notification settings	GET https://crm-backend-api.brevo.com/crm/backend/accounts/notifications/{account_id}
+inferred.crm.list_pipeline_templates	replayed	read	List pipeline templates	GET https://crm-backend-api.brevo.com/crm/backend/pipeline/pipeline-template
+inferred.crm.log_crm_event	captured	write	Log a CRM analytics event	POST https://crm-backend-api.brevo.com/crm/backend/log-event
+inferred.crm.mark_welcome_done	captured	write	Mark the CRM welcome screen as done	PATCH https://crm-backend-api.brevo.com/crm/backend/current/settings/welcomeDone
+inferred.crm.sync_attribute_translations	captured	write	Sync CRM attribute translations	POST https://crm-dashboard-backend.brevo.com/crm/dashboard/attributes-translations
+inferred.crm.update_onboarding_stepper	captured	write	Update the CRM getting-started checklist	PATCH https://crm-backend-api.brevo.com/crm/backend/account/settings/stepper
+mcp.branding_fetch_brand_from_website	verified	write	Suggest a brand kit from a website	POST https://mcp.brevo.com/v1/brevo/mcp
+mcp.branding_get_brand	verified	read	Get the brand kit	POST https://mcp.brevo.com/v1/brevo/mcp
+mcp.branding_get_social_icons	verified	read	List custom social icons	POST https://mcp.brevo.com/v1/brevo/mcp
+mcp.branding_update_brand	documented	write	Update the brand kit	POST https://mcp.brevo.com/v1/brevo/mcp
+mcp.branding_update_brand_website	documented	write	Set the website of the brand kit	POST https://mcp.brevo.com/v1/brevo/mcp
+mcp.branding_upsert_social_icon	documented	write	Add or update a custom social icon	POST https://mcp.brevo.com/v1/brevo/mcp
+mcp.email_editor_convert_html	verified	write	Convert HTML into a drag-and-drop design	POST https://mcp.brevo.com/v1/brevo/mcp
+mcp.email_editor_create_template	verified	write	Create a drag-and-drop email template	POST https://mcp.brevo.com/v1/brevo/mcp
+mcp.email_editor_update_template	verified	write	Update a drag-and-drop email template	POST https://mcp.brevo.com/v1/brevo/mcp
+templates_content.activate_templates	verified	write	Activate email templates	PATCH https://email-campaigns-backend.brevo.com/email-template/api/templates
+templates_content.add_custom_font	verified	write	Add a custom web font	POST https://editor-api.brevo.com/editor-api/fonts/custom-fonts
+templates_content.create_media_folder	verified	write	Create a media folder	POST https://content-library-api.brevo.com/content-library-v2/folder
+templates_content.create_template	verified	write	Create an email template	POST https://unified-templates.brevo.com/email/templates
+templates_content.deactivate_templates	verified	write	Deactivate email templates	PATCH https://email-campaigns-backend.brevo.com/email-template/api/templates
+templates_content.delete_media_file	verified	destructive	Delete a media file	DELETE https://content-library-api.brevo.com/content-library-v2/files/{id}
+templates_content.delete_media_folder	verified	destructive	Delete a media folder with its images	DELETE https://content-library-api.brevo.com/content-library-v2/files/{folderId}
+templates_content.delete_templates	verified	destructive	Delete email templates	DELETE https://email-campaigns-backend.brevo.com/email-template/api/templates
+templates_content.delete_web_font	verified	destructive	Delete a web font	DELETE https://editor-api.brevo.com/editor-api/fonts/{font_id}
+templates_content.duplicate_templates	verified	write	Duplicate email templates	POST https://email-campaigns-backend.brevo.com/email-template/api/templates/duplicate
+templates_content.edit_media_image_ai	verified	write	Enhance an image with AI	POST https://content-library-api.brevo.com/content-library-v2/ai/edit-image
+templates_content.generate_inbox_previews	verified	write	Generate inbox (email client) previews	POST https://editor-api.brevo.com/editor-api/inbox-preview
+templates_content.generate_media_image_ai	verified	write	Generate an image with AI	POST https://content-library-api.brevo.com/content-library-v2/ai/generate-image
+templates_content.get_brand	verified	read	Get the brand kit	GET https://branding-api.brevo.com/branding-api/brand
+templates_content.get_brand_account	verified	read	Get brand account details	GET https://branding-api.brevo.com/branding-api/account
+templates_content.get_design	verified	read	Get a template's drag & drop design	GET https://editor-api.brevo.com/editor-api/newsletters/{template_id}?editorType=6
+templates_content.get_editor_account	verified	read	Get editor account info (userHash)	GET https://editor-api.brevo.com/editor-api/classic/account
+templates_content.get_feeds_permission	verified	read	Get data feed availability	GET https://external-feeds-api.brevo.com/feeds/account
+templates_content.get_gallery_template_design	verified	read	Get a gallery template's design	GET https://editor-api.brevo.com/editor-api/templates/{gallery_id}
+templates_content.get_gallery_template_html	verified	read	Get a gallery template's HTML	GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/template/{gallery_id}/html
+templates_content.get_inbox_preview_status	verified	read	Get inbox preview availability	GET https://editor-api.brevo.com/editor-api/inbox-preview/status
+templates_content.get_inbox_previews	verified	read	Get inbox preview results	GET https://editor-api.brevo.com/editor-api/inbox-preview/{preview_id}
+templates_content.get_media_library_settings	verified	read	Get media library account settings	GET https://content-library-api.brevo.com/content-library-v2/account
+templates_content.get_media_space_usage	verified	read	Get media library storage usage	GET https://content-library-api.brevo.com/content-library-v2/space-usage
+templates_content.get_shared_template	verified	read	Open a shared template	GET https://unified-templates.brevo.com/email/templates/import/{share_token}
+templates_content.get_tags_config	verified	read	Get tag settings	GET https://tag-engine.brevo.com/tags/config
+templates_content.get_template	verified	read	Get an email template	GET https://unified-templates.brevo.com/email/templates/{template_id}
+templates_content.get_template_content	verified	read	Get a template's HTML content	GET https://editor-api.brevo.com/editor-api/classic/content/{template_id}
+templates_content.get_template_folder_assignment	verified	read	Get the folder of templates	GET https://folder-engine.brevo.com/folders/get-details
+templates_content.get_template_share_link	verified	read	Get a template share link	GET https://email-campaigns-backend.brevo.com/email-template/api/template/generate-share-link/{template_id}
+templates_content.get_template_summary	verified	read	Get a template summary with content	GET https://email-campaigns-backend.brevo.com/email-template/api/templates/{template_id}
+templates_content.get_upgrade_flags	verified	read	Get tag and folder upgrade flags	GET https://marketing-common-api.brevo.com/client/upgrade-flags
+templates_content.get_utm_settings	verified	read	Get UTM tracking settings	GET https://marketing-common-api.brevo.com/settings/utm-settings
+templates_content.import_media_file_from_url	verified	write	Import an image from a URL	POST https://content-library-api.brevo.com/content-library-v2/files
+templates_content.import_shared_template	verified	write	Import a shared template	POST https://unified-templates.brevo.com/email/templates/import/{share_token}
+templates_content.list_brand_social_icons	verified	read	List brand social icons	GET https://branding-api.brevo.com/branding-api/social-icons
+templates_content.list_campaign_designs	verified	read	List email campaign designs to reuse	GET https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns
+templates_content.list_editor_blocks	verified	read	List drag & drop editor blocks	GET https://editor-api.brevo.com/editor-api/modules?showCollectionBlock=true&showNewProdBlock=true&showProductFeedBlock=true
+templates_content.list_gallery_categories	verified	read	List gallery template categories	GET https://editor-api.brevo.com/editor-api/template-tags
+templates_content.list_gallery_templates	verified	read	List ready-to-use gallery templates	GET https://editor-api.brevo.com/editor-api/gallery-templates
+templates_content.list_layout_templates	verified	read	List basic layout templates	GET https://editor-api.brevo.com/editor-api/layout-templates
+templates_content.list_media_files	verified	read	List media library files	GET https://content-library-api.brevo.com/content-library-v2/files
+templates_content.list_media_folders	verified	read	List media library folders	GET https://content-library-api.brevo.com/content-library-v2/files
+templates_content.list_profile_forms	verified	read	List profile update forms	GET https://editor-api.brevo.com/editor-api/profile-forms
+templates_content.list_saved_designs	verified	read	List saved template designs	GET https://email-campaigns-backend.brevo.com/email-template/api/templates
+templates_content.list_saved_sections	verified	read	List saved sections	GET https://editor-api.brevo.com/editor-api/modules
+templates_content.list_senders	verified	read	List active senders	GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/active
+templates_content.list_tags	verified	read	List tags	GET https://tag-engine.brevo.com/tags
+templates_content.list_template_folders	verified	read	List template folders	GET https://folder-engine.brevo.com/folders/layers
+templates_content.list_templates	verified	read	List email templates	GET https://email-campaigns-backend.brevo.com/email-template/api/templates
+templates_content.list_test_emails	verified	read	List test recipients	GET https://editor-api.brevo.com/editor-api/test-emails
+templates_content.list_web_fonts	verified	read	List installed web fonts	GET https://editor-api.brevo.com/editor-api/fonts
+templates_content.move_media_file	verified	write	Move a media file to a folder	POST https://content-library-api.brevo.com/content-library-v2/files/rename
+templates_content.parse_font_css	verified	read	Parse a custom font CSS link	GET https://editor-api.brevo.com/editor-api/fonts/parse-css
+templates_content.preview_template	verified	read	Preview a template	POST https://editor-api.brevo.com/editor-api/newsletters/{template_id}/preview
+templates_content.rename_media_file	verified	write	Rename a media file	POST https://content-library-api.brevo.com/content-library-v2/files/rename
+templates_content.rename_media_folder	verified	write	Rename a media folder	POST https://content-library-api.brevo.com/content-library-v2/folder/rename
+templates_content.save_brand	verified	write	Save the brand kit	POST https://branding-api.brevo.com/branding-api/brand
+templates_content.save_design	verified	write	Save a template's drag & drop design	PUT https://editor-api.brevo.com/editor-api/newsletters/{template_id}?source=reactDnD
+templates_content.save_design_as_template	verified	write	Save a design as a new template	GET https://editor-api.brevo.com/editor-api/campaign/{source_id}/clone
+templates_content.save_template_html	verified	write	Save a template's HTML content	POST https://editor-api.brevo.com/editor-api/campaign/{template_id}/store
+templates_content.search_google_fonts	verified	read	Search Google web fonts	GET https://editor-api.brevo.com/editor-api/fonts/public-web-fonts
+templates_content.search_preview_contacts	verified	read	Search contacts to preview as	GET https://editor-api.brevo.com/editor-api/contacts
+templates_content.search_stock_images	verified	read	Search stock images	GET https://content-library-api.brevo.com/content-library-v2/pexels/files
+templates_content.send_test_template	verified	sends_messages	Send a test of a template	POST https://editor-api.brevo.com/editor-api/newsletters/{template_id}/sendtest
+templates_content.set_brand_website	verified	write	Set the brand website	PUT https://branding-api.brevo.com/branding-api/account/website
+templates_content.set_google_fonts	verified	write	Set installed Google fonts	PUT https://editor-api.brevo.com/editor-api/fonts
+templates_content.set_utm_tracking	verified	write	Turn UTM tracking on or off	PATCH https://marketing-common-api.brevo.com/settings/utm-settings
+templates_content.update_template	verified	write	Update email template settings	PUT https://unified-templates.brevo.com/email/templates/{template_id}
+templates_content.update_utm_parameter	verified	write	Edit or enable a UTM parameter	POST https://marketing-common-api.brevo.com/settings/utm-settings
+templates_content.upload_media_file	verified	write	Upload an image to the media library	POST https://content-library-api.brevo.com/content-library-v2/files
+templates_content.validate_sender	verified	read	Check a sender's deliverability	GET https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/{sender_mongo_id}/{email}/validate
+inferred.transactional.check_sender_dependencies	replayed	read	Check which automations use a sender	GET https://automation-engine-http-public.brevo.com/dependency/check/sender
+inferred.webhooks.list_inbound_webhooks	replayed	read	List inbound webhooks	GET https://webhooks-backend.brevo.com/webhooks/inbound
+transactional_dev.block_contact	verified	write	Block a contact from transactional emails	POST https://transactional-app-backend.brevo.com/api/email/blocked-contacts
+transactional_dev.block_domain	verified	write	Block a recipient domain for transactional emails	POST https://transactional-app-backend.brevo.com/api/email/blocked-domains
+transactional_dev.delete_email_log	captured	destructive	Delete a transactional email log	DELETE https://transactional-app-backend.brevo.com/api/email/logs/{uuid}
+transactional_dev.export_blocked_contacts_csv	verified	read	Export blocked transactional contacts as CSV	GET https://transactional-app-backend.brevo.com/api/email/blocked-contacts/download/csv
+transactional_dev.export_email_logs_csv	verified	read	Export transactional email logs as CSV	POST https://transactional-app-backend.brevo.com/api/email/logs/download/csv
+transactional_dev.get_api_key_privileges_catalog	verified	read	Get API key permission catalog	GET https://account-management-backend.brevo.com/api/keys/api_v3/privileges/catalog
+transactional_dev.get_email_clicked_links	verified	read	Get links clicked in a transactional email	GET https://transactional-app-backend.brevo.com/api/email/clickstats/{uuid}
+transactional_dev.get_email_event_history	verified	read	Get a transactional email's event history	GET https://transactional-app-backend.brevo.com/api/email/logs/events/{uuid}
+transactional_dev.get_email_log_details	verified	read	Get a transactional email's send details	GET https://transactional-app-backend.brevo.com/api/email/logs/{uuid}
+transactional_dev.get_email_log_filter_options	verified	read	Get transactional log filter options	GET https://transactional-app-backend.brevo.com/api/email/logs/filters/data
+transactional_dev.get_email_preview	verified	read	Preview a sent transactional email	GET https://transactional-app-backend.brevo.com/api/email/getpreview/{uuid}
+transactional_dev.get_email_statistics	verified	read	Get transactional email statistics	POST https://transactional-app-backend.brevo.com/api/email/statistics
+transactional_dev.get_log_retention_settings	verified	read	Get transactional log retention rules	GET https://transactional-app-backend.brevo.com/api/email/retention-logs
+transactional_dev.get_realtime_activity	verified	read	Get recent transactional email activity	GET https://transactional-app-backend.brevo.com/api/email/realtime/activity
+transactional_dev.get_realtime_setup_status	verified	read	Check whether transactional emails were ever sent	GET https://transactional-app-backend.brevo.com/api/email/realtime/wizard/status
+transactional_dev.get_realtime_stats_by_minute	verified	read	Get real-time transactional email stats per minute	GET https://transactional-app-backend.brevo.com/api/email/realtime/stats/minutes
+transactional_dev.get_realtime_stats_by_second	verified	read	Get real-time transactional email stats per second	GET https://transactional-app-backend.brevo.com/api/email/realtime/stats/seconds
+transactional_dev.get_realtime_totals	verified	read	Get real-time transactional email totals	GET https://transactional-app-backend.brevo.com/api/email/realtime/totals
+transactional_dev.get_smtp_relay_credentials	verified	read	Get SMTP relay connection settings	GET https://transactional-app-backend.brevo.com/api/email/realtime/smtp/credentials
+transactional_dev.get_step_up_auth_status	verified	read	Check step-up authentication status	GET https://step-up-auth.brevo.com/verify
+transactional_dev.get_transactional_user_info	verified	read	Get transactional app account context	GET https://transactional-app-backend.brevo.com/api/email/user/info
+transactional_dev.get_webhook_event_sample_payload	verified	read	Get a sample webhook payload for an event	GET https://webhooks-backend.brevo.com/samplePayload/{event_category}/{event_name}
+transactional_dev.get_webhooks_user_info	verified	read	Get webhooks app account context	GET https://webhooks-backend.brevo.com/userInfo
+transactional_dev.list_api_keys	verified	read	List API keys	GET https://account-management-backend.brevo.com/api/keys/api_v3
+transactional_dev.list_blocked_contacts	verified	read	List blocked or unsubscribed transactional contacts	GET https://transactional-app-backend.brevo.com/api/email/blocked-contacts
+transactional_dev.list_blocked_domains	verified	read	List blocked transactional domains	GET https://transactional-app-backend.brevo.com/api/email/blocked-domains
+transactional_dev.list_email_tags	verified	read	List transactional email tags	GET https://transactional-app-backend.brevo.com/api/email/tags
+transactional_dev.list_expiring_api_keys	verified	read	List API keys expiring soon	GET https://account-management-backend.brevo.com/api/keys/api_v3/expiring
+transactional_dev.list_outbound_webhooks	verified	read	List outbound webhooks	GET https://webhooks-backend.brevo.com/webhooks/outbound
+transactional_dev.list_smtp_keys	verified	read	List SMTP keys and SMTP settings	GET https://account-management-backend.brevo.com/api/keys/smtp
+transactional_dev.list_webhook_event_categories	verified	read	List webhook event categories and events	GET https://webhooks-backend.brevo.com/eventCategories
+transactional_dev.resend_email	replayed	sends_messages	Resend a transactional email	POST https://transactional-app-backend.brevo.com/api/email/resend
+transactional_dev.search_email_logs	verified	read	Search transactional email logs	POST https://transactional-app-backend.brevo.com/api/email/logs
+transactional_dev.unblock_contact	verified	write	Unblock a transactional contact	DELETE https://transactional-app-backend.brevo.com/api/email/blocked-contacts/{blocked_contact_id}
+transactional_dev.unblock_domain	verified	write	Unblock a transactional recipient domain	DELETE https://transactional-app-backend.brevo.com/api/email/blocked-domains/{domain}

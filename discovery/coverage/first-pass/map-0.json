@@ -1,0 +1,442 @@
+{
+ "automations.workflows.list_automations_with_their_quick_statistics": [
+  "automations.list_workflows"
+ ],
+ "automations.workflows.view_automation_contact_usage_against_plan_limit": [
+  "automations.get_automation_contact_usage"
+ ],
+ "automations.workflows.create_automation_from_scratch_with_new_editor": [
+  "automations.create_custom_workflow"
+ ],
+ "automations.workflows.create_automation_with_aura": [
+  "automations.ai_chat",
+  "inferred.automations.create_workflow_with_ai"
+ ],
+ "automations.workflows.create_automation_from_pre_built_automation": [
+  "automations.create_workflow_from_template"
+ ],
+ "automations.workflows.rename_automation": [
+  "automations.rename_workflow"
+ ],
+ "automations.workflows.view_automation_s_details_and_status": [
+  "automations.get_workflow",
+  "automations.get_workflow_description"
+ ],
+ "automations.workflows.delete_automation": [
+  "automations.delete_workflow"
+ ],
+ "automations.workflows.activate_automation": [
+  "automations.set_workflow_status"
+ ],
+ "automations.workflows.pause_automation": [
+  "automations.set_workflow_status"
+ ],
+ "automations.workflows.deactivate_automation": [
+  "automations.set_workflow_status"
+ ],
+ "automations.workflows.save_and_activate_a_workflow": [
+  "automations.set_workflow_status"
+ ],
+ "automations.workflows.move_step_on_canvas": [
+  "inferred.automations.move_step"
+ ],
+ "automations.workflows.deactivate_or_reactivate_action_step": [
+  "automations.pause_step"
+ ],
+ "automations.workflows.duplicate_step": [
+  "automations.duplicate_step"
+ ],
+ "automations.workflows.delete_step": [
+  "automations.delete_step"
+ ],
+ "automations.workflows.create_automation_from_scratch": [
+  "automations.create_custom_workflow",
+  "automations.add_trigger",
+  "automations.add_step"
+ ],
+ "automations.workflows.add_wait_and_condition_steps": [
+  "automations.add_step",
+  "automations.update_delay_step"
+ ],
+ "automations.workflows.edit_time_delay_step": [
+  "automations.update_delay_step"
+ ],
+ "automations.workflows.configure_send_email_step": [
+  "automations.update_send_email_step"
+ ],
+ "automations.workflows.create_an_automation": [
+  "automations.create_custom_workflow"
+ ],
+ "automations.workflows.view_automation_statistics": [
+  "automations.get_step_stats",
+  "automations.get_breakdown_by_step"
+ ],
+ "automations.workflows.add_contact_filters_to_an_automation_trigger": [
+  "automations.update_trigger"
+ ],
+ "automations.workflows.add_a_notify_by_email_step_to_an_automation": [
+  "automations.add_step"
+ ],
+ "automations.workflows.set_an_automation_email_to_send_at_best_time": [
+  "automations.update_send_email_step"
+ ],
+ "automations.automation_workflows.add_a_trigger_or_entry_point_to_an_automation": [
+  "automations.add_trigger"
+ ],
+ "automations.automation_workflows.add_a_delay_condition_or_split_rule_to_an_automation": [
+  "automations.add_step"
+ ],
+ "automations.automation_workflows.test_an_automation_workflow": [
+  "automations.test_workflow_messages",
+  "automations.search_test_contacts"
+ ],
+ "automations.workflows.create_a_detailed_abandoned_cart_workflow_from_a_template": [
+  "automations.create_workflow_from_template"
+ ],
+ "automations.workflows.create_a_product_purchase_workflow_from_a_template": [
+  "automations.create_workflow_from_template"
+ ],
+ "automations.workflows.create_a_custom_workflow": [
+  "automations.create_custom_workflow"
+ ],
+ "automations.workflows.add_an_entry_point_to_a_workflow": [
+  "automations.add_trigger"
+ ],
+ "automations.workflows.add_a_delay_step_to_a_workflow": [
+  "automations.add_step",
+  "automations.update_delay_step"
+ ],
+ "automations.workflows.add_a_send_email_step_to_a_workflow": [
+  "automations.add_step",
+  "automations.update_send_email_step"
+ ],
+ "automations.workflows.add_a_call_a_webhook_step_to_an_automation": [
+  "automations.add_step"
+ ],
+ "automations.workflows.api_get_automation_catalog": [
+  "automations.get_trigger_and_action_types"
+ ],
+ "automations.workflows.api_get_automation_step_schema": [
+  "automations.get_trigger_form",
+  "automations.get_action_form"
+ ],
+ "automations.entry_and_exit_settings.allow_or_prevent_contact_re_entry_after_exit_with_optional_wait_time": [
+  "automations.save_audience_settings"
+ ],
+ "automations.entry_and_exit_settings.add_exit_condition": [
+  "automations.save_audience_settings"
+ ],
+ "automations.entry_and_exit_settings.add_restart_condition": [
+  "automations.save_audience_settings"
+ ],
+ "automations.entry_and_exit_settings.edit_or_delete_exit_or_restart_condition": [
+  "automations.save_audience_settings"
+ ],
+ "automations.triggers.add_trigger_contact_added_to_list": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_contact_removed_from_list": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_contact_matches_custom_filters": [
+  "automations.add_trigger",
+  "automations.update_trigger"
+ ],
+ "automations.triggers.add_trigger_contact_is_in_segment": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_anniversary": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_contact_added_manually": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_form_submitted": [
+  "automations.add_trigger",
+  "automations.update_trigger"
+ ],
+ "automations.triggers.add_trigger_email_opened": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_link_clicked_in_email": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_unsubscribed_from_email_list": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_cart_updated": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_cart_deleted": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_order_created": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_sales_email_clicked": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_sales_email_opened": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_conversation_started": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_conversation_ended": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_message_received": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_deal_created": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_deal_stage_updated": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_task_completed": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_meeting_booked": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_meeting_started": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_meeting_canceled": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_call_finished": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_loyalty_trigger_balance_minimum_or_maximum_reached_balance_updated_or_expired_voucher_created_redeemed_expired_or_revoked_membership_created_anniversary_or_revoked_tier_association_updated": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_payment_request_created": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_payment_request_reminder_sent": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_payment_done": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_push_notifications_trigger_session_started_push_notification_clicked_subscribed_to_or_unsubscribed_from_push_notifications": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_wallet_trigger_pass_installed_or_downloaded_optin_updated_status_changed_enrolled_pass_status_changed_anonymized_redeem_failed_or_success_counter_value_changed": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_web_push_trigger_subscriber_added_deactivated_or_refreshed_webpush_delivered_clicked_or_closed": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_webpage_visited": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_whatsapp_reply_received": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_trigger_custom_event": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.add_custom_object_record_trigger_record_created_record_updated_based_on_date_attribute_custom_event": [
+  "automations.add_trigger"
+ ],
+ "automations.segment_entry.add_segment_entry_point": [
+  "automations.add_trigger"
+ ],
+ "automations.messaging_automation_steps.trigger_an_automation_when_a_whatsapp_reply_is_received": [
+  "automations.add_trigger"
+ ],
+ "automations.messaging_automation_steps.trigger_an_automation_when_a_loyalty_tier_association_is_updated": [
+  "automations.add_trigger"
+ ],
+ "automations.triggers.refine_trigger_with_event_filters_or_contact_filters": [
+  "automations.update_trigger"
+ ],
+ "automations.action_steps.add_action_add_contact_to_list": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_remove_contact_from_list": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_blocklist_contact": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_assign_user_to_contact": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_delete_contact": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_update_company_attribute": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_send_sms": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_send_push_notification": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_send_one_to_one_email_from_mailbox": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_send_whatsapp_message": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_notify_by_email": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_call_webhook": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_create_task": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_update_deal_attribute": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_duplicate_deal": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_create_deal": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_start_another_automation": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_redirect_contact_to_another_step": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_send_wallet_notification": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_move_to_wallet_campaign": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_move_to_wallet_campaign_and_notify": [
+  "automations.add_step"
+ ],
+ "automations.rules.add_rule_wait_until_event_happens": [
+  "automations.add_step"
+ ],
+ "automations.rules.add_rule_conditional_split": [
+  "automations.add_step"
+ ],
+ "automations.rules.add_rule_percentage_split": [
+  "automations.add_step"
+ ],
+ "automations.rules.add_rule_best_channel": [
+  "automations.add_step"
+ ],
+ "automations.crm_steps.add_assign_user_step": [
+  "automations.add_step"
+ ],
+ "automations.crm_steps.create_delete_contacts_automation": [
+  "automations.add_step"
+ ],
+ "automations.segment_entry.add_segment_condition": [
+  "automations.add_step"
+ ],
+ "automations.messaging_automation_steps.add_a_send_an_sms_step_to_an_automation": [
+  "automations.add_step"
+ ],
+ "automations.messaging_automation_steps.add_a_send_a_whatsapp_message_step_to_an_automation": [
+  "automations.add_step"
+ ],
+ "automations.messaging_automation_steps.add_a_wallet_step_to_an_automation_notify_move_to_pass_or_both": [
+  "automations.add_step"
+ ],
+ "automations.action_steps.add_action_update_contact_attribute": [
+  "automations.add_step",
+  "automations.update_contact_attribute_step"
+ ],
+ "automations.action_steps.add_action_send_email": [
+  "automations.add_step",
+  "automations.update_send_email_step"
+ ],
+ "automations.action_steps.restrict_automation_email_to_selected_consent_groups": [
+  "automations.update_send_email_step"
+ ],
+ "automations.action_steps.apply_frequency_cap_to_automation_email": [
+  "automations.update_send_email_step"
+ ],
+ "automations.rules.add_rule_time_delay": [
+  "automations.add_step",
+  "automations.update_delay_step"
+ ],
+ "automations.rules.delete_conditional_split": [
+  "automations.delete_step"
+ ],
+ "automations.rules.delete_percentage_split_or_one_of_its_branches": [
+  "automations.delete_step"
+ ],
+ "automations.rules.view_performance_of_each_channel_of_best_channel_rule": [
+  "automations.get_channel_performance"
+ ],
+ "automations.messages.list_search_filter_and_sort_automation_messages": [
+  "automations.list_automation_messages"
+ ],
+ "automations.messages.create_email_template_for_automations": [
+  "templates_content.create_template"
+ ],
+ "automations.manual_enrollment_and_removal.remove_contact_from_automation_from_their_details_page": [
+  "inferred.automations.remove_contact_from_workflow"
+ ],
+ "automations.manual_enrollment_and_removal.remove_contacts_from_automation_from_contacts_in_workflows_page": [
+  "inferred.automations.remove_contact_from_workflow"
+ ],
+ "automations.testing.test_messages_of_automation_with_test_contact": [
+  "automations.test_workflow_messages",
+  "automations.search_test_contacts"
+ ],
+ "automations.statistics_and_reports.view_activity_overview_of_automation_contacts_per_stage_and_per_step_message_statistics_date_range": [
+  "automations.get_step_stats",
+  "automations.get_breakdown_by_step"
+ ],
+ "automations.statistics_and_reports.view_domain_breakdowns_and_clicks_heatmap_in_automation_email_report": [
+  "automations.get_breakdown_by_domain",
+  "automations.get_breakdown_by_link",
+  "automations.get_breakdown_by_device"
+ ],
+ "automations.statistics_and_reports.view_full_report_of_automation_filter_by_date_range_and_channels": [
+  "automations.get_breakdown_by_step",
+  "automations.get_channel_performance"
+ ],
+ "automations.logs.view_and_filter_workflow_logs": [
+  "automations.list_scenario_logs"
+ ],
+ "automations.logs.view_contacts_currently_in_workflows": [
+  "automations.list_active_contacts"
+ ],
+ "automations.logs.view_and_filter_event_logs": [
+  "automations.search_event_logs",
+  "automations.list_event_log_categories",
+  "automations.list_category_events"
+ ],
+ "automations.logs.view_details_of_event_log_and_copy_its_json_payload": [
+  "automations.search_event_logs"
+ ],
+ "automations.logs.export_event_logs_as_csv": [
+  "inferred.event_logs.export_event_logs"
+ ],
+ "automations.event_logs.filter_event_logs_by_event_type": [
+  "automations.search_event_logs",
+  "automations.list_category_events"
+ ],
+ "automations.event_logs.view_an_event_s_details": [
+  "automations.search_event_logs"
+ ],
+ "automations.ecommerce_automations.create_price_drop_automation": [
+  "automations.create_workflow_from_template"
+ ],
+ "automations.ecommerce_automations.create_back_in_stock_automation": [
+  "automations.create_workflow_from_template"
+ ],
+ "automations.ecommerce_automations.create_back_in_stock_companion_automation": [
+  "automations.create_workflow_from_template"
+ ],
+ "automations.brevo_tracker.verify_the_brevo_tracker_installation": [
+  "automations.check_tracker_installed"
+ ]
+}

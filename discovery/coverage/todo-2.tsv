@@ -1,0 +1,177 @@
+sales_crm.deals.create_deal_with_aura	Create a deal with Aura	CRM > Deals > Work with Aura	
+sales_crm.deals.move_deal_to_another_stage	Move a deal to another stage	CRM > Deals > Cards view > drag and drop the deal card || Deals pipeline > drag and drop	updateADeal
+sales_crm.deals.mark_deal_as_won	Mark a deal as won	CRM > Deals > Cards view > Choose action > Mark as won; deal details > Change > Won	updateADeal
+sales_crm.deals.mark_deal_as_lost	Mark a deal as lost	CRM > Deals > Cards view > Choose action > Mark as lost; deal details > Change > Lost	updateADeal
+sales_crm.deals.reopen_closed_deal	Reopen a closed deal	CRM > Deals > closed deal > Re-open	
+sales_crm.deals.delete_deal_permanently	Delete a deal permanently	CRM > Deals > deal > three dots above More > Delete permanently	deleteADeal
+sales_crm.deals.delete_multiple_deals	Delete multiple deals	CRM > Deals > List view > select deals	deleteADeal
+sales_crm.deals.assign_multiple_deals_to_owner	Assign multiple deals to an owner	CRM > Deals > List view > select deals > Assign	updateADeal
+sales_crm.deals.edit_one_attribute_for_multiple_deals	Edit one attribute for multiple deals	CRM > Deals > List view > select deals > Edit	updateADeal
+sales_crm.deals.move_deals_to_another_pipeline_and_stage	Move deals to another pipeline and stage	CRM > Deals > Cards view > Choose action > Change pipeline; List view > Edit > Pipeline; deal details > Pipeline attribute	updateADeal
+sales_crm.deals.export_deals_to_csv	Export deals to CSV	CRM > Deals > List view > select deals > Export	
+sales_crm.deals.import_deals_from_file_create_or_update	Import deals from a file (create or update)	CRM > Deals > arrow next to Create a deal > Import deals	importDealsCreationAndUpdation
+sales_crm.deals.view_deal_import_report	View a deal import report	Import confirmation banner > See import report	
+sales_crm.deals.download_deal_import_error_report	Download a deal import error report	Deal import report	
+sales_crm.deals.erase_existing_deal_attribute_data_by_importing_empty_fields	Erase existing deal attribute data by importing empty fields	CRM > Deals > Import deals > Import empty fields to erase existing attribute data	importDealsCreationAndUpdation
+sales_crm.deals.api_get_pipeline_stages	Get pipeline stages	(no help-center article; public API only: GET /crm/pipeline/details)	getPipelineStages
+sales_crm.associations.associate_company_with_deals_in_company_creation_form	Associate a company with deals in the company creation form	CRM > Companies > Create company > Associate company to deals	createACompany,linkAndUnlinkCompanyWithContactAndDeal
+sales_crm.associations.associate_deal_with_contacts_or_companies_in_deal_creation_form	Associate a deal with contacts or companies in the deal creation form	CRM > Deals > Create Deal > Associate deal to contacts / companies	createADeal,linkAndUnlinkADealWithContactsAndCompanies
+sales_crm.associations.bulk_associate_companies_with_deals_and_contacts_via_companies_import	Bulk associate companies with deals and contacts via a companies import	CRM > Companies > Import companies (https://app.brevo.com/import-export?type=companies) > Associate companies to the corresponding objects	linkAndUnlinkCompanyWithContactAndDeal
+sales_crm.associations.bulk_dissociate_companies_from_deals_and_contacts_via_companies_import	Bulk dissociate companies from deals and contacts via a companies import	CRM > Companies > Import companies > Dissociate companies from the corresponding objects	linkAndUnlinkCompanyWithContactAndDeal
+sales_crm.associations.bulk_associate_or_dissociate_deals_with_contacts_and_companies_via_deals_import	Bulk associate or dissociate deals with contacts and companies via a deals import	CRM > Deals > Import deals > Associate objects	linkAndUnlinkADealWithContactsAndCompanies
+sales_crm.pipelines_and_stages.view_pipelines_and_their_stages	View pipelines and their stages	Settings > Deals > Pipelines settings > Pipelines tab (https://app.brevo.com/crm/settings/deals/pipeline)	getAllPipelines,getAPipeline
+sales_crm.pipelines_and_stages.switch_pipeline_shown_on_deals_page	Switch the pipeline shown on the Deals page	CRM > Deals > Change next to the pipeline name	getAllDeals
+sales_crm.pipelines_and_stages.create_pipeline	Create a pipeline	Settings > Deals > Pipelines settings > Pipelines tab > Create a pipeline (https://app.brevo.com/crm/settings/deals/pipeline)	
+sales_crm.pipelines_and_stages.edit_pipeline_s_name_and_deal_stages_add_rename_reorder	Edit a pipeline's name and deal stages (add, rename, reorder)	Settings > Deals > Pipelines settings > Pipelines tab > pen icon > Save (https://app.brevo.com/crm/settings/deals/pipeline)	
+sales_crm.pipelines_and_stages.set_pipeline_as_default_pipeline	Set a pipeline as the default pipeline	Settings > Deals > Pipelines settings > Pipelines tab > pen icon > Set as default pipeline	
+sales_crm.pipelines_and_stages.delete_deal_stage_from_pipeline	Delete a deal stage from a pipeline	Settings > Deals > Pipelines settings > pen icon > Stages > bin icon > Save	
+sales_crm.pipelines_and_stages.set_win_probability_of_deal_stages	Set the win probability of deal stages	Settings > Deals > Pipelines settings > Pipelines tab > pen icon > Stages > Save	
+sales_crm.pipelines_and_stages.delete_pipeline_and_its_deals	Delete a pipeline and its deals	Settings > Deals > Pipelines settings > Pipelines tab > pen icon > Delete pipeline > Yes, delete it	
+sales_crm.pipelines_and_stages.add_or_edit_stage_rules_important_or_required_attributes_per_deal_stage	Add or edit stage rules (important or required attributes per deal stage)	Settings > Deals > Pipelines settings > Stage rules tab > Add stage rule > Save rules (https://app.brevo.com/crm/settings/deals/pipeline)	
+sales_crm.pipelines_and_stages.show_or_hide_estimated_revenue_for_each_stage	Show or hide estimated revenue for each stage	Settings > Deals > Pipelines settings > Estimated Revenue tab (https://app.brevo.com/crm/settings/deals/pipeline)	
+sales_crm.pipelines_and_stages.view_estimated_and_total_revenue_per_deal_stage	View estimated and total revenue per deal stage	CRM > Deals > Cards view > information icon in the column header	
+sales_crm.pipelines_and_stages.set_default_currency_of_deals	Set the default currency of deals	Settings > Deals > Deals currency (https://app.brevo.com/crm/settings/deals/currency)	
+sales_crm.pipelines_and_stages.add_deal_currency_with_exchange_rate	Add a deal currency with an exchange rate	Settings > Deals > Currencies > Add currency (https://app.brevo.com/crm/settings/deals/currency)	
+sales_crm.pipelines_and_stages.make_attribute_required_before_deal_can_enter_stage	Make an attribute required before a deal can enter a stage	Settings > Deals > Pipelines settings > Stage rules tab > Select attributes > Required toggle	
+sales_crm.deal_reports.view_revenue_report	View the revenue report	CRM > Deals > Reports > Revenue report (https://app.brevo.com/crm/dashboard/reports)	
+sales_crm.deal_reports.view_sales_cycle_report	View the sales cycle report	CRM > Deals > Reports > Sales cycle report (https://app.brevo.com/crm/dashboard/reports)	
+sales_crm.deal_reports.view_team_report	View the team report	CRM > Deals > Reports > Team report (https://app.brevo.com/crm/dashboard/reports)	
+sales_crm.deal_reports.filter_deal_reports_by_pipeline_and_date_range	Filter deal reports by pipeline and date range	CRM > Deals > Reports > Change	
+sales_crm.deal_reports.view_deal_forecast	View the deal forecast (win probability per stage)	listed as 'Forecasting' in the pricing matrix (all three sales packages) and in the pricing-plans article, which links article 360019089760 (not in the crawl). Screen not observed; INFERRED location CRM > Deals > Reports	
+sales_crm.tasks.list_tasks_due_today_this_week_overdue_or_chosen_period	List tasks (due today, this week, overdue, or a chosen period)	CRM > Tasks (https://app.brevo.com/crm/tasks)	getAllTasks
+sales_crm.tasks.filter_and_sort_tasks	Filter and sort tasks	CRM > Tasks > Add filters	getAllTasks
+sales_crm.tasks.create_task	Create a task	CRM > Tasks > Create a task (https://app.brevo.com/crm/tasks); CRM > Deals > Cards view > Choose action > Add a task; details page > Task icon	createATask
+sales_crm.tasks.work_through_tasks_with_task_navigator	Work through tasks with the task navigator	CRM > Tasks > Start ## tasks	
+sales_crm.tasks.mark_task_as_done	Mark a task as done	Task navigator > Mark as done	updateATask
+sales_crm.tasks.mark_multiple_tasks_as_done	Mark multiple tasks as done	CRM > Tasks > select tasks	updateATask
+sales_crm.tasks.assign_multiple_tasks_to_user	Assign multiple tasks to a user	CRM > Tasks > select tasks	updateATask
+sales_crm.tasks.reschedule_multiple_tasks	Reschedule multiple tasks	CRM > Tasks > select tasks	updateATask
+sales_crm.tasks.delete_multiple_tasks	Delete multiple tasks	CRM > Tasks > select tasks	deleteATask
+sales_crm.tasks.set_up_sales_notifications_task_reminders_assignments_daily_and_weekly_task_reports	Set up sales notifications (task reminders, assignments, daily and weekly task reports)	Settings > Deals > My notifications (https://app.brevo.com/crm/settings/notifications)	
+sales_crm.tasks.api_get_a_task	Get a task	(no help-center article; public API only: GET /crm/tasks/{id})	getATask
+sales_crm.tasks.api_get_all_task_types	Get all task types	(no help-center article; public API only: GET /crm/tasktypes)	getAllTaskTypes
+sales_crm.notes.add_note_to_contact_company_or_deal	Add a note to a contact, company, or deal	Details page > Note icon > Save note; CRM > Deals > Cards view > Choose action > Add a note	createANote
+sales_crm.notes.view_notes_in_contact_company_or_deal_history	View notes in a contact, company, or deal history	Details page > History tab > Notes chip; Overview tab > Pinned notes > Show all notes	getAllNotes
+sales_crm.notes.edit_note	Edit a note	Details page > History > three-dot icon on the note || contact details > Pinned notes > three-dot icon > Edit	updateANote
+sales_crm.notes.pin_or_unpin_note	Pin or unpin a note	Details page > History > three-dot icon on the note; Pin note toggle || contact details > Pinned notes > three-dot icon > Unpin	
+sales_crm.notes.delete_note	Delete a note	Details page > History > three-dot icon on the note || contact details > Pinned notes > three-dot icon > Delete	deleteANote
+sales_crm.notes.import_notes_from_file	Import notes from a file	CRM > Deals > arrow next to Create a deal > Import notes	
+sales_crm.notes.view_note_import_report	View a note import report	Import confirmation banner > View import report	
+sales_crm.notes.download_note_import_error_report	Download a note import error report	Note import report	
+sales_crm.notes.api_get_a_note	Get a note	(no help-center article; public API only: GET /crm/notes/{id})	getANote
+sales_crm.files.upload_file_to_contact_company_or_deal_history	Upload a file to a contact, company, or deal history	Details page > three dots above More > File	uploadAFile
+sales_crm.files.view_files_in_contact_company_or_deal_history	View files in a contact, company, or deal history	Contact history > 1-to-1 Interactions tab; company or deal history > All activities filter > Files	getAllFiles
+sales_crm.files.download_file_from_history	Download a file from a history	Details page > History > file > Download	downloadAFile
+sales_crm.files.delete_file_from_history	Delete a file from a history	Details page > History > file > Delete	deleteAFile
+sales_crm.files.api_get_file_details	Get file details	(no help-center article; public API only: GET /crm/files/{id}/data)	getFileDetails
+sales_crm.sales_data_customization.add_remove_or_reorder_columns_on_companies_deals_or_tasks_page	Add, remove, or reorder columns on the Companies, Deals, or Tasks page	CRM > Companies / Deals (List view) / Tasks > Customize columns > Save	
+sales_crm.sales_data_customization.view_deal_and_company_attributes	View deal and company attributes	Settings > Deals > Deals attributes (https://app.brevo.com/crm/settings/deals/all-attributes); Settings > Companies (https://app.brevo.com/settings/companies)	getDealAttributes,getCompanyAttributes
+sales_crm.sales_data_customization.create_custom_deal_or_company_attribute	Create a custom deal or company attribute	Settings > Deals > Deals attributes > Create an attribute (https://app.brevo.com/crm/settings/deals/all-attributes); Settings > Companies (https://app.brevo.com/settings/companies)	createACompanyDealAttribute
+sales_crm.sales_data_customization.edit_custom_deal_or_company_attribute	Edit a custom deal or company attribute	Attributes settings page > Created attributes	
+sales_crm.sales_data_customization.delete_custom_deal_or_company_attribute	Delete a custom deal or company attribute	Attributes settings page > Created attributes	
+sales_crm.sales_data_customization.edit_lost_reason_attribute_categories_add_rename_delete	Edit the Lost reason attribute categories (add, rename, delete)	Deals attributes settings page > Lost reason > Edit > Save	
+sales_crm.sales_data_customization.customize_deal_creation_form_shown_required_order_of_attributes	Customize the deal creation form (shown, required, order of attributes)	Settings > Deals > Deals attributes > Manage form attributes (https://app.brevo.com/crm/settings/deals/create-attributes)	
+sales_crm.sales_data_customization.customize_company_creation_form_shown_required_order_of_attributes	Customize the company creation form (shown, required, order of attributes)	Settings > Companies > Manage form attributes (https://app.brevo.com/crm/settings/companies/form-attributes)	
+sales_crm.sales_data_customization.customize_attributes_shown_on_deal_cards	Customize the attributes shown on deal cards	Settings > Deals > Pipelines settings > Deal Card tab > Customize deal cards (https://app.brevo.com/crm/settings/deals/pipeline)	
+sales_crm.sales_data_customization.show_hide_or_reorder_attributes_on_contact_deal_or_company_details_page	Show, hide, or reorder attributes on a contact, deal, or company details page	Details page > attributes section > gear icon	
+sales_crm.sales_data_customization.apply_details_page_attribute_layout_to_all_users	Apply the details page attribute layout to all users	Details page > attributes section > gear icon > Apply to everyone (account owner only)	
+sales_crm.sales_data_customization.create_attribute_group_on_details_page	Create an attribute group on a details page	Details page > attributes section > gear icon > plus icon > Create group	
+sales_crm.sales_data_customization.reorder_attribute_groups_on_details_page	Reorder attribute groups on a details page	Details page > attributes section > gear icon > Save order	
+sales_crm.sales_data_customization.rename_attribute_group	Rename an attribute group	Details page > attributes section > three-dot icon next to the group	
+sales_crm.sales_data_customization.delete_attribute_group	Delete an attribute group	Details page > attributes section > three-dot icon next to the group	
+sales_crm.sales_data_customization.api_delete_crm_attributes_id	Delete an attribute	(no help-center article; public API only: DELETE /crm/attributes/{id})	
+sales_crm.sales_data_customization.api_patch_crm_attributes_id	Update an attribute	(no help-center article; public API only: PATCH /crm/attributes/{id})	
+sales_crm.missions.activate_brevo_missions	Activate Brevo Missions	Missions > Give it a try (https://app.brevo.com/missions)	
+sales_crm.missions.list_missions_with_their_enrolled_active_completed_and_positive_outcome_counts	List missions with their enrolled, active, completed, and positive-outcome counts	Missions (https://app.brevo.com/missions)	
+sales_crm.missions.view_mission_s_details_overview_metrics_enrolled_companies_enrolled_contacts_brief	View a mission's details (Overview metrics, Enrolled companies, Enrolled contacts, Brief)	Missions > click the mission name	
+sales_crm.missions.create_mission	Create a mission	Missions > Create a mission (https://app.brevo.com/missions)	
+sales_crm.missions.edit_mission_brief	Edit a mission brief	Missions > mission > Brief tab > Edit brief	
+sales_crm.missions.enroll_companies_in_mission	Enroll companies in a mission	Missions > mission > Enrolled companies tab > + Enroll companies; company details > More > Enroll company in a mission	
+sales_crm.missions.enroll_contacts_in_mission	Enroll contacts in a mission	Missions > mission > Enrolled contacts tab > + Enroll contacts; contact details > More > Enroll contact in a mission	
+sales_crm.missions.save_company_context_for_missions	Save the company context for Missions	Missions > Manage assets > Save	
+sales_crm.missions.request_access_to_missions_data_sources	Request access to Missions data sources	Missions > Manage assets > Add data sources > request access	
+sales_crm.missions.add_knowledge_source_upload_document_write_article_sync_website	Add a knowledge source (upload a document, write an article, sync a website)	Missions > Manage assets > Add data sources > Knowledge sources > Add content	
+sales_crm.missions.sync_notion_pages_as_knowledge_source	Sync Notion pages as a knowledge source	Missions > Manage assets > Add data sources > Knowledge sources > Add content > Sync Notion	
+sales_crm.missions.preview_or_download_knowledge_source	Preview or download a knowledge source	Knowledge sources page	
+sales_crm.missions.delete_knowledge_source	Delete a knowledge source	Knowledge sources page	
+sales_crm.missions.preview_missions_agent_s_answer_to_question	Preview the Missions agent's answer to a question	Knowledge sources page > Preview Agent	
+sales_crm.missions.review_ai_generated_mission_actions	Review AI-generated mission actions	Missions > mission > Review actions; Enrolled companies / contacts tab > three-dot icon > Review actions	
+sales_crm.missions.edit_sending_time_of_mission_email_action	Edit the sending time of a mission email action	Missions > mission > Review actions > Edit sending time	
+sales_crm.missions.validate_mission_action_to_send_drafted_email	Validate a mission action to send the drafted email	Missions > mission > Review actions > Validate action	
+sales_crm.missions.mark_enrolled_company_or_contact_as_complete_with_positive_or_negative_outcome	Mark an enrolled company or contact as complete with a positive or negative outcome	Missions > mission > Enrolled companies / Enrolled contacts tab > three-dot menu > Mark as complete	
+sales_crm.missions.rename_mission	Rename a mission	Missions > three-dot menu next to the mission > Rename > Save	
+sales_crm.missions.pause_or_resume_mission	Pause or resume a mission	Missions > pause / play icon next to the mission	
+sales_crm.missions.delete_mission	Delete a mission	Missions > three-dot menu next to the mission > Delete mission	
+sales_crm.contact_activities.create_note	Add a note to a contact	contact details > Note	createANote
+sales_crm.contact_activities.create_task	Create a task for a contact	contact details > Task	createATask
+sales_crm.contact_activities.complete_task	Mark a contact's task as done	contact details > Upcoming activities	updateATask
+sales_crm.contact_activities.edit_task	Edit a contact's task	contact details > Upcoming activities > expand > edit	updateATask
+sales_crm.contact_activities.delete_task	Delete a contact's task	contact details > Upcoming activities > expand > delete	deleteATask
+sales_crm.contact_activities.create_deal	Create a deal from a contact	contact details > More > Deal	createADeal
+sales_crm.contact_activities.add_file	Add a file (quote, invoice) to a contact	contact details > More > File	uploadAFile
+sales_crm.contact_activities.plan_meeting	Plan an in-person or remote meeting with a contact	contact details > More > Meeting	
+sales_crm.contact_activities.call_contact	Call a contact on their landline, SMS or WhatsApp number	contact details > Call	
+sales_crm.contact_activities.send_whatsapp_to_contact	Send a one-to-one WhatsApp message to a contact	contact details > WhatsApp	
+sales_crm.pandadoc_documents.create_a_pandadoc_document_from_a_brevo_record	Create a PandaDoc document from a Brevo record	record > PandaDoc widget > + Document > template > Brevo record > recipients (optional signing order) > Continue	
+sales_crm.pandadoc_documents.send_a_pandadoc_document_for_signature	Send a PandaDoc document for signature	PandaDoc document > review > Send document (or Share link > Create links) > Finish	
+sales_crm.pandadoc_documents.view_pandadoc_document_statuses_on_a_record	View PandaDoc document statuses on a record	record details > PandaDoc widget (Draft, Sent, Viewed, Completed)	
+sales_crm.outreach_sequences.create_outreach_sequence	Create an outreach sequence (1:1 emails and manual tasks)	pricing matrix 'Outreach sequences' (Sales Advanced); no help-center how-to found. INFERRED backend: outbound-campaign-api.brevo.com (config key OUTBOUND_API_URL)	
+sales_crm.outreach_sequences.enroll_contacts_in_sequence	Enroll contacts in an outreach sequence	INFERRED from the pricing description (automated personalised 1:1 emails); screen not observed	
+conversations.team_mailbox.connect_team_mailbox_google_or_microsoft	Connect a team mailbox (Google or Microsoft)	Settings > Inbox > Email > Connect a mailbox (https://conversations-app.brevo.com/settings/integrations/email)	
+conversations.inbox.view_conversation_visitor_info	Open a conversation and view the visitor's current page, page history, device and location	Conversations > Inbox (https://conversations-app.brevo.com/conversations/) > conversation > right panel	
+conversations.inbox.search_conversations	Search and filter conversations (status, assignee, channel, date, group, search history)	Conversations > search icon (https://conversations-app.brevo.com/conversations/search)	
+conversations.inbox.sort_conversations	Sort conversations newest-first or oldest-first	Conversations > Inbox > sorting icon	
+conversations.inbox.close_conversation	Close one conversation	Conversations > conversation > checkmark icon	
+conversations.inbox.close_conversations_bulk	Close conversations in bulk	Conversations > select checkboxes > checkmark icon	
+conversations.inbox.delete_conversation	Permanently delete one conversation	Conversations > conversation > bin icon > Delete conversation	
+conversations.inbox.delete_conversations_bulk	Permanently delete conversations in bulk	Conversations > select checkboxes > bin icon > Delete conversations	
+conversations.inbox.check_reply_forwarding	Check whether a reply was forwarded to a visitor by email	conversation > (forwarded to ...) marker	
+conversations.inbox.browse_inbox_sections	View My messages, Unassigned or All messages conversation lists	Conversations > Inbox > My messages / Unassigned / All messages (https://conversations-app.brevo.com/conversations/open)	
+conversations.inbox.filter_conversations_channel_status	Filter conversations by channel (email, chat and social, SMS) and Open/Closed status	Conversations > Inbox > All channels / Open	
+conversations.inbox.reply_to_conversation	Reply to a visitor or contact in a conversation (formatting, links, saved replies, attachments)	Conversations > conversation > message box > Reply	sendAMessageAsAnAgent
+conversations.inbox.add_internal_comment	Add an internal comment visible only to agents	Conversations > conversation > message box > Comment	
+conversations.inbox.block_contact	Block or ban a contact from a conversation	Conversations > conversation > block icon	
+conversations.inbox.open_contact_from_conversation	Open the contact details page from a conversation	Conversations > conversation > contact details	
+conversations.inbox.generate_reply_with_aura	Summarize a conversation as an internal comment, or expand / make friendlier / more formal a reply with Aura	Conversations > Inbox > conversation > Aura icon	
+conversations.tickets.create_ticket	Create a ticket from a conversation (title, description, tags, priority, assignee)	Conversations > Inbox > All messages (https://conversations-app.brevo.com/conversations/open) > conversation > TICKET > Create ticket	
+conversations.tickets.update_ticket	Update a ticket's status, title, priority, assignee, tags, description or custom attributes	conversation > TICKET section > expand ticket	
+conversations.tickets.filter_conversations_with_tickets	Filter conversations that have at least one ticket	Conversations > Inbox > ticket icon	
+conversations.tickets.create_ticket_attribute	Create a custom ticket attribute (text, list, number, decimal, boolean, date and time)	Settings > Inbox > Ticket attributes (https://conversations-app.brevo.com/settings/ticket-attributes) > Create attribute	
+conversations.tickets.list_tickets	View, search and filter all tickets (status, priority, channel, assignee)	CRM > Tickets (https://app.brevo.com/tickets)	
+conversations.tickets.view_ticket	Open a ticket (overview, history, linked conversation)	CRM > Tickets > click ticket ID	
+conversations.tickets.view_ticket_statistics	View ticket metrics (resolved, median times) in Statistics	Conversations > Statistics	
+conversations.chat_widget.set_messenger_mode_offline	Keep the chat widget in Messenger mode or hide it when agents are offline	Settings > Inbox > Chat widget (https://conversations-app.brevo.com/settings/integrations/widget) > Customize > Messenger mode	
+conversations.chat_widget.create_targeted_chat_trigger	Create a targeted chat / trigger (WHEN, IF, THEN conditions, enable) e.g. to hide the widget on pages or times	Settings > Inbox > Targeted chats & triggers (https://conversations-app.brevo.com/settings/actions) > New trigger > Save	
+conversations.chat_widget.toggle_targeted_chat_trigger	Activate, deactivate or edit a targeted chat trigger	Settings > Inbox > Targeted chats & triggers	
+conversations.chat_widget.remove_widget_from_tracker	Remove the chat widget installed via the Brevo tracker from all sites	Settings > Inbox > Integrations > Brevo tracker (https://conversations-app.brevo.com/settings/integrations/tracker) > Remove widget	
+conversations.chat_widget.add_widget_to_tracker	Add (reinstall) the chat widget through the Brevo tracker	Settings > Inbox > Integrations > Brevo tracker > Add the chat widget	
+conversations.chat_widget.install_chat_widget_code	Run the chat widget install wizard and copy the code for manual, Shopify or Google Tag Manager installation	Settings > Inbox > Chat widget (https://conversations-app.brevo.com/settings/integrations/widget) > Install the chat widget > Installation step > Copy	
+conversations.chat_widget.set_support_languages	Select support (and chat widget) languages	Settings > Inbox > Preferences	
+conversations.chat_widget.customize_widget_appearance	Customize chat widget color, header color, button style and position	Settings > Inbox > Chat widget > Appearance	
+conversations.chat_widget.customize_greeting_messages	Edit chat widget greeting texts for Live chat and Messenger modes per language	Settings > Inbox > Chat widget > Chat widget texts	
+conversations.chat_widget.toggle_visitor_file_upload	Allow or disallow visitors to upload files in the chat widget	Settings > Inbox > Chat widget > Customize > File upload	
+conversations.chat_widget.set_allowed_file_types	Set allowed or restricted file types for files exchanged in conversations	Settings > Inbox > Preferences (https://conversations-app.brevo.com/settings/preferences#allowedFileTypes)	
+conversations.chat_widget.toggle_conversation_ratings	Allow visitors to rate conversations	Settings > Inbox > Chat widget > Customize > Allow visitors to rate conversations	
+conversations.chat_widget.toggle_typing_insight	Enable typing insight (see what visitors type)	Settings > Inbox > Chat widget > Customize > Typing insight	
+conversations.chat_widget.toggle_mobile_button	Show the chat widget on mobile devices	Settings > Inbox > Chat widget > Customize > Mobile button	
+conversations.chat_widget.toggle_visitor_sound	Enable sound notifications on visitors' devices	Settings > Inbox > Chat widget > Customize > Sound	
+conversations.chat_widget.install_the_chat_widget_on_a_website_with_the_brevo_tracker	Install the chat widget on a website with the Brevo tracker	Settings > Inbox > Chat widget (Set up > Install chat widget) > Add the chat widget to your website(s)	
+conversations.chat_widget.remove_powered_by_brevo	Remove the 'Powered by Brevo' mention from the chat widget	pricing matrix 'Remove Brevo branding on chat' (Sales Essentials and up); setting location not observed	
+conversations.inbox_settings.set_reply_email_forwarding	Choose whether to email unread replies or full transcripts to visitors	Settings > Inbox > Preferences (https://conversations-app.brevo.com/settings/preferences) > Email forwarding	
+conversations.one_to_one.request_sms_number	Request a dedicated phone number for one-to-one SMS (France, USA, Canada)	Settings > Inbox > SMS (https://conversations-app.brevo.com/settings/integrations/sms) > Get phone number > Submit	
+conversations.one_to_one.send_one_to_one_sms	Send a one-to-one SMS from a contact, deal or company page or from Conversations	contact/deal/company details > SMS, or Conversations > Inbox > pen and sheet icon > Compose SMS > Send	
+conversations.one_to_one.reply_to_sms	View and reply to SMS conversations	Conversations > Inbox > filter SMS	
+conversations.one_to_one.send_one_to_one_email	Send a one-to-one email from a contact, deal or company page, a deal card or Conversations (from a connected mailbox)	contact/deal/company details > Email, CRM > Deals > Cards > Send an email, or Conversations > Inbox > pen and sheet icon > Compose an email	
+conversations.one_to_one.send_call_follow_up_email	Compose (or AI-generate) and send a follow-up email from a call's details	Conversations > Phone > Call history (https://app.brevo.com/phone/call-history) > Details > Compose follow-up email / Generate follow-up email	
+conversations.one_to_one.forward_email	Forward an email from a conversation	conversation > arrow icon next to message > Send	
+conversations.one_to_one.delete_draft	Delete an auto-saved draft email or SMS	composer > bin icon next to Send	
+conversations.one_to_one.view_one_to_one_history	View one-to-one interactions (emails, SMS) in a contact, deal or company history	details page > History > 1-to-1 Interactions / Conversations tab	
+conversations.agent.switch_agent_status	Switch your status between Online, Offline and Invisible	Conversations > profile picture > status, or Go online in a conversation	
+conversations.agent.set_availability_hours	Set availability hours (days, time slots, status outside hours, start/end notifications)	Settings > Inbox > Availability (https://conversations-app.brevo.com/settings/availability)	
+conversations.agent.set_advanced_availability	Set auto-offline delay and receive new chats while invisible	Settings > Inbox > Chat profile > Advanced settings (https://conversations-app.brevo.com/settings/account)	
+conversations.agent.set_chat_profile	Set your chat profile (name, title per language, photo, show on welcome screen)	Settings > Inbox > Chat profile (https://conversations-app.brevo.com/settings/account)	
+conversations.notifications.set_desktop_notifications	Configure desktop notification sound, volume, repeat and pop-up display time for messages and availability hours	Settings > Inbox > Notifications (https://conversations-app.brevo.com/settings/notifications)	
+conversations.notifications.set_visitor_notifications	Get notified (sound) for every website visitor	Settings > Inbox > Notifications > Visitors online	
+conversations.notifications.set_email_notifications	Enable notifications and sound for new emails	Settings > Inbox > Notifications > Email	
+conversations.notifications.set_offline_message_forwarding	Forward offline/missed messages and transcripts to an email address	Settings > Inbox > Preferences (https://conversations-app.brevo.com/settings/preferences) > Email forwarding	
+conversations.visitors_stats.view_visitors_online	View visitors currently on your website	Conversations > Inbox > Visitors online (https://conversations-app.brevo.com/visitors)	

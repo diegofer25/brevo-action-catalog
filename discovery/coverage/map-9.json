@@ -1,0 +1,258 @@
+{
+ "push_pop_ups.pop_up_and_in_app_campaigns.reset_a_pop_up_design": [
+  "inferred.forms.reset_popup_campaign_design"
+ ],
+ "push_pop_ups.pop_up_and_in_app_campaigns.set_pop_up_audience": [
+  "inferred.forms.update_popup_campaign_settings"
+ ],
+ "push_pop_ups.pop_up_and_in_app_campaigns.set_pop_up_platforms_and_pages": [
+  "inferred.forms.update_popup_campaign_settings"
+ ],
+ "push_pop_ups.pop_up_and_in_app_campaigns.set_pop_up_trigger_and_display_frequency": [
+  "inferred.forms.update_popup_campaign_settings"
+ ],
+ "push_pop_ups.pop_up_and_in_app_campaigns.activate_or_schedule_a_pop_up": [
+  "inferred.forms.update_popup_campaign_settings"
+ ],
+ "billing_plans.plan_management.view_current_plan_add_ons_and_usage": [
+  "account_settings.get_current_plan",
+  "account_settings.get_credits_usage"
+ ],
+ "billing_plans.plan_management.view_remaining_sms_and_whatsapp_credits": [
+  "account_settings.get_credit_balance",
+  "account_settings.get_credits_usage"
+ ],
+ "billing_plans.plan_management.upgrade_to_a_higher_plan": [
+  "inferred.plans_billing.checkout_cart",
+  "account_settings.upgrade_plan_checkout"
+ ],
+ "billing_plans.plan_management.add_or_remove_monthly_emails_from_the_plan": [
+  "inferred.pricing.update_subscription_addons"
+ ],
+ "billing_plans.plan_management.pause_a_monthly_subscription": [
+  "inferred.plans_billing.pause_plan"
+ ],
+ "billing_plans.plan_management.resume_a_paused_subscription": [
+  "inferred.pricing.resume_plan",
+  "inferred.billing.resume_plan"
+ ],
+ "billing_plans.plan_management.cancel_a_subscription_downgrade_to_free": [
+  "inferred.plans_billing.cancel_plan"
+ ],
+ "billing_plans.plan_management.downgrade_to_a_lower_paid_plan": [
+  "inferred.plans_billing.confirm_cart_downgrade"
+ ],
+ "billing_plans.add_ons_and_credits.buy_prepaid_email_credits": [
+  "inferred.plans_billing.purchase_non_recurring"
+ ],
+ "billing_plans.add_ons_and_credits.buy_prepaid_sms_or_whatsapp_credits": [
+  "inferred.plans_billing.purchase_non_recurring"
+ ],
+ "billing_plans.add_ons_and_credits.buy_additional_push_subscribers": [
+  "inferred.pricing.update_subscription_addons"
+ ],
+ "billing_plans.add_ons_and_credits.buy_additional_marketing_seats": [
+  "inferred.pricing.update_subscription_addons"
+ ],
+ "billing_plans.add_ons_and_credits.add_a_sales_package_or_sales_seats": [
+  "inferred.pricing.update_subscription_addons"
+ ],
+ "billing_plans.add_ons_and_credits.buy_the_remove_brevo_logo_add_on": [
+  "inferred.pricing.update_subscription_addons"
+ ],
+ "billing_plans.add_ons_and_credits.buy_multi_language_packages": [
+  "inferred.pricing.update_subscription_addons"
+ ],
+ "billing_plans.payment_methods.add_a_payment_method": [
+  "inferred.plans_billing.add_card",
+  "inferred.plans_billing.add_direct_debit",
+  "inferred.plans_billing.start_paypal_payment_method"
+ ],
+ "billing_plans.payment_methods.set_the_default_payment_method": [
+  "inferred.plans_billing.set_default_payment_method"
+ ],
+ "billing_plans.payment_methods.remove_a_payment_method": [
+  "inferred.plans_billing.delete_payment_method"
+ ],
+ "billing_plans.invoices.list_invoices_billing_history": [
+  "account_settings.list_invoices"
+ ],
+ "billing_plans.invoices.export_the_account_statement_as_csv": [
+  "inferred.pricing.request_account_statement_export",
+  "inferred.pricing.get_account_statement_export"
+ ],
+ "billing_plans.invoices.add_a_purchase_order_number_to_an_invoice": [
+  "inferred.plans_billing.update_invoice_po_number"
+ ],
+ "billing_plans.invoices.view_credit_notes": [
+  "account_settings.list_credit_notes"
+ ],
+ "billing_plans.billing_information.update_billing_details": [
+  "inferred.pricing.update_billing_address",
+  "account_settings.update_billing_address"
+ ],
+ "billing_plans.billing_information.add_or_change_the_tax_number_vat_gst_sst": [
+  "inferred.pricing.update_billing_address"
+ ],
+ "billing_plans.billing_information.switch_billing_entity_to_brevo_india": [
+  "inferred.pricing.transfer_billing_entity"
+ ],
+ "whatsapp.whatsapp_account.link_a_whatsapp_business_account_to_brevo": [
+  "inferred.whatsapp.connect_business_account"
+ ],
+ "whatsapp.whatsapp_account.view_whatsapp_phone_number_status_quality_rating_and_messaging_limit": [
+  "sms_whatsapp_push.get_whatsapp_config"
+ ],
+ "whatsapp.whatsapp_account.add_a_phone_number_to_the_whatsapp_business_account": [
+  "inferred.whatsapp.start_phone_verification",
+  "inferred.whatsapp.verify_phone_code"
+ ],
+ "whatsapp.whatsapp_account.disconnect_a_whatsapp_phone_number": [
+  "inferred.whatsapp.deregister_phone_number"
+ ],
+ "whatsapp.whatsapp_templates.list_whatsapp_templates_and_their_approval_status": [
+  "sms_whatsapp_push.list_whatsapp_templates"
+ ],
+ "whatsapp.whatsapp_templates.create_a_whatsapp_template": [
+  "inferred.whatsapp.create_template"
+ ],
+ "whatsapp.whatsapp_templates.duplicate_a_whatsapp_template": [
+  "inferred.whatsapp.duplicate_template"
+ ],
+ "whatsapp.whatsapp_templates.delete_a_whatsapp_template": [
+  "inferred.whatsapp.delete_templates"
+ ],
+ "whatsapp.whatsapp_campaigns.list_whatsapp_campaigns_with_quick_statistics": [
+  "sms_whatsapp_push.list_whatsapp_campaigns"
+ ],
+ "whatsapp.whatsapp_campaigns.download_a_whatsapp_campaign_report": [
+  "inferred.whatsapp.export_campaign_stats_csv"
+ ],
+ "whatsapp.whatsapp_campaigns.api_delete_whats_app_campaign": [
+  "inferred.whatsapp.delete_campaigns"
+ ],
+ "wallet.wallet_credentials.list_wallet_credentials": [
+  "inferred.wallet.get_credentials"
+ ],
+ "wallet.wallet_credentials.add_an_apple_wallet_certificate": [
+  "inferred.wallet.create_certificate"
+ ],
+ "wallet.wallet_credentials.extend_an_apple_wallet_certificate": [
+  "inferred.wallet.update_certificate"
+ ],
+ "wallet.wallet_passes.list_wallet_passes": [
+  "inferred.wallet.list_passes"
+ ],
+ "wallet.wallet_passes.create_a_wallet_pass": [
+  "inferred.wallet.create_pass"
+ ],
+ "wallet.wallet_passes.set_wallet_pass_style_brand_colors_logo": [
+  "inferred.wallet.save_pass_design"
+ ],
+ "wallet.wallet_passes.add_or_reorder_wallet_pass_fields": [
+  "inferred.wallet.save_pass_design"
+ ],
+ "wallet.wallet_passes.add_a_barcode_or_qr_code_to_a_wallet_pass": [
+  "inferred.wallet.save_pass_design"
+ ],
+ "wallet.wallet_passes.add_languages_to_a_wallet_pass": [
+  "inferred.wallet.update_pass_localization"
+ ],
+ "wallet.wallet_passes.translate_a_wallet_pass_language_version": [
+  "inferred.wallet.translate_pass_locale"
+ ],
+ "wallet.wallet_passes.remove_a_wallet_pass_translation_or_deactivate_multi_language": [
+  "inferred.wallet.reset_pass_locale"
+ ],
+ "wallet.wallet_passes.get_a_wallet_pass_installation_link_for_a_contact": [
+  "inferred.wallet.get_pass_install_token"
+ ],
+ "wallet.wallet_geofencing.list_store_locations": [
+  "inferred.wallet.list_locations"
+ ],
+ "wallet.wallet_geofencing.add_a_store_location": [
+  "inferred.wallet.create_location"
+ ],
+ "wallet.wallet_geofencing.edit_a_store_location": [
+  "inferred.wallet.update_location"
+ ],
+ "wallet.wallet_geofencing.delete_a_store_location": [
+  "inferred.wallet.delete_location"
+ ],
+ "wallet.wallet_campaigns.send_a_wallet_campaign_now": [
+  "inferred.wallet.send_campaign_now"
+ ],
+ "ad_studio.setup.add_a_product": [
+  "inferred.ads.import_store_product",
+  "inferred.ads.analyze_image_and_create_product"
+ ],
+ "phone.phone_lines.get_phone_number": [
+  "inferred.phone.buy_phone_number",
+  "inferred.phone.search_available_phone_numbers"
+ ],
+ "phone.phone_lines.submit_number_regulatory_info": [
+  "inferred.phone.create_provisioning_bundle",
+  "inferred.phone.update_phone_line_documents"
+ ],
+ "phone.phone_lines.list_phone_lines": [
+  "inferred.phone.list_phone_lines"
+ ],
+ "phone.phone_lines.rename_phone_line": [
+  "inferred.phone.update_phone_line"
+ ],
+ "phone.phone_lines.configure_phone_line": [
+  "inferred.phone.update_phone_line"
+ ],
+ "phone.phone_lines.delete_phone_line": [
+  "inferred.phone.delete_phone_line"
+ ],
+ "phone.calls.add_contact_from_call": [
+  "contacts.create_contact"
+ ],
+ "phone.call_history.view_call_history": [
+  "inferred.phone.list_call_history"
+ ],
+ "phone.call_history.listen_call_recording": [
+  "inferred.phone.download_call_recording"
+ ],
+ "phone.call_history.export_call_history": [
+  "inferred.phone.export_call_history"
+ ],
+ "phone.call_history.view_call_reports": [
+  "inferred.phone.get_calls_report"
+ ],
+ "phone.call_history.export_call_reports": [
+  "inferred.phone.export_calls_report"
+ ],
+ "customer_data_platform.data_import_connectors.set_up_a_data_source_integration": [
+  "inferred.ingestion.create_integration"
+ ],
+ "customer_data_platform.data_import_connectors.test_an_integration_connection": [
+  "inferred.ingestion.test_connector_configuration"
+ ],
+ "customer_data_platform.data_import_connectors.create_an_import_source": [
+  "inferred.ingestion.create_source"
+ ],
+ "customer_data_platform.data_import_connectors.list_import_sources_and_their_status": [
+  "inferred.ingestion.list_sources"
+ ],
+ "customer_data_platform.data_import_connectors.trigger_an_import_manually": [
+  "inferred.ingestion.run_source_sync"
+ ],
+ "customer_data_platform.data_import_connectors.view_import_alerts_and_download_error_reports": [
+  "inferred.ingestion.list_sync_destination_errors",
+  "inferred.ingestion.list_sync_error_samples"
+ ],
+ "customer_data_platform.data_import_connectors.edit_an_import_source": [
+  "inferred.ingestion.update_source"
+ ],
+ "customer_data_platform.data_import_connectors.delete_an_import_source": [
+  "inferred.ingestion.delete_source"
+ ],
+ "agency_partner_program.client_accounts.invite_a_client_account_as_an_agency_partner": [
+  "inferred.users.invite_client"
+ ],
+ "agency_partner_program.client_accounts.switch_to_a_client_account": [
+  "inferred.account.switch_organization"
+ ]
+}

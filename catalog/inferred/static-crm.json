@@ -1,0 +1,2167 @@
+[
+ {
+  "id": "inferred.crm.get_user_reminder_settings",
+  "area": "Sales CRM",
+  "name": "Get a user's CRM notification settings",
+  "description": "Reads the CRM reminder and notification preferences of one user of the account (Deals settings > Notifications).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "account_id": {
+     "type": "string",
+     "description": "CRM user account id"
+    }
+   },
+   "required": [
+    "account_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/accounts/notifications/{account_id}"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "getAccountReminderSettings:e.query({queryFn:async(e,t,n,a)=>{...const i=await a(`accounts/notifications/${e}`)",
+   "captures": [
+    "c163526"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c163526: HTTP 200"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. The id is the CRM account (user) id, as returned by GET /accounts."
+ },
+ {
+  "id": "inferred.crm.update_my_notification_settings",
+  "area": "Sales CRM",
+  "name": "Update my CRM notification settings",
+  "description": "Saves the current user's CRM email/push reminder preferences (Deals settings > Notifications, Save button).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request body, sent as is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/accounts/current/settings/notifications",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "updateAccountNotifications:e.mutation({query:e=>({url:\"accounts/current/settings/notifications\",method:\"PATCH\",body:e})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Body is the notification-settings object built by the settings form; its fields are not visible at the call site, so it is passed through."
+ },
+ {
+  "id": "inferred.crm.mark_welcome_done",
+  "area": "Sales CRM",
+  "name": "Mark the CRM welcome screen as done",
+  "description": "Flags that the current user has passed the CRM welcome step and records whether browser push was allowed.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "push_allowed": {
+     "type": "boolean",
+     "description": "whether browser notifications are allowed"
+    }
+   },
+   "required": [
+    "push_allowed"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/current/settings/welcomeDone",
+   "body": {
+    "pushAllowed": "{{push_allowed}}"
+   }
+  },
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "updateWelcomeDone:e.mutation({query:e=>({url:\"/current/settings/welcomeDone\",method:\"PATCH\",body:{pushAllowed:e}})",
+   "captures": [
+    "c131563"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Path is exactly what the code sends (no 'accounts/' prefix, unlike the sibling notification endpoint), so it may be a legacy alias. Fired automatically at app start when welcomeDone is false."
+ },
+ {
+  "id": "inferred.crm.save_pipeline_attribute_visibility",
+  "area": "Sales CRM",
+  "name": "Choose which deal attributes a pipeline shows",
+  "description": "Saves the list of deal attributes visible for one pipeline (Deals settings > attribute visibility).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pipeline": {
+     "type": "string",
+     "description": "pipeline id"
+    },
+    "attributes": {
+     "type": "array",
+     "description": "attribute visibility entries for this pipeline"
+    }
+   },
+   "required": [
+    "pipeline",
+    "attributes"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/crm-config/pipeline-attribute-visibility",
+   "body": {
+    "pipeline": "{{pipeline}}",
+    "pipelineAttributeVisibility": "{{attributes}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "const o={pipeline:t,pipelineAttributeVisibility:e},l=await s({url:\"/crm-config/pipeline-attribute-visibility\",method:\"PATCH\",body:o})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Shape of the attributes list is not visible (array built by the form)."
+ },
+ {
+  "id": "inferred.crm.save_deal_card_view",
+  "area": "Sales CRM",
+  "name": "Choose the attributes shown on deal cards",
+  "description": "Saves which attributes appear on the kanban deal card of one pipeline (Deals settings > Deal card).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pipeline": {
+     "type": "string",
+     "description": "pipeline id"
+    },
+    "deal_card_view": {
+     "type": "array",
+     "description": "ordered entries: attributes.<internalName>, linked_contacts, linked_companies or upcoming_activities"
+    }
+   },
+   "required": [
+    "pipeline",
+    "deal_card_view"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/crm-config/deal-card-view",
+   "body": {
+    "pipeline": "{{pipeline}}",
+    "dealCardView": "{{deal_card_view}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "d={pipeline:t,dealCardView:e.map(...`attributes.${e}`)},u=await s({url:\"/crm-config/deal-card-view\",method:\"PATCH\",body:d})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Entries are 'attributes.<internalName>', or the literals linked_contacts, linked_companies, upcoming_activities."
+ },
+ {
+  "id": "inferred.crm.count_deals_by_attribute_value",
+  "area": "Sales CRM",
+  "name": "Count deals per value of an attribute",
+  "description": "Returns the number of deals for each option of a deal attribute (shown before deleting or editing attribute options).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "attribute": {
+     "type": "string",
+     "description": "attribute internal name"
+    }
+   },
+   "required": [
+    "attribute"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/attributes/{attribute}/deals-counts-by-attribute-value"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "const i=await a(`attributes/${e}/deals-counts-by-attribute-value`)"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend."
+ },
+ {
+  "id": "inferred.crm.get_csrf_token",
+  "area": "Sales CRM",
+  "name": "Get a CSRF token for a CRM form",
+  "description": "Returns the one-time token the CRM front end sends as X-CSRF-Token with some writes (create attribute, company, deal, pipeline).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "form identifier, e.g. post.deal"
+    }
+   },
+   "required": [
+    "form_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/csrf/token",
+   "query": {
+    "form_id": "{{form_id}}"
+   }
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "const i=await a({url:\"/csrf/token\",params:{form_id:\"post.attribute\"}});...headers:{\"x-csrf-token\":r}",
+   "captures": [
+    "c136528"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c136528: HTTP 200"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. form_id values seen: post.attribute, post.company, post.deal, post.notes, patch.note, post.deal_pipeline, patch-company-link-unlink-contact. Response field 'token'."
+ },
+ {
+  "id": "inferred.crm.toggle_estimated_revenue",
+  "area": "Sales CRM",
+  "name": "Turn estimated revenue on or off",
+  "description": "Enables or disables the weighted (estimated) revenue calculation of pipelines (Deals settings > pipeline).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "enabled": {
+     "type": "boolean",
+     "description": "true to enable estimated revenue"
+    }
+   },
+   "required": [
+    "enabled"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/enable-estimated-revenue",
+   "body": {
+    "is_estimated_revenue_enabled": "{{enabled}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "updateIsEstimatedRevenue:e.mutation({query:e=>({url:\"/enable-estimated-revenue\",method:\"PATCH\",body:{is_estimated_revenue_enabled:e}})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend."
+ },
+ {
+  "id": "inferred.crm.create_deal_attribute_rules",
+  "area": "Sales CRM",
+  "name": "Create deal stage rules",
+  "description": "Creates the rule saying which attributes must be filled when a deal moves to a stage (Deals settings > Stage rules).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request body, sent as is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/attributes/rules",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "createAttributeRules:e.mutation({query:e=>({url:\"/attributes/rules\",method:\"POST\",body:e})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Body is built by a helper from the stage and the selected attributes; fields not visible, passed through."
+ },
+ {
+  "id": "inferred.crm.update_deal_attribute_rules",
+  "area": "Sales CRM",
+  "name": "Update deal stage rules",
+  "description": "Replaces the attribute rules of a stage (Deals settings > Stage rules > Save).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "rule_id": {
+     "type": "string",
+     "description": "attributes rules id"
+    },
+    "body": {
+     "type": "object",
+     "description": "request body, sent as is"
+    }
+   },
+   "required": [
+    "rule_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/attributes/rules/{rule_id}",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "const r=await i({url:`/attributes/rules/${e}`,method:\"PATCH\",body:t,responseHandler:\"text\"})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Response is read as text. Body built elsewhere, passed through."
+ },
+ {
+  "id": "inferred.crm.create_system_attributes",
+  "area": "Sales CRM",
+  "name": "Create missing system deal attributes",
+  "description": "Creates system deal attributes by internal name (the app does it for multi-currency accounts missing them).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "internal_names": {
+     "type": "array",
+     "description": "internal names of the system attributes to create"
+    }
+   },
+   "required": [
+    "internal_names"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/attributes/system",
+   "body": {
+    "internal_names": "{{internal_names}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "createSystemAttribute:e.mutation({query:e=>({url:\"attributes/system\",method:\"POST\",body:{internal_names:e}})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Triggered automatically when plan-manager-info lists the multi_currency feature."
+ },
+ {
+  "id": "inferred.crm.get_crm_config",
+  "area": "Sales CRM",
+  "name": "Get CRM configuration",
+  "description": "Returns the CRM config object (deal currency, create-deal form attributes); used by the deal form and CRM import.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/crm-config"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "const r=await i(\"/crm-config\");...const{createDealFormAttributes:s,dealCurrency:o}=r.data||{}"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend."
+ },
+ {
+  "id": "inferred.crm.update_deal_form_attributes",
+  "area": "Sales CRM",
+  "name": "Configure the create-deal form of a pipeline",
+  "description": "Saves which attributes the 'Create a deal' form shows and which are mandatory, for one pipeline.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pipeline_id": {
+     "type": "string",
+     "description": "pipeline id"
+    },
+    "items": {
+     "type": "array",
+     "description": "form fields as {internalName, isVisible, isRequired}"
+    }
+   },
+   "required": [
+    "pipeline_id",
+    "items"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/update-deal-form-attributes/{pipeline_id}",
+   "body": {
+    "items": "{{items}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "const r=t.map(({internalName:e,isVisible:t,isRequired:n})=>...),s=await i({url:`update-deal-form-attributes/${e}`,method:\"PATCH\",body:{items:r}})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. The id is used as the key of createFormAttributes, which the app indexes by pipeline id."
+ },
+ {
+  "id": "inferred.crm.add_deal_currency",
+  "area": "Sales CRM",
+  "name": "Add a currency with its exchange rate",
+  "description": "Adds an extra deal currency and its exchange rate against the main currency (Deals settings > Currency).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code"
+    },
+    "exchange_rate": {
+     "type": "number",
+     "description": "rate against the main deal currency"
+    }
+   },
+   "required": [
+    "currency",
+    "exchange_rate"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/exchange_info",
+   "body": {
+    "currency": "{{currency}}",
+    "exchange_rate": "{{exchange_rate}}",
+    "is_active": true
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "addCurrencyApi:e.mutation({query:({currency:e,rate:t})=>({url:\"/exchange_info\",method:\"POST\",body:{currency:e,exchange_rate:t,is_active:!0}})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Multi-currency is a plan feature ('multi_currency' in plan-manager-info)."
+ },
+ {
+  "id": "inferred.crm.update_exchange_rate",
+  "area": "Sales CRM",
+  "name": "Update a currency exchange rate",
+  "description": "Changes the exchange rate of an additional deal currency (Deals settings > Currency).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "currency": {
+     "type": "string",
+     "description": "ISO currency code"
+    },
+    "exchange_rate": {
+     "type": "number",
+     "description": "new rate against the main deal currency"
+    }
+   },
+   "required": [
+    "currency",
+    "exchange_rate"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/update-exchange-rate",
+   "body": {
+    "currency": "{{currency}}",
+    "exchange_rate": "{{exchange_rate}}",
+    "is_active": true
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "updateExchangeRateApi:e.mutation({query:({currency:e,rate:t})=>({url:\"/update-exchange-rate\",method:\"PATCH\",body:{currency:e,exchange_rate:t,is_active:!0}})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. is_active is always true in the code seen. Multi-currency is a plan feature."
+ },
+ {
+  "id": "inferred.crm.create_pipeline",
+  "area": "Sales CRM",
+  "name": "Create a deal pipeline",
+  "description": "Creates a new deal pipeline with its stages (Deals settings > Pipelines).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "pipeline name, unique in the account"
+    },
+    "stages": {
+     "type": "array",
+     "description": "ordered stage objects {id, name, probability, isDeletable, originalName}; the form uses temporary ids ('<ts>', 'new::<ts>', 'won::<ts>', 'lost::<ts>') and always keeps a Won and a Lost stage"
+    },
+    "is_default": {
+     "type": "boolean",
+     "description": "make it the default pipeline"
+    }
+   },
+   "required": [
+    "name",
+    "stages"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline",
+   "body": {
+    "name": "{{name}}",
+    "stages": "{{stages}}",
+    "isDefault": "{{is_default}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/9fcde3f892a6a227.js",
+   "snippet": "createNewPipeline\",(async e=>{try{const{data:t}=await this.companiesAxios.post(\"pipeline\",e,{csrfId:\"post.deal_pipeline\"})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Body fields from the pipeline form in fe-deals-settings (discovery/bundles/raw/9a81c237145455d6.js): {name, stages, isDefault, gtm}; the gtm analytics object is dropped and the exact stage fields the server requires are a guess. The UI sends an X-CSRF-Token (form_id=post.deal_pipeline). The number of pipelines is limited by plan."
+ },
+ {
+  "id": "inferred.crm.update_pipeline",
+  "area": "Sales CRM",
+  "name": "Update a deal pipeline",
+  "description": "Renames a pipeline, edits its stages or makes it the default (Deals settings > Pipelines; also the last step of CRM onboarding).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pipeline_id": {
+     "type": "string",
+     "description": "pipeline id"
+    },
+    "name": {
+     "type": "string",
+     "description": "pipeline name"
+    },
+    "stages": {
+     "type": "array",
+     "description": "stage objects of the pipeline"
+    },
+    "is_default": {
+     "type": "boolean",
+     "description": "make it the default pipeline"
+    },
+    "move_stages": {
+     "type": "array",
+     "description": "where deals of removed stages go: list of {stageId, moveToStageId}"
+    }
+   },
+   "required": [
+    "pipeline_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/{pipeline_id}",
+   "body": {
+    "name": "{{name}}",
+    "stages": "{{stages}}",
+    "isDefault": "{{is_default}}",
+    "moveStages": "{{move_stages}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/9fcde3f892a6a227.js",
+   "snippet": "editPipeline\",(async e=>{const{id:t,...a}=e;try{const{data:e}=await this.companiesAxios.patch(`pipeline/${t}`,a)"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Fields from the two callers: onboarding sends {name, stages, isDefault:true, moveStages:[]}, the settings form sends {name, stages, moveStages:[{stageId, moveToStageId}]} and isDefault only when the pipeline is not already the default."
+ },
+ {
+  "id": "inferred.crm.delete_pipeline",
+  "area": "Sales CRM",
+  "name": "Delete a deal pipeline",
+  "description": "Deletes a deal pipeline (Deals settings > Pipelines).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pipeline_id": {
+     "type": "string",
+     "description": "pipeline id"
+    }
+   },
+   "required": [
+    "pipeline_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/{pipeline_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/9fcde3f892a6a227.js",
+   "snippet": "deletePipeline\",(async e=>{try{const{data:t}=await this.companiesAxios.delete(`pipeline/${e}`)"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. What happens to the deals of the pipeline is not visible in the code."
+ },
+ {
+  "id": "inferred.crm.create_contact_from_crm",
+  "area": "Sales CRM",
+  "name": "Create a contact from a CRM form",
+  "description": "Creates a contact inline while filling the deal or company form ('create contact' option of the contact picker).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request body, sent as is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/contacts",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/9fcde3f892a6a227.js",
+   "snippet": "createContact\",(async e=>{const{data:t}=await this.axios.post(\"contacts\",e);return t})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Body built by the inline contact form, not visible here, passed through."
+ },
+ {
+  "id": "inferred.crm.search_companies",
+  "area": "Sales CRM",
+  "name": "Search companies (POST variant)",
+  "description": "Lists or searches companies with filters sent in the body; newer variant of GET /companies used by company pickers.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request body, sent as is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/v2/companies/list",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/9a81c237145455d6.js",
+   "snippet": "{data:a}=t?await this.axios.post(\"/v2/companies/list\",n):await this.axios.get(\"/companies\",{params:n})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Body carries the same keys the GET takes as query (search and paging keys plus sort:'desc', sortBy:'attributes.created_at', optional viewMode:'minimal'); passed through. Used only when a feature flag argument is true."
+ },
+ {
+  "id": "inferred.crm.list_minimal_companies",
+  "area": "Sales CRM",
+  "name": "List companies in minimal form",
+  "description": "Fetches a light list of companies (id and name) for the companies associated with contacts in the contact list.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request body, sent as is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/minimal/companies",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "fetchAssociatedCompanies:e.query({query:e=>({url:\"/minimal/companies\",method:\"POST\",body:e}),extraOptions:{maxRetries:0}})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Body built by the caller (company ids or filters), not visible, passed through."
+ },
+ {
+  "id": "inferred.crm.link_unlink_company_deals",
+  "area": "Sales CRM",
+  "name": "Link or unlink deals of a company",
+  "description": "Attaches deals to a company or detaches them (company page > Deals block).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "company_id": {
+     "type": "string",
+     "description": "company id"
+    },
+    "link_deals_ids": {
+     "type": "array",
+     "description": "deal ids to link"
+    },
+    "unlink_deals_ids": {
+     "type": "array",
+     "description": "deal ids to unlink"
+    }
+   },
+   "required": [
+    "company_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/companies/link-unlink/{company_id}",
+   "body": {
+    "linkDealsIds": "{{link_deals_ids}}",
+    "unlinkDealsIds": "{{unlink_deals_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "linkAndUnlinkCompanyWithContactAndDeal",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://companies.brevo.com",
+   "file": "discovery/bundles/raw/fd6b75bcaf53046f.js",
+   "snippet": "const i={linkDealsIds:t,unlinkDealsIds:n};...await o.z.taskPatch(`/companies/link-unlink/${e}`,i,a,\"https://crm-backend-api.brevo.com/crm/backend\")"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Method PATCH is inferred from the helper name taskPatch and from the public API, which has the same path with PATCH."
+ },
+ {
+  "id": "inferred.crm.merge_companies",
+  "area": "Sales CRM",
+  "name": "Merge two companies",
+  "description": "Merges a secondary company into a primary one (company page > Merge); the secondary company disappears.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "primary_id": {
+     "type": "string",
+     "description": "id of the company that is kept"
+    },
+    "secondary_id": {
+     "type": "string",
+     "description": "id of the company merged into it"
+    }
+   },
+   "required": [
+    "primary_id",
+    "secondary_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/merge/entities",
+   "body": {
+    "primaryId": "{{primary_id}}",
+    "secondaryId": "{{secondary_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://companies.brevo.com",
+   "file": "discovery/bundles/raw/fd6b75bcaf53046f.js",
+   "snippet": "merge:{url:\"/merge/entities\",method:\"POST\",params:{},headers:{},payload:{primaryId:\"{primary.id}\",secondaryId:\"{secondary.id}\"}"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Declared in the company merge config and executed by a shared merge component that is not in the corpus; it may add fields (object type, chosen values)."
+ },
+ {
+  "id": "inferred.crm.preview_company_merge",
+  "area": "Sales CRM",
+  "name": "Preview a company merge",
+  "description": "Returns what the merged company would look like before confirming a merge (company page > Merge).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request body, sent as is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/merge/preview",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://companies.brevo.com",
+   "file": "discovery/bundles/raw/fd6b75bcaf53046f.js",
+   "snippet": "preview:{url:\"/merge/preview\",method:\"POST\",params:{},headers:{},routePath:\"\",errorPath:\"message\"}"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Payload is built by the shared merge component, which is not in the corpus; passed through (probably the same primaryId/secondaryId pair)."
+ },
+ {
+  "id": "inferred.crm.download_file",
+  "area": "Sales CRM",
+  "name": "Download a CRM file",
+  "description": "Downloads a file attached to a contact, company or deal (timeline > file > Download).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "file_id": {
+     "type": "string",
+     "description": "file id"
+    }
+   },
+   "required": [
+    "file_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/files/{file_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": "downloadAFile",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://companies.brevo.com",
+   "file": "discovery/bundles/raw/fd6b75bcaf53046f.js",
+   "snippet": "const t=`https://crm-backend-api.brevo.com/crm/backend/files/${e.entity.id}`,n=document.createElement(\"a\");n.href=t,...n.click()"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. The UI navigates to this URL through a link, so the response is the file itself, not JSON."
+ },
+ {
+  "id": "inferred.crm.delete_file",
+  "area": "Sales CRM",
+  "name": "Delete a CRM file",
+  "description": "Deletes a file attached to a contact, company or deal (timeline > file > Delete).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "file_id": {
+     "type": "string",
+     "description": "file id"
+    }
+   },
+   "required": [
+    "file_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/files/{file_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": "deleteAFile",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "deleteFileEntity:e.mutation({query:({fileId:e})=>({url:`/files/${e}`,method:\"DELETE\"})})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. The companies app expects status 204."
+ },
+ {
+  "id": "inferred.contacts.upload_contact_file",
+  "area": "Contacts",
+  "name": "Attach a file to a contact",
+  "description": "Uploads a file to a contact's timeline (contact page > drop a file).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "file": {
+     "type": "string",
+     "description": "local path of the file to upload"
+    },
+    "contact_id": {
+     "type": "string",
+     "description": "contact id"
+    }
+   },
+   "required": [
+    "file",
+    "contact_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/files",
+   "body": {
+    "contactId": "{{contact_id}}"
+   },
+   "bodyType": "multipart",
+   "files": {
+    "file": "file"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "uploadAFile",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "uploadFile:e.mutation({query:({formData:e})=>({url:\"/files\",method:\"POST\",body:e})}) // l.append(\"file\",t),l.append(\"contactId\",n)"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Multipart form with fields file and contactId, as built by the contact page; companies and deals probably use other id fields."
+ },
+ {
+  "id": "inferred.crm.list_available_phone_lines",
+  "area": "Sales CRM",
+  "name": "List phone lines available for calls",
+  "description": "Returns the Brevo Phone lines the user can call from (call button of the contact page).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/available-phone-lines"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "getAvailablePhoneLines:e.query({query:()=>({url:\"/available-phone-lines\",method:\"GET\"})})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Needs the Phone app."
+ },
+ {
+  "id": "inferred.crm.save_push_subscription",
+  "area": "Sales CRM",
+  "name": "Register browser push for CRM reminders",
+  "description": "Stores the browser push subscription of the current user so that task reminders can be pushed.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request body, sent as is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/accounts/current/notification-keys",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/60fc111b6112ed44.js",
+   "snippet": "saveSubscriptionObject\",e=>this.axios.patch(\"/accounts/current/notification-keys\",e)"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Body is the browser PushSubscription object; passed through."
+ },
+ {
+  "id": "inferred.crm.check_crm_database",
+  "area": "Sales CRM",
+  "name": "Check that the CRM database exists",
+  "description": "Tells whether the CRM database of the organization has been created (polled during CRM onboarding).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/check-crm-db"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://deals-onboarding.brevo.com",
+   "file": "discovery/bundles/raw/4e36fc5be51644ad.js",
+   "snippet": "checkCrmDB:e.query({query:()=>({url:\"/check-crm-db\",method:\"GET\"})})",
+   "captures": [
+    "c130275"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c130275: HTTP 200"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend."
+ },
+ {
+  "id": "inferred.crm.create_crm_database",
+  "area": "Sales CRM",
+  "name": "Create the CRM database",
+  "description": "Provisions the CRM (deals) database of the organization; first step of activating the Sales CRM.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "organization_id": {
+     "type": "string",
+     "description": "organization id"
+    }
+   },
+   "required": [
+    "organization_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/create-db",
+   "body": {
+    "organization_id": "{{organization_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://deals-onboarding.brevo.com",
+   "file": "discovery/bundles/raw/4e36fc5be51644ad.js",
+   "snippet": "createDB:e.query({query:({params:e})=>({url:\"/create-db\",method:\"POST\",body:e})}) // createDB.initiate({params:{organization_id:e}})"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Run once per organization by the onboarding app; it then polls check-crm-db."
+ },
+ {
+  "id": "inferred.crm.log_crm_event",
+  "area": "Sales CRM",
+  "name": "Log a CRM analytics event",
+  "description": "Sends a front-end analytics event (onboarding started/done, stepper actions) to the CRM backend.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request body, sent as is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/log-event",
+   "body": "{{body}}"
+  },
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://deals-onboarding.brevo.com",
+   "file": "discovery/bundles/raw/4e36fc5be51644ad.js",
+   "snippet": "pushLogs:e.query({query:({params:e})=>({url:\"/log-event\",method:\"POST\",body:e})})",
+   "captures": [
+    "c130308"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Body is a GTM-style event {event:'analyticsEvent', eventCategory, eventAction, ...}; passed through. No business effect."
+ },
+ {
+  "id": "inferred.crm.list_pipeline_templates",
+  "area": "Sales CRM",
+  "name": "List pipeline templates",
+  "description": "Returns the ready-made pipeline templates offered when setting up the first pipeline (CRM onboarding).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/pipeline-template"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://deals-onboarding.brevo.com",
+   "file": "discovery/bundles/raw/4e36fc5be51644ad.js",
+   "snippet": "getPipelineTemplates:e.query({query:()=>({url:\"pipeline/pipeline-template\",method:\"GET\"})})",
+   "captures": [
+    "c129159"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c129159: HTTP 200"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend."
+ },
+ {
+  "id": "inferred.crm.get_default_pipeline",
+  "area": "Sales CRM",
+  "name": "Get the default pipeline",
+  "description": "Returns the default deal pipeline with its stages (used by the CRM import mapping screen).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/details/default"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://import-export.brevo.com",
+   "file": "discovery/bundles/raw/219f5f588148d94f.js",
+   "snippet": "const{data:e}=await z.A.get(`${M.tl.COMPANIES_API_URL}/pipeline/details/default`,{withCredentials:!0});return e.pipelines?.[0]||null"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Response has a pipelines array; the UI takes the first item."
+ },
+ {
+  "id": "inferred.crm.dismiss_import_hub_tips",
+  "area": "Sales CRM",
+  "name": "Dismiss the import hub tips",
+  "description": "Records that the user closed the tips card of the 'Import your sales data' hub.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "done": {
+     "type": "boolean",
+     "description": "true once dismissed"
+    }
+   },
+   "required": [
+    "done"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/account/settings/importHub",
+   "body": {
+    "done": "{{done}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://crm.brevo.com",
+   "file": "discovery/bundles/raw/ce9cc6bc2df6f21a.js",
+   "snippet": "await g().patch(`${A(e)}/account/settings/importHub`,t,{withCredentials:!0}) // called with {done:!0}"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend."
+ },
+ {
+  "id": "inferred.crm.update_onboarding_stepper",
+  "area": "Sales CRM",
+  "name": "Update the CRM getting-started checklist",
+  "description": "Saves the state of the CRM getting-started stepper for the user (step done, do not show again).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request body, sent as is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/account/settings/stepper",
+   "body": "{{body}}"
+  },
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/ef8d54c2348debfa.js",
+   "snippet": "const a={...n,[t]:s},{data:i}=await(async(e,t)=>{...return await M().patch(`${D(e)}/account/settings/stepper`,t,{withCredentials:!0})",
+   "captures": [
+    "c150433"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer"
+  },
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Body is the whole stepper state object with one flag changed (for example doNotShow); passed through."
+ },
+ {
+  "id": "inferred.crm.sync_attribute_translations",
+  "area": "Sales CRM",
+  "name": "Sync CRM attribute translations",
+  "description": "Asks the CRM dashboard backend to translate system attribute labels into the user's language.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "language": {
+     "type": "string",
+     "description": "language code, e.g. en, fr, pt"
+    }
+   },
+   "required": [
+    "language"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-dashboard-backend.brevo.com/crm/dashboard/attributes-translations",
+   "body": {
+    "language": "{{language}}"
+   }
+  },
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-deals-settings.brevo.com",
+   "file": "discovery/bundles/raw/57152a014a5edd9a.js",
+   "snippet": "await a({api:\"crmDashboard\",url:\"attributes-translations\",method:\"POST\",body:{...i}}) // i={language:\"pt-br\"===e?\"pt\":`${e}`}",
+   "captures": [
+    "c131584"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer"
+  },
+  "notes": "Host from CRM_DASHBOARD_API_URL = https://crm-dashboard-backend.brevo.com/crm/dashboard. Fired automatically at app start when the pipeline config has translationsSync false. Only call to this host found in the corpus (the sales reports app's own API module was not captured)."
+ },
+ {
+  "id": "inferred.crm.upload_import_file",
+  "area": "Sales CRM",
+  "name": "Upload a file to import deals, companies or notes",
+  "description": "Uploads the CSV/XLSX/TXT file of a CRM import (Import page, step 1) and returns a process id with the detected columns.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "file": {
+     "type": "string",
+     "description": "local path of the .csv, .xlsx or .txt file"
+    }
+   },
+   "required": [
+    "file"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/upload",
+   "body": {},
+   "bodyType": "multipart",
+   "files": {
+    "file": "file"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://import-export.brevo.com",
+   "file": "discovery/bundles/raw/219f5f588148d94f.js",
+   "snippet": "t.append(\"file\",e[0]),ne({uploadUrl:`${M.tl.CRM_IMPORT_EXPORT_API_URL}/upload`,file:t}) // z.A.post(e,a,{headers:{\"Content-Type\":\"multipart/form-data\"}})"
+  },
+  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. Multipart with a single field 'file' (max 250 MB in the UI). Response data has processId and importFileMetaData. Nothing is imported until import-confirm."
+ },
+ {
+  "id": "inferred.crm.confirm_import",
+  "area": "Sales CRM",
+  "name": "Start a CRM import",
+  "description": "Confirms the column mapping and launches the import of deals, companies or notes from an uploaded file (Import page, last step).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "language": {
+     "type": "string",
+     "description": "UI language code"
+    },
+    "account_email": {
+     "type": "string",
+     "description": "email of the user running the import"
+    },
+    "mappings": {
+     "type": "array",
+     "description": "one item per file: {processId, type, fields, countryCode}"
+    },
+    "update_existing_records": {
+     "type": "boolean",
+     "description": "update records that already exist"
+    },
+    "unset_empty_attributes": {
+     "type": "boolean",
+     "description": "empty cells clear existing values"
+    },
+    "use_domain_identifier": {
+     "type": "boolean",
+     "description": "companies: match on domain"
+    },
+    "use_company_identifier": {
+     "type": "boolean",
+     "description": "deals: match with the identifier <last 6 characters>"
+    },
+    "link_entities": {
+     "type": "boolean",
+     "description": "link imported records to associated objects"
+    },
+    "unlink_entities": {
+     "type": "boolean",
+     "description": "unlink associated objects"
+    }
+   },
+   "required": [
+    "language",
+    "account_email",
+    "mappings"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/import-confirm",
+   "body": {
+    "language": "{{language}}",
+    "accountEmail": "{{account_email}}",
+    "mappings": "{{mappings}}",
+    "update_existing_records": "{{update_existing_records}}",
+    "unset_empty_attributes": "{{unset_empty_attributes}}",
+    "use_domain_identifier": "{{use_domain_identifier}}",
+    "use_company_identifier": "{{use_company_identifier}}",
+    "link_entities": "{{link_entities}}",
+    "unlink_entities": "{{unlink_entities}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://import-export.brevo.com",
+   "file": "discovery/bundles/raw/219f5f588148d94f.js",
+   "snippet": "ye=(0,D.useMutation)(e=>z.A.patch(`${M.tl.CRM_IMPORT_EXPORT_API_URL}/import-confirm`,e,{withCredentials:!0}))"
+  },
+  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. Body seen: {language, accountEmail, mappings:[{processId, type, fields, countryCode}], update_existing_records, unset_empty_attributes, use_domain_identifier or use_company_identifier, link_entities, unlink_entities, gtm}. Bulk write that cannot be undone from the UI."
+ },
+ {
+  "id": "inferred.crm.list_import_attributes",
+  "area": "Sales CRM",
+  "name": "List attributes available for import mapping",
+  "description": "Returns the attributes of the given object types that file columns can be mapped to (Import page, mapping step).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "types": {
+     "type": "string",
+     "description": "comma-separated object types: deal, companies, notes"
+    }
+   },
+   "required": [
+    "types"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/attributes/type/{types}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://import-export.brevo.com",
+   "file": "discovery/bundles/raw/219f5f588148d94f.js",
+   "snippet": "const{data:t}=await z.A.get(`${M.tl.CRM_IMPORT_EXPORT_API_URL}/attributes/type/${e.join()}`,{withCredentials:!0})"
+  },
+  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. types is a comma-separated list; the import page passes one of deal, companies, notes (constant map {deals:'deal', companies:'companies', notes:'notes'})."
+ },
+ {
+  "id": "inferred.crm.get_import_report",
+  "area": "Sales CRM",
+  "name": "Get a CRM import report",
+  "description": "Returns the result of one import (type, counts, errors); shown on the import report page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "report_id": {
+     "type": "string",
+     "description": "import report (process) id"
+    }
+   },
+   "required": [
+    "report_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/report/{report_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://import-export.brevo.com",
+   "file": "discovery/bundles/raw/8dd3d14786bb3251.js",
+   "snippet": "const{data:t}=await o.A.get(`${s.tl.CRM_IMPORT_EXPORT_API_URL}/report/${e}`,{withCredentials:!0});return{...t,entity:r[t?.type]}"
+  },
+  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api."
+ },
+ {
+  "id": "inferred.crm.download_import_error_file",
+  "area": "Sales CRM",
+  "name": "Download the error file of a CRM import",
+  "description": "Downloads the rows that failed in an import (import report page > error report).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "report_id": {
+     "type": "string",
+     "description": "import report id"
+    }
+   },
+   "required": [
+    "report_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/report/download/{report_id}/error"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://import-export.brevo.com",
+   "file": "discovery/bundles/raw/1b6912267ddf9dd2.js",
+   "snippet": "errorReportUrl:`${f.tl.CRM_IMPORT_EXPORT_API_URL}/report/download/${r.id}/error`"
+  },
+  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. Used as a link target, so GET; the response is a file."
+ },
+ {
+  "id": "inferred.crm.download_import_source_file",
+  "area": "Sales CRM",
+  "name": "Download the file of a CRM import",
+  "description": "Downloads the full file that was imported (import report page).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "report_id": {
+     "type": "string",
+     "description": "import report id"
+    }
+   },
+   "required": [
+    "report_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/report/download/{report_id}/full"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://import-export.brevo.com",
+   "file": "discovery/bundles/raw/1b6912267ddf9dd2.js",
+   "snippet": "importFilesUrl:`${f.tl.CRM_IMPORT_EXPORT_API_URL}/report/download/${r.id}/full`"
+  },
+  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. Used as a link target, so GET; the response is a file."
+ },
+ {
+  "id": "inferred.crm.get_import_progress",
+  "area": "Sales CRM",
+  "name": "Get the progress of running CRM imports",
+  "description": "Returns the status of one or more import processes; polled every 5 seconds by the import progress banner.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "process_ids": {
+     "type": "string",
+     "description": "comma-separated import process ids"
+    }
+   },
+   "required": [
+    "process_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/processes-info/{process_ids}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://import-export.brevo.com",
+   "file": "discovery/bundles/raw/9476ad6c90b14c43.js",
+   "snippet": "d.A.get(`${f(e)}/processes-info/${t.join()}`,{withCredentials:!0}))(e,t),s=r?.items?.sort((e,t)=>e?.processId-t?.processId) // f(e) = CRM_IMPORT_EXPORT_API_URL"
+  },
+  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. process_ids is a comma-separated list."
+ },
+ {
+  "id": "inferred.crm.get_contact_action_summary",
+  "area": "Sales CRM",
+  "name": "Get the AI assistant's planned actions for a contact",
+  "description": "Returns the sales-assistant mission and next actions concerning one contact (contact page banner).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "string",
+     "description": "contact id"
+    }
+   },
+   "required": [
+    "contact_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ai-assistant-backend.brevo.com/{contact_id}/action-summary"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "getContactActionSummary:e.query({query:e=>`/${e}/action-summary`}) // called with the contact id"
+  },
+  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. Only requested when the AI sales agent is enabled for the organization."
+ },
+ {
+  "id": "inferred.crm.list_missions",
+  "area": "Sales CRM",
+  "name": "List AI sales missions",
+  "description": "Lists the sales-assistant missions of the organization, with search, status filter and paging.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "offset": {
+     "type": "integer",
+     "description": "number of missions to skip"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size, 1 to 100"
+    },
+    "search": {
+     "type": "string",
+     "description": "text to search in mission names"
+    },
+    "status": {
+     "type": "string",
+     "description": "mission status filter"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ai-assistant-backend.brevo.com/missions",
+   "query": {
+    "offset": "{{offset}}",
+    "limit": "{{limit}}",
+    "search": "{{search}}",
+    "status": "{{status}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "getMissions:e.query({query:(e={})=>({url:\"/missions\",params:s(e)}) // s -> {offset:page*size,limit,search,status}"
+  },
+  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. limit is clamped to 1..100 by the UI. The AI sales assistant is a gated feature."
+ },
+ {
+  "id": "inferred.crm.enroll_contacts_in_mission",
+  "area": "Sales CRM",
+  "name": "Enroll contacts in an AI sales mission",
+  "description": "Adds contacts to a sales-assistant mission, either a list of ids or the whole current selection (contact list bulk action, contact page).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "mission_id": {
+     "type": "string",
+     "description": "mission id"
+    },
+    "entity_type": {
+     "type": "string",
+     "description": "'contact'"
+    },
+    "entity_ids": {
+     "type": "array",
+     "description": "contact ids as strings"
+    },
+    "all_selected": {
+     "type": "boolean",
+     "description": "enroll the whole filtered selection"
+    },
+    "ids": {
+     "type": "array",
+     "description": "ids sent with all_selected"
+    },
+    "fe_query": {
+     "type": "object",
+     "description": "filter query of the contact list"
+    },
+    "search_by": {
+     "type": "string",
+     "description": "search text of the contact list"
+    }
+   },
+   "required": [
+    "mission_id",
+    "entity_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ai-assistant-backend.brevo.com/missions/{mission_id}/enroll",
+   "body": {
+    "entity_type": "{{entity_type}}",
+    "entity_ids": "{{entity_ids}}",
+    "all_selected": "{{all_selected}}",
+    "ids": "{{ids}}",
+    "fe_query": "{{fe_query}}",
+    "search_by": "{{search_by}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "url:`/missions/${e}/enroll`,method:\"POST\",body:t?{entity_type:\"contact\",all_selected:!0,ids:...,fe_query:o,search_by:s}:{entity_type:\"contact\",entity_ids:...}"
+  },
+  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. Either entity_ids, or all_selected with the list query (fe_query, search_by, ids). Enrolled contacts may be contacted by the AI agent later. The company variant of this call is not visible in the corpus."
+ },
+ {
+  "id": "inferred.crm.get_ai_summary",
+  "area": "Sales CRM",
+  "name": "Get the AI summary of a contact or company",
+  "description": "Returns the AI-generated summary shown at the top of a contact or company page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "entity_type": {
+     "type": "string",
+     "description": "contact or company"
+    },
+    "entity_id": {
+     "type": "string",
+     "description": "id of the contact or company"
+    }
+   },
+   "required": [
+    "entity_type",
+    "entity_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ai-assistant-backend.brevo.com/{entity_type}/{entity_id}/summary"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/072c65fb119fe48a.js",
+   "snippet": "getObjectSummary:e.query({query:e=>{let{entityType:t,entityId:a}=e;return{url:`${Zd.getAiAssistantBaseUrl()}/${t}/${a}/summary`,method:\"GET\""
+  },
+  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. entity_type values handled by the widget: contact, company."
+ },
+ {
+  "id": "inferred.crm.regenerate_ai_summary",
+  "area": "Sales CRM",
+  "name": "Regenerate the AI summary of a contact or company",
+  "description": "Asks the AI assistant to rebuild the summary of a contact or company (Regenerate button of the summary card).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "entity_type": {
+     "type": "string",
+     "description": "contact or company"
+    },
+    "entity_id": {
+     "type": "string",
+     "description": "id of the contact or company"
+    }
+   },
+   "required": [
+    "entity_type",
+    "entity_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ai-assistant-backend.brevo.com/{entity_type}/{entity_id}/summary-regenerate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/072c65fb119fe48a.js",
+   "snippet": "regenerateObjectSummary:e.mutation({query:e=>{...return{url:`${Zd.getAiAssistantBaseUrl()}/${t}/${a}/summary-regenerate`,method:\"POST\""
+  },
+  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. No body. May consume AI quota."
+ },
+ {
+  "id": "inferred.crm.send_ai_summary_feedback",
+  "area": "Sales CRM",
+  "name": "Rate an AI summary",
+  "description": "Sends thumbs up/down feedback, with an optional comment, on the AI summary of a contact or company.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "entity_type": {
+     "type": "string",
+     "description": "contact or company"
+    },
+    "entity_id": {
+     "type": "string",
+     "description": "id of the contact or company"
+    },
+    "feedback_type": {
+     "type": "string",
+     "description": "feedback kind (positive or negative)"
+    },
+    "feedback_detail": {
+     "type": "string",
+     "description": "free-text detail"
+    }
+   },
+   "required": [
+    "entity_type",
+    "entity_id",
+    "feedback_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ai-assistant-backend.brevo.com/{entity_type}/{entity_id}/summary/feedback",
+   "body": {
+    "feedback_type": "{{feedback_type}}",
+    "feedback_detail": "{{feedback_detail}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/072c65fb119fe48a.js",
+   "snippet": "url:`${Zd.getAiAssistantBaseUrl()}/${t}/${a}/summary/feedback`,method:\"POST\",body:{feedback_type:n,feedback_detail:d}"
+  },
+  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. Allowed feedback_type values are not visible in the code read."
+ },
+ {
+  "id": "inferred.crm.complete_company_in_mission",
+  "area": "Sales CRM",
+  "name": "Remove a company from an AI sales mission",
+  "description": "Takes a company out of a sales-assistant mission, recording the outcome (company page > mission card > Remove).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "mission_id": {
+     "type": "string",
+     "description": "mission id"
+    },
+    "company_id": {
+     "type": "string",
+     "description": "company id"
+    },
+    "outcome": {
+     "type": "string",
+     "description": "reason / outcome code"
+    },
+    "outcome_detail": {
+     "type": "string",
+     "description": "free-text detail"
+    }
+   },
+   "required": [
+    "mission_id",
+    "company_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ai-assistant-backend.brevo.com/missions/{mission_id}/companies/{company_id}/complete",
+   "body": {
+    "outcome": "{{outcome}}",
+    "outcome_detail": "{{outcome_detail}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/072c65fb119fe48a.js",
+   "snippet": "url:`${Zd.getAiAssistantBaseUrl()}/missions/${t}/companies/${a}/complete`,method:\"POST\",body:{outcome:d,outcome_detail:n}"
+  },
+  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. Stops the planned AI actions for that company. Outcome values not visible."
+ },
+ {
+  "id": "inferred.crm.remove_contact_from_mission",
+  "area": "Sales CRM",
+  "name": "Remove a contact from an AI sales mission",
+  "description": "Takes a contact out of a sales-assistant mission, recording the outcome (contact or company page > mission card > Remove).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "mission_id": {
+     "type": "string",
+     "description": "mission id"
+    },
+    "contact_id": {
+     "type": "string",
+     "description": "contact id"
+    },
+    "outcome": {
+     "type": "string",
+     "description": "reason / outcome code"
+    },
+    "outcome_detail": {
+     "type": "string",
+     "description": "free-text detail"
+    }
+   },
+   "required": [
+    "mission_id",
+    "contact_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ai-assistant-backend.brevo.com/missions/{mission_id}/contacts/{contact_id}/remove",
+   "body": {
+    "mission_id": "{{mission_id}}",
+    "contact_id": "{{contact_id}}",
+    "outcome": "{{outcome}}",
+    "outcome_detail": "{{outcome_detail}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/072c65fb119fe48a.js",
+   "snippet": "url:`${Zd.getAiAssistantBaseUrl()}/missions/${t}/contacts/${a}/remove`,method:\"POST\",body:{mission_id:t,contact_id:a,outcome:d,outcome_detail:n}"
+  },
+  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. The body repeats mission_id and contact_id. Stops the planned AI actions for that contact."
+ },
+ {
+  "id": "inferred.crm.chat_about_deal_insight",
+  "area": "Sales CRM",
+  "name": "Ask the AI about a deal or pipeline insight",
+  "description": "Opens a chat with the AI assistant about an insight card of a deal or of a pipeline (deals board > Intelligence strip > card).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request body, sent as is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ai-assistant-backend.brevo.com/object-intelligence/chat",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://crm.brevo.com",
+   "file": "discovery/bundles/raw/9b8e4e11d9336ede.js",
+   "snippet": "p=(e=(()=>`${h.t.AI_ASSISTANT_BACKEND_API_URL}/object-intelligence/chat`)())=>new f({url:e}) // f extends the AG-UI HttpAgent, credentials:\"include\""
+  },
+  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. POST comes from the AG-UI HttpAgent base class (its requestInit sets method POST, Accept text/event-stream); the answer is an event stream, not JSON. Body is the agent run input (threadId, messages, and {entity_type: deal|pipeline, entity_id, insight_card:{id}}); passed through."
+ }
+]

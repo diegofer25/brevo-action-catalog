@@ -1,0 +1,1245 @@
+[
+ {
+  "id": "inferred.forms.get_popup_form_settings",
+  "area": "Forms and landing pages",
+  "name": "Get pop-up form display settings",
+  "description": "Reads the display settings of a pop-up subscription form (Contacts > Forms > Pop-ups, settings page): trigger, page targeting, marketing pressure, lists, website, status.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "form id (hash) from the forms listing"
+    }
+   },
+   "required": [
+    "form_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/forms/{form_id}/settings/popups"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "getFormsSettingsById:e.query({query:e=>`/forms/${e}/settings/popups`,providesTags:[\"GETSettings\"]})"
+  },
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Response read by the UI as {popupConfig:{name,pageConfig,trigger,marketingPressure,contactLists,domain},status,isDesignReady,formSettings,audienceConfig}. Pop-ups need the Brevo tracker installed on a website."
+ },
+ {
+  "id": "inferred.forms.update_popup_form_settings",
+  "area": "Forms and landing pages",
+  "name": "Update pop-up form display settings (activate, deactivate, targeting)",
+  "description": "Saves the display settings of a pop-up form: when it appears (trigger), on which pages, how often, which lists receive the contacts; the same call with state on/off activates or deactivates the pop-up from the forms listing.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "form id (hash) from the forms listing"
+    },
+    "state": {
+     "type": "string",
+     "enum": [
+      "on",
+      "off"
+     ],
+     "description": "activate or deactivate the pop-up"
+    },
+    "name": {
+     "type": "string",
+     "description": "pop-up name"
+    },
+    "trigger": {
+     "type": "object",
+     "description": "when it shows, e.g. {type:'page_load',delay:0}"
+    },
+    "pageConfig": {
+     "type": "object",
+     "description": "page targeting {type:'all'|'include'|'exclude', included/excluded:[{condition,value}]}"
+    },
+    "marketingPressure": {
+     "type": "object",
+     "description": "{minVisits,maxViewsPerVisitor,timeBetweenViews}"
+    },
+    "contactLists": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "ids of the lists subscribers are added to"
+    },
+    "domain": {
+     "type": "object",
+     "description": "website the pop-up is shown on"
+    },
+    "audienceConfig": {
+     "type": "object",
+     "description": "audience filter (who sees it)"
+    },
+    "formSettings": {
+     "type": "object",
+     "description": "consent/confirmation settings when that section is saved: {confirmationType, doubleConfirmationEmailTemplate, finalConfirmationEmailTemplate, finalConfirmationEnabled, spamCheckEnabled, preventFreeEmails}"
+    }
+   },
+   "required": [
+    "form_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/forms/{form_id}/settings/popups",
+   "body": {
+    "state": "{{state}}",
+    "name": "{{name}}",
+    "trigger": "{{trigger}}",
+    "pageConfig": "{{pageConfig}}",
+    "marketingPressure": "{{marketingPressure}}",
+    "contactLists": "{{contactLists}}",
+    "domain": "{{domain}}",
+    "audienceConfig": "{{audienceConfig}}",
+    "formSettings": "{{formSettings}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "setFormSettings:e.mutation({query:({formId:e,settings:t})=>({url:`/forms/${e}/settings/popups`,method:\"PATCH\",body:t})"
+  },
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Two mutations share this path: updateSettings sends {state:'on'|'off'}; setFormSettings sends {...popupConfig, ...editedSection, contactLists:[ids], audienceConfig} (formSettings only when the edited section carries it). Field shapes are read from how the UI destructures the GET response, not from a captured body."
+ },
+ {
+  "id": "inferred.forms.save_popup_form_design",
+  "area": "Forms and landing pages",
+  "name": "Save pop-up form design",
+  "description": "Saves the design of a pop-up form from the pop-up editor (drag and drop blocks, styles) and flags whether the design is ready to publish.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "form id (hash) from the forms listing"
+    },
+    "body": {
+     "type": "object",
+     "description": "design document produced by the pop-up editor plus isDesignReady (boolean)"
+    }
+   },
+   "required": [
+    "form_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/forms/{form_id}/popup-design",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "setFormDesign:e.mutation({query:({formId:e,formData:t,isDesignReady:a=!1})=>({url:`forms/${e}/popup-design`,method:\"PATCH\",body:{...t,isDesignReady:a}})})"
+  },
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Body = editor formData spread at top level + isDesignReady; the formData fields are built inside the editor library and not visible here, so the body is a pass-through."
+ },
+ {
+  "id": "inferred.forms.get_popup_form_page_design",
+  "area": "Forms and landing pages",
+  "name": "Get the design of one page of a pop-up form",
+  "description": "Loads the design of a specific page/step of a pop-up form in the pop-up editor (for example when switching between the form step and the confirmation step).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "form id (hash) from the forms listing"
+    },
+    "page_id": {
+     "type": "string",
+     "description": "id of the page/step inside the pop-up design"
+    }
+   },
+   "required": [
+    "form_id",
+    "page_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/forms/{form_id}/designs/{page_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "getFormDataForSpecificPage:e.query({query:({formId:e,pageId:t})=>({url:`/forms/${e}/designs/${t}`,method:\"GET\"})})"
+  },
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Called lazily by the pop-up Editor chunk (useLazyGetFormDataForSpecificPageQuery). Response shape not seen."
+ },
+ {
+  "id": "inferred.forms.create_default_unsubscription_page",
+  "area": "Forms and landing pages",
+  "name": "Create the default unsubscription page",
+  "description": "Creates the account's default unsubscription page in a given language; the unsubscription pages listing calls it automatically when the account has none yet.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "locale": {
+     "type": "string",
+     "description": "language code of the page, e.g. en, fr, pt (UI takes it from the tmpl_lang cookie)"
+    }
+   },
+   "required": [
+    "locale"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/unsubscription-pages/create-default",
+   "body": {
+    "locale": "{{locale}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "createDefaultUnsubscriptionPage:e.mutation({query:e=>({url:\"/unsubscription-pages/create-default\",method:\"POST\",body:e})"
+  },
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Body {locale} seen at the call site M({locale:e}) fired when the listing returns totalRecords 0 with no search."
+ },
+ {
+  "id": "inferred.forms.update_unsubscription_page_messages",
+  "area": "Forms and landing pages",
+  "name": "Update unsubscription page messages",
+  "description": "Saves the messages step of an unsubscription page (confirmation / success and error texts shown to the contact after unsubscribing).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_id": {
+     "type": "string",
+     "description": "unsubscription page id"
+    },
+    "messages": {
+     "type": "object",
+     "description": "messages configuration of the page"
+    }
+   },
+   "required": [
+    "page_id",
+    "messages"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}/messages",
+   "body": {
+    "data": "{{messages}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms.brevo.com",
+   "file": "discovery/bundles/raw/057f53a6eebdd02f.js",
+   "snippet": "O=(e,t)=>n=>(n(k()),a.A.patch(`/forms-api/unsubscription-pages/${e}/messages`,{data:t})"
+  },
+  "notes": "axios client with baseURL FORMS_API_URL; body is wrapped as {data: messages} like the sibling setup/design/settings/finalize steps that were captured live. The inner fields of messages are not visible. Also defined in forms-popup (unsubscription-pages/${e}/messages)."
+ },
+ {
+  "id": "inferred.forms.add_tracked_website",
+  "area": "Forms and landing pages",
+  "name": "Add a website for pop-ups / web push tracking",
+  "description": "Registers a website domain in the account so that the Brevo tracker can show pop-ups (or web push prompts) on it. This is the 'Add website' modal of the pop-ups and push settings screens.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string",
+     "description": "origin of the website, e.g. https://www.example.com"
+    },
+    "appName": {
+     "type": "string",
+     "enum": [
+      "popup",
+      "push"
+     ],
+     "description": "which app adds the website (popup by default)"
+    }
+   },
+   "required": [
+    "domain"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/tracked-domains",
+   "query": {
+    "appName": "{{appName}}"
+   },
+   "body": {
+    "domain": "{{domain}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "addDomain:async(r,i=!1)=>{...(0,n.apiClient)(e,i?`config/main-domain?appName=${a}`:`tracked-domains?appName=${a}`,{data:r,env:t})"
+  },
+  "notes": "Uses the shared apiClient (POST when a body is passed, GET otherwise) on API_URL = FORMS_API_URL + '/forms-api'. Body {domain: new URL(input).origin}. An RTK twin addDomain (POST /tracked-domains, no appName) exists in the same bundle. The website still has to be verified by installing the tracker."
+ },
+ {
+  "id": "inferred.forms.change_main_website",
+  "area": "Forms and landing pages",
+  "name": "Change the main tracked website",
+  "description": "Replaces the account's main website used for pop-ups / web push (the 'Change website' modal shown when the main website is not validated yet).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string",
+     "description": "origin of the new main website, e.g. https://www.example.com"
+    },
+    "appName": {
+     "type": "string",
+     "enum": [
+      "popup",
+      "push"
+     ],
+     "description": "which app changes the website (popup by default)"
+    }
+   },
+   "required": [
+    "domain"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/config/main-domain",
+   "query": {
+    "appName": "{{appName}}"
+   },
+   "body": {
+    "domain": "{{domain}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "addDomain:async(r,i=!1)=>{...(0,n.apiClient)(e,i?`config/main-domain?appName=${a}`:`tracked-domains?appName=${a}`,{data:r,env:t})"
+  },
+  "notes": "Uses the shared apiClient (POST when a body is passed, GET otherwise) on API_URL = FORMS_API_URL + '/forms-api'. Chosen when the modal is opened in CHANGE_WEBSITE mode (second argument true). Body {domain}."
+ },
+ {
+  "id": "inferred.forms.get_tracker_onboarding_requirements",
+  "area": "Forms and landing pages",
+  "name": "Get pop-up / tracker onboarding requirements",
+  "description": "Returns what is still missing before pop-ups can be used (website added, tracker installed...); the pop-ups onboarding screen polls it while the user installs the tracker.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/onboarding-requirements"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "f=(0,i.useCallback)(async()=>{...const e=await(0,n.apiClient)(g,\"onboarding-requirements\",{env:h});r(e),p(!0)"
+  },
+  "notes": "Uses the shared apiClient (POST when a body is passed, GET otherwise) on API_URL = FORMS_API_URL + '/forms-api'. No parameters; polled with a configurable interval. Response shape not seen."
+ },
+ {
+  "id": "inferred.forms.create_popup_campaign",
+  "area": "Forms and landing pages",
+  "name": "Create a pop-up campaign",
+  "description": "Creates a new pop-up campaign (name, optional folder and tags) from the 'Create a pop-up' screen; the UI then opens its settings page /campaigns/popup/{id}.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_name": {
+     "type": "string",
+     "description": "pop-up name"
+    },
+    "folder_path": {
+     "type": "string",
+     "description": "folder path to file it under (empty for none)"
+    },
+    "tag_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "ids of tags to attach"
+    }
+   },
+   "required": [
+    "campaign_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/popup-messages",
+   "body": {
+    "campaign_name": "{{campaign_name}}",
+    "folder_path": "{{folder_path}}",
+    "tag_ids": "{{tag_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-popup-campaign.brevo.com",
+   "file": "discovery/bundles/raw/83a2af79cf63f793.js",
+   "snippet": "reducerPath:\"creationAPI\",baseQuery:(0,r.WA)(\"FORMS_API_URL\")...createCampaign:e.mutation({query:e=>({url:\"/forms-api/popup-messages\",method:\"POST\",body:e})})"
+  },
+  "notes": "Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Body {campaign_name, folder_path, tag_ids} built in CampaignSetup (discovery/bundles/raw/107f5b116455eefb.js); response read as {campaignId}. Feature is rollout-gated (visible_channel_listing must include popup)."
+ },
+ {
+  "id": "inferred.forms.list_popup_campaigns",
+  "area": "Forms and landing pages",
+  "name": "List pop-up campaigns",
+  "description": "Lists the account's pop-up campaigns with search, status filter, folder and tag filters and pagination (Campaigns > Pop-ups tab of the unified campaign listing).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "search text on the name"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size (UI default 20)"
+    },
+    "offset": {
+     "type": "integer",
+     "description": "number of items to skip"
+    },
+    "status": {
+     "type": "string",
+     "description": "status filter, e.g. on, off, draft"
+    },
+    "folderPath": {
+     "type": "string",
+     "description": "folder path filter"
+    },
+    "tagIds": {
+     "type": "string",
+     "description": "tag ids filter"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/popup-messages",
+   "query": {
+    "query": "{{query}}",
+    "limit": "{{limit}}",
+    "offset": "{{offset}}",
+    "status": "{{status}}",
+    "folderPath": "{{folderPath}}",
+    "tagIds": "{{tagIds}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "l=e=>({url:`/popup-messages?${(0,s.eA)(e.query,o.go.POPUP)}`}) ... reducerPath:\"popupAPI\",baseQuery:(0,i.Ay)(\"FORMS_API_URL\",\"forms-api\")"
+  },
+  "notes": "Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Query built as {query,limit,offset,folderPath,tagIds,status}, empty values dropped. Response read as {popupMessages:[...], totalRecords}. Exact status values and tagIds encoding are guessed."
+ },
+ {
+  "id": "inferred.forms.delete_popup_campaigns",
+  "area": "Forms and landing pages",
+  "name": "Delete pop-up campaigns",
+  "description": "Permanently deletes one or several pop-up campaigns selected in the Campaigns > Pop-ups listing.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "ids of the pop-up campaigns to delete (campaignId values from the listing)"
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://forms-api.brevo.com/forms-api/popup-messages",
+   "body": {
+    "ids": "{{ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "d=e=>({url:\"/popup-messages\",method:\"DELETE\",body:{ids:e}}) ... deletePopupCampaigns:e.mutation({query:d,invalidatesTags:g})"
+  },
+  "notes": "Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). DELETE with a JSON body {ids:[...]}. Id type (string vs number) not visible."
+ },
+ {
+  "id": "inferred.forms.duplicate_popup_campaign",
+  "area": "Forms and landing pages",
+  "name": "Duplicate a pop-up campaign",
+  "description": "Creates a copy of an existing pop-up campaign from the Campaigns > Pop-ups listing.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "popup_id": {
+     "type": "string",
+     "description": "popup campaign (popup message) id"
+    }
+   },
+   "required": [
+    "popup_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/popup-messages/{popup_id}/duplicate",
+   "body": {}
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "m=e=>({url:`/popup-messages/${e}/duplicate`,method:\"POST\",body:{}}) ... duplicatePopupCampaign:e.mutation({query:m})"
+  },
+  "notes": "Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Empty JSON body. Response shape not seen."
+ },
+ {
+  "id": "inferred.forms.get_popup_campaign_settings",
+  "area": "Forms and landing pages",
+  "name": "Get pop-up campaign settings",
+  "description": "Reads the settings of a pop-up campaign: name, status, where it appears (websites, mobile platforms, pages), when (trigger, schedule), who (audience) and how often.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "popup_id": {
+     "type": "string",
+     "description": "popup campaign (popup message) id"
+    }
+   },
+   "required": [
+    "popup_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/popup-messages/{popup_id}/settings"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "getPopupMessageSettings:e.query({query:e=>`popup-messages/${e}/settings`,providesTags:(e,t,a)=>[{type:\"PopupMessageSettings\",id:a}]})"
+  },
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Response read as {name,status,isDesignReady,editorType,popupConfig:{trigger,marketingPressure,pageConfig},mobilePlatforms,selectedWebsites,audienceConfig,schedule}. Also called from unified-campaign-listing."
+ },
+ {
+  "id": "inferred.forms.update_popup_campaign_settings",
+  "area": "Forms and landing pages",
+  "name": "Update pop-up campaign settings (activate, deactivate, targeting)",
+  "description": "Saves the settings of a pop-up campaign (name, trigger, page targeting, display frequency, websites / mobile platforms, audience) and, with state on/off, activates (optionally with a schedule) or deactivates it. An active pop-up is shown to visitors of the selected websites.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "popup_id": {
+     "type": "string",
+     "description": "popup campaign (popup message) id"
+    },
+    "state": {
+     "type": "string",
+     "enum": [
+      "on",
+      "off"
+     ],
+     "description": "activate or deactivate the campaign"
+    },
+    "schedule": {
+     "type": "object",
+     "description": "optional schedule sent with state on, e.g. {startTime,endTime}"
+    },
+    "name": {
+     "type": "string",
+     "description": "campaign name"
+    },
+    "trigger": {
+     "type": "object",
+     "description": "{type:'page_load'|..., delay:seconds, eventNames:[...]}"
+    },
+    "marketingPressure": {
+     "type": "object",
+     "description": "{minVisits,maxViewsPerVisitor,timeBetweenViews:'<n>m'|'<n>h'}"
+    },
+    "mobilePlatforms": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "mobile platforms: ios, android"
+    },
+    "selectedWebsites": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "tracked website domains where it appears"
+    },
+    "pageConfig": {
+     "type": "object",
+     "description": "{type:'all'} | {type:'include',included:[{condition,value}]} | {type:'exclude',excluded:[...]}"
+    },
+    "audienceConfig": {
+     "type": "object",
+     "description": "audience filter (who sees it)"
+    }
+   },
+   "required": [
+    "popup_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/popup-messages/{popup_id}/settings",
+   "body": {
+    "state": "{{state}}",
+    "schedule": "{{schedule}}",
+    "name": "{{name}}",
+    "trigger": "{{trigger}}",
+    "marketingPressure": "{{marketingPressure}}",
+    "mobilePlatforms": "{{mobilePlatforms}}",
+    "selectedWebsites": "{{selectedWebsites}}",
+    "pageConfig": "{{pageConfig}}",
+    "audienceConfig": "{{audienceConfig}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/a0287e1d9c4a59af.js",
+   "snippet": "t.trigger={type:a.type,delay:a.delay??0}...t.pageConfig={type:\"all\"}...n=await W({id:i,...a}) | Pe: const a={state:\"on\"};e?.schedule&&(a.schedule=e.schedule)"
+  },
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Mutation updatePopupMessageSettings = PATCH popup-messages/${id}/settings with the remaining fields as body (6a589021466007f7.js); the listing sends only {state:'on'|'off'}. The UI refuses activation until audience, websites, trigger and design are set."
+ },
+ {
+  "id": "inferred.forms.get_popup_campaign",
+  "area": "Forms and landing pages",
+  "name": "Get a pop-up campaign with its design",
+  "description": "Loads a pop-up campaign and its design for the pop-up editor (drag and drop or HTML); with templateId it returns the campaign pre-filled with a gallery template.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "popup_id": {
+     "type": "string",
+     "description": "popup campaign (popup message) id"
+    },
+    "templateId": {
+     "type": "string",
+     "description": "optional gallery template id to start the design from"
+    }
+   },
+   "required": [
+    "popup_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/popup-messages/{popup_id}",
+   "query": {
+    "templateId": "{{templateId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "getPopupMessage:e.query({...return`/popup-messages/${t}${a?`?templateId=${encodeURIComponent(a)}`:\"\"}`}})"
+  },
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Used by the CampaignEditor and HtmlEditor chunks; the HTML editor reads html_content, css_content, backgroundImage and popupMessage.selectedWebsites from the response."
+ },
+ {
+  "id": "inferred.forms.save_popup_campaign_design",
+  "area": "Forms and landing pages",
+  "name": "Save pop-up campaign design",
+  "description": "Saves the design of a pop-up campaign from the editor: drag and drop blocks with entry/exit animations, or raw HTML and CSS in the HTML editor.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "popup_id": {
+     "type": "string",
+     "description": "popup campaign (popup message) id"
+    },
+    "editorType": {
+     "type": "string",
+     "enum": [
+      "drag_and_drop",
+      "html"
+     ],
+     "description": "which editor produced the design"
+    },
+    "configuration": {
+     "type": "object",
+     "description": "drag and drop: editor configuration (container, styles)"
+    },
+    "design": {
+     "type": "array",
+     "description": "drag and drop: design blocks of the pop-up"
+    },
+    "entryAnimation": {
+     "description": "drag and drop: appearance animation (configuration.container.appearance)"
+    },
+    "exitAnimation": {
+     "description": "drag and drop: disappearance animation (configuration.container.disappearance)"
+    },
+    "htmlContent": {
+     "type": "string",
+     "description": "HTML editor: HTML of the pop-up"
+    },
+    "cssContent": {
+     "type": "string",
+     "description": "HTML editor: CSS of the pop-up"
+    },
+    "jsContent": {
+     "type": "string",
+     "description": "HTML editor: JS of the pop-up (UI sends an empty string)"
+    }
+   },
+   "required": [
+    "popup_id",
+    "editorType"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/popup-messages/{popup_id}/design",
+   "body": {
+    "editorType": "{{editorType}}",
+    "configuration": "{{configuration}}",
+    "design": "{{design}}",
+    "entryAnimation": "{{entryAnimation}}",
+    "exitAnimation": "{{exitAnimation}}",
+    "htmlContent": "{{htmlContent}}",
+    "cssContent": "{{cssContent}}",
+    "jsContent": "{{jsContent}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "savePopupMessageDesign:e.mutation({query:({popupMessageId:e,payload:t})=>({url:`/popup-messages/${e}/design`,method:\"PATCH\",body:t})"
+  },
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Body keys come from the helpers in the CampaignEditor chunk (discovery/bundles/raw/0c6d97e988196bc9.js): drag and drop sends {editorType:'drag_and_drop',configuration,design,entryAnimation,exitAnimation}; the HTML editor sends {editorType:'html',htmlContent,cssContent,jsContent}. Inner shape of configuration/design is built by the editor library and not visible."
+ },
+ {
+  "id": "inferred.forms.reset_popup_campaign_design",
+  "area": "Forms and landing pages",
+  "name": "Reset pop-up campaign design",
+  "description": "Discards the current design of a pop-up campaign so that a new template or editor type can be chosen ('Reset design' in the campaign settings page).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "popup_id": {
+     "type": "string",
+     "description": "popup campaign (popup message) id"
+    }
+   },
+   "required": [
+    "popup_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/popup-messages/{popup_id}/reset-design",
+   "body": {}
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "resetPopupMessageDesign:e.mutation({query:({id:e})=>({url:`/popup-messages/${e}/reset-design`,method:\"POST\",body:{}})"
+  },
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Empty JSON body. Marked destructive because the saved design is lost; the UI asks for confirmation in a modal first."
+ },
+ {
+  "id": "inferred.forms.get_popup_campaign_thumbnail",
+  "area": "Forms and landing pages",
+  "name": "Get pop-up campaign preview thumbnail",
+  "description": "Returns the generation status and URL of the preview image of a pop-up campaign; the settings page polls it every 5 seconds while the thumbnail is being created or updated.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "popup_id": {
+     "type": "string",
+     "description": "popup campaign (popup message) id"
+    }
+   },
+   "required": [
+    "popup_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/popup-messages/{popup_id}/thumbnail"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/6a589021466007f7.js",
+   "snippet": "getPopupMessageThumbnail:e.query({query:e=>`/popup-messages/${e}/thumbnail`,providesTags:(e,t,a)=>[{type:\"PopupMessageThumbnail\",id:a}]})"
+  },
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Response read as {status: ''|creating|updating|generated|failed, url}."
+ },
+ {
+  "id": "inferred.forms.list_popup_gallery_templates",
+  "area": "Forms and landing pages",
+  "name": "List pop-up gallery templates",
+  "description": "Lists the ready-made pop-up templates offered when choosing a design for a pop-up campaign, for the drag and drop editor or the HTML editor.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "editorType": {
+     "type": "string",
+     "enum": [
+      "drag_and_drop",
+      "html"
+     ],
+     "description": "editor the templates are for (UI default drag_and_drop)"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/popup-messages/gallery-templates",
+   "query": {
+    "editorType": "{{editorType}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms-popup.brevo.com",
+   "file": "discovery/bundles/raw/a0287e1d9c4a59af.js",
+   "snippet": "r=`${p.$[i].FORMS_API_URL}/forms-api`...(0,u.apiClient)(r,`popup-messages/gallery-templates?editorType=${s}`,{env:i})"
+  },
+  "notes": "Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). GET through the shared apiClient (no body). Template objects are rendered with id, name, description, thumbnail."
+ },
+ {
+  "id": "inferred.forms.get_landing_page_site",
+  "area": "Forms and landing pages",
+  "name": "Get a landing page (site) with its content",
+  "description": "Loads a landing page built with the new Brevo landing page editor: name, subdomain, theme, settings, pages with their blocks, publication status and lock version.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "site_id": {
+     "type": "string",
+     "description": "landing page (site) id"
+    }
+   },
+   "required": [
+    "site_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://landing-pages-api.brevo.com/landing-pages/sites/{site_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "landing-page.brevo.com",
+   "file": "discovery/bundles/raw/7c6db7eef97aafa7.js",
+   "snippet": "n(66540).lh.injectEndpoints({endpoints:e=>({getSite:e.query({query:e=>`sites/${e}`,keepUnusedDataFor:0})"
+  },
+  "notes": "Base = landing-pages-api host + '/landing-pages/' (RTK baseQuery with credentials). Landing pages are plan-gated (add-on; quota 0 on Free) and the new editor only loads when the account has brevoEditorEnabled. Response read as {id,name,subdomain,status,publishedAt,theme,settings,chrome,pages[],lockVersion}; 404 means the page does not exist."
+ },
+ {
+  "id": "inferred.forms.create_landing_page_site",
+  "area": "Forms and landing pages",
+  "name": "Create a landing page",
+  "description": "Creates a new landing page (blank or from a gallery template) in the new Brevo landing page editor and returns its id.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "landing page name"
+    },
+    "theme": {
+     "type": "object",
+     "description": "theme tokens (colours, fonts)"
+    },
+    "settings": {
+     "type": "object",
+     "description": "site settings, including locale"
+    },
+    "chrome": {
+     "type": "object",
+     "description": "shared blocks (header/footer) and their designs: {sharedBlocks, designs}"
+    },
+    "pages": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     },
+     "description": "pages: [{id,name,kind,isIndex,slug,content:{variants,designs},settings,schemaVersion}]"
+    }
+   },
+   "required": [
+    "name",
+    "pages"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://landing-pages-api.brevo.com/landing-pages/sites",
+   "body": {
+    "name": "{{name}}",
+    "theme": "{{theme}}",
+    "settings": "{{settings}}",
+    "chrome": "{{chrome}}",
+    "pages": "{{pages}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "landing-page.brevo.com",
+   "file": "discovery/bundles/raw/7c6db7eef97aafa7.js",
+   "snippet": "createSite:e.mutation({query:e=>({url:\"sites\",method:\"POST\",body:e})}) ... create:async t=>{...createSite.initiate((0,l.QX)(t),{track:!1})"
+  },
+  "notes": "Base = landing-pages-api host + '/landing-pages/' (RTK baseQuery with credentials). Landing pages are plan-gated (add-on; quota 0 on Free) and the new editor only loads when the account has brevoEditorEnabled. Body serialised by QX(): {name,theme,settings:{...,locale},chrome:{sharedBlocks,designs},pages:[...]}. Counts against the landing page quota."
+ },
+ {
+  "id": "inferred.forms.save_landing_page_site",
+  "area": "Forms and landing pages",
+  "name": "Save a landing page",
+  "description": "Saves the full content of a landing page from the new Brevo landing page editor (name, theme, settings, pages and blocks), using optimistic locking.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "site_id": {
+     "type": "string",
+     "description": "landing page (site) id"
+    },
+    "lockVersion": {
+     "type": "integer",
+     "description": "lockVersion returned by the last get/save; a stale value is refused with 409"
+    },
+    "name": {
+     "type": "string",
+     "description": "landing page name"
+    },
+    "theme": {
+     "type": "object",
+     "description": "theme tokens"
+    },
+    "settings": {
+     "type": "object",
+     "description": "site settings, including locale"
+    },
+    "chrome": {
+     "type": "object",
+     "description": "{sharedBlocks, designs}"
+    },
+    "pages": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     },
+     "description": "all pages with their content"
+    }
+   },
+   "required": [
+    "site_id",
+    "lockVersion",
+    "name",
+    "pages"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://landing-pages-api.brevo.com/landing-pages/sites/{site_id}",
+   "body": {
+    "lockVersion": "{{lockVersion}}",
+    "name": "{{name}}",
+    "theme": "{{theme}}",
+    "settings": "{{settings}}",
+    "chrome": "{{chrome}}",
+    "pages": "{{pages}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "landing-page.brevo.com",
+   "file": "discovery/bundles/raw/7c6db7eef97aafa7.js",
+   "snippet": "saveSite:e.mutation({query:({id:e,body:t})=>({url:`sites/${e}`,method:\"POST\",body:t})}) ... const t={...(0,l.QX)(i),lockVersion:n}"
+  },
+  "notes": "Base = landing-pages-api host + '/landing-pages/' (RTK baseQuery with credentials). Landing pages are plan-gated (add-on; quota 0 on Free) and the new editor only loads when the account has brevoEditorEnabled. Same body as create plus lockVersion; the whole site is sent each time (not a partial update). Whether publishing goes through this call or another one was not found in the code."
+ },
+ {
+  "id": "inferred.forms.delete_landing_page_site",
+  "area": "Forms and landing pages",
+  "name": "Delete a landing page (new editor)",
+  "description": "Permanently deletes a landing page created with the new Brevo landing page editor (Delete in the landing pages listing menu).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "site_id": {
+     "type": "string",
+     "description": "landing page (site) id"
+    }
+   },
+   "required": [
+    "site_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://landing-pages-api.brevo.com/landing-pages/sites/{site_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "landing-page.brevo.com",
+   "file": "discovery/bundles/raw/7c6db7eef97aafa7.js",
+   "snippet": "deleteSite:e.mutation({query:e=>({url:`sites/${e}`,method:\"DELETE\"}),invalidatesTags:[\"getPagesList\"]})"
+  },
+  "notes": "Base = landing-pages-api host + '/landing-pages/' (RTK baseQuery with credentials). Landing pages are plan-gated (add-on; quota 0 on Free) and the new editor only loads when the account has brevoEditorEnabled. The listing uses this for pages flagged isBrevoEditor; legacy pages are deleted with POST /page/{id} {action:'delete'} instead. Unpublish in the same menu is also the legacy call POST /page/{id} {action:'unpublish'} (already cataloged as forms_pages.update_landing_page)."
+ },
+ {
+  "id": "inferred.forms.list_landing_page_templates",
+  "area": "Forms and landing pages",
+  "name": "List landing page templates",
+  "description": "Lists the ready-to-use landing page templates of the template gallery ('Create a landing page'), with search and category filter; also returns the category list.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "search": {
+     "type": "string",
+     "description": "search text"
+    },
+    "category": {
+     "type": "string",
+     "description": "category filter (values come from the categories field of the response)"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "max templates to return (UI uses 100, or 1 to fetch categories only)"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://landing-pages-api.brevo.com/landing-pages/templates",
+   "query": {
+    "search": "{{search}}",
+    "category": "{{category}}",
+    "limit": "{{limit}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "landing-page.brevo.com",
+   "file": "discovery/bundles/raw/763e2eecf280fbc8.js",
+   "snippet": "g=d.lh.injectEndpoints({endpoints:e=>({getTemplates:e.query({query:e=>({url:\"templates\",params:u(e)})})"
+  },
+  "notes": "Base = landing-pages-api host + '/landing-pages/' (RTK baseQuery with credentials). Landing pages are plan-gated (add-on; quota 0 on Free) and the new editor only loads when the account has brevoEditorEnabled. Empty params are dropped. Response read as {templates:[{id,key,name,description,thumbnail,...}], categories:[...]}."
+ },
+ {
+  "id": "inferred.forms.get_landing_page_template",
+  "area": "Forms and landing pages",
+  "name": "Get a landing page template",
+  "description": "Fetches one landing page template with its full content (theme, settings, pages), as done when a template is chosen in the gallery before the page is created from it.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "string",
+     "description": "template id from the templates list"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://landing-pages-api.brevo.com/landing-pages/templates/{template_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "landing-page.brevo.com",
+   "file": "discovery/bundles/raw/763e2eecf280fbc8.js",
+   "snippet": "getTemplate:e.query({query:e=>`templates/${encodeURIComponent(e)}`,keepUnusedDataFor:0})"
+  },
+  "notes": "Base = landing-pages-api host + '/landing-pages/' (RTK baseQuery with credentials). Landing pages are plan-gated (add-on; quota 0 on Free) and the new editor only loads when the account has brevoEditorEnabled. Response read as {content:{theme,settings,chrome,pages}}; the UI then turns it into a create-landing-page call."
+ }
+]

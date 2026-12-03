@@ -1,0 +1,911 @@
+[
+ {
+  "id": "inferred.automations.dismiss_shared_audience_settings",
+  "area": "Automations",
+  "name": "Dismiss the shared audience settings notice of an automation",
+  "description": "Dismisses the shared audience settings banner for one automation in the editor.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation (workflow) id"
+    }
+   },
+   "required": [
+    "workflow_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/shared/dismiss",
+   "query": {
+    "audience": "true",
+    "workflow_id": "{{workflow_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "dismissSharedAudienceSettings:\"workflow/shared/dismiss?audience=true&workflow_id=:id\" ... return(0,n.client)(a,{method:\"POST\"})"
+  },
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body). No body; audience=true is fixed in the URL template."
+ },
+ {
+  "id": "inferred.automations.create_workflow_with_ai",
+  "area": "Automations",
+  "name": "Generate an automation with AI from a prompt",
+  "description": "Sends a written request to the AI workflow generator (\"Write a prompt\" in the creation modal) and gets back a generated automation to open in the editor.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "user_request": {
+     "type": "string",
+     "description": "the prompt describing the automation"
+    },
+    "account_email": {
+     "type": "string",
+     "description": "email of the account"
+    }
+   },
+   "required": [
+    "user_request"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/create-ai",
+   "body": {
+    "user_request": "{{user_request}}",
+    "account_email": "{{account_email}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/13968b318de7592d.js",
+   "snippet": "return k(`${n}/workflow/create-ai`,{method:\"POST\",data:t},e) ... createWorkflow:e=>{s(!0),o(null),d({user_request:e,account_email:t})}"
+  },
+  "notes": "Host from AUTOMATION_API_URL. Response: output.workflow_id (or output.summary on failure) and langfuse_trace_id. Shown only when metaInfo has \"ai-prompt-to-workflow-enabled\"."
+ },
+ {
+  "id": "inferred.automations.get_ecommerce_onboarding_activation",
+  "area": "Automations",
+  "name": "Get the status of an ecommerce onboarding automation activation",
+  "description": "Polls the status of the \"create and activate a premade automation\" operation started from the ecommerce onboarding flow.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "premade_id": {
+     "type": "integer",
+     "description": "id of the premade template being activated"
+    }
+   },
+   "required": [
+    "premade_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/ecommerce-onboarding/activations/{premade_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/13968b318de7592d.js",
+   "snippet": "const a=t?.get?.(\"Location\")||`/workflow/ecommerce-onboarding/activations/${n}` ... a=await fa(c,{method:\"GET\",returnResponse:!0},t,...)"
+  },
+  "notes": "The URL normally comes from the Location header of the 202 answer of workflow/create; this path is the fallback the code builds. Response has status succeeded/failed, scenario_id, is_active, email_template_ids."
+ },
+ {
+  "id": "inferred.automations.delete_classic_workflow",
+  "area": "Automations",
+  "name": "Delete a classic-editor automation",
+  "description": "Deletes an automation built with the classic editor from the automations listing.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation (workflow) id"
+    }
+   },
+   "required": [
+    "workflow_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "let o=(0,d.buildUrl)(\"updateWorkflow\",{id:e}),i=r.DW;return t&&(i=r.dE,o+=\"/status\",...),(0,n.client)(o,{method:i,data:a})"
+  },
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body). DW=\"DELETE\" is used when is_new_editor is false; no body is sent in that branch. Every caller found in the corpus passes is_new_editor:true (PUT .../status with \"delete\"), so this DELETE branch is only reachable for classic automations."
+ },
+ {
+  "id": "inferred.automations.update_classic_workflow",
+  "area": "Automations",
+  "name": "Update a classic-editor automation",
+  "description": "Updates an automation from the automations listing (for example its status) when it was built with the classic editor; new-editor automations go through the status endpoint.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation (workflow) id"
+    },
+    "body": {
+     "type": "object",
+     "description": "request payload, sent as JSON as-is"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": "updateWorkflow",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/5b77fe150d1026e9.js",
+   "snippet": "async({id:e,data:t,is_new_editor:n=!1})=>{const a=n?`workflow/${e}/status`:`workflow/${e}`;return(0,r.S)(a,{method:\"PUT\",data:t})}"
+  },
+  "notes": "Path resolved against AUTOMATION_API_URL by the listing fetch wrapper. The body is supplied by a caller that is not in the corpus, so it is a pass-through (probably {status})."
+ },
+ {
+  "id": "inferred.automations.list_incomplete_migrations",
+  "area": "Automations",
+  "name": "List automations with an incomplete migration",
+  "description": "Returns the classic automations whose migration to the new editor is not finished, optionally for one migration phase (pre, migration, post).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "phase": {
+     "type": "string",
+     "enum": [
+      "pre",
+      "migration",
+      "post"
+     ],
+     "description": "migration phase"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/incomplete-migrations",
+   "query": {
+    "phase": "{{phase}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "const a=e?(0,d.buildUrl)(\"getIncompleteMigrations\",null,{phase:e}):(0,d.buildUrl)(\"getIncompleteMigrations\") ... getIncompleteMigrations:\"incomplete-migrations\""
+  },
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body). Only relevant for accounts that still have classic-editor automations."
+ },
+ {
+  "id": "inferred.automations.send_workflow_event",
+  "area": "Automations",
+  "name": "Record an automation usage event",
+  "description": "Sends a product-usage event about automations (workflow created, activated, stopped, deleted, onboarding started).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "event_name": {
+     "type": "string",
+     "description": "e.g. \"workflow created\", \"workflow stopped\""
+    },
+    "source": {
+     "type": "string",
+     "description": "e.g. automation"
+    },
+    "workflowID": {
+     "type": "string",
+     "description": "automation id"
+    },
+    "event_description": {
+     "type": "string",
+     "description": "readable description"
+    },
+    "status": {
+     "type": "string",
+     "description": "e.g. deleted"
+    },
+    "workflow_type": {
+     "type": "string",
+     "description": "e.g. premade, custom, AI_generated"
+    }
+   },
+   "required": [
+    "event_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/sendEvent",
+   "body": {
+    "event_name": "{{event_name}}",
+    "source": "{{source}}",
+    "workflowID": "{{workflowID}}",
+    "event_description": "{{event_description}}",
+    "status": "{{status}}",
+    "workflow_type": "{{workflow_type}}"
+   }
+  },
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "const u=async e=>{const t=(0,d.buildUrl)(\"sendWorkflowEvent\");await(0,n.client)(t,{method:\"POST\",data:e})}",
+   "captures": [
+    "c131187"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer"
+  },
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body). Analytics only. Fields seen at call sites: event_name, source (\"automation\"), workflowID, event_description, status, workflow_type."
+ },
+ {
+  "id": "inferred.automations.disable_deferred_notification",
+  "area": "Automations",
+  "name": "Dismiss the deferred contacts notification",
+  "description": "Turns off the notification about deferred (queued) contacts shown in the automation sidebar.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/disableDeferredNotification"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "const e=(0,r.buildUrl)(\"disableDeferredNotification\");return(0,n.client)(e,{method:\"POST\"})"
+  },
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body). No body."
+ },
+ {
+  "id": "inferred.automations.notify_feature_interest",
+  "area": "Automations",
+  "name": "Ask to be notified about a coming-soon automation feature",
+  "description": "Registers interest in an automation feature marked \"coming soon\" in the editor.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request payload, sent as JSON as-is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/feature/notification",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "const t=(0,c.buildUrl)(\"notifyComingSoon\");return(0,n.client)(t,{method:\"POST\",data:e}) ... notifyComingSoon:\"workflow/feature/notification\""
+  },
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body). The body is supplied by a caller whose fields are not visible, so it is a pass-through."
+ },
+ {
+  "id": "inferred.automations.swap_branch_steps",
+  "area": "Automations",
+  "name": "Swap the branches of a condition step",
+  "description": "Swaps the yes/no branches under a condition step of an automation.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation (workflow) id"
+    },
+    "step_id": {
+     "type": "integer",
+     "description": "id of the condition step"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "step_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step/swap",
+   "body": {
+    "step_id": "{{step_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "l=(0,A.buildUrl)(\"swapStep\",{id:o});try{(await(0,r.client)(l,{method:\"PUT\",data:{step_id:+n}})).status"
+  },
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body)."
+ },
+ {
+  "id": "inferred.automations.move_step",
+  "area": "Automations",
+  "name": "Move a step inside an automation",
+  "description": "Moves a step to another position of the automation (drag and drop on the canvas).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation (workflow) id"
+    },
+    "step_id": {
+     "type": "integer",
+     "description": "id of the step to move"
+    },
+    "next": {
+     "type": "integer",
+     "description": "id of the step that will follow it, 0 if none"
+    },
+    "previous": {
+     "type": "integer",
+     "description": "id of the step that will precede it, 0 right after a trigger"
+    },
+    "condition_node": {
+     "type": "string",
+     "description": "target branch of a parent condition: \"0\"/\"1\" or a branch index"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "step_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/movestep",
+   "body": {
+    "next": "{{next}}",
+    "previous": "{{previous}}",
+    "step_id": "{{step_id}}",
+    "condition_node": "{{condition_node}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "h=(0,A.buildUrl)(\"moveStep\",{id:a}) ... e={next:...,previous:...,step_id:n?.backendId} ... (await(0,r.client)(h,{method:\"PUT\",data:e})).status"
+  },
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body)."
+ },
+ {
+  "id": "inferred.automations.rename_step",
+  "area": "Automations",
+  "name": "Rename a step of an automation",
+  "description": "Sets a custom name on a step of an automation.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request payload, sent as JSON as-is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/steps/customize-name",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "U=(0,n.zD)(\"automationEditor/updateStepName\",async e=>{const t=(0,A.buildUrl)(\"customizeStepName\");try{await(0,r.client)(t,{method:\"PUT\",data:e})"
+  },
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body). The payload is passed whole from a caller whose fields are not visible (expected: workflow id, step id, name), so it is a pass-through."
+ },
+ {
+  "id": "inferred.automations.undo_deleted_step",
+  "area": "Automations",
+  "name": "Restore a deleted step or trigger",
+  "description": "Restores the step, trigger or split that was just deleted in the editor (Undo).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "encrypted_data": {
+     "type": "string",
+     "description": "client-encoded description of the deleted node"
+    }
+   },
+   "required": [
+    "encrypted_data"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/undoDeletedData",
+   "body": {
+    "encrypted_data": "{{encrypted_data}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "h=(0,A.buildUrl)(\"undoDeletedData\"),y={encrypted_data:g};if((await(0,r.client)(h,{method:\"POST\",data:y})).status)"
+  },
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body). encrypted_data is the deleted node description ({data, type, workflow_id}) encoded by a client-side helper (ZC) whose algorithm was not analysed, so this cannot be built by hand without it."
+ },
+ {
+  "id": "inferred.automations.check_sender_status",
+  "area": "Automations",
+  "name": "Check the validation status of a sender",
+  "description": "Checks whether a sender chosen in an email step is validated and can be used by the automation.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_id": {
+     "type": "integer",
+     "description": "sender id"
+    }
+   },
+   "required": [
+    "sender_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/sender/validatorStatus",
+   "body": {
+    "sender_id": "{{sender_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/2e34072971d3ee80.js",
+   "snippet": "ue=async e=>{const t=(0,A.buildUrl)(\"checkSenderStatus\");try{return await(0,r.client)(t,{method:\"POST\",data:{sender_id:e}})}"
+  },
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body). POST used for a lookup; nothing is modified as far as the code shows."
+ },
+ {
+  "id": "inferred.automations.send_ai_workflow_feedback",
+  "area": "Automations",
+  "name": "Rate an AI-generated automation",
+  "description": "Sends the thumbs up/down rating and optional comment shown after an automation was generated with AI.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "trace_id": {
+     "type": "string",
+     "description": "trace id returned by the AI generation"
+    },
+    "score_value": {
+     "type": "number",
+     "description": "rating value"
+    },
+    "comment": {
+     "type": "string",
+     "description": "optional comment"
+    }
+   },
+   "required": [
+    "trace_id",
+    "score_value"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/ai-feedback",
+   "body": {
+    "trace_id": "{{trace_id}}",
+    "score_value": "{{score_value}}",
+    "comment": "{{comment}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/220c27af7d630021.js",
+   "snippet": "const e={trace_id:o,score_value:t};n&&(e.comment=n),(0,Et.client)(\"workflow/ai-feedback\",{method:\"POST\",data:e})"
+  },
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body). trace_id is the langfuse_trace_id returned by workflow/create-ai (kept in sessionStorage)."
+ },
+ {
+  "id": "inferred.automations.remove_contact_from_workflow",
+  "area": "Automations",
+  "name": "Remove a contact from an automation",
+  "description": "Removes a contact from an automation it is currently in (\"Remove\" on the automation card of the contact details page).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "remove_contacts": {
+     "type": "array",
+     "description": "one entry per contact to remove",
+     "items": {
+      "type": "object",
+      "properties": {
+       "new_editor": {
+        "type": "boolean",
+        "description": "automation uses the new editor"
+       },
+       "sid": {
+        "type": "integer",
+        "description": "automation id"
+       },
+       "step_id": {
+        "type": "integer",
+        "description": "step the contact is in"
+       },
+       "uid": {
+        "type": "integer",
+        "description": "contact id"
+       },
+       "email": {
+        "type": "string",
+        "description": "contact email"
+       },
+       "scenario_name": {
+        "type": "string",
+        "description": "automation name"
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "remove_contacts"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://workflow-apis.brevo.com/v1/scenarios/activecontacts",
+   "body": {
+    "remove_contacts": "{{remove_contacts}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts-details.brevo.com",
+   "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
+   "snippet": "baseQuery:(0,o.A)(\"AUTOMATION_WORKFLOW_URL\") ... deleteWorkflow:e.query({query:e=>({url:\"v1/scenarios/activecontacts\",method:\"DELETE\",body:e})})"
+  },
+  "notes": "Base AUTOMATION_WORKFLOW_URL (https://workflow-apis.brevo.com). Body from the call site in AutomationCard: {remove_contacts:[{new_editor, sid: workflow id, step_id, uid: contact id, email, scenario_name}]}."
+ },
+ {
+  "id": "inferred.automations.get_workflow_info",
+  "area": "Automations",
+  "name": "Get the names of automations by id",
+  "description": "Resolves automation ids to their basic info (name); used by the CRM task card to show which automation created a task.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "automation ids"
+    }
+   },
+   "required": [
+    "workflow_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/getworkflowinfo",
+   "body": {
+    "workflow_ids": "{{workflow_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://crm.brevo.com",
+   "file": "discovery/bundles/raw/c0fe8784eeaadc9e.js",
+   "snippet": "await fetch(`${a}/v1/workflow/getworkflowinfo`,{method:\"POST\",credentials:\"include\",...,body:JSON.stringify({workflow_ids:[t]})})"
+  },
+  "notes": "Base AUTOMATION_WORKFLOW_URL. POST used for a lookup. Response: workflows[] with name."
+ },
+ {
+  "id": "inferred.transactional.check_sender_dependencies",
+  "area": "Transactional email and developer settings",
+  "name": "Check which automations use a sender",
+  "description": "Lists the automations that depend on a sender, shown before the sender is deleted on the Senders page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "entity_id": {
+     "type": "integer",
+     "description": "sender id"
+    }
+   },
+   "required": [
+    "entity_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://automation-engine-http-public.brevo.com/dependency/check/sender",
+   "query": {
+    "entity_id": "{{entity_id}}"
+   }
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://ip-management.brevo.com",
+   "file": "discovery/bundles/raw/c41f0329c11ba819.js",
+   "snippet": "production:\"https://automation-engine-http-public.brevo.com\"} ... d=o.A.create({baseURL:r,withCredentials:!0,timeout:3e4}) ... d.get(`/dependency/check/sender?entity_id=${e}`)",
+   "captures": [
+    "c192476"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c192476: HTTP 200"
+  },
+  "notes": "Host hard-coded in the senders/IP micro-frontend (axios, withCredentials). Sibling of the already catalogued dependency/check/list|list-folder|segment. Response: data[]."
+ },
+ {
+  "id": "inferred.contacts.check_consent_group_dependencies",
+  "area": "Contacts",
+  "name": "Check whether consent groups are used by campaigns or automations",
+  "description": "Tells whether any consent group is referenced by a dependent of the given type (campaign by default) and how many, used in the contacts app before changing consent groups.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "dependent_type": {
+     "type": "string",
+     "description": "type of dependent to look for, default campaign"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://automation-engine-http-public.brevo.com/dependency/exists",
+   "query": {
+    "entity_type": "consent-group",
+    "dependent_type": "{{dependent_type}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "baseQuery:(0,o.A)(\"AUTOMATION_ENGINE_URL\") ... url:`/dependency/exists?entity_type=consent-group&dependent_type=${e}`"
+  },
+  "notes": "Base AUTOMATION_ENGINE_URL. entity_type is fixed to consent-group in the code; other values are not seen. Response: {exists, count}."
+ },
+ {
+  "id": "inferred.automations.delete_integration_workflow",
+  "area": "Automations",
+  "name": "Delete an integration workflow",
+  "description": "Deletes a workflow-based (n8n) integration from the \"Manage integrations\" page of the app store.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "string",
+     "description": "id of the integration workflow"
+    }
+   },
+   "required": [
+    "workflow_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://integration-workflow-backend.brevo.com/user_workflows/{workflow_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "n=`${h.A.N8N_INTEGRATIONS_API_URL}/user_workflows/${encodeURIComponent(t)}`;return(0,_.S)(n,{method:\"DELETE\"})"
+  },
+  "notes": "Base N8N_INTEGRATIONS_API_URL. No body. The page only offers it to users with the integrations delete permission."
+ },
+ {
+  "id": "inferred.automations.deactivate_integration_workflow",
+  "area": "Automations",
+  "name": "Deactivate an integration workflow",
+  "description": "Deactivates a workflow-based (n8n) integration from the \"Manage integrations\" page of the app store.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "string",
+     "description": "id of the integration workflow"
+    }
+   },
+   "required": [
+    "workflow_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://integration-workflow-backend.brevo.com/workflows/{workflow_id}/deactivate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "n=`${h.A.N8N_INTEGRATIONS_API_URL}/workflows/${encodeURIComponent(t)}/deactivate`;return(0,_.S)(n,{method:\"POST\"})"
+  },
+  "notes": "Base N8N_INTEGRATIONS_API_URL. No body. The matching activate call is not in the corpus (the n8n micro-frontend chunks were not downloaded)."
+ },
+ {
+  "id": "inferred.automations.activate_automation_app",
+  "area": "Automations",
+  "name": "Activate the Automation app for the account",
+  "description": "Enables the Automation app on the account from the automation onboarding page (\"Activate\" button), which creates the automation database for the account.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://automation.brevo.com/web/activate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://workflow.brevo.com",
+   "file": "discovery/bundles/raw/5b77fe150d1026e9.js",
+   "snippet": "const e=`${y.A?.AUTOMATION_DOMAIN}/web/activate`;return(0,g.S)(e,{method:\"POST\"})"
+  },
+  "notes": "Legacy host AUTOMATION_DOMAIN called with credentials from the workflow app. No body. Only meaningful for accounts where automation is not yet activated (metaInfo.is_ma_db_created false)."
+ }
+]

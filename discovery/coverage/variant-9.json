@@ -1,0 +1,22 @@
+[
+ "push_pop_ups.pop_up_and_in_app_campaigns.set_pop_up_audience",
+ "push_pop_ups.pop_up_and_in_app_campaigns.set_pop_up_platforms_and_pages",
+ "push_pop_ups.pop_up_and_in_app_campaigns.set_pop_up_trigger_and_display_frequency",
+ "push_pop_ups.pop_up_and_in_app_campaigns.activate_or_schedule_a_pop_up",
+ "billing_plans.plan_management.add_or_remove_monthly_emails_from_the_plan",
+ "billing_plans.add_ons_and_credits.buy_prepaid_email_credits",
+ "billing_plans.add_ons_and_credits.buy_prepaid_sms_or_whatsapp_credits",
+ "billing_plans.add_ons_and_credits.buy_additional_push_subscribers",
+ "billing_plans.add_ons_and_credits.buy_additional_marketing_seats",
+ "billing_plans.add_ons_and_credits.add_a_sales_package_or_sales_seats",
+ "billing_plans.add_ons_and_credits.buy_the_remove_brevo_logo_add_on",
+ "billing_plans.add_ons_and_credits.buy_multi_language_packages",
+ "billing_plans.payment_methods.add_a_payment_method",
+ "billing_plans.billing_information.add_or_change_the_tax_number_vat_gst_sst",
+ "wallet.wallet_passes.set_wallet_pass_style_brand_colors_logo",
+ "wallet.wallet_passes.add_or_reorder_wallet_pass_fields",
+ "wallet.wallet_passes.add_a_barcode_or_qr_code_to_a_wallet_pass",
+ "ad_studio.setup.add_a_product",
+ "phone.phone_lines.rename_phone_line",
+ "phone.phone_lines.configure_phone_line"
+]

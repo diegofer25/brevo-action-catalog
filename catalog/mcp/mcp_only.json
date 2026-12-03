@@ -1,0 +1,830 @@
+[
+ {
+  "id": "mcp.agent_insight_invoke_agent",
+  "name": "Answer an analytics question about email, SMS or WhatsApp performance",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "description": "Answers any natural-language analytics question about the account's messaging performance, across marketing email campaigns, transactional email, SMS campaigns, transactional SMS and WhatsApp. Use it whenever the user asks for a figure or rate (sends, deliveries, opens, clicks, bounces, unsubscribes, WhatsApp read rate), a trend (\"compare my open rates over the last 6 months\"), a ranking (\"which campaign performed best\"), a breakdown by campaign, contact list, segment or sender, an industry benc",
+  "kind": "read",
+  "visibility": "public",
+  "inputs": {
+   "properties": {
+    "question": {
+     "description": "The analytics question, in natural language and in the user's own words (for example \"What was my open rate last month?\"). Keep the channel and period the user gave.",
+     "type": "string"
+    },
+    "session_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Conversation identity. Omit on the first call (one is generated and returned); send it back to continue the conversation."
+    }
+   },
+   "required": [
+    "question"
+   ],
+   "type": "object"
+  },
+  "request": {
+   "transport": "mcp",
+   "tool": "agent_insight_invoke_agent",
+   "method": "POST",
+   "url": "https://mcp.brevo.com/v1/brevo/mcp"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "mcp_tools_list": "recon/mcp/tools.json",
+   "annotations": {
+    "title": "Answer an analytics question about email, SMS or WhatsApp performance",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  "notes": "Only Brevo's official MCP server offers this (no REST operation). Needs BREVO_MCP_API_KEY.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Asked: how many marketing email campaigns sent in last 30 days and average open rate",
+   "confirmed_by": "Answer 'Nothing was sent in the last 30 days' with rows sent_campaigns=0; consistent with api.get_email_campaigns showing only drafts; session_id returned",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T22:47:37+00:00",
+   "file": "verification/public-other.jsonl"
+  }
+ },
+ {
+  "id": "mcp.branding_get_brand",
+  "name": "Get the brand kit",
+  "area": "Templates, media and brand",
+  "description": "Get the account's brand kit (logo, colors, fonts and social links) and its website. Use it before writing an email so the email uses the customer's real logo, colors and fonts, and always before changing the kit with the update brand tool (`branding_update_brand`).",
+  "kind": "read",
+  "visibility": "public",
+  "inputs": {
+   "properties": {},
+   "type": "object"
+  },
+  "request": {
+   "transport": "mcp",
+   "tool": "branding_get_brand",
+   "method": "POST",
+   "url": "https://mcp.brevo.com/v1/brevo/mcp"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "mcp_tools_list": "recon/mcp/tools.json",
+   "annotations": {
+    "title": "Get the brand kit",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  "notes": "Only Brevo's official MCP server offers this (no REST operation). Needs BREVO_MCP_API_KEY.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read the brand kit via MCP",
+   "confirmed_by": "Returned website='' and an unfetched empty branding object (account has never set a brand kit; consistent with fetch result below not being saved)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T22:47:37+00:00",
+   "file": "verification/public-other.jsonl"
+  }
+ },
+ {
+  "id": "mcp.branding_update_brand",
+  "name": "Update the brand kit",
+  "area": "Templates, media and brand",
+  "description": "Save the account's brand kit. This overwrites what is stored and refreshes the thumbnails of branded templates. Always read the current kit first with the get brand tool (`branding_get_brand`), show the user what will change, and save only after they say yes. To change one part (for example only the colors), send that part with `partialUpdateField`. Never send a partial kit without `partialUpdateField`: everything left out would be erased.",
+  "kind": "write",
+  "visibility": "public",
+  "inputs": {
+   "properties": {
+    "colors": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "default": null,
+     "description": "Brand colors. Each one exactly `#RRGGBB` (six hex digits, for example `#FF6A00`); `#FFF` or `rgb(...)` is refused."
+    },
+    "fonts": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "default": null,
+     "description": "Brand fonts. Each item is `{name, role, type, fallback?, id?}`. `role` is `paragraph` or `headings`. `type` is `standard`, `webfont` or `custom`. A `standard` font's `name` must be one of Arial, Arial Black, Comic Sans MS, Courier New, Georgia, Impact, Lucida Sans Unicode, Palatino, Tahoma, Times New Roman, Trebuchet MS, Verdana. A `webfont` must be in Brevo's web font list. `webfont` and `custom` fonts need a `fallback` from the standard list; a `custom` font needs the `id` of a font uploaded to the account."
+    },
+    "logo": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "URL of the logo image, or an empty string for no logo"
+    },
+    "partialUpdateField": {
+     "anyOf": [
+      {
+       "enum": [
+        "logo",
+        "colors",
+        "socialMediaLinks",
+        "fonts"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "The one part of the kit to change: `logo`, `colors`, `socialMediaLinks` or `fonts`. Only that field is saved and the rest of the kit is kept. Set it whenever only one part changes. Leave it out only to replace the whole kit, after the user has approved the full new kit: logo, colors and fonts that are not sent are emptied, and social links are removed."
+    },
+    "socialMediaLinks": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "default": null,
+     "description": "Social links. Each item is `{name, url, id?}`. `name` is one of facebook, twitter, youtube, instagram, linkedin, gplus, flickr, pinterest, vimeo, website, xing, archello, apple-music, bandcamp, deezer, discord, github, goodreads, houzz, line, medium, messenger, mixcloud, reddit, rss, skype, snapchat, soundcloud, spotify, telegram, tiktok, tripadvisor, whatsapp, link, wordpress, twitch, or `custom-icon` (which needs the `id` of an existing custom icon, see the get social icons tool). `url` is an `http(s)://` link, a `mailto:` address or a `tel:` number."
+    }
+   },
+   "type": "object"
+  },
+  "request": {
+   "transport": "mcp",
+   "tool": "branding_update_brand",
+   "method": "POST",
+   "url": "https://mcp.brevo.com/v1/brevo/mcp"
+  },
+  "status": "documented",
+  "public_equivalent": null,
+  "evidence": {
+   "mcp_tools_list": "recon/mcp/tools.json",
+   "annotations": {
+    "title": "Update the brand kit",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+   }
+  },
+  "notes": "Only Brevo's official MCP server offers this (no REST operation). Needs BREVO_MCP_API_KEY.",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Would overwrite the brand kit; task forbids saving brand changes unless restored, and the current kit is empty/unfetched so a faithful restore is not guaranteed; also out of rate-limit budget",
+   "ts": "2026-12-02T22:47:37+00:00",
+   "file": "verification/public-other.jsonl"
+  }
+ },
+ {
+  "id": "mcp.branding_update_brand_website",
+  "name": "Set the website of the brand kit",
+  "area": "Templates, media and brand",
+  "description": "Save the website the account's brand kit belongs to. This only stores the website on the brand kit; it does not change the organization's own website and does not look anything up. To get a brand kit suggestion from a website, use the fetch brand from website tool (`branding_fetch_brand_from_website`).",
+  "kind": "write",
+  "visibility": "public",
+  "inputs": {
+   "properties": {
+    "website": {
+     "description": "Website the brand kit belongs to, for example `acme.com` or `https://www.acme.com`. It is reduced to a host name and must end in a real top-level domain. An empty string clears the website. Ask the user before changing or clearing it.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "website"
+   ],
+   "type": "object"
+  },
+  "request": {
+   "transport": "mcp",
+   "tool": "branding_update_brand_website",
+   "method": "POST",
+   "url": "https://mcp.brevo.com/v1/brevo/mcp"
+  },
+  "status": "documented",
+  "public_equivalent": null,
+  "evidence": {
+   "mcp_tools_list": "recon/mcp/tools.json",
+   "annotations": {
+    "title": "Set the website of the brand kit",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  "notes": "Only Brevo's official MCP server offers this (no REST operation). Needs BREVO_MCP_API_KEY.",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Write to brand kit; would need set+confirm+restore+confirm (4 calls) and the rate-limit budget (85 non-contacts calls) did not allow it. Original value is '' which the tool says it can restore by sending an empty string.",
+   "ts": "2026-12-02T22:47:37+00:00",
+   "file": "verification/public-other.jsonl"
+  }
+ },
+ {
+  "id": "mcp.branding_fetch_brand_from_website",
+  "name": "Suggest a brand kit from a website",
+  "area": "Templates, media and brand",
+  "description": "Look up a website and suggest a brand kit (logo, colors, fonts, social links). Nothing is saved: show the suggestion to the user and save it with the update brand tool (`branding_update_brand`) only after they approve it. Each new domain uses one of the account's limited lookups (about 5 per 7 days), so do not retry or try variants of the domain.",
+  "kind": "write",
+  "visibility": "public",
+  "inputs": {
+   "properties": {
+    "website": {
+     "description": "Website to look up, for example `acme.com`. Use only a website the user named. It is reduced to a host name and must end in a real top-level domain.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "website"
+   ],
+   "type": "object"
+  },
+  "request": {
+   "transport": "mcp",
+   "tool": "branding_fetch_brand_from_website",
+   "method": "POST",
+   "url": "https://mcp.brevo.com/v1/brevo/mcp"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "mcp_tools_list": "recon/mcp/tools.json",
+   "annotations": {
+    "title": "Suggest a brand kit from a website",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+   }
+  },
+  "notes": "Only Brevo's official MCP server offers this (no REST operation). Needs BREVO_MCP_API_KEY.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Requested a brand-kit suggestion for https://example.com",
+   "confirmed_by": "Returned domain example.com, name Example, 3 hex colors; nothing saved (get_brand earlier showed empty kit; tool documented as non-saving)",
+   "error": "",
+   "diagnosis": "Consumes one of ~5 domain lookups per 7 days",
+   "ts": "2026-12-02T22:47:37+00:00",
+   "file": "verification/public-other.jsonl"
+  }
+ },
+ {
+  "id": "mcp.branding_get_social_icons",
+  "name": "List custom social icons",
+  "area": "Templates, media and brand",
+  "description": "List the account's custom social icons. Their `id` is what a `custom-icon` social link in the brand kit refers to.",
+  "kind": "read",
+  "visibility": "public",
+  "inputs": {
+   "properties": {},
+   "type": "object"
+  },
+  "request": {
+   "transport": "mcp",
+   "tool": "branding_get_social_icons",
+   "method": "POST",
+   "url": "https://mcp.brevo.com/v1/brevo/mcp"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "mcp_tools_list": "recon/mcp/tools.json",
+   "annotations": {
+    "title": "List custom social icons",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  "notes": "Only Brevo's official MCP server offers this (no REST operation). Needs BREVO_MCP_API_KEY.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Listed custom social icons via MCP",
+   "confirmed_by": "Returned {} (no custom icons on the account)",
+   "error": "",
+   "diagnosis": "Only an empty result could be observed",
+   "ts": "2026-12-02T22:47:37+00:00",
+   "file": "verification/public-other.jsonl"
+  }
+ },
+ {
+  "id": "mcp.branding_upsert_social_icon",
+  "name": "Add or update a custom social icon",
+  "area": "Templates, media and brand",
+  "description": "Add a custom social icon to the account, or update one when `id` is given. Ask the user before adding or changing an icon. To show it in emails, add a `custom-icon` social link with its `id` through the update brand tool (`branding_update_brand`).",
+  "kind": "write",
+  "visibility": "public",
+  "inputs": {
+   "properties": {
+    "thumbnailUrl": {
+     "description": "URL of the icon image. Use only an image the user gave; it is shown in their emails.",
+     "type": "string"
+    },
+    "title": {
+     "description": "Name of the icon. 1 to 50 letters, digits, spaces, `_` or `-`, starting with a letter or digit.",
+     "type": "string"
+    },
+    "id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "ID of an existing custom icon to update. Leave it out to add a new icon."
+    }
+   },
+   "required": [
+    "thumbnailUrl",
+    "title"
+   ],
+   "type": "object"
+  },
+  "request": {
+   "transport": "mcp",
+   "tool": "branding_upsert_social_icon",
+   "method": "POST",
+   "url": "https://mcp.brevo.com/v1/brevo/mcp"
+  },
+  "status": "documented",
+  "public_equivalent": null,
+  "evidence": {
+   "mcp_tools_list": "recon/mcp/tools.json",
+   "annotations": {
+    "title": "Add or update a custom social icon",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+   }
+  },
+  "notes": "Only Brevo's official MCP server offers this (no REST operation). Needs BREVO_MCP_API_KEY.",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Adds a custom social icon and the catalog has no delete for it, so the change could not be undone; task forbids saving social icon changes without restoring",
+   "ts": "2026-12-02T22:47:37+00:00",
+   "file": "verification/public-other.jsonl"
+  }
+ },
+ {
+  "id": "mcp.email_editor_convert_html",
+  "name": "Convert HTML into a drag-and-drop design",
+  "area": "Templates, media and brand",
+  "description": "Convert email HTML into a design for Brevo's drag-and-drop editor. Nothing is saved; to save the result as an editable template, pass `design` unmodified as `newsletterContent` to the email editor create template tool (`email_editor_create_template`). By default the HTML is first rewritten into shapes the converter understands, and the `normalizer` report lists every change; tell the user about anything in `normalizer.dropped` (content that was removed) and `normalizer.remaining` (problems left)",
+  "kind": "write",
+  "visibility": "public",
+  "inputs": {
+   "properties": {
+    "html": {
+     "description": "The email HTML to convert. Must not be blank; at most 2 MiB. The whole request body is limited to 5 MiB.",
+     "type": "string"
+    },
+    "format": {
+     "anyOf": [
+      {
+       "enum": [
+        "json",
+        "yaml"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Shape of `design` in the response. `json` (default) returns an object to pass unmodified as `newsletterContent` to the email editor create template tool (`email_editor_create_template`). `yaml` returns the same design as a YAML string, easier to read but not accepted by that tool."
+    },
+    "name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Template name stored on the design"
+    },
+    "normalize": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "default": null,
+     "description": "Rewrite the HTML into shapes the converter understands before converting it. Defaults to `true`; leave it on unless the user asks for the HTML to be converted as written. HTML larger than 128 KiB is never normalized; `normalizer.warning` then says so."
+    },
+    "subject": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Email subject stored on the design"
+    }
+   },
+   "required": [
+    "html"
+   ],
+   "type": "object"
+  },
+  "request": {
+   "transport": "mcp",
+   "tool": "email_editor_convert_html",
+   "method": "POST",
+   "url": "https://mcp.brevo.com/v1/brevo/mcp"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "mcp_tools_list": "recon/mcp/tools.json",
+   "annotations": {
+    "title": "Convert HTML into a drag-and-drop design",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+   }
+  },
+  "notes": "Only Brevo's official MCP server offers this (no REST operation). Needs BREVO_MCP_API_KEY.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Converted tiny HTML wrapped in a 600px table into a DnD design",
+   "confirmed_by": "design JSON contains the snippet text; normalizer report returned",
+   "error": "",
+   "diagnosis": "First attempt with bare <h1><p> (no 600px container table) returned 422 'could not find email container table'; executor reported status null instead of 422 for this MCP error",
+   "ts": "2026-12-02T22:42:13+00:00",
+   "file": "verification/public-other.jsonl"
+  }
+ },
+ {
+  "id": "mcp.email_editor_create_template",
+  "name": "Create a drag-and-drop email template",
+  "area": "Templates, media and brand",
+  "description": "Create an email template in the drag-and-drop editor, optionally from a design in the editor format (for example the result of an HTML conversion). Returns the ID of the new template, which the user can open and edit at `https://app.brevo.com/templates/email/edit/{id}`. Use this to save a converted or generated design as an editable template; for a code-only template from raw HTML, use `createSmtpTemplate` instead.",
+  "kind": "write",
+  "visibility": "public",
+  "inputs": {
+   "properties": {
+    "name": {
+     "description": "Name of the template, as shown in the templates list. Up to 100 characters, no HTML.",
+     "type": "string"
+    },
+    "locale": {
+     "anyOf": [
+      {
+       "enum": [
+        "en",
+        "fr",
+        "de",
+        "it",
+        "pt"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Locale of the editor for this template. Defaults to `en`."
+    },
+    "newsletterContent": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "default": null,
+     "description": "Design of the template in the drag-and-drop editor format, as returned by the HTML conversion. Pass it unmodified: the design is not validated or repaired. When omitted, an empty drag-and-drop template is created."
+    },
+    "previewText": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Preview text (pre-header) shown next to the subject in the inbox"
+    },
+    "senderId": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "ID of a sender of the account (see `GET /senders`). When omitted, the sender is set later in the editor; a template needs a sender before it can be sent."
+    },
+    "senderName": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Name shown as the sender. Defaults to the account's default sender name."
+    },
+    "subject": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Subject line of the template"
+    },
+    "type": {
+     "anyOf": [
+      {
+       "enum": [
+        "template",
+        "automation_template"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Kind of template to create. `template` for a campaign template, `automation_template` for an automation template. Defaults to `automation_template` when omitted."
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "type": "object"
+  },
+  "request": {
+   "transport": "mcp",
+   "tool": "email_editor_create_template",
+   "method": "POST",
+   "url": "https://mcp.brevo.com/v1/brevo/mcp"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "mcp_tools_list": "recon/mcp/tools.json",
+   "annotations": {
+    "title": "Create a drag-and-drop email template",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+   }
+  },
+  "notes": "Only Brevo's official MCP server offers this (no REST operation). Needs BREVO_MCP_API_KEY.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Saved the converted design as template zz-verify-api-dnd-template (senderId 1)",
+   "confirmed_by": "api.get_smtp_template id 10 returned it with the converted HTML",
+   "error": "",
+   "diagnosis": "RESIDUE: template id 10 (zz-verify-api-dnd-template-upd) is created active and could not be deactivated/deleted via public API (PUT 404, DELETE 405); needs manual delete in the UI",
+   "ts": "2026-12-02T22:42:13+00:00",
+   "file": "verification/public-other.jsonl"
+  }
+ },
+ {
+  "id": "mcp.email_editor_update_template",
+  "name": "Update a drag-and-drop email template",
+  "area": "Templates, media and brand",
+  "description": "Update an existing drag-and-drop email template, for example one created with `createTemplate`. Only the fields sent are changed. When `newsletterContent` is sent, it replaces the whole design and the HTML is rebuilt from it. Use this to fix or iterate on a saved template instead of creating a new one each time; for a code-only template made with `createSmtpTemplate`, use `updateSmtpTemplate` instead.",
+  "kind": "write",
+  "visibility": "public",
+  "inputs": {
+   "properties": {
+    "templateId": {
+     "description": "ID of the drag-and-drop template to update, as returned by `createTemplate`",
+     "type": "integer"
+    },
+    "locale": {
+     "anyOf": [
+      {
+       "enum": [
+        "en",
+        "fr",
+        "de",
+        "it",
+        "pt"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Locale of the editor for this template"
+    },
+    "name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "New name of the template, as shown in the templates list. Up to 100 characters, no HTML. Cannot be empty."
+    },
+    "newsletterContent": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "default": null,
+     "description": "New design of the template in the drag-and-drop editor format, as returned by the HTML conversion. It replaces the whole design, so send the complete design, not only the changed blocks. Pass it unmodified: the design is not validated or repaired. Only for drag-and-drop templates without an A/B test or multiple languages."
+    },
+    "previewText": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "New preview text (pre-header) shown next to the subject in the inbox"
+    },
+    "senderId": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "ID of a sender of the account (see `GET /senders`)"
+    },
+    "senderName": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "New name shown as the sender. An empty value resets it to the account's default sender name."
+    },
+    "subject": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "New subject line of the template"
+    }
+   },
+   "required": [
+    "templateId"
+   ],
+   "type": "object"
+  },
+  "request": {
+   "transport": "mcp",
+   "tool": "email_editor_update_template",
+   "method": "POST",
+   "url": "https://mcp.brevo.com/v1/brevo/mcp"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "mcp_tools_list": "recon/mcp/tools.json",
+   "annotations": {
+    "title": "Update a drag-and-drop email template",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  "notes": "Only Brevo's official MCP server offers this (no REST operation). Needs BREVO_MCP_API_KEY.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Renamed DnD template 10 to zz-verify-api-dnd-template-upd",
+   "confirmed_by": "api.get_smtp_template id 10 shows the new name",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T22:42:13+00:00",
+   "file": "verification/public-other.jsonl"
+  }
+ }
+]

@@ -1,0 +1,29 @@
+{
+  "name": "brevo-action-catalog",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "session": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/session.ts",
+    "record": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/record.ts",
+    "cap": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/cap.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "AUTH_DIR=$(mktemp -d) node --experimental-strip-types --disable-warning=ExperimentalWarning tools/redact.test.ts && node --experimental-strip-types --disable-warning=ExperimentalWarning tools/brevo.test.ts",
+    "crawl": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/crawl.ts",
+    "mcp": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/mcp.ts",
+    "build:public": "uv run -q --with pyyaml python -I tools/build_public.py",
+    "check:leaks": "sh tools/leakcheck.sh",
+    "build:catalog": "python3 -I tools/build_catalog.py",
+    "build:evidence": "python3 -I tools/export_evidence.py",
+    "mcp:serve": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/mcp-server.ts"
+  },
+  "dependencies": {
+    "playwright": "1.65.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

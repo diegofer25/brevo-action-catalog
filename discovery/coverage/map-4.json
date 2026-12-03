@@ -1,0 +1,452 @@
+{
+ "email_design_editor.content_library.use_a_canva_design_in_an_email": [
+  "inferred.templates.import_canva_design"
+ ],
+ "email_campaigns.email_editor.insert_a_canva_design_from_the_content_library": [
+  "inferred.templates.import_canva_design"
+ ],
+ "email_design_editor.html_editor.paste_custom_html_code_as_the_design": [
+  "email_campaigns.update_content_html"
+ ],
+ "email_campaigns.recipients.exclude_lists_or_unengaged_contacts_from_email_campaign_s_recipients": [
+  "email_campaigns.update_recipients"
+ ],
+ "email_campaigns.recipients.target_consent_groups_in_email_campaign_s_recipients": [
+  "email_campaigns.update_recipients"
+ ],
+ "email_campaigns.recipients.select_segment_recipients": [
+  "email_campaigns.update_recipients"
+ ],
+ "email_campaigns.create_and_configure.set_campaign_recipients": [
+  "email_campaigns.update_recipients"
+ ],
+ "email_campaigns.create_and_configure.select_consent_groups_to_target": [
+  "email_campaigns.update_recipients"
+ ],
+ "email_campaigns.create_and_configure.exclude_unengaged_contacts_from_a_campaign": [
+  "email_campaigns.update_recipients"
+ ],
+ "email_campaigns.create_and_configure.exclude_lists_segments_or_contacts_from_a_campaign": [
+  "email_campaigns.update_recipients"
+ ],
+ "email_campaigns.create_and_configure.filter_campaign_recipients_with_conditions": [
+  "email_campaigns.update_recipients"
+ ],
+ "email_campaigns.email_content.view_campaign_html": [
+  "email_campaigns.get_content",
+  "inferred.email_campaigns.get_campaign_html"
+ ],
+ "email_campaigns.email_content.create_html_campaign": [
+  "email_campaigns.create_campaign",
+  "email_campaigns.update_content_html"
+ ],
+ "email_campaigns.testing.send_test_email": [
+  "email_campaigns.send_test_email"
+ ],
+ "email_campaigns.preview_and_test.send_a_test_email_to_test_recipients": [
+  "email_campaigns.send_test_email"
+ ],
+ "email_campaigns.scheduling.schedule_with_ip_warmup": [
+  "email_campaigns.schedule_campaign"
+ ],
+ "email_campaigns.scheduling.schedule_with_domain_warmup": [
+  "email_campaigns.schedule_campaign"
+ ],
+ "email_campaigns.scheduling.schedule_send_at_best_time": [
+  "inferred.email_campaigns.schedule_campaign_best_time"
+ ],
+ "email_campaigns.sender.select_campaign_sender": [
+  "email_campaigns.update_sender"
+ ],
+ "email_campaigns.create_and_configure.set_the_campaign_sender": [
+  "email_campaigns.update_sender"
+ ],
+ "email_campaigns.reports.view_campaign_deliverability_tab": [
+  "email_campaigns.get_report_bounces"
+ ],
+ "email_campaigns.campaign_report.view_the_deliverability_tab": [
+  "email_campaigns.get_report_bounces"
+ ],
+ "email_campaigns.campaign_report.view_deliverability_breakdown_by_lists_or_domains": [
+  "email_campaigns.get_report_by_list",
+  "email_campaigns.get_report_by_domain"
+ ],
+ "email_campaigns.create_and_configure.list_email_campaigns": [
+  "email_campaigns.list_campaigns"
+ ],
+ "email_campaigns.create_and_configure.filter_the_campaign_listing_by_status": [
+  "email_campaigns.list_campaigns"
+ ],
+ "campaigns.tags.filter_campaigns_by_tags": [
+  "email_campaigns.list_campaigns"
+ ],
+ "email_campaigns.create_and_configure.create_an_email_campaign": [
+  "email_campaigns.create_campaign"
+ ],
+ "email_campaigns.create_and_configure.set_subject_line_and_preview_text": [
+  "email_campaigns.update_subject"
+ ],
+ "email_campaigns.create_and_configure.personalize_the_send_to_field": [
+  "email_campaigns.update_settings"
+ ],
+ "email_campaigns.create_and_configure.use_a_different_reply_to_address_for_a_campaign": [
+  "email_campaigns.update_settings"
+ ],
+ "email_campaigns.create_and_configure.activate_or_override_utm_tracking_for_a_campaign": [
+  "email_campaigns.update_settings"
+ ],
+ "email_campaigns.create_and_configure.ignore_list_custom_settings": [
+  "email_campaigns.update_settings"
+ ],
+ "email_campaigns.create_and_configure.embed_images_in_the_email": [
+  "email_campaigns.update_settings"
+ ],
+ "email_campaigns.create_and_configure.set_a_campaign_expiration_date": [
+  "email_campaigns.update_settings"
+ ],
+ "email_campaigns.create_and_configure.use_a_custom_unsubscribe_page_for_a_campaign": [
+  "email_campaigns.update_settings"
+ ],
+ "email_campaigns.create_and_configure.use_a_profile_update_form_for_a_campaign": [
+  "email_campaigns.update_settings"
+ ],
+ "email_campaigns.create_and_configure.edit_the_default_header_or_footer_for_a_campaign": [
+  "email_campaigns.update_settings"
+ ],
+ "email_campaigns.create_and_configure.enable_or_disable_the_mirror_link_for_a_campaign": [
+  "email_campaigns.update_settings"
+ ],
+ "email_campaigns.create_and_configure.add_an_attachment_to_a_campaign": [
+  "inferred.email_campaigns.upload_campaign_attachment"
+ ],
+ "email_campaigns.create_and_configure.api_delete_email_campaign": [
+  "email_campaigns.delete_campaigns"
+ ],
+ "email_campaigns.schedule_and_send.send_a_campaign_now": [
+  "inferred.email_campaigns.send_campaign_now"
+ ],
+ "email_campaigns.schedule_and_send.schedule_a_campaign_for_later": [
+  "email_campaigns.schedule_campaign"
+ ],
+ "email_campaigns.schedule_and_send.send_a_campaign_in_batches": [
+  "inferred.email_campaigns.schedule_campaign_in_batches"
+ ],
+ "email_campaigns.resend_and_manage.duplicate_an_email_campaign": [
+  "email_campaigns.duplicate_campaign"
+ ],
+ "email_campaigns.resend_and_manage.send_a_sent_campaign_to_new_contacts": [
+  "email_campaigns.send_to_new_contacts"
+ ],
+ "email_campaigns.resend_and_manage.resend_a_campaign_to_non_openers": [
+  "email_campaigns.resend_to_non_openers"
+ ],
+ "email_campaigns.resend_and_manage.resume_a_suspended_campaign": [
+  "email_campaigns.resume_campaign"
+ ],
+ "email_campaigns.resend_and_manage.archive_email_campaigns": [
+  "email_campaigns.archive_campaigns"
+ ],
+ "email_campaigns.resend_and_manage.bulk_archive_campaigns_exceeding_the_limit": [
+  "inferred.marketing_ai.bulk_archive_campaigns"
+ ],
+ "email_campaigns.resend_and_manage.edit_links_in_a_sent_campaign": [
+  "email_campaigns.update_campaign_link"
+ ],
+ "email_campaigns.resend_and_manage.suspend_or_cancel_scheduled_campaign": [
+  "email_campaigns.suspend_campaign",
+  "email_campaigns.cancel_campaign"
+ ],
+ "email_campaigns.resend_and_manage.unarchive_campaign": [
+  "email_campaigns.unarchive_campaigns"
+ ],
+ "email_campaigns.a_b_test.create_an_a_b_test_campaign": [
+  "email_campaigns.create_ab_campaign"
+ ],
+ "email_campaigns.a_b_test.set_subject_lines_a_and_b": [
+  "email_campaigns.update_ab_subjects"
+ ],
+ "email_campaigns.a_b_test.define_a_b_split_rules": [
+  "email_campaigns.update_ab_split_rules"
+ ],
+ "email_campaigns.a_b_test.view_the_a_b_test_report": [
+  "email_campaigns.get_ab_test_report"
+ ],
+ "email_campaigns.folders.create_a_folder_or_sub_folder": [
+  "templates_content.create_template_folder"
+ ],
+ "email_campaigns.folders.open_a_folder": [
+  "email_campaigns.list_folders"
+ ],
+ "email_campaigns.folders.rename_a_folder": [
+  "inferred.templates.rename_folder"
+ ],
+ "email_campaigns.folders.move_a_folder_into_another_folder": [
+  "inferred.templates.move_folder"
+ ],
+ "email_campaigns.folders.delete_a_folder": [
+  "inferred.templates.delete_folder"
+ ],
+ "email_campaigns.folders.move_campaigns_or_templates_to_a_folder": [
+  "email_campaigns.add_to_folder",
+  "inferred.templates.move_items_to_folder",
+  "templates_content.add_templates_to_folder"
+ ],
+ "email_campaigns.folders.remove_a_campaign_or_template_from_a_folder": [
+  "email_campaigns.remove_from_folder",
+  "templates_content.remove_templates_from_folder"
+ ],
+ "email_campaigns.multi_language_campaigns.add_languages_to_a_campaign": [
+  "email_campaigns.set_languages"
+ ],
+ "email_campaigns.multi_language_campaigns.deactivate_multi_language_for_a_campaign": [
+  "email_campaigns.set_languages"
+ ],
+ "email_campaigns.multi_language_campaigns.remove_a_language_from_a_campaign": [
+  "email_campaigns.set_languages"
+ ],
+ "email_campaigns.multi_language_campaigns.generate_a_translation_with_aura": [
+  "inferred.email_campaigns.translate_campaign_variant_with_ai"
+ ],
+ "email_campaigns.aura_ai_content.generate_a_full_email_campaign_with_ai": [
+  "inferred.email_campaigns.generate_email_content_with_ai",
+  "inferred.email_campaigns.start_ai_email_generation"
+ ],
+ "email_campaigns.preview_and_test.preview_an_email_as_a_contact": [
+  "email_campaigns.preview_campaign",
+  "email_campaigns.search_preview_contacts"
+ ],
+ "email_campaigns.preview_and_test.generate_inbox_previews_across_email_clients": [
+  "email_campaigns.generate_inbox_previews"
+ ],
+ "email_campaigns.preview_and_test.manage_the_test_list": [
+  "email_campaigns.add_test_emails",
+  "email_campaigns.remove_test_emails",
+  "email_campaigns.get_test_list"
+ ],
+ "email_campaigns.share_and_export_a_campaign.view_the_plain_text_version_of_an_email": [
+  "email_campaigns.get_content"
+ ],
+ "email_campaigns.share_and_export_a_campaign.edit_the_plain_text_version_of_an_email": [
+  "email_campaigns.update_plain_text"
+ ],
+ "email_campaigns.share_and_export_a_campaign.create_a_social_share_preview_for_a_sent_campaign": [
+  "email_campaigns.update_social_share"
+ ],
+ "email_campaigns.share_and_export_a_campaign.update_social_share_content": [
+  "email_campaigns.update_social_share"
+ ],
+ "email_campaigns.share_and_export_a_campaign.get_a_share_link_for_a_sent_campaign_s_design": [
+  "email_campaigns.get_template_share_link"
+ ],
+ "email_campaigns.share_and_export_a_campaign.download_a_draft_campaign_as_pdf": [
+  "email_campaigns.download_campaign_pdf"
+ ],
+ "email_campaigns.share_and_export_a_campaign.download_a_sent_campaign_as_pdf": [
+  "email_campaigns.download_campaign_pdf"
+ ],
+ "email_campaigns.campaign_report.open_an_email_campaign_report": [
+  "email_campaigns.get_report_details",
+  "email_campaigns.get_report_stats"
+ ],
+ "email_campaigns.campaign_report.view_the_report_overview_tab": [
+  "email_campaigns.get_report_stats",
+  "email_campaigns.get_report_details"
+ ],
+ "email_campaigns.campaign_report.view_the_opens_tab": [
+  "email_campaigns.get_report_opens_by_hour"
+ ],
+ "email_campaigns.campaign_report.view_opens_by_hour_distribution_and_breakdown": [
+  "email_campaigns.get_report_opens_by_hour",
+  "email_campaigns.get_report_map",
+  "email_campaigns.get_report_by_device"
+ ],
+ "email_campaigns.campaign_report.view_the_clicks_heatmap_distribution_and_breakdown": [
+  "email_campaigns.get_report_click_heatmap",
+  "email_campaigns.get_report_map",
+  "email_campaigns.get_report_by_device"
+ ],
+ "email_campaigns.campaign_report.view_the_conversions_tab": [
+  "email_campaigns.get_report_conversions"
+ ],
+ "email_campaigns.campaign_report.view_the_revenue_tab": [
+  "inferred.email_campaigns.get_report_revenue_details"
+ ],
+ "email_campaigns.campaign_report.share_a_campaign_report_by_email": [
+  "email_campaigns.share_report"
+ ],
+ "email_campaigns.campaign_report.download_a_campaign_report_as_pdf": [
+  "email_campaigns.download_report_pdf"
+ ],
+ "email_campaigns.campaign_report.export_a_campaign_report_as_csv": [
+  "email_campaigns.export_report_csv"
+ ],
+ "email_campaigns.campaign_report.view_geography_and_device_report": [
+  "email_campaigns.get_report_by_country",
+  "email_campaigns.get_report_by_device",
+  "email_campaigns.get_report_by_browser"
+ ],
+ "account_settings.notifications.view_in_app_notifications": [
+  "contacts.list_process_notifications"
+ ],
+ "account_settings.notifications.mark_notifications_read": [
+  "inferred.account.mark_notifications_read"
+ ],
+ "account_settings.notifications.dismiss_announcement_banner": [
+  "inferred.account.dismiss_notification_banner"
+ ],
+ "campaigns.tags.assign_tags_to_campaign_email_sms_whatsapp_or_push": [
+  "email_campaigns.assign_tags",
+  "sms_whatsapp_push.tag_sms_campaign"
+ ],
+ "account_and_settings.tags.list_tags": [
+  "email_campaigns.list_tags",
+  "email_campaigns.list_tags_paged"
+ ],
+ "account_and_settings.tags.create_a_tag": [
+  "templates_content.create_tag"
+ ],
+ "account_and_settings.tags.edit_a_tag": [
+  "inferred.templates.update_tag"
+ ],
+ "account_and_settings.tags.delete_a_tag": [
+  "templates_content.delete_tag"
+ ],
+ "account_and_settings.tags.create_a_tag_group": [
+  "templates_content.create_tag_group"
+ ],
+ "account_and_settings.tags.add_a_tag_to_a_group": [
+  "templates_content.move_tags"
+ ],
+ "account_and_settings.tags.delete_a_tag_group": [
+  "templates_content.delete_tag_group"
+ ],
+ "account_and_settings.tags.assign_tags_to_multiple_campaigns": [
+  "email_campaigns.assign_tags"
+ ],
+ "account_and_settings.tags.assign_tags_to_an_automation": [
+  "automations.assign_workflow_tags"
+ ],
+ "account_and_settings.tags.filter_automations_by_tags": [
+  "automations.list_workflows"
+ ],
+ "account_and_settings.tags.add_a_classic_tag_to_an_email_campaign": [
+  "email_campaigns.assign_tags"
+ ],
+ "account_and_settings.tags.create_a_segment_filtering_by_email_tag": [
+  "lists_segments.create_segment"
+ ],
+ "account_settings.company_profile.edit_company_information": [
+  "account_settings.update_profile"
+ ],
+ "account_settings.account_lifecycle.close_account": [
+  "account_settings.close_account"
+ ],
+ "account_and_settings.general.view_usage_and_plan": [
+  "account_settings.get_credits_usage",
+  "account_settings.get_current_plan"
+ ],
+ "account_and_settings.general.edit_profile": [
+  "account_settings.update_profile"
+ ],
+ "account_and_settings.general.view_the_carbon_footprint_report": [
+  "inferred.email_campaigns.get_carbon_footprint_report"
+ ],
+ "account_and_settings.general.switch_account": [
+  "inferred.account.switch_organization"
+ ],
+ "account_and_settings.general.customize_contacts_page_columns": [
+  "contacts.configure_listing_columns"
+ ],
+ "account_and_settings.general.view_smtp_and_api_keys_page": [
+  "transactional_dev.list_smtp_keys",
+  "transactional_dev.list_api_keys"
+ ],
+ "account_and_settings.general.view_email_sending_status_in_the_deliverability_center": [
+  "account_settings.get_account_validation_status"
+ ],
+ "account_and_settings.localization.view_localization_settings": [
+  "account_settings.get_content_localization_settings"
+ ],
+ "account_and_settings.localization.set_up_languages": [
+  "account_settings.update_content_localization_settings"
+ ],
+ "account_and_settings.localization.add_a_translation_language": [
+  "account_settings.update_content_localization_settings"
+ ],
+ "account_and_settings.localization.edit_a_language": [
+  "account_settings.update_content_localization_settings"
+ ],
+ "account_and_settings.localization.delete_a_language": [
+  "account_settings.update_content_localization_settings"
+ ],
+ "account_settings.localization.set_the_contact_language_attribute_and_default_language": [
+  "account_settings.update_content_localization_settings"
+ ],
+ "account_settings.localization.add_a_communication_language": [
+  "account_settings.update_content_localization_settings"
+ ],
+ "account_settings.localization.view_edit_or_delete_configured_languages": [
+  "account_settings.get_content_localization_settings",
+  "account_settings.update_content_localization_settings"
+ ],
+ "account_and_settings.data_feeds.list_data_feeds": [
+  "templates_content.list_data_feeds"
+ ],
+ "account_and_settings.data_feeds.create_a_global_data_feed": [
+  "templates_content.create_data_feed"
+ ],
+ "account_and_settings.data_feeds.create_a_personalized_data_feed": [
+  "templates_content.create_data_feed"
+ ],
+ "account_and_settings.data_feeds.preview_feed_data_for_a_test_contact": [
+  "templates_content.preview_data_feed"
+ ],
+ "account_and_settings.data_feeds.edit_a_data_feed": [
+  "templates_content.update_data_feed"
+ ],
+ "account_and_settings.data_feeds.delete_a_data_feed": [
+  "templates_content.delete_data_feed"
+ ],
+ "account_and_settings.sending_cadence.enable_the_frequency_cap": [
+  "account_settings.update_frequency_cap"
+ ],
+ "account_and_settings.sending_cadence.enable_email_overload_prevention": [
+  "account_settings.update_email_overload"
+ ],
+ "account_and_settings.sending_cadence.view_automation_logs_for_skipped_contacts": [
+  "automations.list_scenario_logs"
+ ],
+ "account_and_settings.sending_cadence.enable_a_delay_time_between_campaigns": [
+  "email_campaigns.update_default_settings"
+ ],
+ "account_and_settings.campaign_default_settings.set_the_default_reply_to_address": [
+  "email_campaigns.update_default_settings"
+ ],
+ "account_and_settings.campaign_default_settings.change_the_campaign_sending_time_zone": [
+  "email_campaigns.update_default_settings"
+ ],
+ "account_and_settings.campaign_default_settings.enable_the_view_in_browser_link_by_default": [
+  "email_campaigns.update_default_settings"
+ ],
+ "account_and_settings.campaign_default_settings.set_the_default_footer_for_html_and_simple_editor_campaigns": [
+  "email_campaigns.update_default_settings"
+ ],
+ "account_and_settings.unsubscribe_pages.list_unsubscribe_pages": [
+  "forms_pages.list_unsubscription_pages"
+ ],
+ "account_and_settings.unsubscribe_pages.create_a_custom_unsubscribe_page": [
+  "forms_pages.create_unsubscription_page",
+  "forms_pages.update_unsubscription_page_design",
+  "forms_pages.finalize_unsubscription_page"
+ ],
+ "account_and_settings.unsubscribe_pages.edit_an_unsubscribe_page_design": [
+  "forms_pages.update_unsubscription_page_design"
+ ],
+ "account_and_settings.unsubscribe_pages.set_the_unsubscribe_survey_language": [
+  "forms_pages.update_unsubscription_page_settings"
+ ],
+ "account_and_settings.unsubscribe_pages.configure_unsubscribe_confirmation": [
+  "forms_pages.update_unsubscription_page_settings",
+  "inferred.forms.update_unsubscription_page_messages"
+ ]
+}

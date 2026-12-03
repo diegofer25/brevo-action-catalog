@@ -1,0 +1,2466 @@
+[
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.list_forms",
+  "name": "List forms",
+  "kind": "read",
+  "description": "List the forms of one type (sign-up, unsubscribe or profile update) with their submission and new-contact counts, newest first. Use to find a form id.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string",
+     "description": "Form type: subscription (sign-up form), unsubscription (unsubscribe form) or update (profile update form)",
+     "example": "subscription",
+     "enum": [
+      "subscription",
+      "unsubscription",
+      "update"
+     ]
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Page size (UI uses 10)",
+     "example": 10
+    },
+    "offset": {
+     "type": "integer",
+     "description": "Records to skip (pagination)",
+     "example": 0
+    },
+    "query": {
+     "type": "string",
+     "description": "Optional name filter (substring match on the form name)",
+     "example": "zz-agent"
+    }
+   },
+   "required": [
+    "type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/forms",
+   "query": {
+    "type": "{{type}}",
+    "limit": "{{limit}}",
+    "offset": "{{offset}}",
+    "query": "{{query}}"
+   }
+  },
+  "output": {
+   "forms": "forms",
+   "total": "totalRecords",
+   "first_id": "forms.0.id"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c010750",
+    "c024020",
+    "c026987",
+    "c023912"
+   ],
+   "ui_path": "Marketing > Forms > Subscription / Unsubscription / Profile update tabs (search box filters by name)",
+   "mark": "forms_pages.list_subscription_forms",
+   "replay": "bin/brevo run with type=subscription limit/offset, and type=unsubscription query=unsub: returned only zz-agent-forms_pages-unsub1"
+  },
+  "notes": "Each form has id, name, numberOfContact (new contacts), numberOfSubmits, status (draft for never-finished copies), type, url (public sibforms URL once the share step was reached), isDefault (the built-in profile update form). The search box sends the same call with query=<text>.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_forms type=subscription/unsubscription/update limit=10 offset=0, and type=subscription query=zz-verify after creating a fixture",
+   "confirmed_by": "update type returned the default profile update form (isDefault true); query=zz-verify returned exactly the new fixture zz-verify-forms_pages-sub1",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:11:17Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.get_form",
+  "name": "Get a form with all its configuration",
+  "kind": "read",
+  "description": "Read one form completely: setup (name, type, status), design (blocks and styles), selected lists, confirmation settings and messages. Use before editing a form, to copy its current design/settings.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "Form id (24-char hex), from forms_pages.list_forms output forms[].id or forms_pages.create_*_form output id",
+     "example": "6b109b756d727f682658bd2e"
+    }
+   },
+   "required": [
+    "form_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/forms/{form_id}/data"
+  },
+  "output": {
+   "name": "setup.name",
+   "type": "setup.type",
+   "status": "setup.status",
+   "design": "design.json.design",
+   "configuration": "design.json.configuration",
+   "list_ids": "lists.chosenListsIds",
+   "settings": "settings",
+   "messages": "messages"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c021853",
+    "c012028"
+   ],
+   "ui_path": "Marketing > Forms > click a form",
+   "mark": "forms_pages.get_form",
+   "replay": "read form zz-agent-forms_pages-3 after the replays below: name, list ids, settings, messages, button colour and field label all matched what was written"
+  },
+  "notes": "A freshly created form only returns setup; design/lists/settings/messages appear once each wizard step was saved (design null until forms_pages.update_form_design). Output status (setup.status) is \"draft\" only for a duplicated copy that was not finished yet; null is the normal value for every other form (new or finished), it does not mean an error.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read form zz-verify-forms_pages-a2-form (6b10bd47a29f68f1f14a49df) fresh (setup only) and after design/lists/settings/messages; also read default update form 6b1094416d727f682658bc09 to copy configuration",
+   "confirmed_by": "outputs matched every written value: 3 blocks with new labels, button #123456, list id, confirmationType none, all messages",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:26Z",
+   "file": "verification/forms_pages.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.get_form_share_code",
+  "name": "Get a form's public URL and embed code",
+  "kind": "read",
+  "description": "Get the public hosted URL of a sign-up or unsubscribe form plus its HTML and simple-HTML embed code (the Share step). The iframe embed is <iframe src=\"{url with /v2/serve/}\">.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "Form id (24-char hex), from forms_pages.list_forms output forms[].id or forms_pages.create_*_form output id",
+     "example": "6b109b756d727f682658bd2e"
+    }
+   },
+   "required": [
+    "form_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/share/{form_id}"
+  },
+  "output": {
+   "url": "data.url",
+   "html": "data.html",
+   "simple_html": "data.simpleHtml"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c019723",
+    "c026471"
+   ],
+   "ui_path": "Form wizard > Share step (Copy link / Iframe / HTML / Simple HTML)",
+   "mark": "forms_pages.save_form_messages",
+   "replay": "returned the sibforms URL and 12 KB HTML for replayed form zz-agent-forms_pages-3"
+  },
+  "notes": "Profile update forms have no share URL (they are linked from campaign emails). The QR code download in the Share step is generated in the browser from data.url (no API call).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read share code of fixture form after design/lists/settings/messages were saved",
+   "confirmed_by": "200 url https://<account>.sibforms.com/serve/<token>, html 11.9 KB, simple_html 8.2 KB",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:12:56Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": "getLists",
+  "id": "forms_pages.list_form_contact_lists",
+  "name": "List contact lists and folders available to forms",
+  "kind": "read",
+  "description": "List the contact lists and folders a form can subscribe contacts to, with the hex ids the forms API expects (custom_id is the public numeric list id).",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/contact-lists"
+  },
+  "output": {
+   "lists": "listsAttributes",
+   "folders": "foldersAttributes",
+   "first_list_id": "listsAttributes.0.id",
+   "first_folder_id": "foldersAttributes.0.id"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c012027"
+   ],
+   "ui_path": "Form wizard > Lists step",
+   "mark": "forms_pages.create_subscription_form",
+   "replay": "returned lists and folders incl. the zz-agent list created earlier"
+  },
+  "notes": "Ids here are 24-char hex strings, not the numeric ids of the public API (custom_id holds the numeric one).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with no inputs",
+   "confirmed_by": "200 with 6 lists (hex id + custom_id) and folders incl. 'Your First Folder'",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:11:17Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.list_form_email_templates",
+  "name": "List confirmation templates and pages usable by forms",
+  "kind": "read",
+  "description": "List the email templates (double opt-in, simple confirmation, final confirmation, unsubscribe follow-up) and the default confirmation pages that form settings can reference.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/email-templates"
+  },
+  "output": {
+   "optin_templates": "optin",
+   "email_templates": "email",
+   "confirmation_pages": "confirmation"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c012084"
+   ],
+   "ui_path": "Form wizard > Settings step (template drop-downs)",
+   "mark": "forms_pages.create_subscription_form",
+   "replay": "returned optin id 3, email ids 1,2,4 and 2 confirmation pages"
+  },
+  "notes": "optin[].id feeds doubleConfirmationEmailTemplate; email[] ids (tags final_confirmation, simple_confirmation, followup) feed finalConfirmationEmailTemplate, simpleConfirmationEmailTemplate, followupEmailTemplate; confirmation[].name feeds confirmationPageTemplate.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with no inputs",
+   "confirmed_by": "200: optin template id 3, email templates 1,2,4 with tags, 2 confirmation pages",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:11:17Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": "getAttributes",
+  "id": "forms_pages.list_form_attributes",
+  "name": "List contact and company attributes usable as form fields",
+  "kind": "read",
+  "description": "List the contact (and company) attributes with their types and options, i.e. the fields that can be added to a form.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/attributes"
+  },
+  "output": {
+   "contact_attributes": "attributes.contact",
+   "company_attributes": "attributes.company"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c012086"
+   ],
+   "ui_path": "Form wizard > Design step > Attribute block",
+   "mark": "forms_pages.create_subscription_form",
+   "replay": "returned contact and company attributes"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with no inputs",
+   "confirmed_by": "200: contact attributes EMAIL, SMS, NOME, SOBRENOME... plus company attributes",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:11:17Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.get_forms_account_config",
+  "name": "Get the forms app account configuration",
+  "kind": "read",
+  "description": "Read the account context the forms app works with: plan tag, timezone, default country code, whether a sender and transactional email are available.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/account"
+  },
+  "output": {
+   "plan": "organizationConfig.planTag",
+   "default_country": "defaultCountryCode",
+   "sender_available": "isSenderAvailable"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c010753"
+   ],
+   "ui_path": "Marketing > Forms (loaded on every forms screen)",
+   "mark": "forms_pages.list_subscription_forms",
+   "replay": "returned plan FREE and default_country, used to confirm set_form_default_country"
+  },
+  "notes": "The response also carries an auth_token the UI does not need for these calls (cookies suffice); do not log it.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with no inputs",
+   "confirmed_by": "200: plan FREE, default_country BR, sender_available true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:11:17Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": "getConsentGroups",
+  "id": "forms_pages.list_consent_groups",
+  "name": "List consent groups for forms",
+  "kind": "read",
+  "description": "List the consent groups that can be added to a sign-up form (Consent groups block), filtered by sign-up mode.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "signupmode": {
+     "type": "string",
+     "description": "Sign-up mode filter (UI sends automatic)",
+     "example": "automatic"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contact-service-api.brevo.com/v1/consent-groups",
+   "query": {
+    "signupmode": "{{signupmode}}"
+   }
+  },
+  "output": {
+   "consent_groups": "consentGroups",
+   "total": "total"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c012093"
+   ],
+   "ui_path": "Form wizard > Design step",
+   "mark": "forms_pages.create_subscription_form",
+   "replay": "returned 0 consent groups (none on this account)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "signupmode=automatic",
+   "confirmed_by": "200 consentGroups [] total 0 (feature disabled on Free plan per get_consent_groups_status)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:11:17Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.get_consent_groups_status",
+  "name": "Get consent groups feature status",
+  "kind": "read",
+  "description": "Check whether consent groups are enabled/allowed on this plan (decides if the Consent groups block is usable in forms).",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contact-service-api.brevo.com/v1/consent-groups/status"
+  },
+  "output": {
+   "enabled": "consent_group_enabled",
+   "is_pro": "is_pro"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c012024"
+   ],
+   "ui_path": "Form wizard (on load)",
+   "mark": "forms_pages.create_subscription_form",
+   "replay": "returned enabled=false, is_pro=false"
+  },
+  "notes": "Consent groups block is plan-gated (Professional): is_pro=false on this account.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with no inputs",
+   "confirmed_by": "200 enabled=false is_pro=false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:11:17Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.list_custom_fonts",
+  "name": "List custom web fonts for form design",
+  "kind": "read",
+  "description": "List the custom web fonts available in the form (and email) design editor.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/fonts",
+   "query": {
+    "orderDir": "asc"
+   }
+  },
+  "output": {
+   "fonts": "webFonts"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c012094"
+   ],
+   "ui_path": "Form wizard > Design step > Design tab (font pickers)",
+   "mark": "forms_pages.create_subscription_form",
+   "replay": "returned an empty webFonts list"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with no inputs (orderDir asc)",
+   "confirmed_by": "200 webFonts with 2 google fonts (Roboto Slab, Lora)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:11:17Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.create_subscription_form",
+  "name": "Create a sign-up (subscription) form",
+  "kind": "write",
+  "description": "Create a new full-page/embedded sign-up form (wizard step 1). Then save its design, lists, settings and messages with the forms_pages.update_* / set_* actions.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Internal form name",
+     "example": "zz-agent-forms_pages-subscription"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/forms",
+   "body": {
+    "name": "{{name}}",
+    "enableGDPR": false,
+    "type": "subscription"
+   }
+  },
+  "output": {
+   "id": "id",
+   "name": "name"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c011960"
+   ],
+   "ui_path": "Marketing > Forms > Subscription > Create a sign-up form > Full page/embedded > name > Create form",
+   "mark": "forms_pages.create_subscription_form",
+   "replay": "created zz-agent-forms_pages-3 (201, id returned); visible in forms_pages.list_forms and in the UI list"
+  },
+  "notes": "Returns 201 with the new form (setup.status stays null; only duplicated copies show draft). Pop-up forms are plan-gated (Professional) and use a different flow, see forms_pages.create_popup_form.",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "created form zz-verify-forms_pages-a2-form (6b10bd47a29f68f1f14a49df)",
+   "confirmed_by": "get_form returned setup.name and type subscription; list later deleted with delete_form (204, get_form 404)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:26Z",
+   "file": "verification/forms_pages.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.create_unsubscribe_form",
+  "name": "Create an unsubscribe form",
+  "kind": "write",
+  "description": "Create a new unsubscribe form (wizard step 1). Then save design, settings and messages.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Internal form name",
+     "example": "zz-agent-forms_pages-unsubscription"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/forms",
+   "body": {
+    "name": "{{name}}",
+    "type": "unsubscription"
+   }
+  },
+  "output": {
+   "id": "id",
+   "name": "name"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c024548"
+   ],
+   "ui_path": "Marketing > Forms > Unsubscription > Create unsubscribe page > name > Next",
+   "mark": "forms_pages.create_unsubscribe_form",
+   "replay": "created zz-agent-forms_pages-unsub2; listed by forms_pages.list_forms type=unsubscription"
+  },
+  "notes": "Returns 201 with the new form (status draft until the wizard is completed). Pop-up forms are plan-gated (Professional) and use a different flow, see forms_pages.create_popup_form.",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "created zz-verify-forms_pages-unsub1",
+   "confirmed_by": "201 type unsubscription; list_forms type=unsubscription query=zz-verify returned it; then deleted",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:14:29Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.create_profile_update_form",
+  "name": "Create a profile update form",
+  "kind": "write",
+  "description": "Create a new profile update form (wizard step 1), used from campaign emails to let contacts update their data or preferences.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Internal form name",
+     "example": "zz-agent-forms_pages-update"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/forms",
+   "body": {
+    "name": "{{name}}",
+    "type": "update"
+   }
+  },
+  "output": {
+   "id": "id",
+   "name": "name"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c028003"
+   ],
+   "ui_path": "Marketing > Forms > Profile update > Create profile update form > name > Next",
+   "mark": "forms_pages.create_profile_update_form",
+   "replay": "created zz-agent-forms_pages-update2; listed by type=update, then deleted with forms_pages.delete_form"
+  },
+  "notes": "Returns 201 with the new form (status draft until the wizard is completed). Pop-up forms are plan-gated (Professional) and use a different flow, see forms_pages.create_popup_form.",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "created zz-verify-forms_pages-update1",
+   "confirmed_by": "201 type update; list_forms type=update query=zz-verify returned it; then deleted",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:14:29Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.rename_form",
+  "name": "Rename a form",
+  "kind": "write",
+  "description": "Change the internal name of a form (wizard step 1, Setup).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "Form id (24-char hex), from forms_pages.list_forms output forms[].id or forms_pages.create_*_form output id",
+     "example": "6b109b756d727f682658bd2e"
+    },
+    "name": {
+     "type": "string",
+     "description": "New internal name",
+     "example": "zz-agent-forms_pages-renamed"
+    },
+    "type": {
+     "type": "string",
+     "description": "Form type: subscription (sign-up form), unsubscription (unsubscribe form) or update (profile update form)",
+     "example": "subscription",
+     "enum": [
+      "subscription",
+      "unsubscription",
+      "update"
+     ]
+    }
+   },
+   "required": [
+    "form_id",
+    "name",
+    "type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/setup/{form_id}",
+   "body": {
+    "name": "{{name}}",
+    "enableGDPR": false,
+    "type": "{{type}}"
+   }
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c022198"
+   ],
+   "ui_path": "Form > Setup step > Back to this step > Form name > Next",
+   "mark": "forms_pages.rename_form",
+   "replay": "renamed zz-agent-forms_pages-3 to zz-agent-forms_pages-3-renamed (204); get_form and the UI list show the new name"
+  },
+  "notes": "Returns 204 with no body. type must be the form's existing type (from forms_pages.get_form output type).",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "renamed fixture to zz-verify-forms_pages-sub1-renamed with type=subscription",
+   "confirmed_by": "get_form name = zz-verify-forms_pages-sub1-renamed",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:12:08Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.update_form_design",
+  "name": "Save a form's fields and design",
+  "kind": "write",
+  "description": "Replace a form's blocks (title, text, image, divider, attribute fields, single/multiple choice, checkbox, multi-list subscription, opt-in field, GDPR declaration, captcha, button) and its global styles (fonts, colours, container, alerts). This is the Design step: Build tab + Design tab.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "Form id (24-char hex), from forms_pages.list_forms output forms[].id or forms_pages.create_*_form output id",
+     "example": "6b109b756d727f682658bd2e"
+    },
+    "design": {
+     "type": "array",
+     "description": "Ordered block list, replaces the whole design. A form made with forms_pages.create_*_form has no design yet (forms_pages.get_form returns only setup), so start from the minimal example (EMAIL defaultAttribute block + button block are mandatory) or copy the blocks of the account's default profile update form (forms_pages.list_forms type update, the form with isDefault true -> forms_pages.get_form output design). Attribute field block: {\"type\":\"attribute\",\"attribute\":\"NOME\",\"name\":\"Attribute\",\"label\":\"First name\",\"placeholder\":\"NOME\",\"helpText\":\"\",\"isRequired\":false,\"showLabel\":true,\"showPlaceholder\":false,\"showHelpText\":false,\"dataType\":\"text\",\"id\":25} (attribute = contact attribute name from forms_pages.list_form_attributes; on this account first/last name are NOME/SOBRENOME). Set \"isReadOnly\":true on EMAIL in profile update forms to make the email read-only. Opt-in checkbox: {\"type\":\"optin\",\"attribute\":\"OPT_IN\",\"name\":\"Opt-in field\",\"label\":\"Opt-in\",\"text\":\"I agree to receive your emails...\",\"helpText\":\"You can unsubscribe at any time.\",\"isRequired\":true,\"showLabel\":true,\"showHelpText\":true,\"id\":26}. GDPR declaration: {\"type\":\"declaration\",\"name\":\"GDPR declaration\",\"text\":\"<p>We use Brevo ... <a href=...>privacy policy</a></p>\",\"id\":27}. Ids only need to be unique within the form. Pass large array/object inputs inline with jq, e.g. bin/brevo run <id> \"$(jq -nc --slurpfile d design.json '{...,design:$d[0]}')\" (bin/brevo reads inputs only from its JSON argument).",
+     "example": [
+      {
+       "type": "defaultAttribute",
+       "attribute": "EMAIL",
+       "id": 23,
+       "name": "Attribute",
+       "label": "Email",
+       "placeholder": "EMAIL",
+       "isRequired": true,
+       "default": true,
+       "showLabel": true,
+       "showPlaceholder": false,
+       "showHelpText": false,
+       "helpText": "",
+       "preventRemoval": true,
+       "preventDuplication": true
+      },
+      {
+       "type": "attribute",
+       "attribute": "NOME",
+       "id": 25,
+       "name": "Attribute",
+       "label": "First name",
+       "placeholder": "NOME",
+       "isRequired": false,
+       "showLabel": true,
+       "showPlaceholder": false,
+       "showHelpText": false,
+       "helpText": "",
+       "dataType": "text"
+      },
+      {
+       "type": "button",
+       "buttonType": "button",
+       "id": 24,
+       "name": "Button",
+       "text": "SUBSCRIBE",
+       "default": true,
+       "preventRemoval": true,
+       "preventDuplication": true
+      }
+     ]
+    },
+    "configuration": {
+     "type": "object",
+     "description": "Global style object, must not be empty (an empty {} is rejected: 400 \"configuration must not be empty\"). A new form has none: copy it from the account's default profile update form (forms_pages.list_forms type update, isDefault true -> forms_pages.get_form output configuration, keys background, button, container, errorAlert, helpText, label, spacing, successAlert, text, title) and change values, e.g. configuration.button.background=\"#0B996E\".",
+     "example": {
+      "background": {
+       "backgroundColor": "#F5F5F5"
+      },
+      "button": {
+       "alignment": "left",
+       "background": "#0B996E",
+       "bold": true,
+       "borderRadius": 16,
+       "borderWidth": 0,
+       "color": "#FFFFFF",
+       "font": "Helvetica",
+       "fontFamily": "sans-serif",
+       "fontSize": 16
+      },
+      "container": {
+       "alignment": "center",
+       "background": "#FFFFFF",
+       "borderColor": "#E3E3E3",
+       "borderRadius": 16,
+       "borderStyle": "solid",
+       "borderWidth": 1,
+       "layout": "vertical",
+       "width": "large"
+      },
+      "spacing": 16
+     }
+    }
+   },
+   "required": [
+    "form_id",
+    "design",
+    "configuration"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/forms/{form_id}/design",
+   "body": {
+    "data": {
+     "configuration": "{{configuration}}",
+     "design": "{{design}}"
+    }
+   }
+  },
+  "output": {
+   "design": "data.json.design"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c015637",
+    "c025009",
+    "c028347",
+    "c047414"
+   ],
+   "ui_path": "Form > Design step (drag blocks from Build tab, styles in Design tab) > Next",
+   "mark": "forms_pages.save_form_design",
+   "replay": "sent the captured design with a relabelled NOME field and button background #0B996E to a new form; get_form returned both changes; 2026-12-03 repair: new form zz-agent-forms_pages-repair-1 (no design): the 3-block minimal example with configuration {} -> 400 configuration must not be empty; same design with the default profile update form's configuration -> 200; the hosted form then accepted a submission (forms_pages.submit_form); then the input examples themselves (3-block design + compact 4-key configuration) -> 200, get_form returned 3 blocks and button #0B996E"
+  },
+  "notes": "Blocks are dragged in the UI and only saved on Next, in this one call. The UI also calls forms_pages.set_form_default_country right before (account-wide default phone country for SMS fields; not needed for the design). Captcha block needs a reCAPTCHA/Cloudflare site and secret key (third-party integration, not exercised). For a usable sign-up form also run forms_pages.set_form_lists, forms_pages.update_form_settings and forms_pages.update_form_messages, then forms_pages.get_form_share_code for its public URL.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "saved 3-block design (EMAIL, NOME relabelled 'zz verify first name', button 'ZZ SUBSCRIBE') with configuration copied from the default profile update form and button.background #123456 on form zz-verify-forms_pages-a2-form (6b10bd47a29f68f1f14a49df)",
+   "confirmed_by": "get_form design had 3 blocks with the new labels and configuration.button.background #123456; hosted form then accepted a submission",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:26Z",
+   "file": "verification/forms_pages.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.set_form_default_country",
+  "name": "Set a form's default phone country",
+  "kind": "write",
+  "description": "Set the default country (dialling code) pre-selected in SMS/phone fields. ACCOUNT-WIDE: despite the formId parameter it changes the default of every form (forms_pages.get_forms_account_config default_country).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "Any form id (24-char hex) from forms_pages.list_forms output forms[].id; the UI sends the form being edited, but the setting applies to all forms.",
+     "example": "6b109b756d727f682658bd2e"
+    },
+    "country": {
+     "type": "string",
+     "description": "ISO 3166-1 alpha-2 country code",
+     "example": "BR"
+    }
+   },
+   "required": [
+    "form_id",
+    "country"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/config/country/{country}",
+   "query": {
+    "formId": "{{form_id}}"
+   }
+  },
+  "output": {
+   "country": "country"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c015633",
+    "c024995"
+   ],
+   "ui_path": "Form > Design step > Next (sent automatically)",
+   "mark": "forms_pages.save_form_design",
+   "replay": "set PT then BR; forms_pages.get_forms_account_config default_country followed each change; 2026-12-03 repair: set PT then BR with form_id of zz-agent-forms_pages-repair-1; get_forms_account_config default_country followed (PT, then BR)"
+  },
+  "notes": "Account-wide side effect: read forms_pages.get_forms_account_config output default_country first and restore it afterwards if the change was only meant for a test. Not needed to save a design.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read default_country BR, set PT with form_id of form zz-verify-forms_pages-a2-form (6b10bd47a29f68f1f14a49df), then restored BR",
+   "confirmed_by": "get_forms_account_config default_country followed: PT, then BR (restored)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:26Z",
+   "file": "verification/forms_pages.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.set_form_lists",
+  "name": "Choose the lists a sign-up form subscribes contacts to",
+  "kind": "write",
+  "description": "Set the contact list(s) new contacts from a sign-up form are added to (Lists step). Replaces the previous selection.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "Form id (24-char hex), from forms_pages.list_forms output forms[].id or forms_pages.create_*_form output id",
+     "example": "6b109b756d727f682658bd2e"
+    },
+    "list_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Hex list ids from forms_pages.list_form_contact_lists output lists[].id (or forms_pages.create_list_for_form output id)",
+     "example": [
+      "6b109c43a29f68f1f14a46e1"
+     ]
+    }
+   },
+   "required": [
+    "form_id",
+    "list_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/forms/{form_id}/lists",
+   "body": {
+    "data": "{{list_ids}}"
+   }
+  },
+  "output": {
+   "list_ids": "data.chosenListsIds"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c017647"
+   ],
+   "ui_path": "Form > Lists step > Select a list > tick lists > Next",
+   "mark": "forms_pages.save_form_lists",
+   "replay": "set a list created by create_list_for_form; get_form lists.chosenListsIds matched"
+  },
+  "notes": "At least one list is required by the UI. Only subscription forms have a Lists step.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "set fixture form lists to [6b10a5d4a29f68f1f14a482f]",
+   "confirmed_by": "get_form lists.chosenListsIds = [6b10a5d4a29f68f1f14a482f]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:12:56Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": "createList",
+  "id": "forms_pages.create_list_for_form",
+  "name": "Create a contact list from the form wizard",
+  "kind": "write",
+  "description": "Create a new contact list inside a folder from the form Lists step, to then select it with forms_pages.set_form_lists.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "List name (max 50 chars)",
+     "example": "zz-agent-forms_pages-list"
+    },
+    "folder_id": {
+     "type": "string",
+     "description": "Hex folder id from forms_pages.list_form_contact_lists output folders[].id",
+     "example": "6b106ddc9ab2540552d999b1"
+    }
+   },
+   "required": [
+    "name",
+    "folder_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/contact-lists",
+   "body": {
+    "data": {
+     "name": "{{name}}",
+     "parentId": "{{folder_id}}"
+    }
+   }
+  },
+  "output": {
+   "id": "id",
+   "public_list_id": "custom_id"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c016168"
+   ],
+   "ui_path": "Form > Lists step > Create a list > name, folder > Create a list",
+   "mark": "forms_pages.create_list_from_form",
+   "replay": "created zz-agent-forms_pages-list2 (hex id + custom_id 11) and used it in set_form_lists"
+  },
+  "notes": "Returns the hex id (use it in forms_pages.set_form_lists) and custom_id (output public_list_id: the numeric list id used by the Contacts app and the public API). There is no delete in this area: delete the list with lists_segments.delete_list {\"list_id\": <public_list_id>} --yes (or api.delete_list {\"listId\": <public_list_id>}).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "created zz-verify-forms_pages-a2-list in folder 'Your First Folder' (hex 6b10bd5aa29f68f1f14a49e5, public id 51), used it in set_form_lists",
+   "confirmed_by": "api.get_list 51 returned the list (folderId 1); get_form list_ids contained the hex id; deleted with api.delete_list (204, then 404)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:26Z",
+   "file": "verification/forms_pages.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.update_form_settings",
+  "name": "Update a form's confirmation and advanced settings",
+  "kind": "write",
+  "description": "Save the Settings step of any form type as one object: confirmation email mode, confirmation pages/redirects, final confirmation email, follow-up email (unsubscribe forms), block free/disposable emails, hide form after submission.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "Form id (24-char hex), from forms_pages.list_forms output forms[].id or forms_pages.create_*_form output id",
+     "example": "6b109b756d727f682658bd2e"
+    },
+    "settings": {
+     "type": "object",
+     "description": "Full settings object (send every field: omitted ones are reset). Sign-up keys: confirmationType (\"double\"|\"simple\"|\"none\"), doubleConfirmationEmailTemplate (optin template id as string), simpleConfirmationEmailTemplate, confirmationEnabled (bool, show a confirmation page after submit), confirmationPageType (\"template\"|\"url\"), confirmationPageTemplate (page name from forms_pages.list_form_email_templates confirmation[].name), confirmationRedirectUrl, validationLinkConfirmationEnabled, validationLinkConfirmationType (\"template\"|\"url\"), validationLinkConfirmationPage, validationLinkConfirmationRedirect, finalConfirmationEnabled, finalConfirmationEmailTemplate, spamCheckEnabled (block disposable emails, Standard plan), preventFreeEmails (block free providers, Standard plan), autoHide (hide form after the contact filled it), followupEmailEnabled, followupEmailTemplate. Unsubscribe forms: confirmationEnabled, confirmationPageTemplate, confirmationRedirectUrl, confirmationPageType, followupEmailEnabled, followupEmailTemplate.",
+     "example": {
+      "confirmationType": "none",
+      "confirmationEnabled": false,
+      "confirmationPageTemplate": "",
+      "confirmationRedirectUrl": "",
+      "confirmationPageType": "template",
+      "spamCheckEnabled": false,
+      "preventFreeEmails": false,
+      "autoHide": true,
+      "followupEmailEnabled": false,
+      "followupEmailTemplate": "4"
+     }
+    }
+   },
+   "required": [
+    "form_id",
+    "settings"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/forms/{form_id}/settings",
+   "body": {
+    "data": "{{settings}}"
+   }
+  },
+  "output": {
+   "confirmation_type": "data.confirmationType",
+   "auto_hide": "data.autoHide"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c019186",
+    "c026122",
+    "c028863",
+    "c031871"
+   ],
+   "ui_path": "Form > Settings step > Next",
+   "mark": "forms_pages.save_form_settings",
+   "replay": "sent a double opt-in settings object with autoHide=true; get_form settings returned confirmationType double, autoHide true"
+  },
+  "notes": "spamCheckEnabled/preventFreeEmails are plan-gated (Standard): the UI disables them on the Free plan. UI bug: on the Settings step the labels \"Simple confirmation email\" and the validation-link URL radio share the same element id, so clicking the label may toggle the wrong radio.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "sent a full settings object with confirmationType none, autoHide true, finalConfirmationEnabled false",
+   "confirmed_by": "get_form settings returned confirmationType none, autoHide true and the template ids sent",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:12:56Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.update_form_messages",
+  "name": "Update a form's success and error messages",
+  "kind": "write",
+  "description": "Set the messages shown after submission: success, invalid data, generic error, empty required field and, for profile update forms, 'email not subscribed' (Messages step).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "Form id (24-char hex), from forms_pages.list_forms output forms[].id or forms_pages.create_*_form output id",
+     "example": "6b109b756d727f682658bd2e"
+    },
+    "success_message": {
+     "type": "string",
+     "description": "Shown after a successful submission",
+     "example": "Thanks, you are subscribed."
+    },
+    "invalid_message": {
+     "type": "string",
+     "description": "Shown when a field has an invalid format",
+     "example": "The information provided is invalid."
+    },
+    "error_message": {
+     "type": "string",
+     "description": "Shown when the submission could not be validated",
+     "example": "Your subscription could not be saved."
+    },
+    "empty_field_message": {
+     "type": "string",
+     "description": "Shown under an empty required field",
+     "example": "This field cannot be left blank."
+    },
+    "email_not_subscribed_message": {
+     "type": "string",
+     "description": "Optional. Shown by profile update forms when the email is not a contact yet (emailAddressNotExists). Omit it to send exactly what the UI sends (4 messages); the server then stores an empty string, as the UI does. Read the current value with forms_pages.get_form output messages.emailAddressNotExists.",
+     "example": "Your email is not subscribed yet."
+    }
+   },
+   "required": [
+    "form_id",
+    "success_message",
+    "invalid_message",
+    "error_message",
+    "empty_field_message"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/forms/{form_id}/messages",
+   "body": {
+    "data": {
+     "successMessage": "{{success_message}}",
+     "invalidUserInformation": "{{invalid_message}}",
+     "errorMessage": "{{error_message}}",
+     "emptyField": "{{empty_field_message}}",
+     "emailAddressNotExists": "{{email_not_subscribed_message}}"
+    }
+   }
+  },
+  "output": {
+   "success_message": "data.successMessage"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c019714",
+    "c026466",
+    "c029060"
+   ],
+   "ui_path": "Form > Messages step > Next",
+   "mark": "forms_pages.save_form_messages",
+   "replay": "set success message \"zz-agent replay ok\"; get_form messages matched; 2026-12-03 repair: added optional emailAddressNotExists; sent all 5 messages to zz-agent-forms_pages-repair-1 -> 200, get_form messages.emailAddressNotExists returned the new text"
+  },
+  "notes": "Send the four required messages every time. The UI never sends emailAddressNotExists, so saving the Messages step (UI or this action without email_not_subscribed_message) leaves it empty; pass it to keep a text on profile update forms.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "sent the 4 required messages to form zz-verify-forms_pages-a2-form (6b10bd47a29f68f1f14a49df), then again with optional email_not_subscribed_message",
+   "confirmed_by": "get_form messages matched all four; emailAddressNotExists '' first, then 'zz-verify a2 notsub'",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:26Z",
+   "file": "verification/forms_pages.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.duplicate_form",
+  "name": "Duplicate a form",
+  "kind": "write",
+  "description": "Copy a form with its design, lists, settings and messages. The copy is named \"Copy of <name>\" and starts as draft.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "Form id (24-char hex), from forms_pages.list_forms output forms[].id or forms_pages.create_*_form output id",
+     "example": "6b109b756d727f682658bd2e"
+    }
+   },
+   "required": [
+    "form_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/forms/{form_id}/duplicate",
+   "body": {}
+  },
+  "output": {
+   "id": "id",
+   "name": "name"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c021426"
+   ],
+   "ui_path": "Marketing > Forms > form card ... > Duplicate > Duplicate form",
+   "mark": "forms_pages.duplicate_form",
+   "replay": "duplicated zz-agent-forms_pages-3-renamed (201, \"Copy of ...\"); copy appeared in the UI list and was then deleted from the UI"
+  },
+  "notes": "Rename the copy with forms_pages.rename_form.",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "duplicated the fixture form 6b10a5816d727f682658be7c",
+   "confirmed_by": "201 'Copy of zz-verify-forms_pages-sub1-renamed' status draft; list_forms showed it; get_form of the copy had the same list id, success message and relabelled field; copy then deleted",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:14:29Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.delete_form",
+  "name": "Delete a form",
+  "kind": "destructive",
+  "description": "Permanently delete a sign-up, unsubscribe or profile update form. Contacts already collected stay in their lists.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "Form id (24-char hex), from forms_pages.list_forms output forms[].id or forms_pages.create_*_form output id",
+     "example": "6b109b756d727f682658bd2e"
+    }
+   },
+   "required": [
+    "form_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://forms-api.brevo.com/forms-api/forms/{form_id}",
+   "body": {}
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c035899"
+   ],
+   "ui_path": "Marketing > Forms > form card ... > Delete > Delete form",
+   "mark": "forms_pages.delete_form",
+   "replay": "deleted zz-agent-forms_pages-update2 with --yes (204); no longer returned by list_forms type=update"
+  },
+  "notes": "Returns 204. The hosted form URL stops working. The default profile update form (isDefault) only offers Duplicate in the UI.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "with --yes deleted 3 own fixtures: the duplicate copy, zz-verify-forms_pages-unsub1, zz-verify-forms_pages-update1 (and the main fixture at cleanup)",
+   "confirmed_by": "list_forms no longer returned them; get_form on the deleted copy answered 404 Form not found",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:14:29Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.submit_form",
+  "name": "Submit a sign-up form (subscribe a contact through a form)",
+  "kind": "sends_messages",
+  "description": "Post a submission to a sign-up form's public hosted URL, exactly as a website visitor would: creates or updates the contact with the submitted attributes, adds it to the form's lists and triggers the form's confirmation flow.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "account_subdomain": {
+     "type": "string",
+     "description": "From the form's public URL (forms_pages.get_form_share_code output url, form https://<account_subdomain>.sibforms.com/serve/<form_token>): the host label before .sibforms.com. Split the URL yourself: bin/brevo URL-encodes path inputs, so the full URL cannot be one input.",
+     "example": "abcd1234"
+    },
+    "form_token": {
+     "type": "string",
+     "description": "Everything after /serve/ in the same URL, unchanged (it often ends in ==; the encoding bin/brevo applies is accepted).",
+     "example": "<form-token>"
+    },
+    "fields": {
+     "type": "object",
+     "description": "The submitted form fields: contact attribute name -> value, exactly the attribute names of the form's blocks (forms_pages.get_form output design[].attribute). EMAIL is required; include every field the form marks isRequired. Values are strings. Optional extras the hosted page also sends: \"locale\" (e.g. \"en\") and the honeypot \"email_address_check\" (must be empty if sent).",
+     "example": {
+      "EMAIL": "zz-agent-forms_pages-1@example.com",
+      "NOME": "Zz"
+     }
+    }
+   },
+   "required": [
+    "account_subdomain",
+    "form_token",
+    "fields"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://{account_subdomain}.sibforms.com/serve/{form_token}",
+   "query": {
+    "isAjax": 1
+   },
+   "bodyType": "multipart",
+   "body": "{{fields}}"
+  },
+  "output": {
+   "success": "success",
+   "message": "message"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c043724"
+   ],
+   "ui_path": "Form public URL (https://<sub>.sibforms.com/serve/<token>) > fill fields > SUBSCRIBE",
+   "mark": "forms_pages.submit_form",
+   "replay": "posted zz-agent-forms_pages-2@example.com to form zz-agent-forms_pages-3 (confirmation \"none\") from the app.brevo.com origin: 200 success; list_forms showed numberOfSubmits 2 and the form list count rose to 2; 2026-12-03 repair: body is now the fields map; posted {EMAIL:zz-agent-forms_pages-repair-1@example.com, NOME:ZzRepair} (no locale, no honeypot) to form zz-agent-forms_pages-repair-1 (confirmation none) -> 200 success with the form's success message; api.get_contact_info showed the contact in the form's list (public id 45) with NOME ZzRepair"
+  },
+  "notes": "Fields are the form's attribute names (exactly as in forms_pages.get_form design[].attribute, e.g. EMAIL, NOME, SOBRENOME on this account); required fields of the form must be present. Sent as multipart. Works from the app.brevo.com origin (the endpoint reflects the Origin in CORS). Sends the double opt-in or simple confirmation email to the submitted address when the form is configured for it: only use addresses you own, or set confirmationType \"none\" first (forms_pages.update_form_settings). Response message is the form's success message. Clean up test contacts with contacts.delete_contact or api.delete_contact. Forms with a captcha block also need the captcha token (not covered).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "configured form zz-verify-forms_pages-a2-form (6b10bd47a29f68f1f14a49df) with list 51 and confirmationType none, got URL from get_form_share_code, posted EMAIL zz-verify-forms_pages-1@example.com + NOME ZzVerifyA2 with --yes (no confirmation email since type none)",
+   "confirmed_by": "response success true with the form's success message; api.get_contact_info showed contact id 47 in listIds [1 x int] with NOME ZzVerifyA2; contact deleted with api.delete_contact (204, then 404)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:26Z",
+   "file": "verification/forms_pages.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.get_form_qr_code",
+  "name": "Get a form's QR code image",
+  "kind": "read",
+  "description": "Get the PNG QR code pointing at a sign-up form's public URL (the Share step \"Download the QR code\" button).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "Form id (24-char hex), from forms_pages.list_forms output forms[].id or forms_pages.create_*_form output id",
+     "example": "6b109b756d727f682658bd2e"
+    }
+   },
+   "required": [
+    "form_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/qr-image/{form_id}"
+  },
+  "status": "inferred",
+  "evidence": {
+   "ui_path": "Form > Share step > Download the QR code",
+   "source": "FormShareContainer bundle: `${FORMS_API_URL}/forms-api/qr-image/${formId}` opened as a download link"
+  },
+  "notes": "observed, not executed: the UI QR download triggers a file download, so it was not clicked; shape from the app code. Executed with bin/brevo: 200 image/png (320x320). bin/brevo decodes bodies as text, so the PNG bytes come back mangled; open the URL in the signed-in browser to save the image. Not clicked in the UI because it triggers a file download.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: catalog status is inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (status inferred)",
+   "ts": "2026-12-02T23:16:45Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.get_form_thumbnail",
+  "name": "Get a form's thumbnail status",
+  "kind": "read",
+  "description": "Get the preview thumbnail URL and generation status of a form (used by the forms list cards).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "form_id": {
+     "type": "string",
+     "description": "Form id (24-char hex), from forms_pages.list_forms output forms[].id or forms_pages.create_*_form output id",
+     "example": "6b109b756d727f682658bd2e"
+    }
+   },
+   "required": [
+    "form_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/forms/{form_id}/thumbnail"
+  },
+  "output": {
+   "url": "url",
+   "status": "status"
+  },
+  "status": "inferred",
+  "evidence": {
+   "source": "forms-popup bundle getThumbnail: /forms/${id}/thumbnail"
+  },
+  "notes": "observed, not executed: not seen in captured traffic; shape from the app code. Executed with bin/brevo: 200 {\"status\":\"\",\"url\":\"\"} for a new form.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: catalog status is inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (status inferred)",
+   "ts": "2026-12-02T23:16:45Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.list_unsubscription_pages",
+  "name": "List unsubscribe pages",
+  "kind": "read",
+  "description": "List the account's unsubscribe pages, including the default one, with completion status and number of contacts who unsubscribed through each. Unsubscribe pages are the pages a contact lands on from a campaign's unsubscribe link (with the unsubscribe-reason survey); a campaign can pick a custom one in its settings.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "Page size (UI sends 10)",
+     "example": 10
+    },
+    "offset": {
+     "type": "integer",
+     "description": "Records to skip",
+     "example": 0
+    },
+    "query": {
+     "type": "string",
+     "description": "Name filter (UI sends an empty string)",
+     "example": ""
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/unsubscription-pages",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}",
+    "query": "{{query}}"
+   }
+  },
+  "output": {
+   "pages": "items",
+   "total": "totalRecords"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c047965",
+    "c050644"
+   ],
+   "ui_path": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription)",
+   "mark": "forms_pages.list_unsubscription_pages",
+   "replay": "listed the default page plus the zz-agent pages; used after each create/duplicate/delete below"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "limit=10 offset=0 query='' before, during and after the unsubscribe page tests",
+   "confirmed_by": "listed the default page, then the zz-verify fixture (isCompleted false->true after finalize), its copy, and only the default page after deletion",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:15:56Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.get_unsubscription_page",
+  "name": "Get an unsubscribe page",
+  "kind": "read",
+  "description": "Read one unsubscribe page: setup (name), design, settings (confirmation, survey language) and whether it is finalized.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_id": {
+     "type": "string",
+     "description": "Unsubscribe page id (24-char hex) from forms_pages.list_unsubscription_pages output pages[].id or forms_pages.create_unsubscription_page output id",
+     "example": "6b10a2f721a255498555f96e"
+    }
+   },
+   "required": [
+    "page_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}"
+  },
+  "output": {
+   "name": "data.setup.name",
+   "design": "data.design",
+   "settings": "data.settings",
+   "finalized": "data.finalize",
+   "configuration": "data.design.json.configuration"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c049011",
+    "c053128"
+   ],
+   "ui_path": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription) > click a page",
+   "mark": "forms_pages.get_unsubscription_page",
+   "replay": "read zz-agent-forms_pages-unsubpage2b: name, finalized, settings and design text matched the replays"
+  },
+  "notes": "design is null on a page created with forms_pages.create_unsubscription_page until forms_pages.update_unsubscription_page_design is called; the account's default page (forms_pages.list_unsubscription_pages pages[] with isDefault true) always has a full design and configuration to copy. finalized is null until forms_pages.finalize_unsubscription_page.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read unsub page zz-verify-forms_pages-a2-unsubpage (6b10bdb921a255498555fbb9) fresh (design null, finalized false), after design/settings updates, and the default page 6b106ddc6d727f682658b67b",
+   "confirmed_by": "fresh page returned name and default settings; after updates returned 3 blocks, button #654321, new settings; default page returned full design and configuration; 404 after delete",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:26Z",
+   "file": "verification/forms_pages.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.create_unsubscription_page",
+  "name": "Create an unsubscribe page",
+  "kind": "write",
+  "description": "Create a custom unsubscribe page (step 1, name). Then save its design and settings and finalize it. Unsubscribe pages are the pages a contact lands on from a campaign's unsubscribe link (with the unsubscribe-reason survey); a campaign can pick a custom one in its settings.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Page name",
+     "example": "zz-agent-forms_pages-unsubpage"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/unsubscription-pages",
+   "body": {
+    "name": "{{name}}",
+    "type": "unsubscription"
+   }
+  },
+  "output": {
+   "id": "data.id"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c048999"
+   ],
+   "ui_path": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription) > Create an unsubscription page > Name > Next",
+   "mark": "forms_pages.create_unsubscription_page",
+   "replay": "created zz-agent-forms_pages-unsubpage2 (200, id returned); listed by list_unsubscription_pages"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "created zz-verify-forms_pages-unsubpage1",
+   "confirmed_by": "200 data.id 6b10a65b943a4d84bb5eed14; list_unsubscription_pages showed it (isCompleted false)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:15:56Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.rename_unsubscription_page",
+  "name": "Rename an unsubscribe page",
+  "kind": "write",
+  "description": "Change the name of an unsubscribe page (Setup step).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_id": {
+     "type": "string",
+     "description": "Unsubscribe page id (24-char hex) from forms_pages.list_unsubscription_pages output pages[].id or forms_pages.create_unsubscription_page output id",
+     "example": "6b10a2f721a255498555f96e"
+    },
+    "name": {
+     "type": "string",
+     "description": "New name",
+     "example": "zz-agent-forms_pages-unsubpage-renamed"
+    }
+   },
+   "required": [
+    "page_id",
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}/setup",
+   "body": {
+    "data": {
+     "name": "{{name}}",
+     "type": "unsubscription"
+    }
+   }
+  },
+  "output": {
+   "name": "data.name"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c053339"
+   ],
+   "ui_path": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription) > page > Setup > Back to this step > Name > Next",
+   "mark": "forms_pages.rename_unsubscription_page",
+   "replay": "renamed it to zz-agent-forms_pages-unsubpage2b (200); get and list showed the new name"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "renamed fixture page to zz-verify-forms_pages-unsubpage1-renamed",
+   "confirmed_by": "get_unsubscription_page name and the list showed the new name",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:15:56Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.update_unsubscription_page_design",
+  "name": "Save an unsubscribe page design",
+  "kind": "write",
+  "description": "Replace the blocks (title, text with {email} placeholder, image, divider, unsubscribe button) and styles of an unsubscribe page.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_id": {
+     "type": "string",
+     "description": "Unsubscribe page id (24-char hex) from forms_pages.list_unsubscription_pages output pages[].id or forms_pages.create_unsubscription_page output id",
+     "example": "6b10a2f721a255498555f96e"
+    },
+    "design": {
+     "type": "array",
+     "description": "Ordered block list, replaces the whole design. A page made with forms_pages.create_unsubscription_page has design null, so there is nothing to copy: either send the minimal example (one text block whose html contains {email} and one button block, both mandatory with preventRemoval:true), or copy the blocks of the account's default page (forms_pages.list_unsubscription_pages output pages[] with isDefault true -> forms_pages.get_unsubscription_page output design.json.design) and edit them. Optional blocks: {\"type\":\"title\",\"id\":21,\"name\":\"Title\",\"html\":\"Unsubscribe\"}, image, divider. Ids only need to be unique within the page. Pass large array/object inputs inline with jq, e.g. bin/brevo run <id> \"$(jq -nc --slurpfile d design.json '{...,design:$d[0]}')\" (bin/brevo reads inputs only from its JSON argument).",
+     "example": [
+      {
+       "type": "text",
+       "id": 22,
+       "name": "Text",
+       "html": "Click Unsubscribe to stop receiving our emails at <strong>{email}</strong>",
+       "isRequired": true,
+       "preventRemoval": true,
+       "preventDuplication": true
+      },
+      {
+       "type": "button",
+       "buttonType": "button",
+       "id": 23,
+       "name": "Button",
+       "text": "Unsubscribe",
+       "preventRemoval": true,
+       "preventDuplication": true
+      }
+     ]
+    },
+    "configuration": {
+     "type": "object",
+     "description": "Global styles object (background, button, container, text, title, label, helpText, errorAlert, successAlert, divider, spacing...). Best: copy it from the account's default unsubscribe page (forms_pages.list_unsubscription_pages pages[] with isDefault true -> forms_pages.get_unsubscription_page output configuration) and change values. {} is accepted by the server for unsubscribe pages (tested), but then the page has no explicit styles.",
+     "example": {
+      "background": {
+       "backgroundColor": "#F5F5F5"
+      },
+      "button": {
+       "background": "#000000",
+       "color": "#FFFFFF",
+       "borderRadius": 16,
+       "fontSize": 16,
+       "font": "Helvetica",
+       "fontFamily": "sans-serif",
+       "bold": true,
+       "alignment": "left"
+      },
+      "container": {
+       "alignment": "center",
+       "background": "#FFFFFF",
+       "borderColor": "#E3E3E3",
+       "borderRadius": 16,
+       "borderStyle": "solid",
+       "borderWidth": 1,
+       "layout": "vertical",
+       "width": "large"
+      },
+      "spacing": 16
+     }
+    }
+   },
+   "required": [
+    "page_id",
+    "design",
+    "configuration"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}/design",
+   "body": {
+    "data": {
+     "configuration": "{{configuration}}",
+     "design": "{{design}}"
+    }
+   }
+  },
+  "output": {
+   "design": "data.json.design"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c049274"
+   ],
+   "ui_path": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription) > page > Design > Next",
+   "mark": "forms_pages.save_unsubscription_page_design",
+   "replay": "sent the captured design with the heading changed to \"ZZ UNSUBSCRIBE\" (200); get_unsubscription_page returned it; 2026-12-03 repair: on a new page (design null) sent the 2-block minimal example with configuration {} -> 200, get_unsubscription_page returned the 2 blocks"
+  },
+  "notes": "Fresh pages return design null from forms_pages.get_unsubscription_page until this call is made. The text block must contain {email} and the button block must stay (the UI prevents removing them).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "saved title+text(with {email})+button design with configuration copied from the default unsubscribe page and button.background #654321 on unsub page zz-verify-forms_pages-a2-unsubpage (6b10bdb921a255498555fbb9)",
+   "confirmed_by": "get_unsubscription_page design had the 3 new blocks and configuration.button.background #654321",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:26Z",
+   "file": "verification/forms_pages.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.update_unsubscription_page_settings",
+  "name": "Set unsubscribe page confirmation and survey language",
+  "kind": "write",
+  "description": "Choose the unsubscribe-reason survey language and what happens after the survey: redirect to a URL or show a confirmation message.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_id": {
+     "type": "string",
+     "description": "Unsubscribe page id (24-char hex) from forms_pages.list_unsubscription_pages output pages[].id or forms_pages.create_unsubscription_page output id",
+     "example": "6b10a2f721a255498555f96e"
+    },
+    "confirmation_type": {
+     "type": "string",
+     "description": "\"url\" to redirect after the survey, \"none\" to show a confirmation message",
+     "example": "url",
+     "enum": [
+      "url",
+      "none"
+     ]
+    },
+    "confirmation_enabled": {
+     "type": "boolean",
+     "description": "true with confirmation_type url, false with none",
+     "example": true
+    },
+    "redirect_url": {
+     "type": "string",
+     "description": "Redirect URL (empty string with none)",
+     "example": "https://example.com/unsubscribed"
+    },
+    "survey_locale": {
+     "type": "string",
+     "description": "Survey language locale, e.g. en_US, pt_PT, fr_FR (texts from forms_pages.get_unsubscribe_survey_reasons)",
+     "example": "en_US"
+    }
+   },
+   "required": [
+    "page_id",
+    "confirmation_type",
+    "confirmation_enabled",
+    "redirect_url",
+    "survey_locale"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}/settings",
+   "body": {
+    "data": {
+     "confirmationEnabled": "{{confirmation_enabled}}",
+     "confirmationRedirectUrl": "{{redirect_url}}",
+     "unsubscriptionReasonLocale": "{{survey_locale}}",
+     "confirmationType": "{{confirmation_type}}"
+    }
+   }
+  },
+  "output": {
+   "confirmation_type": "data.settings.confirmationType",
+   "redirect_url": "data.settings.confirmationRedirectUrl",
+   "survey_locale": "data.settings.unsubscriptionReasonLocale"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c050110"
+   ],
+   "ui_path": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription) > page > Settings (Unsubscribe survey language, Confirmation) > Next",
+   "mark": "forms_pages.save_unsubscription_page_settings",
+   "replay": "set confirmationType url, redirect https://example.com/zz-agent-unsub2, locale fr_FR (200); get returned all three; 2026-12-03 repair: output paths fixed to data.settings.* (response is {data:{settings:{...},messages:null}}); set none/\"\"/en_US on a new page, extracted confirmation_type none, get_unsubscription_page settings matched"
+  },
+  "notes": "Response body: {data:{settings:{confirmationEnabled,confirmationRedirectUrl,confirmationType,unsubscriptionReasonLocale},messages:null},message}. Send all four values every time (omitted ones are reset). Confirm with forms_pages.get_unsubscription_page output settings.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "set url/true/https://example.com/zz-verify-unsubscribed/en_US, then none/false/''/pt_PT on unsub page zz-verify-forms_pages-a2-unsubpage (6b10bdb921a255498555fbb9)",
+   "confirmed_by": "get_unsubscription_page settings matched both times; page deleted with delete_unsubscription_pages (200, then get 404)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:26Z",
+   "file": "verification/forms_pages.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.finalize_unsubscription_page",
+  "name": "Finalize an unsubscribe page",
+  "kind": "write",
+  "description": "Mark an unsubscribe page as completed so it can be chosen in email campaigns (Finalize step > Done).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_id": {
+     "type": "string",
+     "description": "Unsubscribe page id (24-char hex) from forms_pages.list_unsubscription_pages output pages[].id or forms_pages.create_unsubscription_page output id",
+     "example": "6b10a2f721a255498555f96e"
+    }
+   },
+   "required": [
+    "page_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}/finalize",
+   "body": {
+    "data": {
+     "isCompleted": true
+    }
+   }
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c050640"
+   ],
+   "ui_path": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription) > page > Finalize > Done",
+   "mark": "forms_pages.finalize_unsubscription_page",
+   "replay": "finalized the replay page (200); list showed isCompleted true"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "finalized the fixture page",
+   "confirmed_by": "200 data true; get_unsubscription_page finalized true and list isCompleted true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:15:56Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.duplicate_unsubscription_page",
+  "name": "Duplicate an unsubscribe page",
+  "kind": "write",
+  "description": "Copy an unsubscribe page (named \"Copy of <name>\").",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_id": {
+     "type": "string",
+     "description": "Unsubscribe page id (24-char hex) from forms_pages.list_unsubscription_pages output pages[].id or forms_pages.create_unsubscription_page output id",
+     "example": "6b10a2f721a255498555f96e"
+    }
+   },
+   "required": [
+    "page_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/unsubscription-pages/{page_id}/duplicate",
+   "body": {}
+  },
+  "output": {
+   "id": "data.id",
+   "name": "data.name"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c051214"
+   ],
+   "ui_path": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription) > page card ... > Duplicate > Duplicate page",
+   "mark": "forms_pages.duplicate_unsubscription_page",
+   "replay": "duplicated zz-agent-forms_pages-unsubpage2b (200, \"Copy of ...\" with a new id); the copy was then deleted"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "duplicated the fixture page",
+   "confirmed_by": "200 new id 6b10a692a29f68f1f14a4847 'Copy of zz-verify-forms_pages-unsubpage1-renamed'; list showed it",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:15:56Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.delete_unsubscription_pages",
+  "name": "Delete unsubscribe pages",
+  "kind": "destructive",
+  "description": "Permanently delete one or more custom unsubscribe pages.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Page ids from forms_pages.list_unsubscription_pages output pages[].id (not the default page)",
+     "example": [
+      "6b10a3616d727f682658be20"
+     ]
+    }
+   },
+   "required": [
+    "page_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://forms-api.brevo.com/forms-api/unsubscription-pages",
+   "query": {
+    "pages[]": "{{page_ids}}"
+   },
+   "body": {}
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c052332"
+   ],
+   "ui_path": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription) > page card ... > Delete > Delete page",
+   "mark": "forms_pages.delete_unsubscription_page",
+   "replay": "deleted the copy (one id), then both zz-agent pages (two ids in one call) with --yes (200); list returned only the default page"
+  },
+  "notes": "The ids go in the query string as pages[]=<id> (repeat for several).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "with --yes deleted the copy and the fixture page in one call (pages[]=id repeated in the query)",
+   "confirmed_by": "200 'Pages deleted successfully'; list returned only the default page; get on the fixture id answered 404",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:15:56Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.get_unsubscribe_survey_reasons",
+  "name": "Get unsubscribe survey reasons for a language",
+  "kind": "read",
+  "description": "Get the translated unsubscribe-reason options shown on unsubscribe pages for a locale.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "locale": {
+     "type": "string",
+     "description": "Locale such as en_US, pt_PT, fr_FR",
+     "example": "en_US"
+    }
+   },
+   "required": [
+    "locale"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/unsub-reasons",
+   "query": {
+    "locale": "{{locale}}"
+   }
+  },
+  "output": {
+   "not_interested": "not_interested",
+   "text_direction": "text_direction"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c049275",
+    "c049673"
+   ],
+   "ui_path": "Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription) > page > Settings > Unsubscribe survey language",
+   "mark": "forms_pages.get_unsubscribe_reasons",
+   "replay": "returned the fr_FR reason texts (200)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "locale=en_US",
+   "confirmed_by": "200 English reason texts (not_interested, didnot_subscribe, ...) text_direction LTR",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:11:17Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.create_popup_form",
+  "name": "Create a pop-up sign-up form",
+  "kind": "write",
+  "description": "Create a pop-up form shown on your website (who/when/where rules, design, activation). Requires the Professional plan and the Brevo tracker on the website.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Internal form name",
+     "example": "zz-agent-forms_pages-popup"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/forms",
+   "body": {
+    "name": "{{name}}",
+    "type": "popup"
+   }
+  },
+  "output": {
+   "id": "id"
+  },
+  "status": "inferred",
+  "evidence": {
+   "ui_path": "Marketing > Forms > Create a sign-up form > Pop-up (Professional badge) -> upsell dialog \"Grow your contact list faster with pop-up forms\" > Upgrade",
+   "mark": "forms_pages.create_popup_form",
+   "source": "forms-popup bundle: createForm POST /forms; pop-up config PATCH /forms/{id}/settings/popups, design PATCH /forms/{id}/popup-design, GET /forms/{id}/settings/popups"
+  },
+  "notes": "plan-gated: Professional. Body type \"popup\" is a guess from the app code (GET /forms?type=popup answers 400 \"invalid type filter\" on this Free account). The help center flow: add website (POST /forms-api/tracked-domains), install tracker (POST /forms-api/init-tracker-installation, GET /forms-api/tracker-status?domain=&installation-method=), design, configure who/when/where/consent/contact management (PATCH /forms/{id}/settings/popups), activate.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: catalog status is inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (status inferred)",
+   "ts": "2026-12-02T23:16:45Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.list_popup_websites",
+  "name": "List websites registered for pop-up forms",
+  "kind": "read",
+  "description": "List the website domains where pop-up forms can be displayed (pop-up setup, \"Add website\").",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/tracked-domains"
+  },
+  "output": {
+   "domains": "domains",
+   "main_domain": "mainDomain"
+  },
+  "status": "inferred",
+  "evidence": {
+   "ui_path": "Create sign-up form > Pop-up > Website",
+   "source": "forms-popup bundle getDomainsList: /tracked-domains"
+  },
+  "notes": "plan-gated: Professional (pop-ups); shape from the app code. Executed with bin/brevo: 200 {\"domains\":[]}. Adding a website is POST /forms-api/tracked-domains (pop-ups are plan-gated: Professional), not executed.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: catalog status is inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (status inferred)",
+   "ts": "2026-12-02T23:16:45Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.get_popup_tracker_status",
+  "name": "Get pop-up tracker onboarding status",
+  "kind": "read",
+  "description": "Get the marketing-automation and web tracker keys used to install Brevo pop-ups on a website (empty when the tracker was never set up).",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://forms-api.brevo.com/forms-api/onboarding-status"
+  },
+  "output": {
+   "ma_key": "maKey",
+   "web_key": "webKey"
+  },
+  "status": "inferred",
+  "evidence": {
+   "source": "forms-popup bundle getOnBoardingStatus: /onboarding-status"
+  },
+  "notes": "plan-gated: Professional (pop-ups); shape from the app code. Executed with bin/brevo: 200 {\"maKey\":\"\",\"webKey\":\"\"}. Generating keys is POST /forms-api/init-tracker-installation (integration step, not executed).",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: catalog status is inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (status inferred)",
+   "ts": "2026-12-02T23:16:45Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.count_popup_audience",
+  "name": "Count the audience of a pop-up targeting rule",
+  "kind": "read",
+  "description": "Count contacts matching a pop-up \"who\" rule (included/excluded lists or a segment filter).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "included_lists": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Numeric list ids to include (optional)",
+     "example": [
+      2
+     ]
+    },
+    "excluded_lists": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Numeric list ids to exclude (optional)"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://forms-api.brevo.com/forms-api/forms/audience/count",
+   "body": {
+    "includedLists": "{{included_lists}}",
+    "excludedLists": "{{excluded_lists}}"
+   }
+  },
+  "output": {
+   "count": "recipientCount"
+  },
+  "status": "inferred",
+  "evidence": {
+   "source": "forms-popup bundle getAudienceCount: POST forms/audience/count {includedLists, excludedLists, filterFeQuery}"
+  },
+  "notes": "plan-gated: Professional (pop-ups); shape from the app code. Executed with bin/brevo with an empty body: 200 {\"recipientCount\":8} (all contacts). Pop-up targeting itself is plan-gated: Professional.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: catalog status is inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (status inferred)",
+   "ts": "2026-12-02T23:16:45Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.list_landing_pages",
+  "name": "List landing pages",
+  "kind": "read",
+  "description": "List landing pages with the plan quota. Landing pages require the Professional plan (or add-on).",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://landing-pages-api.brevo.com/landing-pages/list"
+  },
+  "output": {
+   "pages": "landingPages",
+   "quota": "quota"
+  },
+  "status": "inferred",
+  "evidence": {
+   "ui_path": "Marketing > Landing pages (crown icon) -> upsell \"Create landing pages that convert\" > Upgrade your plan; https://app.brevo.com/contact/landing-pages redirects to Billing > My plan; my.brevo.com/pages redirects to Contacts",
+   "mark": "forms_pages.landing_pages_route",
+   "source": "landing-page.brevo.com bundle (chunk 452): RTK api baseUrl https://landing-pages-api.brevo.com/landing-pages/ with /list, /account, /analytics, POST /page/{id}"
+  },
+  "notes": "plan-gated: Professional (help center: \"landing pages are available as an add-on on the Professional plan\"; UI only says \"Upgrade your plan\"). Executed with bin/brevo on the Free plan: 200 {\"landingPages\":[],\"quota\":0}. Creating, editing, publishing and deleting pages happen in the page builder, which never loads on this plan, so their endpoints are unknown.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: catalog status is inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (status inferred)",
+   "ts": "2026-12-02T23:16:45Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.get_landing_pages_account",
+  "name": "Get landing pages account access",
+  "kind": "read",
+  "description": "Plan check for landing pages: tells whether this account may use the landing pages feature. On an account whose plan does not include landing pages (this test account is Free) the expected answer is HTTP 401 with key access_incorrect_plan, which means 'no', not a signed-out session; a 200 means landing pages are enabled.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://landing-pages-api.brevo.com/landing-pages/account"
+  },
+  "status": "inferred",
+  "evidence": {
+   "captures": [
+    "c040212"
+   ],
+   "ui_path": "https://app.brevo.com/contact/landing-pages (on load)",
+   "mark": "forms_pages.landing_pages_route",
+   "replay": "2026-12-02 repair: bin/brevo run forms_pages.get_landing_pages_account (no inputs) -> 401 {\"message\":\"Invalid plan for landing pages\",\"key\":\"access_incorrect_plan\",\"devMessage\":\"FREE plan is not allowed to use landing pages\"}; bin/brevo session still alive afterwards; forms_pages.get_forms_account_config extracted plan FREE. The 200 answer was never observed."
+  },
+  "notes": "plan-gated: Professional (landing pages add-on). The template is correct (GET, no inputs, no body, Origin https://app.brevo.com, session cookies only); nothing to fix in it. On this Free test account it always answers 401 {\"message\":\"Invalid plan for landing pages\",\"key\":\"access_incorrect_plan\",\"devMessage\":\"FREE plan is not allowed to use landing pages\"}, so bin/brevo prints ok:false. Read that 401 as the answer 'landing pages not in plan': it is NOT the auth_required sign-in error, the session stays alive, do not ask anyone to sign in again. The web app calls it when Contacts > Landing pages loads and redirects to Billing > My plan on this 401. The 200 body shape is unknown (never observed, not found in the app bundles), so the action has no outputs. To read the plan name with a 200 answer, use forms_pages.get_forms_account_config (output plan, e.g. FREE). Status stays inferred until it is run on an account that has landing pages.",
+  "verification": {
+   "result": "fail",
+   "status": 401,
+   "test": "ran with no inputs",
+   "confirmed_by": "error body key access_incorrect_plan; bin/brevo session still alive afterwards",
+   "error": "401 {message: str, key: str, devMessage: str}",
+   "diagnosis": "Plan limit, not a request problem: landing pages need the Professional plan and this account is FREE. The 401 matches the catalog note exactly, but no success response could be observed here",
+   "ts": "2026-12-02T23:16:45Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.get_landing_pages_analytics",
+  "name": "Get landing pages analytics",
+  "kind": "read",
+  "description": "Get visit/conversion analytics of landing pages over the last 30 days.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://landing-pages-api.brevo.com/landing-pages/analytics"
+  },
+  "output": {
+   "window_days": "window",
+   "analytics": "analytics"
+  },
+  "status": "inferred",
+  "evidence": {
+   "source": "landing-page.brevo.com chunk 452: getPagesAnalytics /analytics"
+  },
+  "notes": "plan-gated: Professional (landing pages); shape from the app code. Executed with bin/brevo on the Free plan: 200 {\"window\":30,\"analytics\":[]}.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: catalog status is inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (status inferred)",
+   "ts": "2026-12-02T23:16:45Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ },
+ {
+  "area": "Forms and landing pages",
+  "visibility": "private",
+  "public_equivalent": null,
+  "id": "forms_pages.update_landing_page",
+  "name": "Update a landing page",
+  "kind": "write",
+  "description": "Update a landing page record from the landing pages list (fields as sent by the list screen, e.g. its name or status).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page_id": {
+     "type": "string",
+     "description": "Landing page id from forms_pages.list_landing_pages output pages[].id"
+    },
+    "fields": {
+     "type": "object",
+     "description": "Fields to change; exact schema unknown (plan-gated, never observed)"
+    }
+   },
+   "required": [
+    "page_id",
+    "fields"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://landing-pages-api.brevo.com/landing-pages/page/{page_id}",
+   "body": "{{fields}}"
+  },
+  "status": "inferred",
+  "evidence": {
+   "source": "landing-page.brevo.com chunk 452: updatePage POST /page/${id} body {...fields}"
+  },
+  "notes": "plan-gated: Professional. Not executed (no landing page can exist on the Free plan).",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: catalog status is inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (status inferred)",
+   "ts": "2026-12-02T23:16:45Z",
+   "file": "verification/forms_pages.jsonl"
+  }
+ }
+]

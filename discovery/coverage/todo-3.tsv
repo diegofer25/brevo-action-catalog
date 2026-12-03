@@ -1,0 +1,177 @@
+conversations.visitors_stats.choose_visitor_columns	Choose which visitor information columns to display	Visitors online > gear icon next to Visitors in real time	
+conversations.visitors_stats.ignore_visitor	Ignore a specific visitor on their next connection	Visitors online > eye icon	
+conversations.visitors_stats.view_statistics	View Conversations statistics filtered by period and channel (key figures, chart, per agent/group/conversation)	Conversations > Inbox > Statistics (https://conversations-app.brevo.com/reports/)	
+conversations.visitors_stats.download_statistics_csv	Download agent, group or conversation performance summary as CSV	Conversations > Statistics > Download CSV	
+conversations.channels.verify_brevo_tracker	Verify the Brevo tracker is working on plugin-installed sites	Settings > Automations > Brevo tracker (https://automation.sendinblue.com/parameters) > Plugins > Verify	
+conversations.channels.connect_facebook_page	Connect a Facebook page to Conversations (Messenger)	Settings > Inbox > Facebook (https://conversations-app.brevo.com/settings/integrations/facebook) > Connect a page	
+conversations.channels.connect_instagram_account	Connect an Instagram professional account to Conversations (Direct messages)	Settings > Inbox > Instagram (https://conversations-app.brevo.com/settings/integrations/instagram) > Connect an account	
+conversations.channels.reply_to_whatsapp_message	Reply to a WhatsApp message within the 24-hour window	Conversations > Inbox > WhatsApp conversation	
+conversations.channels.create_whatsapp_template_from_conversations	Create a WhatsApp template for Conversations (submitted to Meta for approval)	Conversations > Inbox > WhatsApp conversation > Restart the conversation > Create a template	createWhatsAppTemplate,sendWhatsAppTemplateApproval
+conversations.channels.restart_whatsapp_conversation	Restart a WhatsApp conversation after the 24-hour window with an approved template	Conversations > Inbox > WhatsApp conversation > Restart the conversation > Send WhatsApp template	
+conversations.mailboxes.connect_oauth_mailbox	Connect a Google or Microsoft team mailbox and choose which emails to sync	Settings > Inbox > Email (https://conversations-app.brevo.com/settings/integrations/email) > Connect a mailbox	
+conversations.mailboxes.connect_forwarding_mailbox	Connect another provider's mailbox through email forwarding and verify the setup	Settings > Inbox > Email > Connect a mailbox > Other provider > Verify my setup	
+conversations.mailboxes.resend_forwarding_verification	Re-send the mailbox forwarding verification email	Settings > Inbox > Email > Re-send verification email	
+conversations.mailboxes.set_mailbox_custom_smtp	Set up custom SMTP (host, port, credentials) to send from your own address	Settings > Inbox > Email > mailbox Settings > Send emails with your own email address > Connect mailbox	
+conversations.mailboxes.set_default_mailbox	Set your default mailbox	Settings > Inbox > Email or Chat profile > Default mailbox	
+conversations.mailboxes.rename_mailbox	Rename a mailbox	Settings > Inbox > Email > Settings next to mailbox	
+conversations.mailboxes.set_mailbox_language	Change a mailbox's language	Settings > Inbox > Email > mailbox Settings	
+conversations.mailboxes.set_mailbox_sync_filter	Change which emails are synchronized (all, Brevo contacts only, categories or Focused inbox)	Settings > Inbox > Email > mailbox Settings > Save	
+conversations.mailboxes.set_mailbox_sender_and_signature	Edit sender name and email signature (or sync Gmail signature)	Settings > Inbox > Email > mailbox Settings	
+conversations.mailboxes.set_mailbox_filters	Apply auto-reply and mass mailing filters	Settings > Inbox > Email > mailbox Settings	
+conversations.mailboxes.disconnect_mailbox	Disconnect a mailbox from Conversations	Settings > Inbox > Email > mailbox Settings > Disconnect mailbox	
+conversations.mailboxes.exclude_emails_domains	Add or remove emails and domains excluded from sync	Settings > Inbox > Email > Add email or domain > Add	
+conversations.routing.assign_conversation_to_agent	Assign a visitor/conversation to one or more agents	conversation > silhouette icon next to visitor name	
+conversations.routing.assign_conversation_to_group	Assign or reassign a visitor to a group (or back to All agents)	conversation > hash icon #	setVisitorGroupAssignment
+conversations.routing.enable_visitor_group_selection	Let visitors pick a group in the chat widget (optional "not sure" option)	Settings > Inbox > Groups (https://conversations-app.brevo.com/settings/groups) > Ask visitors to select a group	
+conversations.routing.create_agent_group	Create a group of agents (name per language, members, private, enable)	Settings > Inbox > Groups > + New group > Enable group > Save	
+conversations.routing.edit_agent_group	Edit a group of agents	Settings > Inbox > Groups > click group name	
+conversations.routing.delete_agent_group	Delete a group of agents	Settings > Inbox > Groups > group > Delete group	
+conversations.routing.enable_assignment_rules	Enable custom assignment rules for conversations or tickets	Settings > Inbox > Assignment Rules (https://conversations-app.brevo.com/settings/assignment-rulesets)	
+conversations.routing.create_assignment_rule_set	Create an assignment rule set with rules (conditions incl. AI topic/keywords, actions such as agent, group, AI chatbot, round-robin, least loaded)	Settings > Inbox > Assignment Rules > Conversations/Tickets > Add rule set > Add rule	
+conversations.routing.reorder_assignment_rules	Reorder rules or rule sets by drag and drop	Settings > Inbox > Assignment Rules	
+conversations.routing.toggle_assignment_rule_set	Enable or disable a rule set	Settings > Inbox > Assignment Rules > Enable rule set	
+conversations.ai_chatbot.set_ai_chatbot_identity	Set the AI chatbot name, title and avatar	Settings > Inbox > AI chatbot > Identity (https://conversations-app.brevo.com/settings/ai-bot/identity)	
+conversations.ai_chatbot.set_ai_chatbot_channels	Choose the channels where the AI chatbot is active (chat widget, Facebook, Instagram, WhatsApp)	Settings > Inbox > AI chatbot > Channels	
+conversations.ai_chatbot.set_ai_chatbot_behavior	Configure AI chatbot role and scope, tone, length, company context and reply experience	Settings > Inbox > AI chatbot > Behavior	
+conversations.ai_chatbot.add_ai_chatbot_source	Add a URL, file or text knowledge source to the AI chatbot	Settings > Inbox > AI chatbot > Sources	
+conversations.ai_chatbot.manage_ai_chatbot_source	View or update an AI chatbot source	Settings > Inbox > AI chatbot > Sources > three-dot icon > View / Update	
+conversations.ai_chatbot.delete_ai_chatbot_source	Delete an AI chatbot source	Settings > Inbox > AI chatbot > Sources > three-dot icon > Delete	
+conversations.ai_chatbot.set_ai_chatbot_handoff	Configure AI chatbot handoff (transfer to humans, reply to unassigned, summary comment)	Settings > Inbox > AI chatbot > Handoff	
+conversations.ai_chatbot.preview_ai_chatbot	Preview and test the AI chatbot	Settings > Inbox > AI chatbot > Preview AI chatbot	
+conversations.ai_chatbot.activate_ai_chatbot	Activate the AI chatbot	Settings > Inbox > AI chatbot > Activate AI chatbot	
+conversations.ai_chatbot.hand_off_from_ai_chatbot	Manually hand off an AI chatbot conversation to an agent	conversation > AI chatbot avatar > select agent	
+conversations.ai_chatbot.filter_ai_chatbot_conversations	Filter conversations handled by the AI chatbot	Conversations > Inbox > filter AI chatbot	
+conversations.saved_replies.create_saved_reply	Create a saved reply	Settings > Inbox > Saved replies (https://conversations-app.brevo.com/settings/saved-replies) > Create saved reply	
+conversations.saved_replies.search_saved_replies	Search or filter saved replies (created by me)	Settings > Inbox > Saved replies > search	
+conversations.saved_replies.edit_saved_reply	Edit or duplicate a saved reply	Settings > Inbox > Saved replies > three-dot icon > Edit / Duplicate	
+conversations.saved_replies.delete_saved_reply	Delete a saved reply	Settings > Inbox > Saved replies > three-dot icon > Delete	
+conversations.saved_replies.insert_saved_reply	Insert a saved reply or email template into a message (/ shortcut)	conversation > / or /... in message field	
+conversations.saved_replies.create_conversation_email_template	Create a Simple-editor email template for use in Conversations	Marketing > Templates (https://app.brevo.com/templates/listing) > Create Template > Email template > Simple editor > Save	createSmtpTemplate
+conversations.chatbot.create_chatbot_scenario	Create a chatbot scenario (welcome message, visitor reply options, bot responses, finishing message)	Settings > Inbox > Chatbot scenarios (https://conversations-app.brevo.com/settings/scripts) > + New scenario > Save	
+conversations.chatbot.launch_chatbot_scenario	Launch a chatbot scenario from a targeted chat trigger (THEN: Start a chatbot scenario)	Settings > Inbox > Targeted chats & triggers (https://conversations-app.brevo.com/settings/actions)	
+conversations.chatbot.set_chatbot_avatar	Customize the chatbot avatar (applies to contact form bot and scenarios)	Settings > Inbox > Chatbot scenarios > Customize > Choose an image > Done	
+conversations.chatbot.set_contact_form_display	Choose when the contact form bot displays (online: immediately, on delay, never; offline) and whether it is mandatory	Settings > Inbox > Contact form (https://conversations-app.brevo.com/settings/bot)	
+conversations.chatbot.customize_contact_form_fields	Add, require, rename, reorder or delete contact form fields (or create a contact attribute)	Settings > Inbox > Contact form > Add a field	
+conversations.chatbot.set_contact_form_consent	Request visitor consent to terms and to marketing communications, and edit consent texts	Settings > Inbox > Contact form > Visitors consent	
+conversations.chatbot.customize_bot_phrases	Customize or restore contact form bot phrases per language	Settings > Inbox > Contact form > Bot phrases	
+conversations.cobrowsing.start_cobrowse_session	Start an Upscope screen-sharing / co-browsing session with a visitor	conversation right panel > Share screen & co-browse > Start a session	
+conversations.individual_mailbox.connect_an_individual_mailbox_google_microsoft_or_other_provider	Connect an individual mailbox (Google, Microsoft or other provider)	Individual email > Connect individual email > provider > Continue > sign in / forwarding	
+conversations.individual_mailbox.verify_email_forwarding_for_a_mailbox	Verify email forwarding for a mailbox	Individual email > Verify forwarding setup / Re-send test email	
+conversations.individual_mailbox.configure_custom_smtp_for_an_individual_mailbox	Configure custom SMTP for an individual mailbox	Send emails with your own email address > SMTP host, port, username, password > Connect mailbox	
+conversations.individual_mailbox.set_the_default_individual_mailbox	Set the default individual mailbox	Individual email > Default individual email dropdown	
+conversations.individual_mailbox.edit_individual_mailbox_settings_name_sender_name_signature_auto_reply_and_mass_mailing_filters	Edit individual mailbox settings (name, sender name, signature, auto-reply and mass mailing filters)	Individual email > Settings next to mailbox	
+conversations.individual_mailbox.disconnect_an_individual_mailbox	Disconnect an individual mailbox	Individual email > Settings > Disconnect mailbox > Disconnect mailbox	
+conversations.individual_mailbox.exclude_emails_or_domains_from_mailbox_sync	Exclude emails or domains from mailbox sync	Individual email > Add email or domain > Add	
+conversations.individual_mailbox.view_and_reply_to_synced_emails_from_a_contact	View and reply to synced emails from a contact	CRM > Contacts > contact > History > email card > View in Conversations	
+conversations.mobile_apps.reply_from_conversations_mobile_app	Reply to conversations from the Conversations mobile app	iOS/Android Conversations app (not the web app); notification and email-forwarding settings stay in Settings > Preferences	
+conversations.conversations_api.api_sets_agents_status_to_online_for23_minutes	Sets agent's status to online for 2-3 minutes	(no help-center article; public API only: POST /conversations/agentOnlinePing)	setsAgentsStatusToOnlineFor23Minutes
+conversations.conversations_api.api_get_a_message	Get a message	(no help-center article; public API only: GET /conversations/messages/{id})	getAMessage
+conversations.conversations_api.api_update_a_message_sent_by_an_agent	Update a message sent by an agent	(no help-center article; public API only: PUT /conversations/messages/{id})	updateAMessageSentByAnAgent
+conversations.conversations_api.api_delete_a_message_sent_by_an_agent	Delete a message sent by an agent	(no help-center article; public API only: DELETE /conversations/messages/{id})	deleteAMessageSentByAnAgent
+conversations.conversations_api.api_send_an_automated_message_to_a_visitor	Send an automated message to a visitor	(no help-center article; public API only: POST /conversations/pushedMessages)	sendAnAutomatedMessageToAVisitor
+conversations.conversations_api.api_get_an_automated_message	Get an automated message	(no help-center article; public API only: GET /conversations/pushedMessages/{id})	getAnAutomatedMessage
+conversations.conversations_api.api_update_an_automated_message	Update an automated message	(no help-center article; public API only: PUT /conversations/pushedMessages/{id})	updateAnAutomatedMessage
+conversations.conversations_api.api_delete_an_automated_message	Delete an automated message	(no help-center article; public API only: DELETE /conversations/pushedMessages/{id})	deleteAnAutomatedMessage
+email_design_editor.start_a_design.start_a_design_from_one_of_your_emails	Start a design from one of your emails	Campaign or template > Design	
+email_design_editor.start_a_design.start_a_design_from_a_pre_built_template	Start a design from a pre-built template	Campaign or template > Design	
+email_design_editor.start_a_design.preview_a_pre_built_template	Preview a pre-built template	Campaign or template > Design	
+email_design_editor.start_a_design.start_a_design_from_scratch_with_the_drag_drop_editor	Start a design from scratch with the Drag & Drop editor	Campaign or template > Design	
+email_design_editor.start_a_design.start_a_design_from_scratch_with_the_simple_editor	Start a design from scratch with the Simple editor	Campaign or template > Design	
+email_design_editor.start_a_design.start_a_design_from_scratch_with_the_html_custom_code_editor	Start a design from scratch with the HTML custom code editor	Campaign or template > Design	
+email_design_editor.editor_shell.rename_an_email_design	Rename an email design	Drag & Drop editor top bar	
+email_design_editor.editor_shell.view_version_history	View version history	Drag & Drop editor top bar	
+email_design_editor.editor_shell.restore_a_previous_version	Restore a previous version	Drag & Drop editor top bar	
+email_design_editor.editor_shell.switch_between_desktop_and_mobile_view	Switch between desktop and mobile view	Drag & Drop editor top bar	
+email_design_editor.editor_shell.save_an_email_design	Save an email design	Editor > Save or Save & quit	
+email_design_editor.editor_shell.save_a_design_as_a_template	Save a design as a template	Editor > More actions > Save as a template	
+email_design_editor.editor_shell.open_developer_mode	Open developer mode	Editor three-dot > Developer Mode	
+email_design_editor.editor_shell.edit_design_yaml_in_developer_mode	Edit design YAML in developer mode	Editor three-dot > Developer Mode	
+email_design_editor.sections.insert_a_pre_designed_section	Insert a pre-designed section	Editor > Content > Sections	
+email_design_editor.sections.customize_section_layout_spacing_and_background	Customize section layout, spacing and background	Editor > Content > Sections	
+email_design_editor.sections.add_resize_or_delete_a_column	Add, resize or delete a column	Editor > Content > Sections	
+email_design_editor.sections.duplicate_a_section	Duplicate a section	Editor > Content > Sections	
+email_design_editor.sections.move_a_section	Move a section	Editor > Content > Sections	
+email_design_editor.sections.delete_a_section_or_block	Delete a section or block	Editor > Content > Sections	
+email_design_editor.sections.set_mobile_content_orientation	Set mobile content orientation	Editor > Content > Sections	
+email_design_editor.sections.enable_full_width_on_mobile	Enable full width on mobile	Editor > Content > Sections	
+email_design_editor.sections.resize_content_for_mobile	Resize content for mobile	Editor > Content > Sections	
+email_design_editor.saved_sections.save_a_section_for_reuse	Save a section for reuse	Section > Save for reuse icon > name > Save	
+email_design_editor.saved_sections.insert_a_saved_section	Insert a saved section	Editor > Content > Saved	
+email_design_editor.saved_sections.edit_a_saved_section_independently	Edit a saved section independently	Editor > Content > Saved	
+email_design_editor.saved_sections.edit_a_saved_section_across_emails	Edit a saved section across emails	Saved section > Edit > Save & sync	
+email_design_editor.saved_sections.view_where_a_saved_section_is_used	View where a saved section is used	Editor > Content > Saved	
+email_design_editor.saved_sections.rename_a_saved_section	Rename a saved section	Editor > Content > Saved	
+email_design_editor.saved_sections.delete_a_saved_section	Delete a saved section	Editor > Content > Saved	
+email_design_editor.content_blocks.insert_a_title_or_text_block	Insert a Title or Text block	Editor > Content > Blocks	
+email_design_editor.content_blocks.configure_text_block_alignment_and_spacing	Configure text block alignment and spacing	Editor > Content > Blocks	
+email_design_editor.content_blocks.format_text_with_the_toolbar	Format text with the toolbar	Editor > Content > Blocks	
+email_design_editor.content_blocks.create_a_list_in_a_text_block	Create a list in a text block	Editor > Content > Blocks	
+email_design_editor.content_blocks.add_a_link_to_text	Add a link to text	Text toolbar > Add link > Type > Save	
+email_design_editor.content_blocks.add_an_unsubscribe_link_pointing_to_a_custom_unsubscribe_page	Add an unsubscribe link pointing to a custom unsubscribe page	Add link > Type: Unsubscribe link (global) > Use a custom page > Save	
+email_design_editor.content_blocks.add_a_link_to_a_profile_update_form	Add a link to a profile update form	Button or text > Add link > Type: Link to contact's profile > Use an update profile form	
+email_design_editor.content_blocks.add_a_revoke_pixel_tracking_consent_link	Add a revoke pixel tracking consent link	Button > Link settings > Type of link > Revoke pixel tracking consent link	
+email_design_editor.content_blocks.add_a_double_opt_in_link_to_a_button	Add a double opt-in link to a button	Button > Link settings > Type > Double opt-in link	
+email_design_editor.content_blocks.insert_a_button_block	Insert a Button block	Editor > Content > Blocks	
+email_design_editor.content_blocks.customize_a_button	Customize a button	Editor > Content > Blocks	
+email_design_editor.content_blocks.insert_an_image_block	Insert an Image block	Image block > drag-drop, content library, URL, variable or Use AI	
+email_design_editor.content_blocks.resize_an_image	Resize an image	Editor > Content > Blocks	
+email_design_editor.content_blocks.add_alt_text_to_an_image	Add alt text to an image	Editor > Content > Blocks	
+email_design_editor.content_blocks.add_a_link_to_an_image	Add a link to an image	Editor > Content > Blocks	
+email_design_editor.content_blocks.add_borders_or_rounded_corners_to_an_image	Add borders or rounded corners to an image	Editor > Content > Blocks	
+email_design_editor.content_blocks.edit_an_image_in_the_image_editor	Edit an image in the image editor	Editor > Content > Blocks	
+email_design_editor.content_blocks.insert_a_video_block	Insert a Video block	Video block > Video URL	
+email_design_editor.content_blocks.edit_a_video_thumbnail_and_play_button	Edit a video thumbnail and play button	Editor > Content > Blocks	
+email_design_editor.content_blocks.insert_a_social_block	Insert a Social block	Editor > Content > Blocks	
+email_design_editor.content_blocks.add_social_icons	Add social icons	Editor > Content > Blocks	
+email_design_editor.content_blocks.add_a_custom_social_icon	Add a custom social icon	Editor > Content > Blocks	
+email_design_editor.content_blocks.customize_social_icon_style	Customize social icon style	Editor > Content > Blocks	
+email_design_editor.content_blocks.insert_a_navigation_block	Insert a Navigation block	Editor > Content > Blocks	
+email_design_editor.content_blocks.create_an_anchor	Create an anchor	Editor > Content > Blocks	
+email_design_editor.content_blocks.link_text_or_an_image_to_an_anchor	Link text or an image to an anchor	Editor > Content > Blocks	
+email_design_editor.content_blocks.insert_a_divider_block	Insert a Divider block	Editor > Content > Blocks	
+email_design_editor.content_blocks.insert_a_spacer_block	Insert a Spacer block	Editor > Content > Blocks	
+email_design_editor.content_blocks.insert_a_logo_block	Insert a Logo block	Editor > Content > Blocks	
+email_design_editor.content_blocks.insert_an_html_block	Insert an HTML block	Editor > Content > Blocks	
+email_design_editor.content_blocks.insert_a_product_block_with_manual_selection	Insert a Product block with manual selection	Editor > Content > Blocks	
+email_design_editor.content_blocks.insert_a_product_block_with_dynamic_display	Insert a Product block with dynamic display	Product block > Dynamic display > product feed	
+email_design_editor.content_blocks.configure_product_block_content_order_and_cta_label	Configure product block content, order and CTA label	Editor > Content > Blocks	
+email_design_editor.content_blocks.edit_the_product_list_in_a_product_block	Edit the product list in a product block	Editor > Content > Blocks	
+email_design_editor.content_blocks.set_product_block_layout	Set product block layout	Product block > list or grid	
+email_design_editor.dynamic_content_and_personalization.insert_a_dynamic_content_block_bound_to_a_data_feed	Insert a Dynamic content block bound to a data feed	Drag & Drop editor	
+email_design_editor.dynamic_content_and_personalization.insert_a_dynamic_content_block_bound_to_event_data	Insert a Dynamic content block bound to event data	Drag & Drop editor	
+email_design_editor.dynamic_content_and_personalization.insert_a_dynamic_content_block_bound_to_a_custom_data_source	Insert a Dynamic content block bound to a custom data source	Drag & Drop editor	
+email_design_editor.dynamic_content_and_personalization.set_the_number_of_items_and_index_of_a_dynamic_block	Set the number of items and index of a dynamic block	Drag & Drop editor	
+email_design_editor.dynamic_content_and_personalization.enable_repeatable_content_on_a_section	Enable repeatable content on a section	Content visibility > + Add condition > Repeat for, Variable alias, Limit > Add conditions	
+email_design_editor.dynamic_content_and_personalization.insert_a_personalization_variable	Insert a personalization variable	Text, image URL, link, subject or preview text > variable picker > Value if empty	
+email_design_editor.dynamic_content_and_personalization.set_content_visibility_conditions_on_a_block_or_section	Set content visibility conditions on a block or section	Block or section > Content visibility > Add conditions	
+email_design_editor.style.set_body_width_and_color	Set body width and color	Editor > Style tab	
+email_design_editor.style.set_email_padding	Set email padding	Editor > Style tab	
+email_design_editor.style.set_background_color_or_image	Set background color or image	Editor > Style tab	
+email_design_editor.style.toggle_the_view_in_browser_link_in_the_design	Toggle the View in Browser link in the design	Editor > Style tab	
+email_design_editor.style.set_text_styles	Set text styles	Editor > Style tab	
+email_design_editor.style.set_link_styles	Set link styles	Editor > Style tab	
+email_design_editor.style.set_button_styles	Set button styles	Editor > Style tab	
+email_design_editor.fonts.add_google_fonts	Add Google fonts	Editor > Style > Manage web fonts	
+email_design_editor.fonts.add_a_custom_font	Add a custom font	Manage web fonts > Custom font tab > link > Add font	
+email_design_editor.fonts.set_fallback_fonts	Set fallback fonts	Editor > Style > Manage web fonts	
+email_design_editor.fonts.remove_a_google_font	Remove a Google font	Editor > Style > Manage web fonts	
+email_design_editor.fonts.edit_a_custom_font	Edit a custom font	Editor > Style > Manage web fonts	
+email_design_editor.fonts.delete_a_custom_font	Delete a custom font	Editor > Style > Manage web fonts	
+email_design_editor.brand_library.set_up_brand_assets_automatically	Set up brand assets automatically	Style > Setup brand > website URL > Fetch brand > Import brand assets	
+email_design_editor.brand_library.set_up_brand_assets_manually	Set up brand assets manually	Style > Setup brand > logo, colors, fonts, social links > Save & apply brand	
+email_design_editor.brand_library.edit_brand_assets	Edit brand assets	Style > Edit in brand library	
+email_design_editor.brand_library.add_a_brand_color_from_the_color_picker	Add a brand color from the color picker	Editor > Style > Setup brand	
+email_design_editor.content_library.upload_images_to_the_content_library	Upload images to the content library	Editor > image picker > Content library	uploadImageToGallery
+email_design_editor.content_library.browse_my_files	Browse My files	Editor > image picker > Content library	
+email_design_editor.content_library.search_stock_and_gif_images	Search stock and GIF images	Editor > image picker > Content library	
+email_design_editor.content_library.insert_an_image_from_the_content_library	Insert an image from the content library	Editor > image picker > Content library	
+email_design_editor.content_library.edit_an_image_from_the_content_library	Edit an image from the content library	Editor > image picker > Content library	
+email_design_editor.content_library.create_an_image	Create an image	Content library > Create image	
+email_design_editor.content_library.view_image_details	View image details	Editor > image picker > Content library	
+email_design_editor.content_library.download_an_image	Download an image	Editor > image picker > Content library	
+email_design_editor.content_library.rename_an_image	Rename an image	Editor > image picker > Content library	
+email_design_editor.content_library.move_images_to_a_folder	Move images to a folder	Editor > image picker > Content library	
+email_design_editor.content_library.delete_images	Delete images	Editor > image picker > Content library	
+email_design_editor.content_library.create_an_image_folder	Create an image folder	Editor > image picker > Content library	
+email_design_editor.content_library.rename_an_image_folder	Rename an image folder	Editor > image picker > Content library	
+email_design_editor.content_library.delete_an_image_folder_with_its_images	Delete an image folder with its images	Editor > image picker > Content library	

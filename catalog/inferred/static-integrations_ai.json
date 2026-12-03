@@ -1,0 +1,1067 @@
+[
+ {
+  "id": "inferred.app_store.get_csrf_token",
+  "area": "Account and settings",
+  "name": "Get a CSRF token for an app-store form",
+  "description": "Fetches the one-time CSRF token the Apps & Integrations pages send as x-csrf-token with a protected write.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "csrf_name": {
+     "type": "string",
+     "description": "name of the form/token to generate"
+    }
+   },
+   "required": [
+    "csrf_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://app-store-backend.brevo.com/settings/generate/csrf-token/{csrf_name}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/e02662353f990561.js",
+   "snippet": "window.fetch(`${r.A.APP_STORE_API_URL}/settings/generate/csrf-token/${s.csrfName}`,{method:\"GET\",credentials:\"include\"})"
+  },
+  "notes": "Base = APP_STORE_API_URL (https://app-store-backend.brevo.com); the app-store fetch wrapper prefixes it to relative paths and sends credentials. Only called when a request carries a csrfPayload; no call site in the downloaded chunks passes one, so the valid csrf names are unknown. Response {csrf}."
+ },
+ {
+  "id": "inferred.app_store.send_feedback",
+  "area": "Account and settings",
+  "name": "Send feedback about the app store to Brevo",
+  "description": "Submits the 'Drop us a line' feedback form of the Apps & Integrations page (name, contact email, free text).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "org_name": {
+     "type": "string",
+     "description": "name shown to Brevo"
+    },
+    "org_email": {
+     "type": "string",
+     "description": "email where Brevo can answer"
+    },
+    "content": {
+     "type": "string",
+     "description": "feedback text"
+    }
+   },
+   "required": [
+    "org_email",
+    "content"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://app-store-backend.brevo.com/feedback",
+   "body": {
+    "orgName": "{{org_name}}",
+    "orgEmail": "{{org_email}}",
+    "content": "{{content}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/e02662353f990561.js",
+   "snippet": "(0,r.S)(\"feedback\",{data:e,method:\"POST\"}) ... w({orgName:b.inputName,orgEmail:b.inputEmail,content:b.inputMultiline})"
+  },
+  "notes": "Base = APP_STORE_API_URL (https://app-store-backend.brevo.com); the app-store fetch wrapper prefixes it to relative paths and sends credentials. The message goes to Brevo's team, not to contacts."
+ },
+ {
+  "id": "inferred.app_store.get_installed_integration",
+  "area": "Account and settings",
+  "name": "Get an installed integration and its sync status",
+  "description": "Reads one installed integration with its status and sync history (sync details panel of Manage integrations).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "installation_id": {
+     "type": "string",
+     "description": "id of the installed integration (brevoIntegrationId / installationId of GET apps/installed)"
+    }
+   },
+   "required": [
+    "installation_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://app-store-backend.brevo.com/apps/installed/{installation_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "const n=`apps/installed/${encodeURIComponent(e)}` ... queryKey:`integration-info-${e}`,queryFn:async()=>(0,_.S)(n)"
+  },
+  "notes": "Base = APP_STORE_API_URL (https://app-store-backend.brevo.com); the app-store fetch wrapper prefixes it to relative paths and sends credentials. Response has status and sync_history; the UI polls it every 10 s while a sync runs."
+ },
+ {
+  "id": "inferred.app_store.run_integration_sync",
+  "area": "Account and settings",
+  "name": "Run a sync of an installed integration",
+  "description": "Starts a data sync (all data or one sync type) for an installed integration from Manage integrations.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "installation_id": {
+     "type": "string",
+     "description": "id of the installed integration (brevoIntegrationId / installationId of GET apps/installed)"
+    },
+    "sync_type": {
+     "type": "string",
+     "description": "what to sync; \"all\" for everything, otherwise one sync type of the integration"
+    },
+    "preserve_contact_state": {
+     "type": "string",
+     "description": "\"true\" or \"false\"; sent only for unified integrations"
+    },
+    "source": {
+     "type": "string",
+     "description": "\"n8n\" for workflow-based integrations; omit for common plugins"
+    }
+   },
+   "required": [
+    "installation_id",
+    "sync_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://app-store-backend.brevo.com/apps/installed/{installation_id}/run",
+   "body": {
+    "SYNCTYPE": "{{sync_type}}",
+    "PRESERVECONTACTSTATE": "{{preserve_contact_state}}",
+    "source": "{{source}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "i=`apps/installed/${encodeURIComponent(t)}/run`,l={SYNCTYPE:n};...a||(l.source=\"n8n\"),(0,_.S)(i,{data:l,method:\"POST\"})"
+  },
+  "notes": "Base = APP_STORE_API_URL (https://app-store-backend.brevo.com); the app-store fetch wrapper prefixes it to relative paths and sends credentials. Body keys are upper case as in the code. source:\"n8n\" is added for workflow-based (non common-plugin) integrations; PRESERVECONTACTSTATE (\"true\"/\"false\") only when the unified sync flag is on. A 422 carries {code, redirect_link, error}."
+ },
+ {
+  "id": "inferred.app_store.list_integration_sync_errors",
+  "area": "Account and settings",
+  "name": "List the sync errors of an installed integration",
+  "description": "Pages through the error log of an integration's sync (Error log tab of the sync details).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "installation_id": {
+     "type": "string",
+     "description": "id of the installed integration (brevoIntegrationId / installationId of GET apps/installed)"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size"
+    },
+    "offset": {
+     "type": "integer",
+     "description": "rows to skip"
+    },
+    "sync_type": {
+     "type": "string",
+     "description": "sync type to filter on"
+    }
+   },
+   "required": [
+    "installation_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://app-store-backend.brevo.com/apps/installed/{installation_id}/error-log",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}",
+    "sync_type": "{{sync_type}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "a=`apps/installed/${encodeURIComponent(e)}/error-log?${n}` ... (e,{limit:o?.value,offset:(n-1)*o?.value,sync_type:t})"
+  },
+  "notes": "Base = APP_STORE_API_URL (https://app-store-backend.brevo.com); the app-store fetch wrapper prefixes it to relative paths and sends credentials. Response {errors_list, count}."
+ },
+ {
+  "id": "inferred.app_store.download_integration_error_file",
+  "area": "Account and settings",
+  "name": "Download the error report of an integration sync",
+  "description": "Downloads the zip file listing the records an integration sync failed on (Download error report in the sync details).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "installation_id": {
+     "type": "string",
+     "description": "id of the installed integration (brevoIntegrationId / installationId of GET apps/installed)"
+    }
+   },
+   "required": [
+    "installation_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://app-store-backend.brevo.com/apps/installed/{installation_id}/download/error-file",
+   "headers": {
+    "Accept": "application/zip"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "t=`apps/installed/${encodeURIComponent(e)}/download/error-file`;return await(0,_.S)(t,{method:\"GET\",headers:{Accept:\"application/zip\""
+  },
+  "notes": "Base = APP_STORE_API_URL (https://app-store-backend.brevo.com); the app-store fetch wrapper prefixes it to relative paths and sends credentials. Sent with Accept: application/zip as in the code. The answer is a binary zip (the UI reads it as a blob), so the runner will not return usable JSON."
+ },
+ {
+  "id": "inferred.app_store.delete_installed_integration",
+  "area": "Account and settings",
+  "name": "Delete an installed integration",
+  "description": "Uninstalls an integration installed through the app store extensibility framework (Delete in Manage integrations).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "installation_id": {
+     "type": "string",
+     "description": "id of the installed integration (brevoIntegrationId / installationId of GET apps/installed)"
+    }
+   },
+   "required": [
+    "installation_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://app-store-backend.brevo.com/apps/installed/{installation_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "const{installationId:t}=e,n=`apps/installed/${encodeURIComponent(t)}`;return(0,_.S)(n,{method:\"DELETE\"})"
+  },
+  "notes": "Base = APP_STORE_API_URL (https://app-store-backend.brevo.com); the app-store fetch wrapper prefixes it to relative paths and sends credentials. Used for integrations of type EXTENSIBILITY; workflow, Integry and plugin integrations have their own delete calls."
+ },
+ {
+  "id": "inferred.app_store.activate_installed_integration",
+  "area": "Account and settings",
+  "name": "Activate an installed integration",
+  "description": "Switches an installed (extensibility) integration on with the toggle of Manage integrations.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "installation_id": {
+     "type": "string",
+     "description": "id of the installed integration (brevoIntegrationId / installationId of GET apps/installed)"
+    }
+   },
+   "required": [
+    "installation_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://app-store-backend.brevo.com/apps/installed/{installation_id}/activate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "const{installationId:t}=e,n=`apps/installed/${encodeURIComponent(t)}/activate`;return(0,_.S)(n,{method:\"PATCH\"})"
+  },
+  "notes": "Base = APP_STORE_API_URL (https://app-store-backend.brevo.com); the app-store fetch wrapper prefixes it to relative paths and sends credentials. No body."
+ },
+ {
+  "id": "inferred.app_store.deactivate_installed_integration",
+  "area": "Account and settings",
+  "name": "Deactivate an installed integration",
+  "description": "Switches an installed (extensibility) integration off with the toggle of Manage integrations.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "installation_id": {
+     "type": "string",
+     "description": "id of the installed integration (brevoIntegrationId / installationId of GET apps/installed)"
+    }
+   },
+   "required": [
+    "installation_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://app-store-backend.brevo.com/apps/installed/{installation_id}/deactivate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "const{installationId:t}=e,n=`apps/installed/${encodeURIComponent(t)}/deactivate`;return(0,_.S)(n,{method:\"PATCH\"})"
+  },
+  "notes": "Base = APP_STORE_API_URL (https://app-store-backend.brevo.com); the app-store fetch wrapper prefixes it to relative paths and sends credentials. No body."
+ },
+ {
+  "id": "inferred.app_store.delete_integry_integration",
+  "area": "Account and settings",
+  "name": "Delete an Integry integration",
+  "description": "Deletes an integration that was set up through the embedded Integry marketplace (Delete in Manage integrations).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integry_id": {
+     "type": "string",
+     "description": "id of the Integry integration (from GET integry/integrations)"
+    }
+   },
+   "required": [
+    "integry_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://app-store-backend.brevo.com/integry/integrations/{integry_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "const{integryId:t}=e,n=`integry/integrations/${encodeURIComponent(t)}`;return(0,_.S)(n,{method:\"DELETE\"})"
+  },
+  "notes": "Base = APP_STORE_API_URL (https://app-store-backend.brevo.com); the app-store fetch wrapper prefixes it to relative paths and sends credentials. No body."
+ },
+ {
+  "id": "inferred.app_store.enable_integry_integration",
+  "area": "Account and settings",
+  "name": "Enable an Integry integration",
+  "description": "Enables an integration set up through the embedded Integry marketplace (toggle in Manage integrations).",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integry_id": {
+     "type": "string",
+     "description": "id of the Integry integration (from GET integry/integrations)"
+    }
+   },
+   "required": [
+    "integry_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://app-store-backend.brevo.com/integry/integrations/{integry_id}/enable"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "const{integryId:t}=e,n=`integry/integrations/${encodeURIComponent(t)}/enable`;return(0,_.S)(n,{method:\"POST\"})"
+  },
+  "notes": "Base = APP_STORE_API_URL (https://app-store-backend.brevo.com); the app-store fetch wrapper prefixes it to relative paths and sends credentials. No body."
+ },
+ {
+  "id": "inferred.app_store.disable_integry_integration",
+  "area": "Account and settings",
+  "name": "Disable an Integry integration",
+  "description": "Disables an integration set up through the embedded Integry marketplace (toggle in Manage integrations).",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integry_id": {
+     "type": "string",
+     "description": "id of the Integry integration (from GET integry/integrations)"
+    }
+   },
+   "required": [
+    "integry_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://app-store-backend.brevo.com/integry/integrations/{integry_id}/disable"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "const{integryId:t}=e,n=`integry/integrations/${encodeURIComponent(t)}/disable`;return(0,_.S)(n,{method:\"POST\"})"
+  },
+  "notes": "Base = APP_STORE_API_URL (https://app-store-backend.brevo.com); the app-store fetch wrapper prefixes it to relative paths and sends credentials. No body."
+ },
+ {
+  "id": "inferred.app_store.list_plugin_connections",
+  "area": "Account and settings",
+  "name": "List the plugin connections of the account",
+  "description": "Lists the e-commerce/CMS plugin connections (Shopify, WooCommerce, ...) linked to the account, as the Conversions and billing pages do to know which stores are connected.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "array",
+     "description": "connection families to include; the UI sends [\"sib\",\"common\"]",
+     "items": {
+      "type": "string"
+     }
+    },
+    "active": {
+     "type": "string",
+     "description": "\"true\" to list only active connections"
+    },
+    "connection": {
+     "type": "string",
+     "description": "filter on one connection id"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://plugin.brevo.com/integrations/api/user_connections",
+   "query": {
+    "type[]": "{{type}}",
+    "active": "{{active}}",
+    "connection": "{{connection}}"
+   }
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-conversions.brevo.com",
+   "file": "discovery/bundles/raw/94ce1fd312fafed0.js",
+   "snippet": "baseQuery:(0,r.A)((()=>o.A.PLUGIN_INTEGRATIONS_API_URL)) ... query:()=>({url:\"/user_connections?type[]=sib&type[]=common&active=true\",method:\"GET\"})",
+   "captures": [
+    "c198891"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c198891: HTTP 200"
+  },
+  "notes": "Base = PLUGIN_INTEGRATIONS_API_URL (https://plugin.brevo.com/integrations/api). The billing page calls the same path with ?connection=<id>&active=true. Response is an array of {connection:{name}, ...}."
+ },
+ {
+  "id": "inferred.app_store.delete_plugin_connection",
+  "area": "Account and settings",
+  "name": "Delete a plugin connection",
+  "description": "Removes a plugin connection (a connected store or CMS) from Manage integrations.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "connection_id": {
+     "type": "string",
+     "description": "id of the plugin connection (sibPluginId)"
+    }
+   },
+   "required": [
+    "connection_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://plugin.brevo.com/integrations/api/user_connections/{connection_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/5596f234bc88ce52.js",
+   "snippet": "const{sibPluginId:t}=e,n=`${h.A.PLUGIN_INTEGRATIONS_API_URL}/user_connections/${encodeURIComponent(t)}`;return(0,_.S)(n,{method:\"DELETE\"})"
+  },
+  "notes": "Base = PLUGIN_INTEGRATIONS_API_URL (https://plugin.brevo.com/integrations/api), called through the app-store fetch wrapper with credentials. No body."
+ },
+ {
+  "id": "inferred.account.get_plan_upgrade_redirect_url",
+  "area": "Account and settings",
+  "name": "Get the plan upgrade link for a gated feature",
+  "description": "Returns the billing page link the \"Upgrade plan\" button opens when an app-store app (or another plan-gated feature) needs a higher plan. It only returns a link; nothing is purchased.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "upgrade_for": {
+     "type": "string",
+     "description": "feature or plan key the upgrade is for (the app's upgradeFor value)"
+    },
+    "destination": {
+     "type": "string",
+     "description": "where to come back after the upgrade; the app store sends the current page URL"
+    },
+    "referrer_feature": {
+     "type": "string",
+     "description": "calling feature; \"app-store\" from the app page, \"landing-pages\" from landing pages"
+    }
+   },
+   "required": [
+    "upgrade_for"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/redirect-url",
+   "query": {
+    "upgrade_for": "{{upgrade_for}}",
+    "destination": "{{destination}}",
+    "referrer-feature": "{{referrer_feature}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://app-store.brevo.com",
+   "file": "discovery/bundles/raw/0106905db526a3fe.js",
+   "snippet": "new URLSearchParams({upgrade_for:t,destination:window.location.href,\"referrer-feature\":c.KM}),a=`${d.A.PRICING_API_URL}/public/pricing/api/redirect-url?${r}`...(0,o.S)(a,{credentials:\"include\"})"
+  },
+  "notes": "Base = PRICING_API_URL (https://pricing-backend.brevo.com), called through the app-store fetch wrapper (GET, no body). Same call in the campaign listing and landing-page bundles. Response {redirect_url}. Marked billing because it belongs to the plan upgrade flow."
+ },
+ {
+  "id": "inferred.insights.list_agent_suggestions",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Get suggested questions for the insights AI agent",
+  "description": "Fetches the starter questions shown in the empty Brevo insights agent chat, for the page the user is on.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "string",
+     "description": "page key the chat is opened from (e.g. the dashboard or campaign listing)"
+    },
+    "locale": {
+     "type": "string",
+     "description": "two-letter language, e.g. en"
+    }
+   },
+   "required": [
+    "page",
+    "locale"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://agent-insight.brevo.com/api/agent/suggestions",
+   "query": {
+    "page": "{{page}}",
+    "locale": "{{locale}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-brevo-agent-insights.brevo.com",
+   "file": "discovery/bundles/raw/6ad77e1a4a6e1f43.js",
+   "snippet": "const a=(0,Ze.Ib)(e,\"suggestions\");...s=new URLSearchParams({page:t,locale:r});...fetch(`${a}?${s}`,{credentials:\"include\""
+  },
+  "notes": "URL derived from AGENT_CHAT_URL (https://agent-insight.brevo.com/api/agent/chat) by replacing the last segment. Response {suggestions: [...]}. Feature toggle 'brevo-agent-insight-enabled' gates the agent."
+ },
+ {
+  "id": "inferred.onboarding.get_brand_profile",
+  "area": "Account and settings",
+  "name": "Get the AI-generated brand profile of the account",
+  "description": "Asks the onboarding agent for the brand profile it derives from the company website (industry, description, ...), used by the personalised onboarding on the home page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://ai-onboarding-agent.brevo.com/api/agent/brand-profile"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/8263df22e3fdb8cc.js",
+   "snippet": "const e=(0,pn.e)();...return await(0,gn.f)(n,\"/api/agent/brand-profile\".slice(1),{headers:{Accept:\"application/json\"},signal:a.signal})"
+  },
+  "notes": "Base = ONBOARDING_AGENT_URL (https://ai-onboarding-agent.brevo.com); GET because the url-fetch wrapper gets no data. Can take up to 120 s; response {status: done|no_website|pending|failed, brandProfile}."
+ },
+ {
+  "id": "inferred.contacts.generate_calculated_value_code_stream",
+  "area": "Contacts",
+  "name": "Generate a calculated value with AI (streaming)",
+  "description": "Sends a prompt to the calculated-value AI assistant of the contact attribute wizard and streams back progress and the generated formula.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "user_prompt": {
+     "type": "string",
+     "description": "what the calculated value should compute"
+    },
+    "chat_history": {
+     "type": "array",
+     "description": "previous turns [{role, content}]",
+     "items": {
+      "type": "object"
+     }
+    }
+   },
+   "required": [
+    "user_prompt"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://dp-functions-api.brevo.com/api/generate/stream",
+   "body": {
+    "user_prompt": "{{user_prompt}}",
+    "chat_history": "{{chat_history}}",
+    "source": "Plat"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/bc1ec30bd6296070.js",
+   "snippet": "fetch(`${s.Ay.DP_FUNCTIONS_API_URL}/api/generate/stream`,{method:\"POST\",credentials:\"include\",...body:JSON.stringify({...e,source:n.Dd})"
+  },
+  "notes": "Answer is text/event-stream (AG-UI events: CUSTOM generation_progress, RUN_FINISHED with result, RUN_ERROR), so the runner returns raw text. The UI falls back to POST /api/generate when streaming fails. GET /api/functions answered 403 on the captured account, so the feature is plan-gated."
+ },
+ {
+  "id": "inferred.social.publish_post",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Publish a post to social networks",
+  "description": "Publishes a text post right away to the selected connected social accounts (Compose post screen of the Social tool).",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "post text (max 280 characters in the UI)"
+    },
+    "channels": {
+     "type": "array",
+     "description": "ids of the connected channels to post to",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "text",
+    "channels"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://api-social-tool.brevo.com/publish",
+   "body": {
+    "text": "{{text}}",
+    "channels": "{{channels}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://social-tool.brevo.com",
+   "file": "discovery/bundles/raw/59626ec3fa684009.js",
+   "snippet": "createPost:e.mutation({query:e=>({url:\"/publish\",method:\"POST\",body:e})}) ... const a={text:C,channels:n.map((e=>e.id))};await w(a).unwrap()"
+  },
+  "notes": "Base = API_URL of the social-tool micro-frontend (https://api-social-tool.brevo.com), RTK Query with credentials; app route /social. Publishes public content. The UI limits the text to 280 characters and says it can take 15-30 min to show up."
+ },
+ {
+  "id": "inferred.social.get_account_info",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Get the Social tool account and connected channels",
+  "description": "Reads the Social tool profile of the account, including the social accounts that are connected.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://api-social-tool.brevo.com/info"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://social-tool.brevo.com",
+   "file": "discovery/bundles/raw/196a104ee0555f28.js",
+   "snippet": "getAccountInfo:e.query({query:()=>\"/info\",keepUnusedDataFor:300})"
+  },
+  "notes": "Base = API_URL of the social-tool micro-frontend (https://api-social-tool.brevo.com), RTK Query with credentials; app route /social. Response shape not seen."
+ },
+ {
+  "id": "inferred.social.generate_captions",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Generate social post captions with AI",
+  "description": "Asks the AI caption generator of the Social tool for caption proposals on a topic in a given tone.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "topic": {
+     "type": "string",
+     "description": "what the post is about"
+    },
+    "tone": {
+     "type": "string",
+     "description": "tone of voice picked in the UI"
+    },
+    "count": {
+     "type": "integer",
+     "description": "number of captions; the UI asks for 2"
+    }
+   },
+   "required": [
+    "topic",
+    "tone"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://api-social-tool.brevo.com/getcaptions",
+   "body": {
+    "topic": "{{topic}}",
+    "tone": "{{tone}}",
+    "count": "{{count}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://social-tool.brevo.com",
+   "file": "discovery/bundles/raw/5abc0934af310877.js",
+   "snippet": "getCaptions:e.mutation({query:e=>({url:\"/getcaptions\",method:\"POST\",body:e})}) ... const e={topic:v.topic.trim(),tone:v.selectedTone,count:2}"
+  },
+  "notes": "Base = API_URL of the social-tool micro-frontend (https://api-social-tool.brevo.com), RTK Query with credentials; app route /social. Response {success, captions}. Nothing is published."
+ },
+ {
+  "id": "inferred.social.list_posts",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "List social posts with their sentiment",
+  "description": "Lists the published social posts with engagement and sentiment, with search, filters, sort and paging (Sentiment analysis screen).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "searchQuery": {
+     "type": "string",
+     "description": "text search"
+    },
+    "sentimentFilter": {
+     "type": "string",
+     "description": "sentiment to keep"
+    },
+    "platformFilter": {
+     "type": "string",
+     "description": "social platform to keep"
+    },
+    "sortBy": {
+     "type": "string",
+     "description": "e.g. newest or oldest"
+    },
+    "page": {
+     "type": "integer",
+     "description": "page number"
+    },
+    "page_size": {
+     "type": "integer",
+     "description": "page size"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://api-social-tool.brevo.com/get-all-posts",
+   "query": {
+    "searchQuery": "{{searchQuery}}",
+    "sentimentFilter": "{{sentimentFilter}}",
+    "platformFilter": "{{platformFilter}}",
+    "sortBy": "{{sortBy}}",
+    "page": "{{page}}",
+    "page_size": "{{page_size}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://social-tool.brevo.com",
+   "file": "discovery/bundles/raw/196a104ee0555f28.js",
+   "snippet": "getAllPosts:e.query({query:e=>{const n=new URLSearchParams;e?.searchQuery&&n.append(\"searchQuery\",e.searchQuery)...`/get-all-posts?${t}`"
+  },
+  "notes": "Base = API_URL of the social-tool micro-frontend (https://api-social-tool.brevo.com), RTK Query with credentials; app route /social. All query params optional."
+ },
+ {
+  "id": "inferred.social.get_lead_and_sentiment_metrics",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Get social lead and sentiment metrics",
+  "description": "Reads the aggregated lead and sentiment figures shown on the Social tool dashboard.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://api-social-tool.brevo.com/lead-and-sentiment-metrics"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://social-tool.brevo.com",
+   "file": "discovery/bundles/raw/196a104ee0555f28.js",
+   "snippet": "getLeadAndSentimentMetrics:e.query({query:()=>\"/lead-and-sentiment-metrics\",keepUnusedDataFor:300})"
+  },
+  "notes": "Base = API_URL of the social-tool micro-frontend (https://api-social-tool.brevo.com), RTK Query with credentials; app route /social. Response shape not seen."
+ },
+ {
+  "id": "inferred.social.sync_post",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Refresh the stats of a social post",
+  "description": "Re-fetches likes, comments and sentiment of one post from the social network (Sync now button).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "post id"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://api-social-tool.brevo.com/sync",
+   "query": {
+    "id": "{{id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://social-tool.brevo.com",
+   "file": "discovery/bundles/raw/196a104ee0555f28.js",
+   "snippet": "syncPost:e.mutation({query:e=>({url:`/sync?id=${e}`,method:\"GET\"})})"
+  },
+  "notes": "Base = API_URL of the social-tool micro-frontend (https://api-social-tool.brevo.com), RTK Query with credentials; app route /social. A GET that triggers a refresh on the server; the UI enforces a 120 s cooldown per post. Response has tweet_details or post, and status."
+ },
+ {
+  "id": "inferred.social.connect_x_account",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Connect an X (Twitter) account to the Social tool",
+  "description": "Exchanges the OAuth authorization code returned by X for a connected account (callback page /social/auth/x/callback).",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string",
+     "description": "authorization code from X"
+    },
+    "code_verifier": {
+     "type": "string",
+     "description": "PKCE verifier generated before the redirect"
+    },
+    "redirect_uri": {
+     "type": "string",
+     "description": "https://app.brevo.com/social/auth/x/callback"
+    }
+   },
+   "required": [
+    "code",
+    "code_verifier",
+    "redirect_uri"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://api-social-tool.brevo.com/twitter/auth",
+   "body": {
+    "grant_type": "authorization_code",
+    "code": "{{code}}",
+    "code_verifier": "{{code_verifier}}",
+    "redirect_uri": "{{redirect_uri}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://social-tool.brevo.com",
+   "file": "discovery/bundles/raw/846f4d13e63833fe.js",
+   "snippet": "twitterCallback:e.mutation({query:e=>({url:\"/twitter/auth\",method:\"POST\",body:{grant_type:\"authorization_code\",...e}})}) ... n({code:r,code_verifier:o,redirect_uri:i})"
+  },
+  "notes": "Base = API_URL of the social-tool micro-frontend (https://api-social-tool.brevo.com), RTK Query with credentials; app route /social. Needs a live PKCE code and verifier from the X consent screen, so it cannot be replayed blindly. Response {success}."
+ },
+ {
+  "id": "inferred.social.disconnect_account",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Disconnect a social account",
+  "description": "Unlinks a connected social network account from the Social tool.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "platform": {
+     "type": "string",
+     "description": "social platform key, e.g. twitter"
+    },
+    "account_id": {
+     "type": "string",
+     "description": "id of the connected account"
+    }
+   },
+   "required": [
+    "platform",
+    "account_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://api-social-tool.brevo.com/auth/{platform}/{account_id}/disconnect"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://social-tool.brevo.com",
+   "file": "discovery/bundles/raw/196a104ee0555f28.js",
+   "snippet": "disconnectAccount:e.mutation({query:e=>{let{platform:n,accountId:t}=e;return{url:`/auth/${n}/${t}/disconnect`,method:\"POST\"}}})"
+  },
+  "notes": "Base = API_URL of the social-tool micro-frontend (https://api-social-tool.brevo.com), RTK Query with credentials; app route /social. No body. Platform values not listed in the code (X/Twitter is the one with a visible connect flow)."
+ }
+]

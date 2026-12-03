@@ -1,0 +1,2134 @@
+[
+ {
+  "id": "inferred.account_security.update_ip_protection_toggles",
+  "area": "Account and settings",
+  "name": "Turn IP protection settings on or off",
+  "description": "Security > Authorised IPs screen: enables or disables API-key IP blocking, SMTP IP blocking, their enforced modes, or sharing the master account's authorised IPs with sub-accounts. Send only the toggles to change.",
+  "kind": "account_security",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "map of toggle name to boolean, e.g. {\"enable-ato-smart-detection\": true}"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ato-manager.brevo.com/user/feature-toggle",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "authorised-ips.brevo.com",
+   "file": "discovery/bundles/raw/bab51390e6d571fd.js",
+   "snippet": "et=\"https://ato-manager.brevo.com\",tt=e=>(0,Ye.uE)(et,\"user/feature-toggle\",{data:e,method:\"PUT\"}) ... tt({\"enable-ato-smart-detection\":e})"
+  },
+  "notes": "Host is a literal in the bundle; the shared apiClient sends JSON with credentials. Sibling GET ips/list and GET user/feature-toggle were captured live on this host. Body keys seen: enable-ato-smart-detection, enable-smtp-smart-detection, enable-master-auth-ip-sharing, ato-smart-detection-enforced, ato-smtp-smart-detection-enforced (booleans). The code handles 409 (toggle unchanged) as success."
+ },
+ {
+  "id": "inferred.account_security.bulk_add_authorised_ips",
+  "area": "Account and settings",
+  "name": "Add authorised IP addresses in bulk",
+  "description": "Security > Authorised IPs screen: adds several IP addresses to the list allowed to use the account's API and SMTP keys. Returns counts of inserted, updated, duplicate and failed entries.",
+  "kind": "account_security",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip_addresses": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "IP addresses to authorise"
+    }
+   },
+   "required": [
+    "ip_addresses"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://ato-manager.brevo.com/ips/bulk-create",
+   "body": {
+    "ip_addresses": "{{ip_addresses}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "authorised-ips.brevo.com",
+   "file": "discovery/bundles/raw/bab51390e6d571fd.js",
+   "snippet": "(0,Ye.uE)(et,\"ips/bulk-create\",{data:{ip_addresses:e},method:\"POST\"})"
+  },
+  "notes": "Host is a literal in the bundle; the shared apiClient sends JSON with credentials. Sibling GET ips/list and GET user/feature-toggle were captured live on this host."
+ },
+ {
+  "id": "inferred.account_security.authorise_detected_ips",
+  "area": "Account and settings",
+  "name": "Authorise detected IP addresses",
+  "description": "Security > Authorised IPs screen: marks IP addresses that were detected using the account (unknown / blocked IPs) as authorised.",
+  "kind": "account_security",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip_addresses": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "IP addresses to authorise"
+    }
+   },
+   "required": [
+    "ip_addresses"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://ato-manager.brevo.com/ips/authorize",
+   "body": {
+    "ip_addresses": "{{ip_addresses}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "authorised-ips.brevo.com",
+   "file": "discovery/bundles/raw/bab51390e6d571fd.js",
+   "snippet": "(0,Ye.uE)(et,\"ips/authorize\",{data:{ip_addresses:r},method:\"PUT\"})"
+  },
+  "notes": "Host is a literal in the bundle; the shared apiClient sends JSON with credentials. Sibling GET ips/list and GET user/feature-toggle were captured live on this host."
+ },
+ {
+  "id": "inferred.account_security.delete_authorised_ips",
+  "area": "Account and settings",
+  "name": "Remove authorised IP addresses",
+  "description": "Security > Authorised IPs screen: deletes one or more IP addresses from the authorised (or detected) list.",
+  "kind": "account_security",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip_addresses": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "IP addresses to remove"
+    }
+   },
+   "required": [
+    "ip_addresses"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://ato-manager.brevo.com/ips/delete",
+   "body": {
+    "ip_addresses": "{{ip_addresses}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "authorised-ips.brevo.com",
+   "file": "discovery/bundles/raw/bab51390e6d571fd.js",
+   "snippet": "(0,Ye.uE)(et,\"ips/delete\",{data:{ip_addresses:r},method:\"DELETE\"})"
+  },
+  "notes": "Host is a literal in the bundle; the shared apiClient sends JSON with credentials. Sibling GET ips/list and GET user/feature-toggle were captured live on this host. The DELETE carries a JSON body."
+ },
+ {
+  "id": "inferred.account_security.request_step_up_challenge",
+  "area": "Account and settings",
+  "name": "Request a step-up verification challenge",
+  "description": "Starts the extra identity check for a given method (authenticator app, 2FA phone, fallback phone, backup codes, email or phone verification); for SMS and email methods this sends a verification code to the user.",
+  "kind": "account_security",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "method": {
+     "type": "string",
+     "description": "verification method, e.g. email_verification or 2fa_auth_app"
+    }
+   },
+   "required": [
+    "method"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://step-up-auth.brevo.com/request/{method}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-account-security.brevo.com",
+   "file": "discovery/bundles/raw/d4acfc47e3e95052.js",
+   "snippet": "M=async e=>(...)(await(0,r.uE)(T,`request/${e}`))"
+  },
+  "notes": "Host is a literal in the bundle (StepUpGate component); the shared apiClient defaults to GET when no data is passed. Method values in the code: 2fa_auth_app, 2fa_phone, 2fa_fallback_phone, 2fa_backup_codes, email_verification, phone_verification. Response has attempts_remaining, wait_for, available_methods, challenge."
+ },
+ {
+  "id": "inferred.account_security.verify_step_up_code",
+  "area": "Account and settings",
+  "name": "Submit a step-up verification code",
+  "description": "Completes the extra identity check by submitting the code received by SMS, email or authenticator app.",
+  "kind": "account_security",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "method": {
+     "type": "string",
+     "description": "verification method used for the challenge"
+    },
+    "verification_code": {
+     "type": "string",
+     "description": "code received by the user"
+    },
+    "action": {
+     "type": "string",
+     "description": "optional name of the sensitive action being unlocked"
+    }
+   },
+   "required": [
+    "method",
+    "verification_code"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://step-up-auth.brevo.com/request/{method}/verify",
+   "body": {
+    "verification_code": "{{verification_code}}",
+    "action": "{{action}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-account-security.brevo.com",
+   "file": "discovery/bundles/raw/d4acfc47e3e95052.js",
+   "snippet": "(0,r.uE)(T,`request/${e}/verify`,{method:\"POST\",data:{verification_code:t,...n?{action:n}:{}}})"
+  },
+  "notes": "Host is a literal in the bundle (StepUpGate component); the shared apiClient defaults to GET when no data is passed. 429 means too many attempts (data.wait_for seconds)."
+ },
+ {
+  "id": "inferred.ads.list_upgrade_plans",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "List Brevo Ads upgrade plans",
+  "description": "Brevo Ads upgrade modal: returns the paid plans (studio mini / studio, monthly and yearly) and trial plans offered to the account.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://ads.brevo.com",
+   "method": "GET",
+   "url": "https://ads.brevo.com/api/upgrade-modal-plans"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ads.brevo.com",
+   "file": "discovery/bundles/raw/6143f4eec15f5017.js",
+   "snippet": "a.load(\"/api/upgrade-modal-plans\") ... upgradePlans:a.data.success?{studioMiniPlan:a.data.studioMiniPlan,studioPlan:a.data.studioPlan,...}"
+  },
+  "notes": "Relative fetch to the page's own origin (Brevo Ads app served on ads.brevo.com, a Remix app built on PushOwl MagicFit); sibling POST /api/attribution was captured live on this host. Whether the main-app session cookie is accepted there is not verified. Loaded through a Remix fetcher (GET)."
+ },
+ {
+  "id": "inferred.ads.convert_trial_to_paid",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Convert the Brevo Ads free trial to a paid plan",
+  "description": "Brevo Ads 'trial generations used up' modal: starts the paid plan immediately. The answer may contain requiresAction + url (payment confirmation page to open).",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://ads.brevo.com",
+   "method": "POST",
+   "url": "https://ads.brevo.com/api/trial/convert"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ads.brevo.com",
+   "file": "discovery/bundles/raw/65ee6afc6b9f812b.js",
+   "snippet": "const m=await fetch(\"/api/trial/convert\",{method:\"POST\"}); ... if(c.requiresAction&&c.url){window.location.assign(c.url)}"
+  },
+  "notes": "Relative fetch to the page's own origin (Brevo Ads app served on ads.brevo.com, a Remix app built on PushOwl MagicFit); sibling POST /api/attribution was captured live on this host. Whether the main-app session cookie is accepted there is not verified. No body. Charges the saved payment method."
+ },
+ {
+  "id": "inferred.ads.import_store_product",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Import a product into Brevo Ads from a store URL",
+  "description": "Brevo Ads onboarding, product step: imports a product (title, images) from the URL of a product page so that ads can be generated for it.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string",
+     "description": "URL of the product page to import"
+    }
+   },
+   "required": [
+    "url"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://ads.brevo.com",
+   "method": "POST",
+   "url": "https://ads.brevo.com/api/store-import",
+   "body": {
+    "url": "{{url}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ads.brevo.com",
+   "file": "discovery/bundles/raw/015488f005c11534.js",
+   "snippet": "s.submit({url:l},{method:\"post\",action:\"/api/store-import\"})"
+  },
+  "notes": "Relative fetch to the page's own origin (Brevo Ads app served on ads.brevo.com, a Remix app built on PushOwl MagicFit); sibling POST /api/attribution was captured live on this host. Whether the main-app session cookie is accepted there is not verified. Sent by a Remix fetcher.submit, so the body is form-urlencoded (guess from Remix defaults)."
+ },
+ {
+  "id": "inferred.ads.analyze_image_and_create_product",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Create a Brevo Ads product from an uploaded image",
+  "description": "Brevo Ads file upload with auto-create: analyses a product photo with AI and creates the product record from it.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "imageBase64": {
+     "type": "string",
+     "description": "image as a base64 data URL"
+    },
+    "imageUrl": {
+     "type": "string",
+     "description": "public URL of the uploaded image"
+    }
+   },
+   "required": [
+    "imageUrl"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://ads.brevo.com",
+   "method": "POST",
+   "url": "https://ads.brevo.com/api/analyze-and-create-product",
+   "body": {
+    "imageBase64": "{{imageBase64}}",
+    "imageUrl": "{{imageUrl}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ads.brevo.com",
+   "file": "discovery/bundles/raw/dfe780165a644938.js",
+   "snippet": "fetch(\"/api/analyze-and-create-product\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:JSON.stringify({imageBase64:s,imageUrl:c})})"
+  },
+  "notes": "Relative fetch to the page's own origin (Brevo Ads app served on ads.brevo.com, a Remix app built on PushOwl MagicFit); sibling POST /api/attribution was captured live on this host. Whether the main-app session cookie is accepted there is not verified. Response has a product object."
+ },
+ {
+  "id": "inferred.ads.get_upload_url",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Get a signed upload URL for a Brevo Ads media file",
+  "description": "Brevo Ads file upload: asks for a signed storage URL (signedUrl, fileUrl) to which an image, video or audio file is then PUT.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "filename": {
+     "type": "string",
+     "description": "file name"
+    },
+    "contentType": {
+     "type": "string",
+     "description": "MIME type"
+    },
+    "size": {
+     "type": "string",
+     "description": "file size in bytes"
+    }
+   },
+   "required": [
+    "filename",
+    "contentType",
+    "size"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://ads.brevo.com",
+   "method": "GET",
+   "url": "https://ads.brevo.com/api/upload",
+   "query": {
+    "filename": "{{filename}}",
+    "contentType": "{{contentType}}",
+    "size": "{{size}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ads.brevo.com",
+   "file": "discovery/bundles/raw/1183e8c5194d5c81.js",
+   "snippet": "new URLSearchParams({filename:o,contentType:e.type,size:String(e.size)}),s=await fetch(`/api/upload?${n}`,{method:\"GET\"}); ... const{signedUrl:i,fileUrl:p}=await s.json()"
+  },
+  "notes": "Relative fetch to the page's own origin (Brevo Ads app served on ads.brevo.com, a Remix app built on PushOwl MagicFit); sibling POST /api/attribution was captured live on this host. Whether the main-app session cookie is accepted there is not verified. The file itself is then PUT to signedUrl (third-party storage), which this record does not do."
+ },
+ {
+  "id": "inferred.ads.fetch_remote_file",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Fetch a remote file through Brevo Ads",
+  "description": "Brevo Ads 'upload from URL': the server downloads the file at the given URL and returns its bytes so that it can be uploaded as an asset.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string",
+     "description": "http(s) URL of the file"
+    }
+   },
+   "required": [
+    "url"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://ads.brevo.com",
+   "method": "GET",
+   "url": "https://ads.brevo.com/api/fetch-file",
+   "query": {
+    "url": "{{url}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "ads.brevo.com",
+   "file": "discovery/bundles/raw/dfe780165a644938.js",
+   "snippet": "const s=await fetch(`/api/fetch-file?url=${encodeURIComponent(t)}`);if(!s.ok)throw new Error(\"Failed to fetch file from URL\");const c=await s.blob()"
+  },
+  "notes": "Relative fetch to the page's own origin (Brevo Ads app served on ads.brevo.com, a Remix app built on PushOwl MagicFit); sibling POST /api/attribution was captured live on this host. Whether the main-app session cookie is accepted there is not verified. Returns a binary blob, not JSON."
+ },
+ {
+  "id": "inferred.asset_sharing.mark_shared_assets_notified",
+  "area": "Templates, media and brand",
+  "name": "Mark shared-asset notifications as seen",
+  "description": "Templates listing of a sub-account: acknowledges the 'new assets were shared with you' notification for one asset type.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "asset_type": {
+     "type": "string",
+     "description": "asset type, e.g. email-template, saved-block, automation-workflow"
+    }
+   },
+   "required": [
+    "asset_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://asset-sharing.brevo.com/api/receiver/notified",
+   "query": {
+    "asset_type": "{{asset_type}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-marketing.brevo.com",
+   "file": "discovery/bundles/raw/e723f45c737123b3.js",
+   "snippet": "let t=`${s.Ay.ASSET_SHARING_API_URL}/api/receiver/notified?asset_type=${e}`;return await i.zG.put(t)"
+  },
+  "notes": "Base = ASSET_SHARING_API_URL (https://asset-sharing.brevo.com) from the config object; sibling GET /api/notifications was captured live. Only relevant for sub-accounts of an organisation that shares assets; asset_type values seen: email-template, saved-block, automation-workflow. No body."
+ },
+ {
+  "id": "inferred.asset_sharing.preview_shared_asset_update",
+  "area": "Templates, media and brand",
+  "name": "Preview a pending update of a shared asset",
+  "description": "Review-updates modal of a sub-account: returns the pending new version of an asset (template, saved block, automation) that the parent account shared, before applying it.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "asset_type": {
+     "type": "string",
+     "description": "asset type, e.g. email-template, saved-block, automation-workflow"
+    },
+    "receiver_asset_id": {
+     "type": "integer",
+     "description": "id of the asset in the receiving account"
+    }
+   },
+   "required": [
+    "asset_type",
+    "receiver_asset_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://asset-sharing.brevo.com/api/preview-data",
+   "query": {
+    "asset_type": "{{asset_type}}",
+    "receiver_asset_id": "{{receiver_asset_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "subaccount-common-apps.brevo.com",
+   "file": "discovery/bundles/raw/5f560d1e0af4ae69.js",
+   "snippet": "const{ASSET_SHARING_API_URL:a}=(0,v.E)(e);return(0,f.uE)(a,`api/preview-data?asset_type=${t}&receiver_asset_id=${s}`)"
+  },
+  "notes": "Base = ASSET_SHARING_API_URL (https://asset-sharing.brevo.com) from the config object; sibling GET /api/notifications was captured live. Only relevant for sub-accounts of an organisation that shares assets; asset_type values seen: email-template, saved-block, automation-workflow."
+ },
+ {
+  "id": "inferred.asset_sharing.apply_shared_asset_update",
+  "area": "Templates, media and brand",
+  "name": "Apply or detach a shared asset update",
+  "description": "Review-updates modal of a sub-account: overwrites the local copy of a shared asset with the parent's new version, or detaches the copy so that it stops receiving updates.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "asset_type": {
+     "type": "string",
+     "description": "asset type, e.g. email-template, saved-block, automation-workflow"
+    },
+    "receiver_asset_id": {
+     "type": "integer",
+     "description": "id of the asset in the receiving account"
+    },
+    "is_detach": {
+     "type": "boolean",
+     "description": "true to detach the copy instead of overwriting it"
+    },
+    "disable_next_asset_data": {
+     "type": "boolean",
+     "description": "true to skip returning the next pending asset"
+    }
+   },
+   "required": [
+    "asset_type",
+    "receiver_asset_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://asset-sharing.brevo.com/api/apply-update",
+   "query": {
+    "asset_type": "{{asset_type}}",
+    "receiver_asset_id": "{{receiver_asset_id}}"
+   },
+   "body": {
+    "is_detach": "{{is_detach}}",
+    "disable_next_asset_data": "{{disable_next_asset_data}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "subaccount-common-apps.brevo.com",
+   "file": "discovery/bundles/raw/5f560d1e0af4ae69.js",
+   "snippet": "(0,f.uE)(r,`api/apply-update?asset_type=${t}&receiver_asset_id=${s}`,{method:\"PUT\",data:{is_detach:a,disable_next_asset_data:n}})"
+  },
+  "notes": "Base = ASSET_SHARING_API_URL (https://asset-sharing.brevo.com) from the config object; sibling GET /api/notifications was captured live. Only relevant for sub-accounts of an organisation that shares assets; asset_type values seen: email-template, saved-block, automation-workflow. The response is the next pending asset, if any."
+ },
+ {
+  "id": "inferred.marketing_dashboard.list_dashboard_campaigns",
+  "area": "Email campaigns",
+  "name": "List dashboard campaigns by status",
+  "description": "Campaigns dashboard: returns the email and SMS campaigns shown in one status table (running, scheduled or suspended).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "description": "in_process, queued or suspended"
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-dashboard.brevo.com/backend/api/getCampaignListings",
+   "query": {
+    "status": "{{status}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "dashboard.brevo.com",
+   "file": "discovery/bundles/raw/bb47ade9f4b3cb12.js",
+   "snippet": "const o=e=>i.z.get(`getCampaignListings?status=${e}`) ... n?.data?.result?.data"
+  },
+  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live. Status values in the code: in_process, queued, suspended."
+ },
+ {
+  "id": "inferred.marketing_dashboard.get_campaign_suspension_message",
+  "area": "Email campaigns",
+  "name": "Get the message attached to a campaign",
+  "description": "Campaigns dashboard: returns the status message of a campaign (for example why it was suspended).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-dashboard.brevo.com/backend/api/getMessage",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "dashboard.brevo.com",
+   "file": "discovery/bundles/raw/bb47ade9f4b3cb12.js",
+   "snippet": "c=e=>i.z.get(`getMessage?campaign_id=${e}`) ... t?.data?.message"
+  },
+  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live."
+ },
+ {
+  "id": "inferred.marketing_dashboard.requeue_sms_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Re-queue a suspended SMS campaign",
+  "description": "Campaigns dashboard: puts a suspended SMS campaign back in the sending queue so that it goes out to its recipients.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-dashboard.brevo.com/backend/api/requeueSMSCampaign",
+   "query": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "dashboard.brevo.com",
+   "file": "discovery/bundles/raw/bb47ade9f4b3cb12.js",
+   "snippet": "_=e=>i.z.post(`requeueSMSCampaign?campaign_id=${e}`)"
+  },
+  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live. The campaign id travels in the query string, no body."
+ },
+ {
+  "id": "inferred.marketing_dashboard.get_client_config",
+  "area": "Account and settings",
+  "name": "Get the dashboard client configuration",
+  "description": "Campaigns dashboard: returns the account configuration flags used to render the dashboard.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-dashboard.brevo.com/backend/api/client/config"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "dashboard.brevo.com",
+   "file": "discovery/bundles/raw/ec7e6ff8e44bce3c.js",
+   "snippet": "const o=()=>a.z.get(\"client/config\"),r=()=>a.z.get(\"client/info\"),s=()=>a.z.post(\"update-global-stats\")"
+  },
+  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live."
+ },
+ {
+  "id": "inferred.marketing_dashboard.get_client_info",
+  "area": "Account and settings",
+  "name": "Get the dashboard client information",
+  "description": "Campaigns dashboard: returns the account information (plan, credits, contact counts) shown on the dashboard.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-dashboard.brevo.com/backend/api/client/info"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "dashboard.brevo.com",
+   "file": "discovery/bundles/raw/ec7e6ff8e44bce3c.js",
+   "snippet": "const o=()=>a.z.get(\"client/config\"),r=()=>a.z.get(\"client/info\"),s=()=>a.z.post(\"update-global-stats\")"
+  },
+  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live. Exact response fields not seen."
+ },
+ {
+  "id": "inferred.marketing_dashboard.refresh_global_stats",
+  "area": "Email campaigns",
+  "name": "Refresh the dashboard global statistics",
+  "description": "Campaigns dashboard: asks the backend to recompute the account's global campaign statistics (opens, clicks, blocklists) shown in the dashboard cards.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-dashboard.brevo.com/backend/api/update-global-stats"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "dashboard.brevo.com",
+   "file": "discovery/bundles/raw/ec7e6ff8e44bce3c.js",
+   "snippet": "const o=()=>a.z.get(\"client/config\"),r=()=>a.z.get(\"client/info\"),s=()=>a.z.post(\"update-global-stats\")"
+  },
+  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live. No body."
+ },
+ {
+  "id": "inferred.marketing_dashboard.get_feature_toggles",
+  "area": "Account and settings",
+  "name": "Get marketing feature toggles",
+  "description": "Returns whether named feature toggles are enabled for the account (the forms, landing pages and branding apps check 'all-app-activated' before enabling an app).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "feature_toggles": {
+     "type": "string",
+     "description": "comma-separated toggle names, e.g. all-app-activated"
+    }
+   },
+   "required": [
+    "feature_toggles"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-dashboard.brevo.com/backend/api/v2/FeatureToggle",
+   "query": {
+    "feature_toggles": "{{feature_toggles}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "forms.brevo.com",
+   "file": "discovery/bundles/raw/69bbda9c6bd1a102.js",
+   "snippet": "const n=(0,o.E)(e,t)?.MARKETING_DASHBOARD_API_URL;return(await l(n,\"backend/api/v2/FeatureToggle?feature_toggles=all-app-activated\",{env:e})).feature_toggle[\"all-app-activated\"]"
+  },
+  "notes": "Base = MARKETING_DASHBOARD_API_URL from the config object; shared apiClient, GET with credentials. Response: {feature_toggle: {name: bool}}. A captured sibling exists on campaign-common-api (/v2/FeatureToggle)."
+ },
+ {
+  "id": "inferred.marketing_ai.generate_email_subject",
+  "area": "Email campaigns",
+  "name": "Generate an email subject line with AI",
+  "description": "Email campaign setup, AI assistant on the subject field: generates a subject line from keywords in the chosen language.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "keyword": {
+     "type": "string",
+     "description": "keywords or brief describing the campaign"
+    },
+    "client_id": {
+     "type": "integer",
+     "description": "account (client) id"
+    },
+    "language": {
+     "type": "string",
+     "description": "language of the subject"
+    },
+    "account_language": {
+     "type": "string",
+     "description": "account UI language"
+    },
+    "campaign_id": {
+     "type": "integer",
+     "description": "email campaign id, 0 if none"
+    },
+    "method": {
+     "type": "string",
+     "description": "optional generation method"
+    },
+    "uuid": {
+     "type": "string",
+     "description": "optional id of a previous generation"
+    }
+   },
+   "required": [
+    "keyword",
+    "client_id",
+    "language"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-ai.brevo.com/subject/generate",
+   "body": {
+    "keyword": "{{keyword}}",
+    "client_id": "{{client_id}}",
+    "language": "{{language}}",
+    "account_language": "{{account_language}}",
+    "campaign_id": "{{campaign_id}}",
+    "method": "{{method}}",
+    "uuid": "{{uuid}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "marketing-campaign.brevo.com",
+   "file": "discovery/bundles/raw/f1263b276295d5a8.js",
+   "snippet": "let _=`${g.A.MARKETING_AI_URL}/subject/generate`,f={keyword:e,client_id:u.id,language:a,account_language:t,campaign_id:parseInt(n)||0,...r&&{method:r},...c&&{uuid:c}}"
+  },
+  "notes": "Base = MARKETING_AI_URL (https://marketing-ai.brevo.com) from the config object; axios with credentials. Response has subject and language; subject '~' means the input was rejected. AI usage may be limited by plan."
+ },
+ {
+  "id": "inferred.marketing_ai.bulk_archive_campaigns",
+  "area": "Email campaigns",
+  "name": "Archive old email campaigns in bulk",
+  "description": "Email campaigns listing, campaign-limit banner: archives the account's old campaigns in one go to free room under the campaign limit.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-ai.brevo.com/bulk/archive"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "unified-campaign-listing.brevo.com",
+   "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+   "snippet": "s=()=>({url:\"/bulk/archive\",method:\"POST\"}),o=(0,n.xP)({reducerPath:\"marketingaiAPI\",baseQuery:(0,i.Ay)(\"MARKETING_AI_URL\"),endpoints:e=>({bulkArchive:e.mutation({query:s,invalidatesTags:[\"EmailCam..."
+  },
+  "notes": "Base = MARKETING_AI_URL (https://marketing-ai.brevo.com) from the config object; axios with credentials. No parameters: the backend decides which campaigns are archived (guess: all eligible sent campaigns), so treat it as a bulk change."
+ },
+ {
+  "id": "inferred.billing.get_billing_account_information",
+  "area": "Account and settings",
+  "name": "Get billing account information",
+  "description": "Billing app bootstrap: returns account info (email, id, corporate flag), user id, pricing version and validation status.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/account/information"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/c14ef194967b5a40.js",
+   "snippet": "get(\"/billing/api/account/information\").then(({data:t={}})=>{const{accountInfo:{email:n,id:r,isCorporate:a}={},userId:E,pricingVersion:s,userValidationStatus:o,userLogId:c}=t",
+   "captures": [
+    "c201830"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c201830: HTTP 200"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+ },
+ {
+  "id": "inferred.billing.get_billing_currency",
+  "area": "Account and settings",
+  "name": "Get the account's billing currency",
+  "description": "Returns the currency code the account is billed in (also used by Sales CRM to default the deal currency).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/organization/currency"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/042f03052fb73eb0.js",
+   "snippet": "o.A.get(\"/billing/api/organization/currency\").then(t=>{const n=t.data.currency_code",
+   "captures": [
+    "c129163"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c129163: HTTP 200"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+ },
+ {
+  "id": "inferred.billing.get_active_plan",
+  "area": "Account and settings",
+  "name": "Get the active subscription plan",
+  "description": "My plan screen: returns the account's current plan, its status (active, paused, cancellation scheduled) and renewal details.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/package/active-plan"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
+   "snippet": "o.A.get(\"/billing/api/package/active-plan\").then(({data:t})=>{e({type:u,response:t})})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+ },
+ {
+  "id": "inferred.billing.list_active_addons",
+  "area": "Account and settings",
+  "name": "List active add-ons",
+  "description": "My plan screen: returns the add-ons currently subscribed (users, landing pages, dedicated IP, inbox...).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/package/active-addons"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
+   "snippet": "o.A.get(\"/billing/api/package/active-addons\").then(({data:t})=>{e({type:_,response:t})})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+ },
+ {
+  "id": "inferred.billing.get_plan_estimation",
+  "area": "Account and settings",
+  "name": "Get price estimation for a plan",
+  "description": "Plan customisation screen: returns pricing and estimation data for one plan type (email credit tiers, prices, active plan credits).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "plan_type": {
+     "type": "string",
+     "description": "plan type, e.g. lite or premium"
+    }
+   },
+   "required": [
+    "plan_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/package/{plan_type}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/29e051368a500f13.js",
+   "snippet": "n.A.get(`/billing/api/package/${e}`).then(({data:e})=>{t({type:i,response:e}); ... e?.active_plan_email_credits"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Plan type values come from the route /billing/plan/customize/<type> (lite, premium...)."
+ },
+ {
+  "id": "inferred.billing.review_downgrade_to_lite",
+  "area": "Account and settings",
+  "name": "Review a downgrade to the Lite plan",
+  "description": "Downgrade flow: returns what the account would lose and the resulting price when downgrading to Lite.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/package/downgrade/review/lite"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/29e051368a500f13.js",
+   "snippet": "get(\"/billing/api/package/downgrade/review/lite\").then(({data:t})=>{e({type:o,response:t})})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+ },
+ {
+  "id": "inferred.billing.list_package_plans",
+  "area": "Account and settings",
+  "name": "List available plans and recurring add-ons",
+  "description": "Plans screen: returns the plans with their email credits and the recurring add-ons with their term prices.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/pricing/package-plans"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/29e051368a500f13.js",
+   "snippet": "l.A.get(\"/billing/api/pricing/package-plans\").then(({data:a})=>{ ... e.plans.reduce(...email_credits) ... e.recurring_addons"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+ },
+ {
+  "id": "inferred.billing.apply_pricing_code",
+  "area": "Account and settings",
+  "name": "Apply a pricing code to the plans",
+  "description": "Plans screen: submits a code (promotion / pricing code) that changes the prices offered to the account.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string",
+     "description": "pricing / promotion code"
+    }
+   },
+   "required": [
+    "code"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://billing.brevo.com/billing/api/pricing/plans",
+   "body": {
+    "code": "{{code}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/29e051368a500f13.js",
+   "snippet": "l.A.put(\"/billing/api/pricing/plans\",{code:e}).then(()=>{t()})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Meaning of 'code' is a guess from the field name (coupon or pricing code)."
+ },
+ {
+  "id": "inferred.billing.get_addon_pricing",
+  "area": "Account and settings",
+  "name": "Get pricing of an add-on",
+  "description": "Add-on customisation screen: returns the price grid of one add-on (also used for the paid template design service, addon=template).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "addon": {
+     "type": "string",
+     "description": "add-on slug as it appears in the URL (hyphens): pag (prepaid email credits), multi-user, advanced-reporting, inbox, landing-page, ip, template"
+    }
+   },
+   "required": [
+    "addon"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/pricing/addon/{addon}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/3c330f6b1ddcf69e.js",
+   "snippet": "n.A.get(`/billing/api/pricing/addon/${t}`).then(({data:e})=>e)"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. The UI maps its own keys to the URL slug: email -> pag, user -> multi-user, lite_plus -> advanced-reporting, any other key with '_' replaced by '-'. The response object is keyed with underscores (addon.multi_user...)."
+ },
+ {
+  "id": "inferred.billing.get_addon_usage",
+  "area": "Account and settings",
+  "name": "Get current usage of an add-on",
+  "description": "Add-on customisation screen: returns how many units of an add-on (users, inboxes, landing pages) are in use.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "addon": {
+     "type": "string",
+     "description": "add-on slug as it appears in the URL (hyphens): multi-user, inbox or landing-page"
+    }
+   },
+   "required": [
+    "addon"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/package/usage/addon/{addon}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/3c330f6b1ddcf69e.js",
+   "snippet": "-1!==[\"user\",\"inbox\",\"landing_page\"].indexOf(e)?n.A.get(`/billing/api/package/usage/addon/${t}`).then(({data:e})=>e):void 0"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Only called for the user, inbox and landing_page add-ons; the URL carries the hyphenated slug (multi-user, inbox, landing-page)."
+ },
+ {
+  "id": "inferred.billing.get_cart",
+  "area": "Account and settings",
+  "name": "Get the billing cart",
+  "description": "Checkout screen: returns the current cart (plan and add-on line items, term, totals, currency).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/cart"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
+   "snippet": "s.A.get(\"/billing/api/cart\").then(({data:t})=>{const n=Array.isArray(t)?{}:t,{line_items:{plan:{name:a=\"\"}={}}={}}=n"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+ },
+ {
+  "id": "inferred.billing.update_cart",
+  "area": "Account and settings",
+  "name": "Put a plan or add-ons in the billing cart",
+  "description": "Plan / add-on customisation screens: replaces the cart content with the selected plan and add-ons before checkout. Does not charge anything by itself.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request payload (built elsewhere in the UI)"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://billing.brevo.com/billing/api/cart",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
+   "snippet": "I(e,t){return n=>(n(N(!0)),s.A.put(\"/billing/api/cart\",e).then(({data:e})=>{ ... t.push(\"/billing/checkout\")"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Body is built by each screen; one seen shape is {addons:{templates:[{id,quantity}]}}."
+ },
+ {
+  "id": "inferred.billing.toggle_cart_term",
+  "area": "Account and settings",
+  "name": "Switch the cart between monthly and yearly billing",
+  "description": "Checkout screen: changes the billing term of the cart and returns the recomputed cart.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "term": {
+     "type": "string",
+     "description": "billing term, e.g. monthly or yearly"
+    }
+   },
+   "required": [
+    "term"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://billing.brevo.com/billing/api/cart/toggle-term",
+   "body": {
+    "term": "{{term}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
+   "snippet": "s.A.put(\"/billing/api/cart/toggle-term\",{term:e}).then(({data:e})=>{ ... a(P(d(e)))"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+ },
+ {
+  "id": "inferred.billing.checkout_cart",
+  "area": "Account and settings",
+  "name": "Pay for the billing cart",
+  "description": "Checkout screen: buys the cart content with a saved payment method and returns the invoice.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "payment_source_id": {
+     "type": "string",
+     "description": "id of the saved payment method"
+    },
+    "payment_source": {
+     "type": "string",
+     "description": "payment method type"
+    },
+    "po_number": {
+     "type": "string",
+     "description": "optional purchase order number"
+    }
+   },
+   "required": [
+    "payment_source_id",
+    "payment_source"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing.brevo.com/billing/api/cart/checkout",
+   "body": {
+    "payment_source_id": "{{payment_source_id}}",
+    "payment_source": "{{payment_source}}",
+    "po_number": "{{po_number}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
+   "snippet": "s.A.post(\"/billing/api/cart/checkout\",e).then(({data:e})=>{ ... const{invoice:{isFirstInvoice:a,id:s,total:l}={}}=e"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Real purchase. Body seen in the caller: {payment_source_id, payment_source, po_number?}."
+ },
+ {
+  "id": "inferred.billing.estimate_addon_downgrade",
+  "area": "Account and settings",
+  "name": "Estimate the refund of an add-on downgrade",
+  "description": "My plan > reduce add-on: returns the refund / credit estimation for lowering an add-on quantity.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request payload (built elsewhere in the UI)"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://billing.brevo.com/billing/api/cart/estimate/downgrade-addon",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
+   "snippet": "r.A.put(\"/billing/api/cart/estimate/downgrade-addon\",e).then(({data:e})=>{t(d(e))})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Body built elsewhere (add-on type and new quantity, guess). The estimate prepares the downgrade that cart/downgrade-addon then applies."
+ },
+ {
+  "id": "inferred.billing.confirm_addon_downgrade",
+  "area": "Account and settings",
+  "name": "Confirm an add-on downgrade",
+  "description": "My plan > reduce add-on: applies the downgrade previously estimated and returns the refund status.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing.brevo.com/billing/api/cart/downgrade-addon"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
+   "snippet": "r.A.post(\"/billing/api/cart/downgrade-addon\").then(({data:a})=>{c(m(a,e,t)),n.push(\"/billing/my-plan\")})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. No body: it applies the last estimate made with cart/estimate/downgrade-addon."
+ },
+ {
+  "id": "inferred.billing.cancel_plan",
+  "area": "Account and settings",
+  "name": "Cancel the subscription plan",
+  "description": "My plan > cancel: schedules the cancellation of the subscription.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "cancellation_reason": {
+     "type": "string",
+     "description": "reason code chosen in the cancel modal (UI default: temporary)"
+    },
+    "cancellation_reason_description": {
+     "type": "string",
+     "description": "free-text detail for the reason, may be empty"
+    }
+   },
+   "required": [
+    "cancellation_reason"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://billing.brevo.com/billing/api/package/cancel",
+   "body": {
+    "cancellation_reason": "{{cancellation_reason}}",
+    "cancellation_reason_description": "{{cancellation_reason_description}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
+   "snippet": "l={cancellation_reason_description:s,cancellation_reason:c} ... onClick:()=>t(l,\"cancellation_in_progress\") ... o.A.put(\"/billing/api/package/cancel\",e)"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Body is the cancel modal's state object, passed unchanged. Other reason codes are the radio values of the modal (not enumerated here)."
+ },
+ {
+  "id": "inferred.billing.reinstate_plan",
+  "area": "Account and settings",
+  "name": "Reinstate a cancelled plan",
+  "description": "My plan: undoes a scheduled cancellation so that the subscription keeps renewing.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://billing.brevo.com/billing/api/package/reinstate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
+   "snippet": "o.A.put(\"/billing/api/package/reinstate\").then(t=>{ ... \"cancelMyPlanModal.notifications.reinstatePlanSuccess\""
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. No body."
+ },
+ {
+  "id": "inferred.billing.pause_plan",
+  "area": "Account and settings",
+  "name": "Pause the subscription plan",
+  "description": "My plan > pause: pauses the subscription for a chosen duration.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request payload (built elsewhere in the UI)"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://billing.brevo.com/billing/api/package/pause",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
+   "snippet": "o.A.put(\"/billing/api/package/pause\",e).then(({data:e})=>{ ... \"pausePlanModal.notification.success\""
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Body built by the pause modal (a duration; exact field name not confirmed)."
+ },
+ {
+  "id": "inferred.billing.resume_plan",
+  "area": "Account and settings",
+  "name": "Resume a paused plan",
+  "description": "My plan: ends the pause and resumes billing of the subscription.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://billing.brevo.com/billing/api/package/resume"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
+   "snippet": "o.A.put(\"/billing/api/package/resume\").then(()=>{ ... \"resumePlanModal.notification.success\""
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. No body."
+ },
+ {
+  "id": "inferred.billing.list_payment_methods",
+  "area": "Account and settings",
+  "name": "List saved payment methods",
+  "description": "Billing > payment methods: returns saved cards, PayPal agreements and direct-debit mandates plus the default method id.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "max methods to return, UI sends 20"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/payment-methods/list",
+   "query": {
+    "limit": "{{limit}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/042f03052fb73eb0.js",
+   "snippet": "o.A.get(\"/billing/api/payment-methods/list\",{params:{limit:20}}).then(({data:t})=>{const{default_payment_method_id:n,...r}=t.payment_methods"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+ },
+ {
+  "id": "inferred.billing.set_default_payment_method",
+  "area": "Account and settings",
+  "name": "Set the default payment method",
+  "description": "Billing > payment methods: makes a saved payment method the one charged for renewals.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "payment_method_id": {
+     "type": "string",
+     "description": "id of the saved payment method"
+    }
+   },
+   "required": [
+    "payment_method_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://billing.brevo.com/billing/api/payment-methods/set-primary/{payment_method_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/042f03052fb73eb0.js",
+   "snippet": "o.A.put(`/billing/api/payment-methods/set-primary/${e}`).then(()=>{n(x()),\"checkout\"!==t&&n((0,a.v0)(\"paymentMethods.set_default_success\"))"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. No body."
+ },
+ {
+  "id": "inferred.billing.delete_payment_method",
+  "area": "Account and settings",
+  "name": "Delete a saved payment method",
+  "description": "Billing > payment methods: removes a saved card, PayPal agreement or mandate.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "payment_method_id": {
+     "type": "string",
+     "description": "id of the saved payment method"
+    }
+   },
+   "required": [
+    "payment_method_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://billing.brevo.com/billing/api/payment-methods/{payment_method_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/042f03052fb73eb0.js",
+   "snippet": "o.A.delete(`/billing/api/payment-methods/${e}`).then(()=>{t(x()),t((0,a.v0)(\"paymentMethods.delete_payment_method_success\"))})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+ },
+ {
+  "id": "inferred.billing.start_paypal_payment_method",
+  "area": "Account and settings",
+  "name": "Start adding PayPal as a payment method",
+  "description": "Billing > add payment method > PayPal: returns the PayPal redirect URL where the user approves the billing agreement.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing.brevo.com/billing/api/payment-methods/add/paypal"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/042f03052fb73eb0.js",
+   "snippet": "o.A.post(\"/billing/api/payment-methods/add/paypal\").then(t=>{var n;e((n=t.data.redirect_url,{type:d,response:n}))})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. No body. The approval itself happens on PayPal's site."
+ },
+ {
+  "id": "inferred.billing.get_billing_address",
+  "area": "Account and settings",
+  "name": "Get billing address and tax details",
+  "description": "Billing > billing information: returns the billing address, VAT number and invoicing options.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/address/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/4bf79d28a02914a1.js",
+   "snippet": "s.A.get(\"/billing/api/address/\").then(({data:t})=>{e({type:d,response:t})})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. The path ends with a slash in the code."
+ },
+ {
+  "id": "inferred.billing.update_billing_address",
+  "area": "Account and settings",
+  "name": "Update billing address and tax details",
+  "description": "Billing > billing information: saves the billing address, VAT number, VAT consent and e-invoicing details.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "billing": {
+     "type": "object",
+     "description": "billing address object (company, street, city, zip, country...)"
+    },
+    "vat_number": {
+     "type": "string",
+     "description": "optional VAT number"
+    },
+    "vat_consent": {
+     "type": "boolean",
+     "description": "optional VAT consent flag"
+    },
+    "e_invoice": {
+     "type": "object",
+     "description": "optional e-invoicing details"
+    }
+   },
+   "required": [
+    "billing"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://billing.brevo.com/billing/api/address/update/billing",
+   "body": {
+    "billing": "{{billing}}",
+    "vat_number": "{{vat_number}}",
+    "vat_consent": "{{vat_consent}}",
+    "e_invoice": "{{e_invoice}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/4bf79d28a02914a1.js",
+   "snippet": "s.A.put(\"/billing/api/address/update/billing\",{billing:e,...t?{vat_number:t}:{},...void 0!==n?{vat_consent:n}:{},...r?{e_invoice:r}:{},...o||{}})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Fields inside 'billing' are not visible here (address object)."
+ },
+ {
+  "id": "inferred.billing.list_invoices",
+  "area": "Account and settings",
+  "name": "List invoices",
+  "description": "Billing > invoices: returns the account's invoices, paginated by cursor.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "page size, UI sends 10"
+    },
+    "offset": {
+     "type": "string",
+     "description": "pagination offset / cursor from the previous page"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/invoices/list",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/fc319f9e08031c32.js",
+   "snippet": "get(\"/billing/api/invoices/list\",{params:{limit:10,offset:n||null}}).then(({data:t})=>{e({type:I,response:t})})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+ },
+ {
+  "id": "inferred.billing.list_credit_notes",
+  "area": "Account and settings",
+  "name": "List credit notes",
+  "description": "Billing > invoices > credit notes: returns the account's credit notes, paginated.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "page size, UI sends 10"
+    },
+    "offset": {
+     "type": "string",
+     "description": "pagination offset / cursor from the previous page"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/credit-notes/list",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/299e4bba00b19d9b.js",
+   "snippet": "get(\"/billing/api/credit-notes/list\",{params:{limit:10,offset:r||null}}).then(({data:e})=>{t({type:O,response:e})})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+ },
+ {
+  "id": "inferred.billing.download_direct_debit_mandate",
+  "area": "Account and settings",
+  "name": "Download a direct-debit mandate",
+  "description": "Billing > payment methods: downloads the SEPA mandate document of a direct-debit payment method.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "mandate_id": {
+     "type": "string",
+     "description": "mandate id of the direct-debit method"
+    }
+   },
+   "required": [
+    "mandate_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://billing.brevo.com/billing/api/payment-methods/download/mandate/{mandate_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/1b9bdf139fa4cff4.js",
+   "snippet": "createElement(\"a\",{href:`https://billing.brevo.com/billing/api/payment-methods/download/mandate/${M.mandate_id}`,target:\"_blank\""
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Plain link (browser navigation), returns a file rather than JSON."
+ },
+ {
+  "id": "inferred.billing.add_card_payment_method",
+  "area": "Account and settings",
+  "name": "Add a card as payment method (legacy billing)",
+  "description": "Payment methods > add (legacy billing screens): registers a credit or debit card. The answer either confirms the card (source_id) or asks for a 3-D Secure step.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request payload produced by the payment provider's form component, passed through as-is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing.brevo.com/billing/api/payment-methods/add/card",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/042f03052fb73eb0.js",
+   "snippet": "function X(e){return t=>(t(q(!0)),o.A.post(\"/billing/api/payment-methods/add/card\",e).then(e=>{$(e,t)})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Body comes from the card form of the payment provider component (encrypted card fields), so it is a pass-through; card data is for the account owner to enter, not an agent. result_code decides the next step (success, redirect to action.url, or 3-D Secure)."
+ },
+ {
+  "id": "inferred.billing.submit_card_payment_details",
+  "area": "Account and settings",
+  "name": "Submit 3-D Secure identification for a card being added (legacy billing)",
+  "description": "Payment methods > add card (legacy billing screens): sends the 3-D Secure identification result that the card provider asked for after the card was submitted.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request payload produced by the payment provider's form component, passed through as-is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing.brevo.com/billing/api/payment-methods/add/card/payment/details",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/042f03052fb73eb0.js",
+   "snippet": "function V(e){return t=>(t(q(!0)),o.A.post(\"/billing/api/payment-methods/add/card/payment/details\",e).then(e=>{$(e,t)})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Body is produced by the provider's 3-D Secure component (pass-through). Exposed to the form as identify3dsCard; only meaningful right after add/card asked for it."
+ },
+ {
+  "id": "inferred.billing.submit_card_3ds_challenge",
+  "area": "Account and settings",
+  "name": "Submit the 3-D Secure challenge result for a card being added (legacy billing)",
+  "description": "Payment methods > add card (legacy billing screens): sends the result of the 3-D Secure challenge shown by the bank, which completes the card registration.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request payload produced by the payment provider's form component, passed through as-is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing.brevo.com/billing/api/payment-methods/add/card/challenge",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/042f03052fb73eb0.js",
+   "snippet": "function z(e){return t=>(t(q(!0)),o.A.post(\"/billing/api/payment-methods/add/card/challenge\",e).then(e=>{$(e,t)})"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Body is produced by the provider's 3-D Secure challenge component (pass-through). Exposed to the form as challenge3dsCard; only meaningful right after a challenge was requested."
+ },
+ {
+  "id": "inferred.billing.add_direct_debit_payment_method",
+  "area": "Account and settings",
+  "name": "Add a direct debit payment method (legacy billing)",
+  "description": "Payment methods > add (legacy billing screens): registers a SEPA direct debit mandate as payment method (offered to accounts billed in EUR).",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request payload produced by the payment provider's form component, passed through as-is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing.brevo.com/billing/api/payment-methods/add/direct-debit",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/042f03052fb73eb0.js",
+   "snippet": "function G(e){return t=>{...o.A.post(\"/billing/api/payment-methods/add/direct-debit\",e).then(({data:e})=>{window.localStorage.setItem(\"addPaymentStatus\",\"success\")"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Body holds the bank account details typed in the direct debit form (pass-through, field names not confirmed); it is for the account owner to perform. The mandate PDF is then available through payment-methods/download/mandate/{mandate_id}."
+ },
+ {
+  "id": "inferred.billing.create_payment_setup_intent",
+  "area": "Account and settings",
+  "name": "Start adding a payment method through the card provider (legacy billing)",
+  "description": "Payment methods > add (legacy billing screens): creates a setup intent and returns its client_secret, which the provider's embedded form needs to collect the payment method.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing.brevo.com/billing/api/payment-methods/setup-intent",
+   "body": {}
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/4bf79d28a02914a1.js",
+   "snippet": "yu.A.post(\"/billing/api/payment-methods/setup-intent\",{}).then(e=>e.data).then(e=>o(e?.client_secret))"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Sent with an empty JSON object. The response carries a client secret: do not log it. The method only exists in Brevo after payment-methods/sync is called with the confirmed intent."
+ },
+ {
+  "id": "inferred.billing.sync_payment_method",
+  "area": "Account and settings",
+  "name": "Finish adding a payment method after provider confirmation (legacy billing)",
+  "description": "Payment methods (legacy billing screens): after the payment provider confirms the setup intent, saves the new payment method in Brevo and returns its id.",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "intent_id": {
+     "type": "string",
+     "description": "id of the succeeded setup intent returned by the payment provider"
+    }
+   },
+   "required": [
+    "intent_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://billing.brevo.com/billing/api/payment-methods/sync",
+   "body": {
+    "intent_id": "{{intent_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "account-billing-frontend.brevo.com",
+   "file": "discovery/bundles/raw/ed1c25708825a515.js",
+   "snippet": "case\"succeeded\":l.A.post(\"/billing/api/payment-methods/sync\",{intent_id:e.id}).then(({data:e})=>{i((0,r.E_)(e?.id))"
+  },
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Called from the intermediate page the provider redirects to (setup_intent_client_secret in the URL), only when the intent status is 'succeeded'."
+ }
+]

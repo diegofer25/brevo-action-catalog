@@ -1,0 +1,4690 @@
+[
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.create_contact",
+  "name": "Create a contact",
+  "description": "Creates one contact with an email and optional attribute values, optionally adding it to lists. Use when a single new person must be added by hand.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "description": "Email address of the new contact",
+     "example": "zz-agent-contacts-9@example.com"
+    },
+    "attributes": {
+     "type": "object",
+     "description": "Attribute values keyed by attribute name as shown in the UI (e.g. NOME = first name, SOBRENOME = last name, JOB_TITLE, EXT_ID, SMS, WHATSAPP in +E.164). Names come from contacts.list_contact_attributes (key)",
+     "example": {
+      "NOME": "Zz",
+      "SOBRENOME": "Agent Nine"
+     }
+    },
+    "listIds": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Ids of lists to add the contact to (from lists listing / contacts.list_lists_and_segments list[].id); [] for none",
+     "example": []
+    }
+   },
+   "required": [
+    "email"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/add-contact",
+   "body": {
+    "email": "{{email}}",
+    "listIds": "{{listIds}}",
+    "attributes": "{{attributes}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "contact_id": "contact_id"
+  },
+  "status": "verified",
+  "public_equivalent": "createContact",
+  "evidence": {
+   "captures": [
+    "c015577"
+   ],
+   "ui_path": "CRM > Contacts > Add contacts > Create",
+   "mark": "contacts.create_contact",
+   "replay": "bin/brevo run contacts.create_contact {email:zz-agent-contacts-4@example.com, attributes:{NOME,SOBRENOME,JOB_TITLE}, listIds:[]} -> 200 {contact_id:5}; contacts.count_contacts with searchBy found it"
+  },
+  "notes": "Request body is not in the recorder log (fetch(Request) body); read in-page: {email, listIds:[...], attributes:{NOME,SOBRENOME,...}}. Returns {contact_id}. Duplicate email returns an error.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "created zz-verify-contacts-1..3@example.com with NOME/SOBRENOME/JOB_TITLE, listIds [] -> contact_id 24,25,26; duplicate email -> 400 duplicate_parameter as documented",
+   "confirmed_by": "contacts.get_contact 24 returned the email+attributes; contacts.list_contacts showed ids 24-26; total went 7 -> 11 (other agents also adding)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:25:55Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.list_contacts",
+  "name": "List contacts",
+  "description": "Returns one page of the contact table (all contacts, or those matching a segment-style filter and/or a search term). Use to browse, search or filter contacts and get their ids.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "1-based page number",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "enum": [
+      20,
+      50,
+      100,
+      500
+     ],
+     "description": "Rows per page; server accepts only 20, 50, 100 or 500",
+     "example": 20
+    },
+    "fe_query": {
+     "type": "object",
+     "description": "Filter tree; {} for all contacts. Same shape as a segment query (see contacts.filter_contacts for an example condition)",
+     "example": {}
+    }
+   },
+   "required": [
+    "fe_query",
+    "page",
+    "limit"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/query",
+   "body": {
+    "fe_query": "{{fe_query}}",
+    "page": "{{page}}",
+    "limit": "{{limit}}",
+    "force_refresh": true
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "contacts": "data",
+   "total": "metadata.total_count",
+   "first_id": "data.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getContacts",
+  "evidence": {
+   "captures": [
+    "c012258"
+   ],
+   "ui_path": "CRM > Contacts",
+   "mark": "contacts.list_contacts",
+   "replay": "bin/brevo run contacts.list_contacts {page:1,limit:20,fe_query:{}} -> 200 with the zz-agent contacts in data[]"
+  },
+  "notes": "fe_query is required ({} = all contacts) and limit must be 20/50/100/500 (422 otherwise). The app sends content-type text/plain; JSON works. data[] items: id, email, attributes, blacklisted, subscriptions.email.status, entered, last_modified. Search text is not a field here: the UI search uses contacts.search_contacts.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1 limit 20 fe_query {}",
+   "confirmed_by": "rows contained my 3 fixtures (ids 24-26) matching create_contact ids; total_count 11 == count_contacts 11",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:25:55Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.count_contacts",
+  "name": "Count contacts",
+  "description": "Counts contacts matching a filter and optional search text (the number shown above the contact table).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "fe_query": {
+     "type": "object",
+     "description": "Filter tree, {} for all",
+     "example": {}
+    },
+    "searchBy": {
+     "type": "string",
+     "description": "Search text (email/name fragment), empty string for none",
+     "example": ""
+    }
+   },
+   "required": [
+    "fe_query",
+    "searchBy"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/count",
+   "body": {
+    "fe_query": "{{fe_query}}",
+    "searchBy": "{{searchBy}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "contact_count": "contact_count",
+   "total_count": "total_count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c012217",
+    "c012285"
+   ],
+   "ui_path": "CRM > Contacts (header count)",
+   "mark": "contacts.list_contacts",
+   "replay": "bin/brevo run contacts.count_contacts {fe_query:{},searchBy:''} -> {contact_count:4}; with searchBy 'zz-agent-contacts-4' -> 1"
+  },
+  "notes": "Sibling endpoint POST /segment/paginated_count (same body) returns {cache_ready,count} used for pagination. Counts are cached per (fe_query, searchBy) on the server (the UI shows a 'Contact count cache information' button): a count taken before contacts were created or changed can keep returning the old number for that same query. For an exact fresh number, use contacts.search_contacts / contacts.filter_contacts and count the returned rows.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "count with searchBy zz-verify-contacts after creating 3 fixtures (ids 46,44,45)",
+   "confirmed_by": "contact_count=3 matches the 3 fixtures created via contacts.create_contact",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:47:57+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.search_contacts",
+  "name": "Search contacts",
+  "description": "Full-text search of the contact table (email, name) as typed in the Search box; returns one page of matching contacts.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "searchBy": {
+     "type": "string",
+     "description": "Text to search (email or name fragment)",
+     "example": "Agent Two"
+    },
+    "page": {
+     "type": "integer",
+     "description": "1-based page",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "enum": [
+      20,
+      50,
+      100,
+      500
+     ],
+     "description": "Rows per page (20/50/100/500 only)",
+     "example": 20
+    },
+    "fe_query": {
+     "type": "object",
+     "description": "Optional filter tree combined with the search; {} for none",
+     "example": {}
+    }
+   },
+   "required": [
+    "searchBy",
+    "page",
+    "limit",
+    "fe_query"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/query",
+   "body": {
+    "fe_query": "{{fe_query}}",
+    "page": "{{page}}",
+    "limit": "{{limit}}",
+    "force_refresh": true,
+    "searchBy": "{{searchBy}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "contacts": "data",
+   "first_id": "data.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c020613",
+    "c020614",
+    "c020616"
+   ],
+   "ui_path": "CRM > Contacts > Search box",
+   "mark": "contacts.search_contacts",
+   "replay": "bin/brevo run contacts.search_contacts searchBy 'zz-agent-contacts-2' -> only that contact; 'Agent' -> the 4 zz-agent contacts"
+  },
+  "notes": "Same endpoint as contacts.list_contacts with searchBy added. Matches single words/prefixes of email and name; a multi-word phrase like 'Agent Two' returned nothing on replay. Use contacts.count_contacts with the same searchBy for the total.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "searchBy 'zz-verify-contacts-2' -> only id 25; 'Zzverify' -> 24,25,26",
+   "confirmed_by": "ids equal those returned by create_contact; count_contacts with same searchBy agrees",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:25:55Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.filter_contacts",
+  "name": "Filter contacts by attribute",
+  "description": "Lists contacts whose attribute matches a condition (Add filter > Contact attributes in the contact table). Use to find contacts by a field value without saving a segment.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "field": {
+     "type": "string",
+     "description": "Attribute name (key from contacts.list_contact_attributes), e.g. JOB_TITLE, NOME, SOBRENOME",
+     "example": "JOB_TITLE"
+    },
+    "dataType": {
+     "type": "string",
+     "description": "Attribute type as listed by contacts.list_contact_attributes (text, number, date, boolean, category...)",
+     "example": "text"
+    },
+    "operator": {
+     "type": "string",
+     "description": "Comparison. Seen: equals, contains. UI also offers not-equal, not-contains, starts with, ends with (and negations), is empty, has any value",
+     "example": "contains"
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Values to compare with (OR-ed)",
+     "example": [
+      "Tester"
+     ]
+    },
+    "page": {
+     "type": "integer",
+     "description": "1-based page",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "enum": [
+      20,
+      50,
+      100,
+      500
+     ],
+     "description": "Rows per page",
+     "example": 20
+    }
+   },
+   "required": [
+    "field",
+    "dataType",
+    "operator",
+    "values",
+    "page",
+    "limit"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/query",
+   "body": {
+    "fe_query": {
+     "or": [
+      {
+       "and": [
+        {
+         "contact": {
+          "field": "{{field}}",
+          "dataType": "{{dataType}}",
+          "operator": "{{operator}}",
+          "value": "{{values}}"
+         },
+         "isValidated": true
+        }
+       ]
+      }
+     ]
+    },
+    "page": "{{page}}",
+    "limit": "{{limit}}",
+    "force_refresh": true
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "contacts": "data",
+   "total": "metadata.total_count",
+   "first_id": "data.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "CRM > Contacts > Add filter > Contact attributes > JOB_TITLE > equals/contains",
+   "mark": "contacts.search_contacts (bodies read in-page)",
+   "replay": "bin/brevo run contacts.filter_contacts {field:JOB_TITLE,dataType:text,operator:contains,values:[Replay]} -> exactly zz-agent-contacts-4 (the only contact with JOB_TITLE Replay)"
+  },
+  "notes": "fe_query is an OR of AND groups; each condition is {contact:{field,dataType,operator,value:[...]},isValidated:true}. Bodies of segment/query read in-page (the recorder shows only URLs for these). For complex filters build fe_query yourself and use contacts.list_contacts. Saving the filter as a segment belongs to the Lists & segments area.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "JOB_TITLE text equals ['zzverifycontactsjob']",
+   "confirmed_by": "returned exactly ids 24,25,26 (the only contacts I gave that JOB_TITLE); count_contacts with same fe_query -> 3",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:25:55Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_contact",
+  "name": "Get a contact's details",
+  "description": "Returns one contact's full record: email, attribute values, list ids, blocklist flags, subscription status, consent groups and creation history. Use after finding the contact id.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "Contact id (from contacts.list_contacts data[].id or contacts.create_contact contact_id)",
+     "example": 3
+    }
+   },
+   "required": [
+    "contact_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}"
+  },
+  "output": {
+   "email": "email",
+   "attributes": "attributes",
+   "list_ids": "listid.id",
+   "email_blacklisted": "emailBlacklisted"
+  },
+  "status": "verified",
+  "public_equivalent": "getContactInfo",
+  "evidence": {
+   "captures": [
+    "c023492"
+   ],
+   "ui_path": "CRM > Contacts > click a contact",
+   "mark": "contacts.get_contact",
+   "replay": "bin/brevo run contacts.get_contact {contact_id:5} -> the replay-created contact with its attributes"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact_id 24",
+   "confirmed_by": "email/attributes equal what create_contact was given; same id appears in list_contacts",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:25:55Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_contact_header",
+  "name": "Get a contact's header summary",
+  "description": "Returns the summary shown at the top of a contact page: display name, initials, email/SMS/WhatsApp blocklist flags and subscription status per channel.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "Contact id (from contacts.list_contacts)",
+     "example": 3
+    }
+   },
+   "required": [
+    "contact_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}/header"
+  },
+  "output": {
+   "full_title": "full_title",
+   "email_blacklisted": "email_blacklisted",
+   "subscriptions": "subscriptions"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c023488"
+   ],
+   "ui_path": "CRM > Contacts > contact page header",
+   "mark": "contacts.get_contact",
+   "replay": "bin/brevo run {contact_id:5} -> 200 full_title of the replay contact"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact_id 24",
+   "confirmed_by": "full_title 'Zzverify Contacts1' = NOME+SOBRENOME set at creation; email matches get_contact",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:25:55Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.list_contact_activities",
+  "name": "List a contact's activity timeline",
+  "description": "Returns the contact's history feed (created, added to list, notes, tasks, campaign and ecommerce events) as shown in the Overview 'Recent history' and History tab. Filter with type=note or type=task.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "Contact id",
+     "example": 3
+    },
+    "email": {
+     "type": "string",
+     "description": "The contact's email (from contacts.get_contact)",
+     "example": "zz-agent-contacts-2@example.com"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Items per page (UI uses 6, 10 or 20)",
+     "example": 20
+    },
+    "planned": {
+     "type": "integer",
+     "description": "0 = past history, 1 = planned (upcoming tasks). Optional",
+     "example": 0
+    },
+    "type": {
+     "type": "string",
+     "description": "Optional filter: note, task or marketing (History tab chips). Omit for the whole history",
+     "example": "note"
+    },
+    "pinned": {
+     "type": "boolean",
+     "description": "Optional: true = only pinned notes",
+     "example": true
+    },
+    "date_offset": {
+     "type": "string",
+     "description": "Optional pagination cursor: the previous response's date_offset",
+     "example": "2026-12-02T22:32:22.000Z"
+    },
+    "activity": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Optional finer filter, source:event pairs from contacts.list_contact_timeline_filters (e.g. campaign:open, transactional:delivered, sms_campaign:messages_sent)",
+     "example": [
+      "campaign:open",
+      "campaign:click"
+     ]
+    },
+    "ecommerce_frame_date": {
+     "type": "string",
+     "description": "Optional ISO timestamp (now) the UI sends on History calls",
+     "example": "2026-12-02T22:42:28.110Z"
+    }
+   },
+   "required": [
+    "contact_id",
+    "email",
+    "limit"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/activities",
+   "query": {
+    "limit": "{{limit}}",
+    "planned": "{{planned}}",
+    "contact_id": "{{contact_id}}",
+    "email": "{{email}}",
+    "type": "{{type}}",
+    "pinned": "{{pinned}}",
+    "date_offset": "{{date_offset}}",
+    "activity[]": "{{activity}}",
+    "ecommerce_frame_date": "{{ecommerce_frame_date}}"
+   }
+  },
+  "output": {
+   "items": "items",
+   "next_offset": "date_offset"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c023851",
+    "c023524",
+    "c023722",
+    "c024448",
+    "c030187"
+   ],
+   "ui_path": "CRM > Contacts > contact > Overview (Recent history) / History (chips Notes/Marketing/...)",
+   "mark": "contacts.get_contact",
+   "replay": "bin/brevo run with contact 5: type=note pinned=true -> the replay note; planned=0 -> note + ADDED_BY_PLAT"
+  },
+  "notes": "Items have activityType (contact, note, task, campaign...) and entity. The UI also sends ecommerce_frame_date (ISO now) on the history call; optional.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact 24, limit 20: whole history; type=note; type=note+pinned=true",
+   "confirmed_by": "history showed ADDED_BY_PLAT, ADD_TO_LIST (list 27), LINK_UNLINK_LIST, DELETE_FROM_ALL_LIST exactly mirroring my create_contact/update_contact_lists calls; type=note showed the note id returned by add_contact_note",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:31:40Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.add_contact_note",
+  "name": "Add a note to a contact",
+  "description": "Creates a note (rich-text HTML) on a contact's timeline; the same note can also be linked to deals and companies.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "Contact id (from contacts.list_contacts)",
+     "example": 3
+    },
+    "text": {
+     "type": "string",
+     "description": "Note body as HTML, e.g. <p>Called, interested</p>",
+     "example": "<p>zz-agent-contacts note</p>"
+    },
+    "isPinned": {
+     "type": "boolean",
+     "description": "Pin the note at the top of the contact page",
+     "example": false
+    }
+   },
+   "required": [
+    "contact_id",
+    "text"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/notes",
+   "body": {
+    "contactIds": [
+     "{{contact_id}}"
+    ],
+    "dealIds": [],
+    "companyIds": [],
+    "text": "{{text}}",
+    "isPinned": "{{isPinned}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "note_id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c024441"
+   ],
+   "ui_path": "CRM > Contacts > contact > Note (Anotação) > Save note",
+   "mark": "contacts.create_contact_note",
+   "replay": "bin/brevo run contacts.add_contact_note {contact_id:5,text:'<p>zz-agent-contacts replay note</p>'} -> 200 note id; seen by contacts.list_contact_activities type=note"
+  },
+  "notes": "The UI also sends a gtm analytics object (dropped). Notes live in the CRM backend (same API as notes on deals/companies).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "note '<p>zz-verify-contacts-note-1</p>' on contact 24 -> note_id 6b10a9c305ca3f8bdc4ad033",
+   "confirmed_by": "contacts.list_contact_activities type=note listed that id and text",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:31:40Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.update_contact_note",
+  "name": "Edit or pin a contact note",
+  "description": "Changes a note's text and/or pinned state (Edit, Pin and Unpin in the note's menu).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "note_id": {
+     "type": "string",
+     "description": "Note id (from contacts.add_contact_note note_id or contacts.list_contact_activities type=note)",
+     "example": "6b109d99cbfa392117629359"
+    },
+    "text": {
+     "type": "string",
+     "description": "Full new HTML text (send the current text to only pin/unpin)",
+     "example": "<p>edited</p>"
+    },
+    "isPinned": {
+     "type": "boolean",
+     "description": "true = pinned, false = not pinned",
+     "example": true
+    }
+   },
+   "required": [
+    "note_id",
+    "text",
+    "isPinned"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/notes/{note_id}",
+   "body": {
+    "text": "{{text}}",
+    "isPinned": "{{isPinned}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "note_id": "id",
+   "text": "text"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c025522",
+    "c026091"
+   ],
+   "ui_path": "CRM > Contacts > contact > note menu > Edit / Pin",
+   "mark": "contacts.pin_contact_note, contacts.update_contact_note",
+   "replay": "bin/brevo run contacts.update_contact_note on the replay note with new text + isPinned:true -> 200; list_contact_activities pinned=true shows the edited text and pinnedAt"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "new text + isPinned true on my note",
+   "confirmed_by": "contacts.list_contact_activities type=note pinned=true returned the edited text with pinnedAt set",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:31:40Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.delete_contact_note",
+  "name": "Delete a contact note",
+  "description": "Permanently deletes a note from a contact's timeline.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "note_id": {
+     "type": "string",
+     "description": "Note id (from contacts.add_contact_note or contacts.list_contact_activities type=note items[].entity.id)",
+     "example": "6b109d99cbfa392117629359"
+    }
+   },
+   "required": [
+    "note_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/notes/{note_id}"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c027739"
+   ],
+   "ui_path": "CRM > Contacts > contact > note menu > Delete > Delete",
+   "mark": "contacts.delete_contact_note",
+   "replay": "bin/brevo run contacts.delete_contact_note on the replay note --yes -> 204; list_contact_activities type=note -> []"
+  },
+  "notes": "Returns 204 with empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "deleted my note with --yes (refused without --yes as documented)",
+   "confirmed_by": "contacts.list_contact_activities type=note -> items []",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:31:40Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.update_contact",
+  "name": "Update a contact",
+  "description": "Changes a contact's attribute values and/or email address (inline edit on the contact page). Only the attributes sent are changed.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "Contact id (from contacts.list_contacts or contacts.get_contact id)",
+     "example": 3
+    },
+    "object_id": {
+     "type": "string",
+     "description": "The contact's internal _id (from contacts.get_contact _id). Optional",
+     "example": "6b109c75849e2c1aadc4fab1"
+    },
+    "email": {
+     "type": "string",
+     "description": "Email to keep, or the new email to change it to",
+     "example": "zz-agent-contacts-2@example.com"
+    },
+    "email_old": {
+     "type": "string",
+     "description": "Current email of the contact (from contacts.get_contact email)",
+     "example": "zz-agent-contacts-2@example.com"
+    },
+    "attributes": {
+     "type": "object",
+     "description": "Attribute values to set, keyed by attribute name (NOME, SOBRENOME, JOB_TITLE, SMS...). Use {} to change only the email",
+     "example": {
+      "SOBRENOME": "Agent Two Edited"
+     }
+    }
+   },
+   "required": [
+    "contact_id",
+    "email",
+    "email_old",
+    "attributes"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/update",
+   "body": {
+    "email": "{{email}}",
+    "emailOld": "{{email_old}}",
+    "id": "{{contact_id}}",
+    "objectId": "{{object_id}}",
+    "attributes": "{{attributes}}",
+    "assignToId": null,
+    "assignToIdChanged": false
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "id": "id",
+   "email": "email",
+   "attributes": "attributes"
+  },
+  "status": "verified",
+  "public_equivalent": "updateContact",
+  "evidence": {
+   "captures": [
+    "c029385"
+   ],
+   "ui_path": "CRM > Contacts > contact > Information > click a value > Enter",
+   "mark": "contacts.update_contact",
+   "replay": "bin/brevo run contacts.update_contact on contact 5 (without object_id): attributes SOBRENOME/JOB_TITLE changed, then email changed to zz-agent-contacts-4b@example.com; contacts.get_contact shows both"
+  },
+  "notes": "Returns the full updated contact. object_id is optional (replay worked without it). To change the email put the new one in email and the current one in email_old. assignToId/assignToIdChanged are the contact-owner fields (null/false = unchanged). Category attributes store the option key: sending the label (\"Medium\") or the key stored \"3\".",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact 25: attributes {SOBRENOME:'Contacts2 Edited'} (no object_id); then email changed to zz-verify-contacts-2b@example.com with attributes {}",
+   "confirmed_by": "contacts.get_contact 25 showed new SOBRENOME (other attributes untouched) and then the new email",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:31:40Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.list_contact_timeline_filters",
+  "name": "List contact history filter options",
+  "description": "Returns the event sources and event types that can filter a contact's History tab (conversations, transactional email, email/SMS marketing...).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "organization_id": {
+     "type": "integer",
+     "description": "Organization id: organization.mysql_id of account.get_header_info (organization.id does not exist there).",
+     "example": 10000001
+    }
+   },
+   "required": [
+    "organization_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://events-timeline-http.brevo.com/organizations/{organization_id}/objects/contacts/filters"
+  },
+  "output": {
+   "sources": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c030170"
+   ],
+   "ui_path": "CRM > Contacts > contact > History",
+   "mark": "contacts.contact_history_tab",
+   "replay": "bin/brevo run with organization_id = account.get_header_info organization.mysql_id (10000001) -> 200 data[] of sources (re-run 2026-12-03)"
+  },
+  "notes": "data[].source + events[].type build the activity[] values (source:type) of contacts.list_contact_activities.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "organization_id=10000001 (account.get_header_info organization.mysql_id)",
+   "confirmed_by": "200 with data[] of sources (Conversations etc.) each with events[]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:47:57+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.list_contact_visited_pages",
+  "name": "List web pages a contact visited",
+  "description": "Returns the website pages a contact visited (tracked by the Brevo tracker), shown in the History tab.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "Contact id",
+     "example": 3
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Page size (UI uses 5)",
+     "example": 5
+    },
+    "offset": {
+     "type": "integer",
+     "description": "Offset for pagination",
+     "example": 0
+    }
+   },
+   "required": [
+    "contact_id",
+    "limit",
+    "offset"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}/visited-webpages",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c030166"
+   ],
+   "ui_path": "CRM > Contacts > contact > History",
+   "mark": "contacts.contact_history_tab",
+   "replay": "bin/brevo run {contact_id:5,limit:5,offset:0} -> 200 []"
+  },
+  "notes": "Empty array when the website tracker is not installed. Only observed as [] (no website tracker on this account): the shape of a visited-page entry is unchecked.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact_id=46 (own fixture), limit 5, offset 0",
+   "confirmed_by": "200 []: expected for a new contact on an account without the website tracker; entry shape unverified",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:47:58+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.update_contact_lists",
+  "name": "Add or remove a contact from lists",
+  "description": "Links a contact to some lists and unlinks it from others in one call (contact page > Lists > Manage lists).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "Contact id",
+     "example": 3
+    },
+    "email": {
+     "type": "string",
+     "description": "The contact's current email (from contacts.get_contact)",
+     "example": "zz-agent-contacts-2@example.com"
+    },
+    "link_list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "List ids to add the contact to (from contacts.list_contact_list_options or the lists area); [] for none",
+     "example": [
+      2
+     ]
+    },
+    "unlink_list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "List ids to remove the contact from (see contacts.get_contact list_ids); [] for none",
+     "example": []
+    }
+   },
+   "required": [
+    "contact_id",
+    "email",
+    "link_list_ids",
+    "unlink_list_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/update",
+   "body": {
+    "email": "{{email}}",
+    "id": "{{contact_id}}",
+    "unlinkListIds": "{{unlink_list_ids}}",
+    "linkListIds": "{{link_list_ids}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "list_ids": "listid.id"
+  },
+  "status": "verified",
+  "public_equivalent": "addContactToList",
+  "evidence": {
+   "captures": [
+    "c031699"
+   ],
+   "ui_path": "CRM > Contacts > contact > Lists tab > Manage lists > Save changes",
+   "mark": "contacts.update_contact_lists",
+   "replay": "bin/brevo run on contact 5: link_list_ids [2] -> get_contact list_ids [2]; then unlink_list_ids [2] -> list_ids []"
+  },
+  "notes": "Same endpoint as contacts.update_contact. The UI also sends objectId (the contact _id); not needed. Public API equivalents: addContactToList / removeContactFromList.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact 24: link [1 x int]; then link [1 x int]+unlink [1 x int] in one call; then unlink [1 x int]",
+   "confirmed_by": "contacts.get_contact list_ids after each step: [1 x int] -> [1 x int] -> []",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:28:42Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_lists_by_ids",
+  "name": "Get list names for list ids",
+  "description": "Resolves list ids (e.g. a contact's listid.id) to their names and folders.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "List ids (from contacts.get_contact list_ids)",
+     "example": [
+      2
+     ]
+    }
+   },
+   "required": [
+    "list_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/lists",
+   "body": {
+    "listIds": "{{list_ids}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "first_list_name": "0.list.0.name"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c023723",
+    "c031704"
+   ],
+   "ui_path": "CRM > Contacts > contact > Lists tab",
+   "mark": "contacts.contact_lists_tab",
+   "replay": "bin/brevo run {list_ids:[2]} -> Sua primeira lista in Your First Folder"
+  },
+  "notes": "Returns [{folder:{...}, list:[{id,name,...}]}] grouped by folder; [] for an empty listIds.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_ids [2 x int]",
+   "confirmed_by": "names zz-verify-contacts-list-1/2 in folder zz-verify-contacts-folder-1, same as list_contact_list_options and what I created",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:28:42Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.list_contact_list_options",
+  "name": "List folders and lists for contact assignment",
+  "description": "Returns every folder with its lists (id, name), as offered when adding a contact to lists.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/settings/lists"
+  },
+  "output": {
+   "first_list_id": "0.list.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getLists",
+  "evidence": {
+   "captures": [
+    "c031163"
+   ],
+   "ui_path": "CRM > Contacts > contact > Lists tab",
+   "mark": "contacts.contact_lists_tab",
+   "replay": "bin/brevo run {} -> folders with lists"
+  },
+  "notes": "Response: [{folder:{id,name}, list:[{id,name,listParent,count}]}].",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "response contained my folder 25 with lists 27,28 created via lists_segments.create_folder/create_list (ids match their responses)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:28:42Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.blocklist_contact",
+  "name": "Blocklist a contact from email campaigns",
+  "description": "Marks a contact's email as blocklisted so it no longer receives email campaigns and automations (Preferences > Campaigns > Blocklisted).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "Contact id",
+     "example": 3
+    },
+    "email": {
+     "type": "string",
+     "description": "The contact's current email (from contacts.get_contact)",
+     "example": "zz-agent-contacts-2@example.com"
+    }
+   },
+   "required": [
+    "contact_id",
+    "email"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/update",
+   "body": {
+    "id": "{{contact_id}}",
+    "email": "{{email}}",
+    "emailBlacklisted": true
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "email_blacklisted": "emailBlacklisted"
+  },
+  "status": "verified",
+  "public_equivalent": "updateContact",
+  "evidence": {
+   "captures": [
+    "c033157"
+   ],
+   "ui_path": "CRM > Contacts > contact > Preferences > Campaigns > Blocklisted",
+   "mark": "contacts.blocklist_contact",
+   "replay": "bin/brevo run on contact 5 -> emailBlacklisted 1; get_contact_header email_blacklisted 1; it appeared in contacts.list_blocklisted_contacts"
+  },
+  "notes": "Reversible with contacts.unblocklist_contact. Blocklisted contacts show in contacts.list_blocklisted_contacts.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact 26 (zz-verify-contacts-3@example.com) -> emailBlacklisted 1",
+   "confirmed_by": "contacts.get_contact_header email_blacklisted 1 / status blocklisted; contacts.list_blocklisted_contacts total 4 -> 5 with id 26",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:34:04Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.unblocklist_contact",
+  "name": "Resubscribe a blocklisted contact to email campaigns",
+  "description": "Removes a contact from the email campaign blocklist so it can receive campaigns again (Preferences > Campaigns > Subscribed).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "Contact id",
+     "example": 3
+    },
+    "email": {
+     "type": "string",
+     "description": "The contact's current email",
+     "example": "zz-agent-contacts-2@example.com"
+    }
+   },
+   "required": [
+    "contact_id",
+    "email"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/update",
+   "body": {
+    "id": "{{contact_id}}",
+    "email": "{{email}}",
+    "emailBlacklisted": false
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "email_blacklisted": "emailBlacklisted"
+  },
+  "status": "verified",
+  "public_equivalent": "updateContact",
+  "evidence": {
+   "captures": [
+    "c035190"
+   ],
+   "ui_path": "CRM > Contacts > contact > Preferences > Campaigns > Subscribed",
+   "mark": "contacts.unblocklist_contact",
+   "replay": "bin/brevo run on contact 5 -> emailBlacklisted 0; contacts.list_blocklisted_contacts empty again"
+  },
+  "notes": "Only resubscribe people who asked for it (consent).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact 26 -> emailBlacklisted 0",
+   "confirmed_by": "contacts.get_contact_header email_blacklisted 0 / subscribed; list_blocklisted_contacts total back to 4 without id 26",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:34:04Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_contact_transactional_senders",
+  "name": "Get a contact's transactional sender block status",
+  "description": "Lists the account's transactional senders and whether each is blocked for this contact's email (Preferences > Transactional).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "description": "Contact email",
+     "example": "zz-agent-contacts-2@example.com"
+    }
+   },
+   "required": [
+    "email"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/transactional/senders/{email}"
+  },
+  "status": "verified",
+  "public_equivalent": "getTransacBlockedContacts",
+  "evidence": {
+   "captures": [
+    "c023721",
+    "c032493"
+   ],
+   "ui_path": "CRM > Contacts > contact > Preferences > Transactional",
+   "mark": "contacts.contact_preferences_tab",
+   "replay": "bin/brevo run for contact 5 email -> {senderId:{email,from,blocked}}"
+  },
+  "notes": "Response is an object keyed by sender id: {<senderId>: {email, from, blocked: 0|1}}. The sender emails are the senderList values of contacts.block_transactional_emails. Once took over 120 s while other agents shared the browser session (no error); retry rather than assume failure.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "email=zz-verify-contacts-1@example.com",
+   "confirmed_by": "200 object keyed by sender id {email,from,blocked:0}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:47:58+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.block_transactional_emails",
+  "name": "Block transactional emails to a contact",
+  "description": "Stops transactional emails from the given senders (or all senders) to a contact (Preferences > Transactional emails > Blocklisted, or the senders pencil).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "Contact id",
+     "example": 3
+    },
+    "email": {
+     "type": "string",
+     "description": "Contact email",
+     "example": "zz-agent-contacts-2@example.com"
+    },
+    "sender_emails": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Sender email addresses to block (all senders = every email from contacts.get_contact_transactional_senders)",
+     "example": [
+      "owner@example.com"
+     ]
+    }
+   },
+   "required": [
+    "contact_id",
+    "email",
+    "sender_emails"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/transactional/senders/block",
+   "body": {
+    "id": "{{contact_id}}",
+    "email": "{{email}}",
+    "senderList": "{{sender_emails}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "CRM > Contacts > contact > Preferences > Transactional emails > Blocklisted",
+   "mark": "contacts.block_transactional_emails (request lost in a recorder restart; body read in-page)",
+   "replay": "bin/brevo run on contact 5 with the owner sender -> \"All senders has been blocked successfully\"; get_contact_transactional_senders blocked:1"
+  },
+  "notes": "Undo with contacts.unblock_transactional_emails. The blocked address then appears in Transactional > blocked contacts (public getTransacBlockedContacts).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact 26, sender_emails [the single sender from get_contact_transactional_senders] -> 'All senders has been blocked successfully'",
+   "confirmed_by": "contacts.get_contact_transactional_senders blocked 1",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:35:25Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.unblock_transactional_emails",
+  "name": "Unblock transactional emails to a contact",
+  "description": "Allows transactional emails from the given senders to a contact again (Preferences > Transactional emails > Subscribed).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "Contact id",
+     "example": 3
+    },
+    "email": {
+     "type": "string",
+     "description": "Contact email",
+     "example": "zz-agent-contacts-2@example.com"
+    },
+    "sender_emails": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Sender emails to unblock (from contacts.get_contact_transactional_senders)",
+     "example": [
+      "owner@example.com"
+     ]
+    }
+   },
+   "required": [
+    "contact_id",
+    "email",
+    "sender_emails"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/transactional/senders/unblock",
+   "body": {
+    "id": "{{contact_id}}",
+    "email": "{{email}}",
+    "senderList": "{{sender_emails}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": "unblockOrResubscribeATransactionalContact",
+  "evidence": {
+   "captures": [
+    "c034691"
+   ],
+   "ui_path": "CRM > Contacts > contact > Preferences > Transactional emails > Subscribed",
+   "mark": "contacts.unblock_transactional_emails",
+   "replay": "bin/brevo run on contact 5 -> message ok; get_contact_transactional_senders blocked:0"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "same contact/sender -> 'All senders has been unblocked successfully'",
+   "confirmed_by": "contacts.get_contact_transactional_senders blocked 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:35:25Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.list_blocklisted_contacts",
+  "name": "List contacts blocklisted from email campaigns",
+  "description": "Returns the contacts whose email is blocklisted for campaigns (contact table filter Email campaign subscriptions = Blocklisted).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "1-based page",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "enum": [
+      20,
+      50,
+      100,
+      500
+     ],
+     "description": "Rows per page",
+     "example": 20
+    }
+   },
+   "required": [
+    "page",
+    "limit"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/query",
+   "body": {
+    "fe_query": {
+     "or": [
+      {
+       "and": [
+        {
+         "contact": {
+          "field": "email_blacklisted",
+          "dataType": "subscription_status",
+          "operator": "blacklisted",
+          "value": [
+           "blacklisted"
+          ]
+         },
+         "isValidated": true
+        }
+       ]
+      }
+     ]
+    },
+    "page": "{{page}}",
+    "limit": "{{limit}}",
+    "force_refresh": true
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "contacts": "data",
+   "total": "metadata.total_count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c037579",
+    "c037578"
+   ],
+   "ui_path": "CRM > Contacts > Add filter > Marketing > Email > Email campaign subscriptions > Blocklisted",
+   "mark": "contacts.list_blocklisted_contacts",
+   "replay": "bin/brevo run {page:1,limit:20} -> exactly the contact blocklisted by the replay"
+  },
+  "notes": "The subscribed counterpart uses operator/value 'subscribed' (UI default). Count with contacts.count_contacts and the same fe_query.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1 limit 20 before/after blocklisting contact 26",
+   "confirmed_by": "total 4 -> 5 (id 26 present) -> 4 (id 26 gone), tracking blocklist_contact/unblocklist_contact and get_contact_header",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:34:04Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.bulk_update_attribute",
+  "name": "Set an attribute value on several contacts",
+  "description": "Writes one attribute value on many selected contacts at once (contact table > select > More actions > Modify).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact ids (from contacts.list_contacts data[].id)",
+     "example": [
+      4,
+      3
+     ]
+    },
+    "attribute_name": {
+     "type": "string",
+     "description": "Attribute key (from contacts.list_contact_attributes), e.g. JOB_TITLE",
+     "example": "JOB_TITLE"
+    },
+    "attribute_value": {
+     "description": "New value (string for text; number/date/boolean/category value as the attribute type requires)",
+     "example": "BulkEdited"
+    },
+    "attribute_type": {
+     "type": "string",
+     "description": "Attribute type (text, number, date, boolean, category...) from contacts.list_contact_attributes type",
+     "example": "text"
+    }
+   },
+   "required": [
+    "contact_ids",
+    "attribute_name",
+    "attribute_value",
+    "attribute_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions",
+   "body": {
+    "action": "EDIT_ATTRIBUTE",
+    "is_all_selected": false,
+    "ids": "{{contact_ids}}",
+    "fe_query": {},
+    "searchBy": "",
+    "attributeName": "{{attribute_name}}",
+    "attributeValue": "{{attribute_value}}",
+    "attributeType": "{{attribute_type}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": "updateBatchContacts",
+  "evidence": {
+   "captures": [
+    "c039636"
+   ],
+   "ui_path": "CRM > Contacts > select contacts > More actions > Modify > Update",
+   "mark": "contacts.bulk_update_contacts",
+   "replay": "bin/brevo run on [2,5] JOB_TITLE=BulkReplay -> dispatched; get_contact on 2 and 5 shows BulkReplay"
+  },
+  "notes": "Asynchronous: returns {message:'Process dispachted successfully'}; values land within seconds. The UI sends is_all_selected:true with the current fe_query/searchBy (and ids []) when 'select all' is used; this template targets explicit ids. No job id is returned ('Process dispachted successfully'): confirm by polling contacts.get_contact on the ids (seconds here).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact_ids [2 x int] (own fixtures), JOB_TITLE=zzVerifyBulk, type text",
+   "confirmed_by": "contacts.get_contact on 44 and 45: attributes.JOB_TITLE=zzVerifyBulk",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:52:07+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.assign_contact_owner",
+  "name": "Assign an owner to contacts",
+  "description": "Sets or clears the contact owner (a user of the account) on selected contacts (contact table > More actions > Assign).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact ids",
+     "example": [
+      4,
+      3
+     ]
+    },
+    "assignee_id": {
+     "type": "string",
+     "description": "User id of the new owner. The signed-in user's id is account.id of account.get_header_info; other users: contacts.get_contact_settings members_of_organization[].id. Use \"\" (empty string) to remove the owner; null is rejected with 400.",
+     "example": "000000000000000000000001"
+    }
+   },
+   "required": [
+    "contact_ids",
+    "assignee_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions",
+   "body": {
+    "action": "CHANGE_ASSIGNEE",
+    "ids": "{{contact_ids}}",
+    "assignee_id": "{{assignee_id}}",
+    "fe_query": {},
+    "searchBy": "",
+    "is_all_selected": false
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c040658"
+   ],
+   "ui_path": "CRM > Contacts > select contacts > More actions > Assign > owner > Assign",
+   "mark": "contacts.assign_contacts_owner",
+   "replay": "2026-12-03 repair: assignee_id = account.get_header_info account.id on contacts 38,39 -> get_contact assignTo = that id on both; assignee_id null -> 400 (must be string); assignee_id \"\" on 38 -> assignTo null"
+  },
+  "notes": "Asynchronous: returns {message:'Process dispachted successfully'} with no job id; poll contacts.get_contact (assignTo = owner user id, null when cleared) - it landed within a few seconds.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact_ids [2 x int], assignee_id = account.get_header_info account.id",
+   "confirmed_by": "contacts.get_contact on 44 and 45: assignTo = 6b106dd6... (signed-in user)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:52:07+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.bulk_blocklist_contacts",
+  "name": "Blocklist several contacts from email campaigns",
+  "description": "Blocklists the selected contacts' emails for campaigns in one go (contact table > select > Blocklist, confirm by typing the count).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact ids",
+     "example": [
+      4,
+      3
+     ]
+    }
+   },
+   "required": [
+    "contact_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions",
+   "body": {
+    "action": "BL_EMAIL",
+    "is_all_selected": false,
+    "ids": "{{contact_ids}}",
+    "fe_query": {},
+    "searchBy": ""
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": "updateBatchContacts",
+  "evidence": {
+   "captures": [
+    "c042958"
+   ],
+   "ui_path": "CRM > Contacts > select contacts > Blocklist > type count > Blocklist",
+   "mark": "contacts.bulk_blocklist_contacts",
+   "replay": "bin/brevo run on [2,5] -> get_contact emailBlacklisted 1 on both"
+  },
+  "notes": "Asynchronous. There is no bulk unblock in the UI: use contacts.unblocklist_contact per contact. No job id is returned ('Process dispachted successfully'): confirm by polling contacts.get_contact on the ids (seconds here).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact_ids [2 x int] (own fixtures)",
+   "confirmed_by": "contacts.get_contact on 44 and 45: emailBlacklisted=1",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:52:07+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.bulk_add_contacts_to_lists",
+  "name": "Add several contacts to lists",
+  "description": "Adds the selected contacts to one or more lists (contact table > select > Add to list(s)).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact ids",
+     "example": [
+      4,
+      3
+     ]
+    },
+    "list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Target list ids (contacts.list_contact_list_options)",
+     "example": [
+      2
+     ]
+    }
+   },
+   "required": [
+    "contact_ids",
+    "list_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions/list",
+   "body": {
+    "action": "ADD_TO_LIST",
+    "is_all_selected": false,
+    "is_anonymous_selected": false,
+    "is_conversation_anonymous_contact_selected": false,
+    "is_wonderpush_anonymous_contact_selected": false,
+    "ids": "{{contact_ids}}",
+    "link_list_ids": "{{list_ids}}",
+    "fe_query": {},
+    "searchBy": "",
+    "sourceId": null,
+    "sourceType": null
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": "addContactToList",
+  "evidence": {
+   "captures": [
+    "c043731"
+   ],
+   "ui_path": "CRM > Contacts > select contacts > Add to list(s) > pick lists > Add",
+   "mark": "contacts.bulk_add_contacts_to_lists",
+   "replay": "bin/brevo run on [2,5] list [2] -> get_contact listid.id [2] on both"
+  },
+  "notes": "Asynchronous. sourceId/sourceType are set when the table shows a loaded list (move contacts between lists). No job id is returned ('Process dispachted successfully'): confirm by polling contacts.get_contact on the ids (seconds here).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact_ids [2 x int] into own list 50 (zz-verify-contacts-list-1, created with lists_segments.create_list)",
+   "confirmed_by": "contacts.get_contact on 44 and 45: listid.id=[1 x int]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:52:07+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.export_contacts",
+  "name": "Export contacts to CSV",
+  "description": "Starts a CSV export of selected contacts with the chosen attributes; Brevo emails the signed-in user a download link when ready and posts it in the notification bell (contact table > More actions > Export > Start export).",
+  "kind": "sends_messages",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact ids to export ([] with is_all_selected true = all matching fe_query)",
+     "example": [
+      4,
+      3
+     ]
+    },
+    "is_all_selected": {
+     "type": "boolean",
+     "description": "true = export every contact matching fe_query/searchBy instead of contact_ids",
+     "example": false
+    },
+    "fe_query": {
+     "type": "object",
+     "description": "Filter tree used with is_all_selected ({} = all contacts)",
+     "example": {}
+    },
+    "attributes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Attribute keys to include (contacts.list_contact_attributes), e.g. NOME, SOBRENOME",
+     "example": [
+      "SOBRENOME",
+      "NOME"
+     ]
+    },
+    "subscriptions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Subscription status columns: email_marketing, sms_marketing (contacts.get_export_preferences subscriptions)",
+     "example": []
+    },
+    "delimiter": {
+     "type": "string",
+     "description": "CSV delimiter ; or ,",
+     "example": ";"
+    }
+   },
+   "required": [
+    "contact_ids",
+    "is_all_selected",
+    "fe_query",
+    "attributes",
+    "subscriptions",
+    "delimiter"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions/export",
+   "body": {
+    "action": "EXPORT",
+    "ids": "{{contact_ids}}",
+    "is_all_selected": "{{is_all_selected}}",
+    "fe_query": "{{fe_query}}",
+    "searchBy": "",
+    "attributes": "{{attributes}}",
+    "exportSubscriptionStatus": "{{subscriptions}}",
+    "exportInternalMetaData": [
+     "email AS EMAIL",
+     "entered AS ADDED_TIME",
+     "last_modified AS MODIFIED_TIME"
+    ],
+    "delimiter": "{{delimiter}}",
+    "sourceId": null,
+    "sourceType": null,
+    "send_email_notification": true
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": "requestContactExport",
+  "evidence": {
+   "captures": [
+    "c045266"
+   ],
+   "ui_path": "CRM > Contacts > select contacts > More actions > Export > Start export",
+   "mark": "contacts.export_contacts",
+   "replay": "bin/brevo run on [2,5] -> dispatched; the notification bell (contacts.list_process_notifications) then showed SEARCH_EXPORT_USERS completed with a CSV link"
+  },
+  "notes": "Asynchronous; the file link arrives by email to the signed-in user and in the notification bell. Daily export limit: contacts.check_daily_export_limit. The UI first saves the column choice with contacts.save_export_preferences. kind is sends_messages because send_email_notification is always true (what the UI sends): each run emails the signed-in account user, nobody else, so it needs --yes. The CSV link is also in contacts.list_process_notifications (description.link of the SEARCH_EXPORT_USERS entry).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact_ids [3 x int], is_all_selected false, attributes [NOME,SOBRENOME], delimiter ';' -> Process dispachted (emails the download link to the account owner only; run once)",
+   "confirmed_by": "contacts.list_process_notifications showed SEARCH_EXPORT_USERS queued+completed with a CSV link at 23:40:09Z, the second of my call (none in the top 5 before)",
+   "error": "",
+   "diagnosis": "CSV content not inspected (did not download the file). Two export jobs (pid 31 and 32) appeared 1s apart; I made one call, the other is probably another agent's export, but I cannot tell them apart from the notification.",
+   "ts": "2026-12-02T23:40:54Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_export_preferences",
+  "name": "Get saved contact export settings",
+  "description": "Returns the export options (subscription and system data columns available) and the saved export preferences.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api-v2.brevo.com/export/preferences",
+   "query": {
+    "objectType": "contact"
+   }
+  },
+  "output": {
+   "subscriptions": "subscriptions",
+   "preferences": "exportPreferences"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c044186"
+   ],
+   "ui_path": "CRM > Contacts > More actions > Export",
+   "mark": "contacts.open_export",
+   "replay": "bin/brevo run {} -> saved preferences; reflected the save below"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "returned saved preferences; values changed and changed back in step with save_export_preferences",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:39:55Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.save_export_preferences",
+  "name": "Save contact export settings",
+  "description": "Saves the default columns, delimiter and email-notification choice of the contact export screen.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "standard_attributes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Columns: sib_email, sib_last_changed, sib_date_added plus attribute keys",
+     "example": [
+      "sib_email",
+      "sib_last_changed",
+      "sib_date_added",
+      "NOME"
+     ]
+    },
+    "custom_attributes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Custom attribute keys",
+     "example": []
+    },
+    "subscriptions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "email_marketing / sms_marketing",
+     "example": []
+    },
+    "system_data": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "e.g. listId",
+     "example": []
+    },
+    "delimiter": {
+     "type": "string",
+     "description": "; or ,",
+     "example": ";"
+    }
+   },
+   "required": [
+    "standard_attributes",
+    "custom_attributes",
+    "subscriptions",
+    "system_data",
+    "delimiter"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://contacts-api-v2.brevo.com/export/preferences",
+   "body": {
+    "sendEmailNotification": true,
+    "saveExportSettings": true,
+    "objectType": "contact",
+    "customAttributes": "{{custom_attributes}}",
+    "standardAttributes": "{{standard_attributes}}",
+    "subscriptions": "{{subscriptions}}",
+    "systemData": "{{system_data}}",
+    "delimiter": "{{delimiter}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "result": "result"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c045263"
+   ],
+   "ui_path": "CRM > Contacts > Export > Start export (saved alongside)",
+   "mark": "contacts.export_contacts",
+   "replay": "bin/brevo run with NOME/JOB_TITLE, email_marketing, ',' -> OK; get_export_preferences returned exactly those"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "saved [sib_email,sib_date_added,SOBRENOME] delimiter ';' no subscriptions; then restored the original (sib_email,sib_last_changed,sib_date_added,NOME,JOB_TITLE / email_marketing / ',')",
+   "confirmed_by": "contacts.get_export_preferences returned the test values, then the original values again",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:39:55Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_import_export_status",
+  "name": "Get running contact import/export processes",
+  "description": "Returns the background contact processes (imports, exports, bulk actions) the contact page polls to show progress banners.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/get-import-notification"
+  },
+  "output": {
+   "processes": "allProcessData",
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c044858",
+    "c045280"
+   ],
+   "ui_path": "CRM > Contacts (polled)",
+   "mark": "contacts.export_contacts",
+   "replay": "bin/brevo run {} -> {status:OK, allProcessData:[]}"
+  },
+  "notes": "Only observed empty on this account ({status:'OK', allProcessData:[]}), even right after exports and bulk actions; the shape of a non-empty entry is unchecked. contacts.list_process_notifications is the reliable progress read.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 {status:OK, allProcessData:[]} (no running process; non-empty entry shape unverified)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:52:43+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.list_process_notifications",
+  "name": "List contact import/export notifications",
+  "description": "Returns the notification bell entries for background contact jobs (exports with their CSV download link, imports, list moves), newest first.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "number": {
+     "type": "integer",
+     "description": "Entries per page (UI uses 5)",
+     "example": 5
+    },
+    "page": {
+     "type": "integer",
+     "description": "1-based page",
+     "example": 1
+    }
+   },
+   "required": [
+    "number",
+    "page"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-notification.brevo.com/marketing/notification-list",
+   "query": {
+    "number": "{{number}}",
+    "page": "{{page}}"
+   }
+  },
+  "output": {
+   "items": "result",
+   "latest_type": "result.0.wa",
+   "latest_status": "result.0.cs"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c012184",
+    "c047521"
+   ],
+   "ui_path": "Bell icon (top bar)",
+   "mark": "contacts.list_contacts",
+   "replay": "bin/brevo run {number:5,page:1} -> SEARCH_EXPORT_USERS entries of the exports"
+  },
+  "notes": "result[].wa is the job type (SEARCH_EXPORT_USERS = contact export, LIST_USERS_MOVE, imports...), cs the state (queued/completed); a completed export carries description.link with the signed CSV URL (expires). Shared by every area that runs background jobs.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "number 5/10/20, page 1, before and after my export",
+   "confirmed_by": "new SEARCH_EXPORT_USERS entries appeared right after contacts.export_contacts; other entries (DELETELIST, LIST_USERS_DELETE_ALL) are plausible jobs of other agents",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:40:54Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.delete_contact",
+  "name": "Delete a contact",
+  "description": "Permanently deletes one contact and its data (contact page > More > Delete permanently). Cannot be undone.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "description": "Contact id (from contacts.list_contacts / contacts.search_contacts)",
+     "example": 16
+    }
+   },
+   "required": [
+    "contact_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteContact",
+  "evidence": {
+   "captures": [
+    "c050897"
+   ],
+   "ui_path": "CRM > Contacts > contact > More (...) > Delete permanently > Yes, delete permanently",
+   "mark": "contacts.delete_contact",
+   "replay": "bin/brevo run {contact_id:17} --yes (zz-agent-contacts-8) -> 'Contact has been successfully deleted'; get_contact 17 -> 404"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "deleted my contact 25 with --yes (refused without) -> 'Contact has been successfully deleted'",
+   "confirmed_by": "contacts.get_contact 25 -> 404 'Contact ID [1 x int] does not exist.'",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:59:53Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.bulk_delete_contacts",
+  "name": "Delete several contacts",
+  "description": "Permanently deletes the selected contacts (contact table > select > More actions > Delete permanently, confirm by typing the count). Cannot be undone.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact ids to delete",
+     "example": [
+      14,
+      15
+     ]
+    }
+   },
+   "required": [
+    "contact_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions",
+   "body": {
+    "action": "CONTACT_DELETE",
+    "is_all_selected": false,
+    "is_anonymous_selected": false,
+    "is_wonderpush_anonymous_contact_selected": false,
+    "is_conversation_anonymous_contact_selected": false,
+    "ids": "{{contact_ids}}",
+    "fe_query": {},
+    "searchBy": ""
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c049984"
+   ],
+   "ui_path": "CRM > Contacts > select contacts > More actions > Delete permanently > type count > Delete",
+   "mark": "contacts.bulk_delete_contacts",
+   "replay": "bin/brevo run {contact_ids:[18,19]} --yes -> dispatched; get_contact 18 and 19 -> 404"
+  },
+  "notes": "Asynchronous (dispatched). With is_all_selected:true the UI deletes everything matching fe_query/searchBy: never do that from this template. No job id is returned ('Process dispachted successfully'): confirm by polling contacts.get_contact on the ids (seconds here). Deleted contacts then answer 404.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact_ids [2 x int] (own fixtures), --yes",
+   "confirmed_by": "contacts.get_contact 44 and 45 -> 404 'Contact ID does not exist'",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:58:27+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.upload_import_file",
+  "name": "Upload a contact import file",
+  "description": "Step 1 of a file import: uploads a CSV/XLSX/TXT of contacts, which Brevo parses into a staged import process and returns the column preview and suggested mapping. Nothing is imported yet.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "file": {
+     "type": "string",
+     "description": "Local path of the .csv/.xlsx/.txt file; first row = headers, e.g. EMAIL;NOME;SOBRENOME",
+     "example": "discovery/explorers/scratch-contacts/import1.csv"
+    },
+    "language": {
+     "type": "string",
+     "description": "UI language code used for messages",
+     "example": "pt"
+    }
+   },
+   "required": [
+    "file",
+    "language"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/import/index",
+   "body": {
+    "language": "{{language}}"
+   },
+   "bodyType": "multipart",
+   "files": {
+    "import_file": "file"
+   }
+  },
+  "output": {
+   "process_id": "process_id",
+   "headers": "mappingDataHeader",
+   "mapping": "mapping_data",
+   "type": "type"
+  },
+  "status": "verified",
+  "public_equivalent": "importContacts",
+  "evidence": {
+   "captures": [
+    "c053921"
+   ],
+   "ui_path": "CRM > Contacts > Import contacts > Contacts > Continue > Import from a file > choose file",
+   "mark": "contacts.import_upload_file",
+   "replay": "bin/brevo run with import1.csv (2 zz-agent rows) -> 200 process_id 18 and the column preview; then discarded with contacts.cancel_import"
+  },
+  "notes": "Returns process_id (staged import), mapping_data per column {data:[sample], datatype, mapped}, usersAttr (attributes available). Finish with contacts.import_contacts (save-mapping) or discard with contacts.cancel_import. The staged process cannot be read back: no catalog read lists staged imports (get_import_export_status and list_process_notifications only show started imports), so the only evidence of success is the returned process_id and the mapping preview. Nothing is imported until contacts.import_contacts (inferred, needs a human opt-in attestation).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "uploaded own CSV (header EMAIL;NOME;SOBRENOME + 2 zz-verify-contacts-10/11 rows), language pt",
+   "confirmed_by": "response process_id 42 with mapping preview echoing both uploaded rows (staged process has no read action); contacts.search_contacts afterwards shows no imported contact; discarded with contacts.cancel_import",
+   "error": "",
+   "diagnosis": "staged processes cannot be read back, so confirmation is the returned preview only",
+   "ts": "2026-12-03T00:53:31+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.validate_paste_import",
+  "name": "Check pasted contact data",
+  "description": "Copy-paste import, step 1: validates pasted lines and detects the delimiter and which columns hold email, SMS, WhatsApp, EXT_ID.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "lines": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Pasted lines, first one the header, e.g. ['EMAIL;NOME', 'a@example.com;Ann']",
+     "example": [
+      "EMAIL;NOME;SOBRENOME",
+      "zz-agent-contacts-13@example.com;Zz;Paste Thirteen"
+     ]
+    },
+    "language": {
+     "type": "string",
+     "description": "UI language code",
+     "example": "pt"
+    }
+   },
+   "required": [
+    "lines",
+    "language"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/import/validate-copy-paste-content",
+   "body": {
+    "content": "{{lines}}",
+    "language": "{{language}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "delimiter": "import_field_delimiter",
+   "email_tag_position": "email_tag_position",
+   "type": "type",
+   "row_count": "rowCount"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c057080"
+   ],
+   "ui_path": "CRM > Contacts > Import contacts > Copy and paste > Check data",
+   "mark": "contacts.import_paste_analyze",
+   "replay": "bin/brevo run with 2 lines -> delimiter ; email column 0, rowCount 2"
+  },
+  "notes": "Its output (delimiter, *_tag_position, type) is the input of contacts.start_paste_import. rowCount includes the header line (a header plus 2 contacts gives 3).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "2 lines (header + zz-verify-contacts-12 row), language pt",
+   "confirmed_by": "response delimiter ';', email_tag_position 0, type email, row_count 2 - matches the pasted data",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:53:31+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.start_paste_import",
+  "name": "Stage a copy-paste contact import",
+  "description": "Copy-paste import, step 2: stages the pasted contacts as an import process and returns the column mapping preview. Nothing is imported yet.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "content": {
+     "type": "string",
+     "description": "Pasted text, lines separated by \\n, header first",
+     "example": "EMAIL;NOME;SOBRENOME\nzz-agent-contacts-13@example.com;Zz;Paste Thirteen"
+    },
+    "delimiter": {
+     "type": "string",
+     "description": "Field delimiter (contacts.validate_paste_import delimiter)",
+     "example": ";"
+    },
+    "email_tag_position": {
+     "description": "0-based column of the email, or 'NO' (from contacts.validate_paste_import)",
+     "example": 0
+    },
+    "mobile_tag_position": {
+     "description": "SMS column or 'NO'",
+     "example": "NO"
+    },
+    "whatsapp_tag_position": {
+     "description": "WhatsApp column or 'NO'",
+     "example": "NO"
+    },
+    "ext_id_tag_position": {
+     "description": "EXT_ID column or 'NO'",
+     "example": "NO"
+    },
+    "type": {
+     "type": "string",
+     "description": "email / sms ... (contacts.validate_paste_import type)",
+     "example": "email"
+    },
+    "language": {
+     "type": "string",
+     "description": "UI language code",
+     "example": "pt"
+    }
+   },
+   "required": [
+    "content",
+    "delimiter",
+    "email_tag_position",
+    "mobile_tag_position",
+    "whatsapp_tag_position",
+    "ext_id_tag_position",
+    "type",
+    "language"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/import/import-copy-paste-contacts",
+   "body": {
+    "content": "{{content}}",
+    "import_field_delimiter": "{{delimiter}}",
+    "email_tag_position": "{{email_tag_position}}",
+    "mobile_tag_position": "{{mobile_tag_position}}",
+    "whatsapp_tag_position": "{{whatsapp_tag_position}}",
+    "contact_id_tag_position": "NO",
+    "landline_tag_position": "NO",
+    "ext_id_tag_position": "{{ext_id_tag_position}}",
+    "type": "{{type}}",
+    "language": "{{language}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "process_id": "process_id",
+   "headers": "mappingDataHeader",
+   "mapping": "mapping_data"
+  },
+  "status": "verified",
+  "public_equivalent": "importContacts",
+  "evidence": {
+   "captures": [
+    "c057520"
+   ],
+   "ui_path": "CRM > Contacts > Import contacts > Copy and paste > Confirm your data",
+   "mark": "contacts.import_paste_confirm",
+   "replay": "bin/brevo run -> 200 process_id 19 with mapping preview; discarded with contacts.cancel_import"
+  },
+  "notes": "Finish with contacts.import_contacts or discard with contacts.cancel_import. The staged process cannot be read back: no catalog read lists staged imports (get_import_export_status and list_process_notifications only show started imports), so the only evidence of success is the returned process_id and the mapping preview. Nothing is imported until contacts.import_contacts (inferred, needs a human opt-in attestation).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "content = header + zz-verify-contacts-12 row with validate_paste_import outputs (delimiter ;, email pos 0, type email)",
+   "confirmed_by": "response process_id 43 with mapping preview echoing the pasted row; no contact created (search_contacts); discarded with contacts.cancel_import",
+   "error": "",
+   "diagnosis": "staged processes cannot be read back, so confirmation is the returned preview only",
+   "ts": "2026-12-03T00:53:31+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.cancel_import",
+  "name": "Cancel a staged contact import",
+  "description": "Discards a staged import process (file or copy-paste) before it is confirmed, as when leaving the import page.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "process_id": {
+     "type": "integer",
+     "description": "process_id from contacts.upload_import_file or contacts.start_paste_import",
+     "example": 15
+    }
+   },
+   "required": [
+    "process_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://contacts-api-v2.brevo.com/import/delete-import-process/id/{process_id}"
+  },
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c056517",
+    "c058113"
+   ],
+   "ui_path": "CRM > Contacts > Import (file or copy-paste) > close (X) > Confirm",
+   "mark": "contacts.cancel_import",
+   "replay": "bin/brevo run on process 18 and 19 -> 202 {}; idempotent (repeating also 202) and no read shows staged processes, so the effect could not be confirmed"
+  },
+  "notes": "Effect cannot be confirmed by any read: the endpoint answers 202 {} for every id, including ids that never existed (99999999) and repeats, and no catalog read lists staged import processes, so 202 does not prove anything was cancelled. Executes fine; use it to discard a process_id from contacts.upload_import_file or contacts.start_paste_import (a staged process is never imported unless contacts.import_contacts runs, so not cancelling is harmless).",
+  "verification": {
+   "result": "fail",
+   "status": 202,
+   "test": "DELETE on own staged process ids 42 (file) and 43 (paste)",
+   "confirmed_by": "none: 202 {} on both; no read lists staged imports",
+   "error": "effect unconfirmed: 202 {} returned, but (per catalog notes) also for ids that never existed",
+   "diagnosis": "Request executes; the effect cannot be verified by any catalog read, so it cannot pass under the confirm-effect rule. Not a request-shape problem.",
+   "ts": "2026-12-03T00:53:31+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.import_contacts",
+  "name": "Confirm a contact import",
+  "description": "Final step of a file or copy-paste import: applies the column mapping and imports the staged contacts into the chosen lists, with options to update existing contacts, erase with empty fields, or blocklist the imported contacts.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "process_id": {
+     "type": "integer",
+     "description": "From contacts.upload_import_file / contacts.start_paste_import",
+     "example": 15
+    },
+    "mapdata": {
+     "description": "Column -> attribute mapping as built by the mapping step (shape not observed; derived from mapping_data of the staging response)",
+     "example": {}
+    },
+    "lists": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "List ids to import into",
+     "example": [
+      2
+     ]
+    },
+    "totalLines": {
+     "type": "integer",
+     "description": "Number of data lines",
+     "example": 2
+    },
+    "listDetails": {
+     "type": "string",
+     "description": "List names joined by ', ' (for the notification)",
+     "example": "Sua primeira lista"
+    },
+    "type": {
+     "type": "string",
+     "description": "type from the staging response (email...)",
+     "example": "email"
+    },
+    "updateExistingContacts": {
+     "type": "boolean",
+     "description": "Overwrite attributes of existing contacts",
+     "example": true
+    },
+    "allowReplaceWithEmpty": {
+     "type": "boolean",
+     "description": "Empty cells erase existing values",
+     "example": false
+    },
+    "emailBlacklist": {
+     "type": "boolean",
+     "description": "Blocklist the imported emails (import a blocklist)",
+     "example": false
+    },
+    "smsBlacklist": {
+     "type": "boolean",
+     "description": "Blocklist imported SMS numbers",
+     "example": false
+    },
+    "whatsappBlacklist": {
+     "type": "boolean",
+     "description": "Blocklist imported WhatsApp numbers",
+     "example": false
+    }
+   },
+   "required": [
+    "process_id",
+    "mapdata",
+    "lists",
+    "totalLines",
+    "type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/import/save-mapping",
+   "body": {
+    "mapdata": "{{mapdata}}",
+    "lists": "{{lists}}",
+    "totalLines": "{{totalLines}}",
+    "listDetails": "{{listDetails}}",
+    "process_id": "{{process_id}}",
+    "countryCode": null,
+    "whatsappCountryCode": null,
+    "landlineCountryCode": null,
+    "type": "{{type}}",
+    "updateExistingContacts": "{{updateExistingContacts}}",
+    "allowReplaceWithEmpty": "{{allowReplaceWithEmpty}}",
+    "emailBlacklist": "{{emailBlacklist}}",
+    "smsBlacklist": "{{smsBlacklist}}",
+    "whatsappBlacklist": "{{whatsappBlacklist}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "inferred",
+  "public_equivalent": "importContacts",
+  "evidence": {
+   "ui_path": "CRM > Contacts > Import > Finalize your import > Confirm your import",
+   "mark": "none (not executed)",
+   "source": "contacts-import.brevo.com Blacklist chunk: startImport() POSTs IMPORT_API_URL + '/save-mapping' with these fields (sent as text/plain JSON)"
+  },
+  "notes": "observed, not executed: the Confirm button stays disabled until the user ticks the opt-in certification (contacts consented, not bought/borrowed); that legal attestation was left to a human. mapdata shape unknown; prefer public importContacts. Progress: contacts.get_import_export_status / contacts.list_process_notifications.",
+  "verification": {
+   "result": "skipped",
+   "test": "status inferred - not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred; also needs a legal opt-in attestation per notes",
+   "ts": "2026-12-02T23:46:48Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.list_contact_attributes",
+  "name": "List contact attributes",
+  "description": "Lists every contact attribute (key, label, type, category options, system or custom, read-only flags), optionally with calculated values and special attributes. Use to learn valid attribute names before creating, updating or filtering contacts.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "includeTypes": {
+     "type": "string",
+     "description": "Extra attribute types to include; the UI sends 'tag'",
+     "example": "tag"
+    },
+    "includeCalculated": {
+     "type": "boolean",
+     "description": "Optional: also return calculated values (contact table sends true)",
+     "example": true
+    },
+    "includeSpecial": {
+     "type": "boolean",
+     "description": "Optional: also return special_attributes (email, sms, owner...)",
+     "example": true
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api-v2.brevo.com/v3/app/objects/contact/attributes",
+   "query": {
+    "includeCalculated": "{{includeCalculated}}",
+    "includeSpecial": "{{includeSpecial}}",
+    "includeTypes": "{{includeTypes}}"
+   }
+  },
+  "output": {
+   "attributes": "attributes",
+   "first_key": "attributes.0.key"
+  },
+  "status": "verified",
+  "public_equivalent": "getAttributes",
+  "evidence": {
+   "captures": [
+    "c060013",
+    "c012219"
+   ],
+   "ui_path": "Settings > Contacts > Contact attributes (app.brevo.com/objects/settings/contact)",
+   "mark": "contacts.list_contact_attributes",
+   "replay": "bin/brevo run {includeTypes:tag} -> all attributes incl. the replay-created ones (use --full: the list is long)"
+  },
+  "notes": "attributes[]: key (use in attributes maps), label, type (text, number, date, category, multiple-choice, boolean, user...), options[] {key,label} for category, is_system, modification_metadata.is_read_only. Transactional attributes are NOT included: read them from TRANS_ATTRIBUTES of contacts.get_attribute_settings_token.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {} (--out full body)",
+   "confirmed_by": "200 attributes[] with 24 entries incl. NOME, SOBRENOME, JOB_TITLE (text), OPT_IN (boolean), system _PIXEL_* attributes",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:52:07+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.create_attribute",
+  "name": "Create a contact attribute",
+  "description": "Adds a custom contact attribute (text, number, date, category with options, multiple choice, boolean or user) that can then be stored on contacts.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "label": {
+     "type": "string",
+     "description": "Display name: letters, digits and _ only, must not start with a digit",
+     "example": "zz_agent_contacts_tier"
+    },
+    "key": {
+     "type": "string",
+     "description": "Attribute id, normally the label in UPPER CASE; cannot be changed later",
+     "example": "ZZ_AGENT_CONTACTS_TIER"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "text",
+      "number",
+      "date",
+      "category",
+      "multiple-choice",
+      "boolean",
+      "user"
+     ],
+     "description": "Attribute type (UI: Texto, Número, Data, Categoria, Múltipla escolha, Booleano, Usuário). Only text and category were observed; the others are the UI options",
+     "example": "category"
+    },
+    "options": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     },
+     "description": "For category/multiple-choice: [{label:'Gold'},{label:'Silver'}]. Omit for other types",
+     "example": [
+      {
+       "label": "Gold"
+      },
+      {
+       "label": "Silver"
+      }
+     ]
+    }
+   },
+   "required": [
+    "label",
+    "key",
+    "type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/app/objects/contact/attributes",
+   "body": {
+    "label": "{{label}}",
+    "type": "{{type}}",
+    "key": "{{key}}",
+    "options": "{{options}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "key": "key"
+  },
+  "status": "verified",
+  "public_equivalent": "createAttribute",
+  "evidence": {
+   "captures": [
+    "c060816",
+    "c061907"
+   ],
+   "ui_path": "Settings > Contacts > Contact attributes > Create attribute > type, name > Create",
+   "mark": "contacts.create_attribute, contacts.create_category_attribute",
+   "replay": "bin/brevo run: category ZZ_AGENT_CONTACTS_SIZE (Small, Large) and number ZZ_AGENT_CONTACTS_SCORE -> 201; both listed by contacts.list_contact_attributes"
+  },
+  "notes": "Returns 201 {key}. Hyphens are rejected in names, hence the zz_agent_contacts_ prefix.",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "category ZZ_VERIFY_CONTACTS_TIER with options Gold/Silver; text ZZ_VERIFY_CONTACTS_TXT with options omitted",
+   "confirmed_by": "contacts.list_contact_attributes listed both with type and options (Gold=1, Silver=2); contacts.update_contact then stored values in them",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:52:17Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.update_attribute",
+  "name": "Edit a contact attribute's categories",
+  "description": "Renames, adds or deletes the options of a category or multiple-choice contact attribute (Edit in the attribute's menu).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "type": "string",
+     "description": "Attribute key (contacts.list_contact_attributes key)",
+     "example": "ZZ_AGENT_CONTACTS_TIER"
+    },
+    "label": {
+     "type": "string",
+     "description": "Current label (not editable in the UI)",
+     "example": "zz_agent_contacts_tier"
+    },
+    "options": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     },
+     "description": "Full option list: existing ones as {key,label} (key from list_contact_attributes options[].key, label may change), new ones as {label}, removed ones as {key,label,delete:true}",
+     "example": [
+      {
+       "key": "1",
+       "label": "Gold"
+      },
+      {
+       "key": "2",
+       "label": "Platinum"
+      },
+      {
+       "label": "Bronze"
+      }
+     ]
+    }
+   },
+   "required": [
+    "key",
+    "label",
+    "options"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://contacts-api-v2.brevo.com/app/objects/contact/attributes/{key}",
+   "body": {
+    "label": "{{label}}",
+    "options": "{{options}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": "updateAttribute",
+  "evidence": {
+   "captures": [
+    "c062939",
+    "c063908"
+   ],
+   "ui_path": "Settings > Contacts > Contact attributes > attribute menu > Edit > Save",
+   "mark": "contacts.update_attribute, contacts.delete_attribute_option",
+   "replay": "bin/brevo run on ZZ_AGENT_CONTACTS_SIZE: rename 1->Tiny, add Medium, delete Large (delete:true) -> 204; list shows Tiny(1), Medium(3)"
+  },
+  "notes": "Returns 204. Deleting an option = sending it with delete:true (no separate call).",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "ZZ_VERIFY_CONTACTS_TIER: rename option 1 -> Platinum, delete option 2 (delete:true), add Bronze",
+   "confirmed_by": "contacts.list_contact_attributes options = [Platinum(1), Bronze(3)]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:52:17Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.delete_attribute",
+  "name": "Delete a contact attribute",
+  "description": "Deletes a custom contact attribute and all values stored in it on every contact.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "type": "string",
+     "description": "Attribute key (custom attributes only; from contacts.list_contact_attributes)",
+     "example": "ZZ_AGENT_CONTACTS_TEXT"
+    }
+   },
+   "required": [
+    "key"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://contacts-api-v2.brevo.com/app/objects/contact/attributes/{key}"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteAttribute",
+  "evidence": {
+   "captures": [
+    "c064655"
+   ],
+   "ui_path": "Settings > Contacts > Contact attributes > attribute menu > Delete > Delete attribute",
+   "mark": "contacts.delete_attribute",
+   "replay": "bin/brevo run {key:ZZ_AGENT_CONTACTS_SCORE} --yes -> 204; gone from contacts.list_contact_attributes"
+  },
+  "notes": "Returns 204. Values are lost on all contacts.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "deleted ZZ_VERIFY_CONTACTS_TXT and ZZ_VERIFY_CONTACTS_TIER (mine) with --yes",
+   "confirmed_by": "both gone from contacts.list_contact_attributes; contacts.get_contact 25 no longer shows the values stored in them",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:52:47Z",
+   "file": "verification/contacts.early.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.create_transactional_attribute",
+  "name": "Create a transactional attribute",
+  "description": "Adds a transactional contact attribute (order data such as order id, amount, date) on the legacy Contact attributes > Transactional fields page. The first one must be the ID (primary key) attribute.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Attribute name, UPPER_CASE letters/digits/_",
+     "example": "ZZ_AGENT_CONTACTS_ORDER_REF"
+    },
+    "data_type": {
+     "type": "string",
+     "description": "Type as the legacy page sends it: ID for the primary key, otherwise the UI label of the type in the account language (pt: Texto, Data, Número; en: Text, Date, Number)",
+     "example": "Texto"
+    },
+    "token": {
+     "type": "string",
+     "description": "attributeSettingToken: run contacts.get_attribute_settings_token with --out and extract it as its notes show (single-quoted JS variable). Load a fresh page right before this call: only the latest token is accepted."
+    }
+   },
+   "required": [
+    "name",
+    "data_type",
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://my.brevo.com/lists/add-attributes?activeTab=transactional#",
+   "method": "POST",
+   "url": "https://my.brevo.com/lists/add-attribute",
+   "body": {
+    "act": "add",
+    "data": {
+     "field": "{{name}}",
+     "dataType": "{{data_type}}"
+    },
+    "attrType": "trans",
+    "dataTypeValKey": {
+     "text": "Texto",
+     "date": "Data",
+     "float": "Número",
+     "category": "Categoria",
+     "multi_category": "Múltipla escolha",
+     "boolean": "Booleano",
+     "ID": "ID",
+     "user": "Usuário"
+    },
+    "token": "{{token}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "status": "status",
+   "error": "errorMsg"
+  },
+  "status": "verified",
+  "public_equivalent": "createAttribute",
+  "evidence": {
+   "captures": [
+    "c068801",
+    "c070106"
+   ],
+   "ui_path": "Settings > Contacts > Contact attributes > Transactional attributes tab (my.brevo.com/lists/add-attributes?activeTab=transactional) > Add a new attribute > Create attribute",
+   "mark": "contacts.create_transactional_attribute, contacts.create_transactional_attribute_text"
+  },
+  "notes": "Legacy my.brevo.com endpoint (AngularJS $http, JSON body). Call contacts.get_attribute_settings_token first. Success is HTTP 200 {status:\"OK\"}; failures are also HTTP 200 with {errorStatus:\"KO\",errorMsg} (a missing or stale token gives \"Invalid request. Refresh the page and try again\"). Without an ID attribute the UI refuses other types (define a primary key first). dataTypeValKey maps type keys to localized labels and is sent verbatim (pt-BR account). origin is the page URL because https://my.brevo.com/ redirects to app.brevo.com (see get_attribute_settings_token). Read back: TRANS_ATTRIBUTES in contacts.get_attribute_settings_token (transactional attributes are not returned by contacts.list_contact_attributes).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "fresh token, name ZZ_VERIFY_CONTACTS_TID, data_type ID (primary key; account had no transactional attributes)",
+   "confirmed_by": "contacts.get_attribute_settings_token reload: TRANS_ATTRIBUTES = [{field:ZZ_VERIFY_CONTACTS_TID,dataType:ID,isPrimary:true}]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:54:12+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.delete_transactional_attribute",
+  "name": "Delete a transactional attribute",
+  "description": "Deletes a transactional contact attribute from the legacy Transactional fields page.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Attribute name (as listed on the Transactional attributes tab)",
+     "example": "ZZ_AGENT_CONTACTS_ORDER_REF"
+    },
+    "data_type": {
+     "type": "string",
+     "description": "Its type as displayed (ID, Texto, Data, Número...)",
+     "example": "Texto"
+    },
+    "token": {
+     "type": "string",
+     "description": "attributeSettingToken: run contacts.get_attribute_settings_token with --out and extract it as its notes show (single-quoted JS variable). Load a fresh page right before this call: only the latest token is accepted."
+    }
+   },
+   "required": [
+    "name",
+    "data_type",
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://my.brevo.com/lists/add-attributes?activeTab=transactional#",
+   "method": "POST",
+   "url": "https://my.brevo.com/lists/delete-attributes",
+   "body": {
+    "data": {
+     "field": "{{name}}",
+     "dataType": "{{data_type}}",
+     "editFormula": 0,
+     "editCat": 0
+    },
+    "attrType": "trans",
+    "token": "{{token}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "status": "status",
+   "error": "errorMsg"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteAttribute",
+  "evidence": {
+   "captures": [
+    "c071086"
+   ],
+   "ui_path": "Settings > Contacts > Contact attributes > Transactional attributes tab > cross icon > Yes",
+   "mark": "contacts.delete_transactional_attribute"
+  },
+  "notes": "Legacy endpoint; call contacts.get_attribute_settings_token first. HTTP 200 {status:\"OK\"} on success, HTTP 200 {errorStatus:\"KO\"} on failure. The ID attribute can only go after the other transactional attributes. origin is the page URL because https://my.brevo.com/ redirects to app.brevo.com. Read back: TRANS_ATTRIBUTES in contacts.get_attribute_settings_token (transactional attributes are not returned by contacts.list_contact_attributes).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "fresh token, name ZZ_VERIFY_CONTACTS_TID, data_type ID, --yes",
+   "confirmed_by": "contacts.get_attribute_settings_token reload: TRANS_ATTRIBUTES = [] again",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:54:12+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_attribute_settings_token",
+  "name": "Get the legacy attributes page (token and attribute lists)",
+  "description": "Loads the legacy Contact attributes page (my.brevo.com/lists/add-attributes) as HTML: the only source of the attributeSettingToken that every legacy attribute write needs (contacts.create_transactional_attribute, delete_transactional_attribute, create/update/delete_calculated_attribute), and the only read of transactional attributes (TRANS_ATTRIBUTES) and calculated attributes (CALC_ATTRIBUTES).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://my.brevo.com/lists/add-attributes?activeTab=transactional#",
+   "method": "GET",
+   "url": "https://my.brevo.com/lists/add-attributes",
+   "query": {
+    "activeTab": "transactional"
+   }
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [],
+   "ui_path": "Settings > Contacts > Contact attributes (legacy page my.brevo.com/lists/add-attributes)",
+   "mark": "page load",
+   "replay": "2026-12-03 repair: token extracted with the single-quote regex above; contacts.create_transactional_attribute ZZ_AGENT_CONTACTS_TID (ID) -> {status:OK}; reloaded page TRANS_ATTRIBUTES listed it; contacts.delete_transactional_attribute with a fresh token -> OK; TRANS_ATTRIBUTES [] again"
+  },
+  "notes": "The response is HTML, so the action has no named outputs: save it with --out and parse it. The page uses SINGLE quotes: var attributeSettingToken = '<jwt>';. Working recipe: bin/brevo run contacts.get_attribute_settings_token '{}' --out /tmp/attr.json && node -e \"const h=require('/tmp/attr.json').data; console.log(h.match(/attributeSettingToken\\s*=\\s*['\\\"]([^'\\\"]+)/)[1])\" prints the token; h.match(/var TRANS_ATTRIBUTES\\s*=\\s*(\\[[\\s\\S]*?\\]);/)[1] and the same with CALC_ATTRIBUTES give JSON arrays (TRANS: [{field,dataType,isPrimary?}], CALC: [{field,formula,isRecurring,process_id,current_status...}]). Check the page <title> is the contact-attributes page (pt: 'Atributos dos contatos e CRM'): once a load returned the list-settings page ('Definições da Lista', no TRANS_ATTRIBUTES); reload after a few seconds if the variables are missing. Each load issues a new token and only the latest is accepted, so load the page right before every legacy write (one load per write). origin is the page URL (not the bare origin) on purpose: bin/brevo opens that page first and https://my.brevo.com/ alone redirects to app.brevo.com, which makes the fetch cross-origin (Failed to fetch).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} --out; parsed title, single-quoted attributeSettingToken, TRANS_ATTRIBUTES and CALC_ATTRIBUTES with the regexes from notes",
+   "confirmed_by": "title 'Atributos dos contatos e CRM', JWT token present; tokens were accepted by create/delete_transactional_attribute; TRANS_ATTRIBUTES reflected the create and the delete",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:54:12+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.create_calculated_attribute",
+  "name": "Create a calculated attribute",
+  "description": "Adds a calculated contact attribute whose value is a formula over transactional attributes (e.g. COUNT[ORDER_ID], SUM[ORDER_VALUE,ORDER_DATE,>,NOW(-30)]), computed now or every day.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Attribute name, UPPER_CASE letters/digits/_",
+     "example": "ZZ_AGENT_CONTACTS_ORDER_COUNT"
+    },
+    "formula": {
+     "type": "string",
+     "description": "Formula over transactional attributes: COUNT[ATTR], SUM[ATTR], SUM[VALUE_ATTR,DATE_ATTR,>,NOW(-30)], ...",
+     "example": "COUNT[ZZ_AGENT_CONTACTS_ORDER_ID]"
+    },
+    "daily": {
+     "type": "string",
+     "enum": [
+      "true",
+      "false"
+     ],
+     "description": "\"true\" = run the calculation every day, \"false\" = run it once now",
+     "example": "false"
+    },
+    "token": {
+     "type": "string",
+     "description": "attributeSettingToken: run contacts.get_attribute_settings_token with --out and extract it as its notes show (single-quoted JS variable). Load a fresh page right before this call: only the latest token is accepted."
+    }
+   },
+   "required": [
+    "name",
+    "formula",
+    "daily",
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://my.brevo.com/lists/add-attributes?activeTab=transactional#",
+   "method": "POST",
+   "url": "https://my.brevo.com/lists/add-attribute",
+   "bodyType": "json",
+   "body": {
+    "act": "add",
+    "data": {
+     "field": "{{name}}",
+     "dataType": "Número",
+     "filter": "{{formula}}",
+     "isRecurring": "{{daily}}"
+    },
+    "attrType": "calc",
+    "dataTypeValKey": {
+     "text": "Texto",
+     "date": "Data",
+     "float": "Número",
+     "category": "Categoria",
+     "multi_category": "Múltipla escolha",
+     "boolean": "Booleano",
+     "ID": "ID",
+     "user": "Usuário"
+    },
+    "token": "{{token}}"
+   }
+  },
+  "output": {
+   "status": "status",
+   "process_id": "process_id",
+   "error": "errorMsg"
+  },
+  "status": "verified",
+  "public_equivalent": "createAttribute",
+  "evidence": {
+   "captures": [
+    "c079171"
+   ],
+   "ui_path": "Settings > Contacts > Contact attributes > Calculated fields tab > Add a new attribute > Create attribute",
+   "mark": "contacts.create_calculated_attribute"
+  },
+  "notes": "Legacy endpoint; call contacts.get_attribute_settings_token first. dataType is always the localized Number label (pt: Número). Starts an async process (process_id visible in CALC_ATTRIBUTES of the page HTML). HTTP 200 {status:\"OK\"} on success, HTTP 200 {errorStatus:\"KO\",errorMsg} on failure. A related account-wide feature (Global calculated values) is on the new attributes settings page.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "created own transactional ID attr ZZ_VERIFY_CONTACTS_OID, then fresh token + name ZZ_VERIFY_CONTACTS_OCOUNT, formula COUNT[ZZ_VERIFY_CONTACTS_OID], daily false",
+   "confirmed_by": "returned {status:OK, process_id:45}; get_attribute_settings_token CALC_ATTRIBUTES listed it (filter, isRecurring false, process_id 45, completed)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:24+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.update_calculated_attribute",
+  "name": "Update a calculated attribute",
+  "description": "Changes the formula or the schedule (daily or once) of a calculated attribute.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "example": "ZZ_AGENT_CONTACTS_ORDER_COUNT"
+    },
+    "formula": {
+     "type": "string",
+     "example": "COUNT[ZZ_AGENT_CONTACTS_ORDER_ID]"
+    },
+    "daily": {
+     "type": "string",
+     "enum": [
+      "true",
+      "false"
+     ],
+     "example": "true"
+    },
+    "process_id": {
+     "type": "integer",
+     "description": "process_id of the attribute, from CALC_ATTRIBUTES in contacts.get_attribute_settings_token",
+     "example": 24
+    },
+    "token": {
+     "type": "string",
+     "description": "attributeSettingToken: run contacts.get_attribute_settings_token with --out and extract it as its notes show (single-quoted JS variable). Load a fresh page right before this call: only the latest token is accepted."
+    }
+   },
+   "required": [
+    "name",
+    "formula",
+    "daily",
+    "process_id",
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://my.brevo.com/lists/add-attributes?activeTab=transactional#",
+   "method": "POST",
+   "url": "https://my.brevo.com/lists/add-attribute",
+   "bodyType": "json",
+   "body": {
+    "act": "edit",
+    "data": {
+     "field": "{{name}}",
+     "dataType": "Número",
+     "filter": "{{formula}}",
+     "isRecurring": "{{daily}}",
+     "editFormula": 0,
+     "editCat": 0,
+     "process_id": "{{process_id}}"
+    },
+    "attrType": "calc",
+    "dataTypeValKey": {
+     "text": "Texto",
+     "date": "Data",
+     "float": "Número",
+     "category": "Categoria",
+     "multi_category": "Múltipla escolha",
+     "boolean": "Booleano",
+     "ID": "ID",
+     "user": "Usuário"
+    },
+    "token": "{{token}}"
+   }
+  },
+  "output": {
+   "status": "status",
+   "error": "errorMsg"
+  },
+  "status": "verified",
+  "public_equivalent": "updateAttribute",
+  "evidence": {
+   "captures": [
+    "c079996"
+   ],
+   "ui_path": "Settings > Contacts > Contact attributes > Calculated fields tab > pencil icon > Update attribute",
+   "mark": "contacts.update_calculated_attribute"
+  },
+  "notes": "Legacy endpoint; fresh token required. The name cannot be changed.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "fresh token, ZZ_VERIFY_CONTACTS_OCOUNT, same formula, daily false -> true, process_id 45",
+   "confirmed_by": "CALC_ATTRIBUTES isRecurring true (status queued) and get_calculated_attribute_process recurring true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:25+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_calculated_attribute_process",
+  "name": "Get a calculated attribute computation status",
+  "description": "Returns the status of the background process that computes a calculated attribute (queued, completed...), with its formula and timestamps.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "process_id": {
+     "type": "integer",
+     "description": "process_id from CALC_ATTRIBUTES (contacts.get_attribute_settings_token)",
+     "example": 24
+    }
+   },
+   "required": [
+    "process_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://my.brevo.com/lists/add-attributes?activeTab=transactional#",
+   "method": "POST",
+   "url": "https://my.brevo.com/lists/get-attribute-process",
+   "bodyType": "form",
+   "headers": {
+    "x-requested-with": "XMLHttpRequest"
+   },
+   "body": {
+    "process_id": "{{process_id}}"
+   }
+  },
+  "output": {
+   "status": "current_status",
+   "formula": "process_details.filter",
+   "recurring": "isRecurring"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c079585"
+   ],
+   "ui_path": "Settings > Contacts > Contact attributes > Calculated fields tab > pencil icon (the edit dialog loads it)",
+   "mark": "contacts.update_calculated_attribute"
+  },
+  "notes": "Form-encoded POST used as a read.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "process_id 45 (own calculated attribute), before and after update",
+   "confirmed_by": "200 current_status completed, process_details.filter COUNT[ZZ_VERIFY_CONTACTS_OID], isRecurring false; after update: queued, isRecurring true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:25+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.delete_calculated_attribute",
+  "name": "Delete a calculated attribute",
+  "description": "Deletes a calculated contact attribute and its scheduled computation.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "example": "ZZ_AGENT_CONTACTS_ORDER_COUNT"
+    },
+    "formula": {
+     "type": "string",
+     "description": "Its current formula (from CALC_ATTRIBUTES)",
+     "example": "COUNT[ZZ_AGENT_CONTACTS_ORDER_ID]"
+    },
+    "daily": {
+     "type": "string",
+     "enum": [
+      "true",
+      "false"
+     ],
+     "description": "Its current isRecurring value",
+     "example": "true"
+    },
+    "process_id": {
+     "type": "integer",
+     "description": "process_id from CALC_ATTRIBUTES (contacts.get_attribute_settings_token)",
+     "example": 24
+    },
+    "token": {
+     "type": "string",
+     "description": "attributeSettingToken: run contacts.get_attribute_settings_token with --out and extract it as its notes show (single-quoted JS variable). Load a fresh page right before this call: only the latest token is accepted."
+    }
+   },
+   "required": [
+    "name",
+    "process_id",
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://my.brevo.com/lists/add-attributes?activeTab=transactional#",
+   "method": "POST",
+   "url": "https://my.brevo.com/lists/delete-attributes",
+   "bodyType": "json",
+   "body": {
+    "data": {
+     "field": "{{name}}",
+     "dataType": "float",
+     "filter": "{{formula}}",
+     "isRecurring": "{{daily}}",
+     "process_id": "{{process_id}}"
+    },
+    "attrType": "calc",
+    "token": "{{token}}"
+   }
+  },
+  "output": {
+   "status": "status",
+   "error": "errorMsg"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteAttribute",
+  "evidence": {
+   "captures": [
+    "c085377"
+   ],
+   "ui_path": "Settings > Contacts > Contact attributes > Calculated fields tab > cross icon > Yes",
+   "mark": "contacts.delete_calculated_attribute"
+  },
+  "notes": "Legacy endpoint; the UI sends the whole CALC_ATTRIBUTES entry as data (field, dataType float, filter, isRecurring, t, process_id, current_status). HTTP 200 {status:\"OK\"} on success, HTTP 200 {errorStatus:\"KO\"} on failure.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "fresh token, name/formula/daily true/process_id 45, --yes; then deleted the helper transactional ID attr with delete_transactional_attribute",
+   "confirmed_by": "get_attribute_settings_token reload: CALC_ATTRIBUTES [] (TRANS [] after cleanup)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:25+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_contact_settings",
+  "name": "Get contacts app settings",
+  "description": "Returns the contacts app configuration of the account: organization config, current account, organization members, activated applications, privileges, location ISO code, feature toggles and whether the CRM/SMS databases exist.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/settings"
+  },
+  "output": {
+   "location": "location_iso_code",
+   "crm_db": "is_crm_db_created",
+   "geo_location_sync": "geo_location_sync",
+   "apple_mpp_in_segments": "segment_ampp",
+   "unengaged_filter": "seg_b_unengaged_filter"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c087999"
+   ],
+   "ui_path": "Settings > CRM > Contacts (app.brevo.com/contact/settings) page load",
+   "mark": "contacts.settings_page"
+  },
+  "notes": "Also the read-back for several contact settings: geo_location_sync (Last detected location), segment_ampp (Apple MPP opens in segments), seg_b_unengaged_filter (Unengaged contacts definition).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} before/after location-sync change",
+   "confirmed_by": "200 with location BR, crm_db true, geo_location_sync false, segment_ampp false, unengaged filter; geo_location_sync tracked set_last_location_sync",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:56:31+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_consent_groups_status",
+  "name": "Get consent groups feature status",
+  "description": "Tells whether consent groups are enabled and available on the plan (consent_group_enabled, is_pro, has_ent_plan, config_enabled, multi_unsub).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contact-service-api.brevo.com/v1/consent-groups/status"
+  },
+  "output": {
+   "enabled": "consent_group_enabled",
+   "is_pro": "is_pro"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c087985"
+   ],
+   "ui_path": "Settings > CRM > Contacts page load",
+   "mark": "contacts.settings_page"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 {consent_group_enabled:false, is_pro:false, has_ent_plan:false, ...} consistent with a Free plan",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:56:31+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_scores_settings",
+  "name": "List contact scores settings",
+  "description": "Lists the computed contact scores (ordering behaviour, key shopping periods, churn risk, predictive CLV, time between orders, CLV, RFM) with their attribute names, types and computation period.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://scoring-engine-api-bff.brevo.com/app/scores/settings"
+  },
+  "output": {
+   "scores": "scores_settings"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c089244"
+   ],
+   "ui_path": "Settings > CRM > Contacts > Scores (app.brevo.com/contact/settings/scores)",
+   "mark": "contacts.scores"
+  },
+  "notes": "Readable on the Free plan; every score shows an Upgrade button, so enabling or changing them is plan-gated (see contacts.update_score_period).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 scores_settings[] (RFM Analysis, Ordering behaviour, ...) with settings.computation_period",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:56:32+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.update_score_period",
+  "name": "Change a score calculation window",
+  "description": "Enables a contact score or changes its computation period (e.g. all time, last 12 months) on the Scores settings page.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "score_type": {
+     "type": "string",
+     "example": "ordering_behaviour"
+    },
+    "computation_period": {
+     "type": "string",
+     "example": "all_time"
+    }
+   },
+   "required": [
+    "score_type",
+    "computation_period"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://scoring-engine-api-bff.brevo.com/app/scores/settings",
+   "bodyType": "json",
+   "body": {
+    "scores_settings": [
+     {
+      "score_type": "{{score_type}}",
+      "settings": {
+       "computation_period": "{{computation_period}}"
+      }
+     }
+    ]
+   }
+  },
+  "status": "inferred",
+  "evidence": {
+   "captures": [],
+   "ui_path": "Settings > CRM > Contacts > Scores > score > Upgrade",
+   "mark": "contacts.scores"
+  },
+  "notes": "plan-gated: the UI only shows an Upgrade button on each score (no plan named; help center lists Scores under Professional). Method and body are inferred from the GET shape, not observed."
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.set_last_location_sync",
+  "name": "Turn last detected location tracking on or off",
+  "description": "Starts or stops storing each contact last detected location (country, region, city, postcode, coordinates) in 5 contact attributes, based on their last campaign or website interaction.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "enabled": {
+     "type": "boolean",
+     "description": "true = store the location in contact records, false = stop updating it (existing values stay)",
+     "example": true
+    }
+   },
+   "required": [
+    "enabled"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://segments-api.brevo.com/segment/geo-location-sync",
+   "bodyType": "json",
+   "body": {
+    "enabled": "{{enabled}}"
+   }
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c092168",
+    "c093394"
+   ],
+   "ui_path": "Settings > CRM > Contacts > Last detected location > Store location in records / Stop updating location in records > Stop updating location",
+   "mark": "contacts.last_location, contacts.disable_location_sync"
+  },
+  "notes": "Account-wide. HTTP 204 with an empty body. Read back with contacts.get_contact_settings (geo_location_sync).",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "enabled true, then restored enabled false (original value)",
+   "confirmed_by": "contacts.get_contact_settings geo_location_sync true after, false after restore",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:56:32+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_unengaged_definition",
+  "name": "Get the unengaged contacts definition",
+  "description": "Returns the segment query (fe_query) that defines unengaged contacts, used to exclude them from campaigns and automations.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/unengaged"
+  },
+  "output": {
+   "fe_query": "data.fe_query"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c095814"
+   ],
+   "ui_path": "Settings > CRM > Contacts > Unengaged contacts (app.brevo.com/contact/settings/unengaged-segment)",
+   "mark": "contacts.unengaged"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} before/after update and reset",
+   "confirmed_by": "200 data.fe_query (2 OR groups); reflected the -400 days change and the reset",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:56:32+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.update_unengaged_definition",
+  "name": "Change the unengaged contacts definition",
+  "description": "Saves new filters for the account-wide Unengaged contacts segment (e.g. added more than N days ago and received but did not open). Applies to automations and new campaigns.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "fe_query": {
+     "type": "object",
+     "description": "Segment query in the segments editor shape: {or:[{and:[{contact:{...}|event:{...},isValidated:true}]}]}. Start from contacts.get_unengaged_definition.",
+     "example": {
+      "or": [
+       {
+        "and": [
+         {
+          "contact": {
+           "dataType": "entered",
+           "field": "Added Date",
+           "operator": "moreOffset",
+           "value": [
+            -400,
+            "days"
+           ]
+          },
+          "isValidated": true
+         },
+         {
+          "event": {
+           "condition": "received",
+           "date": {
+            "operator": "offset",
+            "value": [
+             -365,
+             "days"
+            ]
+           },
+           "frequency": {
+            "operator": "gte",
+            "value": [
+             1
+            ]
+           },
+           "notDoneEvent": false,
+           "properties": [],
+           "type": "marketing"
+          },
+          "isValidated": true
+         },
+         {
+          "event": {
+           "condition": "opened",
+           "date": {
+            "operator": "offset",
+            "value": [
+             -365,
+             "days"
+            ]
+           },
+           "notDoneEvent": true,
+           "properties": [],
+           "type": "marketing"
+          },
+          "isValidated": true
+         }
+        ]
+       },
+       {
+        "and": [
+         {
+          "contact": {
+           "dataType": "entered",
+           "field": "Added Date",
+           "operator": "moreOffset",
+           "value": [
+            -365,
+            "days"
+           ]
+          },
+          "isValidated": true
+         },
+         {
+          "event": {
+           "condition": "sent",
+           "date": {
+            "operator": "offset",
+            "value": [
+             -365,
+             "days"
+            ]
+           },
+           "notDoneEvent": true,
+           "properties": [],
+           "type": "marketing"
+          },
+          "isValidated": true
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "fe_query"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/unengaged",
+   "bodyType": "json",
+   "body": {
+    "fe_query": "{{fe_query}}"
+   }
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c096937"
+   ],
+   "ui_path": "Settings > CRM > Contacts > Unengaged contacts (app.brevo.com/contact/settings/unengaged-segment) > edit filters > Save filters > Save new filters",
+   "mark": "contacts.update_unengaged_definition"
+  },
+  "notes": "Account-wide setting; HTTP 201 {message:\"Unengaged segment successfully saved\"}. Running, draft and scheduled campaigns keep the previous filters until reloaded. Undo with contacts.reset_unengaged_definition.",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "original fe_query with first Added Date moreOffset -365 -> -400 days",
+   "confirmed_by": "contacts.get_unengaged_definition showed [-400,'days']",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:56:32+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.reset_unengaged_definition",
+  "name": "Restore the default unengaged contacts definition",
+  "description": "Resets the Unengaged contacts segment to Brevo default filters (added more than 365 days ago and no open / no send in the last 365 days).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://segments-api.brevo.com/segment/unengaged"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c097717"
+   ],
+   "ui_path": "Settings > CRM > Contacts > Unengaged contacts (app.brevo.com/contact/settings/unengaged-segment) > Restore default filters > Restore default filters",
+   "mark": "contacts.reset_unengaged_definition"
+  },
+  "notes": "PUT without a body, HTTP 204.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "PUT no body after the -400 update",
+   "confirmed_by": "contacts.get_unengaged_definition returned exactly the original fe_query (-365 days); account setting back to its prior state",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:56:32+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.toggle_apple_mpp_opens",
+  "name": "Toggle Apple MPP opens in segments",
+  "description": "Flips the account setting that excludes (or includes) email opens generated by Apple Mail Privacy Protection from segment conditions.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://segments-api.brevo.com/segment/settings/apple-mpp"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c100739"
+   ],
+   "ui_path": "Settings > CRM > Contacts > Apple MPP opens in segments > Exclude Apple MPP opens from your segments switch",
+   "mark": "contacts.set_apple_mpp"
+  },
+  "notes": "PATCH without a body: it flips the current value (no explicit on/off), HTTP 204. Read the state first with contacts.get_contact_settings: segment_ampp=false means MPP opens are excluded (switch on, default), true means they are included.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "read segment_ampp=false, PATCH (flip), PATCH again to restore",
+   "confirmed_by": "contacts.get_contact_settings segment_ampp true after first toggle, false after second (original state)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:58:27+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_pixel_tracking_consent",
+  "name": "Get pixel tracking consent settings",
+  "description": "Returns whether opens and clicks are tracked only for contacts that gave tracking consent, and whether contacts with unknown consent are tracked.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contact-service-api.brevo.com/v1/contact-settings/pixel-tracking-consent"
+  },
+  "output": {
+   "enabled": "per_contact_pixel_tracking_consent_enabled",
+   "track_unknown": "track_when_consent_unknown"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c103485"
+   ],
+   "ui_path": "Settings > CRM > Contacts > Pixel tracking consent per contact (app.brevo.com/contact/settings)",
+   "mark": "contacts.pixel_consent"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} before, after set, after restore",
+   "confirmed_by": "200 {per_contact_pixel_tracking_consent_enabled, track_when_consent_unknown}; reflected each change",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:58:27+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.set_pixel_tracking_consent",
+  "name": "Set pixel tracking consent per contact",
+  "description": "Turns per-contact tracking consent on or off (track opens and clicks only for contacts whose consent is recorded) and chooses whether contacts with unknown consent are still tracked.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "enabled": {
+     "type": "boolean",
+     "description": "Track only contacts with recorded consent",
+     "example": true
+    },
+    "track_unknown": {
+     "type": "boolean",
+     "description": "When enabled, still track contacts whose consent is unknown",
+     "example": true
+    }
+   },
+   "required": [
+    "enabled",
+    "track_unknown"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://contact-service-api.brevo.com/v1/contact-settings/pixel-tracking-consent",
+   "bodyType": "json",
+   "body": {
+    "per_contact_pixel_tracking_consent_enabled": "{{enabled}}",
+    "track_when_consent_unknown": "{{track_unknown}}"
+   }
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c105050"
+   ],
+   "ui_path": "Settings > CRM > Contacts > Pixel tracking consent per contact > Per-contact tracking consent Yes/No (+ Track contacts whose consent is unknown) > Save",
+   "mark": "contacts.set_pixel_consent"
+  },
+  "notes": "Account-wide privacy setting, HTTP 200 echoing the saved values. Default is enabled=false (every contact tracked); track_unknown only matters when enabled=true.",
+  "output": {
+   "enabled": "per_contact_pixel_tracking_consent_enabled",
+   "track_unknown": "track_when_consent_unknown"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "enabled true/track_unknown true, then restored false/false (original)",
+   "confirmed_by": "contacts.get_pixel_tracking_consent showed true/true after the change and false/false after restore",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:58:27+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.activate_consent_groups",
+  "name": "Activate consent groups",
+  "description": "Turns on the consent groups feature (topic preferences contacts opt into, used for targeting and GDPR compliance).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "enabled": {
+     "type": "boolean",
+     "example": true
+    }
+   },
+   "required": [
+    "enabled"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://contact-service-api.brevo.com/v1/consent-groups/activate",
+   "bodyType": "json",
+   "body": {
+    "enabled": "{{enabled}}"
+   }
+  },
+  "status": "inferred",
+  "evidence": {
+   "captures": [],
+   "ui_path": "Settings > CRM > Contacts > Consent groups > Upgrade",
+   "mark": "contacts.consent_groups"
+  },
+  "notes": "plan-gated: Professional and Enterprise (UI: \"Available with the Professional and Enterprise plans\", consent-groups/status is_pro=false). URL and method from the contacts bundle (consentGroupsApi.activateConsentGroups: PATCH consent-groups/activate on the contact service); body shape not observed. Settings changes go to PATCH /consent-groups/settings."
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.add_contacts_to_consent_group",
+  "name": "Add contacts to a consent group (bulk)",
+  "description": "Adds the selected contacts to one or more consent groups from the contacts table (More actions > Add to consent group).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "example": [
+      2
+     ]
+    },
+    "consent_group_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "example": [
+      1
+     ]
+    }
+   },
+   "required": [
+    "contact_ids",
+    "consent_group_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions/consent-group",
+   "bodyType": "json",
+   "body": {
+    "contactIds": "{{contact_ids}}",
+    "consentGroupIds": "{{consent_group_ids}}"
+   }
+  },
+  "status": "inferred",
+  "evidence": {
+   "captures": [],
+   "ui_path": "CRM > Contacts > select contacts > More actions > Add to consent group",
+   "mark": "contacts.consent_groups"
+  },
+  "notes": "plan-gated: Professional and Enterprise (UI: \"Available with the Professional and Enterprise plans\", consent-groups/status is_pro=false). Endpoint from the contacts bundle (addToConsentGroupBulkAction: POST /actions/consent-group); body field names follow the other bulk actions and are not observed. Asynchronous like the other bulk actions."
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.check_duplicate_contact",
+  "name": "Check whether a contact already exists",
+  "description": "Tells whether an email, SMS number or EXT_ID is already used by another contact (the create-contact form calls it as you type).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "example": "zz-agent-contacts-1@example.com"
+    },
+    "sms": {
+     "type": "string",
+     "description": "Phone with country code",
+     "example": "+10000000000"
+    },
+    "ext_id": {
+     "type": "string",
+     "example": "zz-ext-1"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/is_duplicate_contact",
+   "query": {
+    "email": "{{email}}",
+    "sms": "{{sms}}",
+    "ext_id": "{{ext_id}}"
+   }
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [],
+   "ui_path": "CRM > Contacts > Create a contact > Email / SMS field",
+   "mark": "bundle"
+  },
+  "notes": "Source: the contacts bundle (contactsApi), not a UI capture; replay confirmed (existing email -> {is_exist:true,contactId}, unknown email -> false). Pass one of email, sms or ext_id.",
+  "output": {
+   "exists": "is_exist",
+   "contact_id": "contactId"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "email of own fixture zz-verify-contacts-1 (id 46) and an unused zz-verify-contacts-999 email",
+   "confirmed_by": "{is_exist:true, contactId:46} for the fixture; {is_exist:false, contactId:null} for the unused email",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:58:27+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.check_daily_export_limit",
+  "name": "Check the daily export limit",
+  "description": "Returns whether the account can still export contacts today (the contacts table checks it before an export).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/check-daily-export-limit"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [],
+   "ui_path": "CRM > Contacts > select contacts > Export",
+   "mark": "bundle"
+  },
+  "notes": "Source: the contacts bundle, not a UI capture; replay returned {limit_exceeded:true} on a Free account after one export that day.",
+  "output": {
+   "limit_exceeded": "limit_exceeded"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 {limit_exceeded:true} (plausible on a Free account after other exports today)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:58:27+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_sms_subscriber_count",
+  "name": "Count SMS subscribers",
+  "description": "Returns how many contacts are subscribed to SMS (shown before copying SMS numbers to WhatsApp).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/sms/subscriber-count"
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [],
+   "ui_path": "CRM > Contacts > More actions > Copy SMS to WhatsApp",
+   "mark": "bundle"
+  },
+  "notes": "Source: the contacts bundle, not a UI capture; replay confirmed (returned the SMS subscriber count).",
+  "output": {
+   "count": "count"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "200 {count:1}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:58:27+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.copy_sms_to_whatsapp",
+  "name": "Copy SMS numbers to the WhatsApp field (bulk)",
+  "description": "Copies the SMS phone number of the selected contacts into their WHATSAPP attribute so they can receive WhatsApp campaigns.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "example": [
+      2
+     ]
+    }
+   },
+   "required": [
+    "contact_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions/copy",
+   "bodyType": "json",
+   "body": {
+    "is_all_selected": false,
+    "ids": "{{contact_ids}}",
+    "fe_query": {},
+    "searchBy": ""
+   }
+  },
+  "status": "inferred",
+  "evidence": {
+   "captures": [],
+   "ui_path": "CRM > Contacts > select contacts > More actions > Copy SMS to WhatsApp",
+   "mark": "contacts.copy_sms_whatsapp"
+  },
+  "notes": "observed, not executed: the dialog requires ticking a WhatsApp opt-in consent attestation, which is a legal attestation left to a human. Endpoint from the contacts bundle (POST /actions/copy); body fields follow the other bulk actions and are not observed. See contacts.get_sms_subscriber_count."
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.create_contact_task",
+  "name": "Create a task on a contact",
+  "description": "Adds a CRM task (call, email, meeting, to-do) linked to a contact from its details page.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contact_id": {
+     "type": "integer",
+     "example": 2
+    },
+    "name": {
+     "type": "string",
+     "example": "zz-agent-contacts follow-up"
+    },
+    "due_date": {
+     "type": "string",
+     "description": "ISO date-time",
+     "example": "2026-12-10T12:00:00Z"
+    }
+   },
+   "required": [
+    "contact_id",
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://crm-backend-api.brevo.com/crm/backend/tasks",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}",
+    "contactIds": [
+     "{{contact_id}}"
+    ],
+    "dealIds": [],
+    "companyIds": [],
+    "date": "{{due_date}}"
+   }
+  },
+  "status": "inferred",
+  "evidence": {
+   "captures": [],
+   "ui_path": "CRM > Contacts > contact > Tasks > Create a task",
+   "mark": "contacts.task"
+  },
+  "notes": "observed, not executed: on this account the Tasks tab asks to finish the Sales CRM (deals pipeline) onboarding first, which belongs to the CRM area. URL and body are inferred by analogy with the notes endpoint on the same host."
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.get_listing_columns",
+  "name": "Get the contact table columns",
+  "description": "Returns every attribute and built-in column the contacts table can show, with show '1' for the visible ones and their order. Use before contacts.configure_listing_columns to keep the current columns.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/settings/get-attributes"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c162054"
+   ],
+   "ui_path": "CRM > Contacts (page load)",
+   "mark": "contacts.configure_listing_columns",
+   "replay": "bin/brevo run {} -> 200 array; after contacts.configure_listing_columns added LANDLINE_NUMBER at order 5 it listed LANDLINE_NUMBER show 1 order 5"
+  },
+  "notes": "Array of {field, field_key?, dataType, show '0'|'1', order?, is_system_generated?, isFixed?}. Columns that were never configured may have no show key (hidden). CRM__EMAIL (isFixed) is always shown first.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} before and after configure_listing_columns",
+   "confirmed_by": "200 array of 18 columns; 9 with show '1' (CRM__EMAIL fixed + 8); reflected JOB_TITLE add and removal",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:52:44+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Contacts",
+  "visibility": "private",
+  "id": "contacts.configure_listing_columns",
+  "name": "Customize contacts table columns",
+  "description": "Saves which attributes are shown as columns in the contacts table and in what order (contact table > Customize columns > Save). Columns left out of the map are hidden.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "columns": {
+     "type": "object",
+     "description": "Map of column key -> {order, show, dataType}. Keys: attribute keys (WHATSAPP, NOME, LANDLINE_NUMBER... from contacts.list_contact_attributes) or the built-in columns sib_subscribed, sib_blocklisted, sib_email, sib_contact_owner, sib_last_changed, sib_date_added, sib_next_task. order is a string \"0\",\"1\",... (display order), show is \"1\"; dataType is the attribute type (text, email, date, last_modified for sib_last_changed, entered for sib_date_added) and may be omitted for sib_subscribed/sib_blocklisted. Send every column that must stay visible: the map replaces the whole setting. Current state: contacts.get_listing_columns.",
+     "example": {
+      "sib_subscribed": {
+       "order": "0",
+       "show": "1"
+      },
+      "sib_blocklisted": {
+       "order": "1",
+       "show": "1"
+      },
+      "sib_email": {
+       "order": "2",
+       "show": "1",
+       "dataType": "email"
+      },
+      "sib_contact_owner": {
+       "order": "3",
+       "show": "1",
+       "dataType": "text"
+      },
+      "WHATSAPP": {
+       "order": "4",
+       "show": "1",
+       "dataType": "text"
+      },
+      "sib_last_changed": {
+       "order": "5",
+       "show": "1",
+       "dataType": "last_modified"
+      },
+      "sib_date_added": {
+       "order": "6",
+       "show": "1",
+       "dataType": "entered"
+      }
+     }
+    }
+   },
+   "required": [
+    "columns"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://contacts-api.brevo.com/contact/backend/settings/configure-listing-attributes",
+   "bodyType": "json",
+   "body": {
+    "attributes": "{{columns}}"
+   }
+  },
+  "status": "verified",
+  "evidence": {
+   "captures": [
+    "c162978"
+   ],
+   "ui_path": "CRM > Contacts > Customize columns > remove a column > Save",
+   "mark": "contacts.configure_listing_columns",
+   "replay": "UI removed LANDLINE_NUMBER (c162978); bin/brevo run with the 7 previous columns plus LANDLINE_NUMBER order 5 -> 200; contacts.get_listing_columns showed LANDLINE_NUMBER show 1 order 5, the later columns at 6 and 7"
+  },
+  "notes": "Returns the full column list [{field, dataType, show '0'|'1', order}] after the change. Per user (shared by every tab of the same login). Read back with contacts.get_listing_columns (show '1' = visible).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "sent current 8 visible columns + JOB_TITLE order 8, then restored the original 8",
+   "confirmed_by": "contacts.get_listing_columns showed JOB_TITLE show 1 order 8 after the change, and the original set after restore",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:52:44+00:00",
+   "file": "verification/contacts.attempt2.jsonl"
+  }
+ }
+]

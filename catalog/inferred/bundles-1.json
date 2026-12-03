@@ -1,0 +1,1479 @@
+[
+ {
+  "id": "inferred.transactional.delete_email_backlog",
+  "area": "Transactional email and developer settings",
+  "name": "Delete the transactional email backlog",
+  "description": "Discards the transactional emails that are waiting in the account backlog (queued, not yet sent).",
+  "kind": "destructive",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://transactional-app-backend.brevo.com/api/email/backlog"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://transactional-email.brevo.com",
+   "file": "discovery/bundles/raw/a3d3f52c5e074841.js",
+   "snippet": "deleteBacklog:e.mutation({query:()=>({url:\"/api/email/backlog\",method:\"DELETE\"})})"
+  },
+  "notes": "Host from config key TRANSACTIONAL_EMAILS_API_URL (same host already observed live for other /api/email/* calls). What exactly the backlog holds is guessed from the name; no body or params in the code."
+ },
+ {
+  "id": "inferred.transactional.complete_setup_wizard",
+  "area": "Transactional email and developer settings",
+  "name": "Mark the transactional email setup wizard as completed",
+  "description": "Marks the transactional email getting-started wizard as done so the Real time page shows statistics instead of the setup steps.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://transactional-app-backend.brevo.com/api/email/realtime/wizard/complete"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://transactional-email.brevo.com",
+   "file": "discovery/bundles/raw/a3d3f52c5e074841.js",
+   "snippet": "completeWizard:e.mutation({...query:()=>({url:\"/api/email/realtime/wizard/complete\",method:\"POST\"})})"
+  },
+  "notes": "Host from config key TRANSACTIONAL_EMAILS_API_URL (same host already observed live for other /api/email/* calls). No body in the code."
+ },
+ {
+  "id": "inferred.transactional.save_log_retention_settings",
+  "area": "Transactional email and developer settings",
+  "name": "Change the transactional email log retention rules",
+  "description": "Saves how long transactional email logs and content are kept (Transactional > Settings > Retention rules).",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "settings": {
+     "type": "object",
+     "description": "retention settings object sent as the whole body; shape unknown, mirror the GET response"
+    }
+   },
+   "required": [
+    "settings"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://transactional-app-backend.brevo.com/api/email/retention-logs",
+   "body": "{{settings}}"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://transactional-email.brevo.com",
+   "file": "discovery/bundles/raw/a3d3f52c5e074841.js",
+   "snippet": "saveRetentionSettings:e.mutation({query:e=>({url:\"/api/email/retention-logs\",method:\"POST\",body:e})})"
+  },
+  "notes": "Host from config key TRANSACTIONAL_EMAILS_API_URL (same host already observed live for other /api/email/* calls). Body shape NOT visible in the downloaded chunks: read the GET response first and send the same shape. Longer retention may be plan gated."
+ },
+ {
+  "id": "inferred.transactional.export_email_statistics_csv",
+  "area": "Transactional email and developer settings",
+  "name": "Export transactional email statistics to CSV",
+  "description": "Downloads the transactional email statistics report of a period as a CSV file.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "filters": {
+     "type": "object",
+     "description": "whole request body; shape not visible in code, probably startDate, endDate (ISO), senders, tags like the logs filters"
+    }
+   },
+   "required": [
+    "filters"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://transactional-app-backend.brevo.com/api/email/statistics/reports/download/csv",
+   "body": "{{filters}}"
+  },
+  "public_equivalent": "getSmtpReport",
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://transactional-email.brevo.com",
+   "file": "discovery/bundles/raw/a3d3f52c5e074841.js",
+   "snippet": "await a({url:\"/api/email/statistics/reports/download/csv\",method:\"POST\",body:e,responseHandler:e=>e.blob()})"
+  },
+  "notes": "Host from config key TRANSACTIONAL_EMAILS_API_URL (same host already observed live for other /api/email/* calls). Response is a CSV blob. Body shape is a guess (same filters as the statistics query)."
+ },
+ {
+  "id": "inferred.transactional.delete_statistics_tag",
+  "area": "Transactional email and developer settings",
+  "name": "Delete a tag from transactional email statistics",
+  "description": "Removes a tag from the transactional statistics tag list.",
+  "kind": "destructive",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "tagName": {
+     "type": "string",
+     "description": "tag name"
+    }
+   },
+   "required": [
+    "tagName"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://transactional-app-backend.brevo.com/api/email/statistics/tags/{tagName}"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://transactional-email.brevo.com",
+   "file": "discovery/bundles/raw/a3d3f52c5e074841.js",
+   "snippet": "deleteStatisticsTag:e.mutation({query:({tagName:e})=>({url:`api/email/statistics/tags/${encodeURIComponent(e)}`,method:\"DELETE\"})})"
+  },
+  "notes": "Host from config key TRANSACTIONAL_EMAILS_API_URL (same host already observed live for other /api/email/* calls). Not a row of the endpoint list (path has no leading slash in the code) but defined next to the statistics calls."
+ },
+ {
+  "id": "inferred.transactional.delete_email_tag",
+  "area": "Transactional email and developer settings",
+  "name": "Delete a transactional email tag",
+  "description": "Deletes a tag from the transactional email tag list.",
+  "kind": "destructive",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "tag name"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://transactional-app-backend.brevo.com/api/email/tags/{name}"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://transactional-email.brevo.com",
+   "file": "discovery/bundles/raw/a3d3f52c5e074841.js",
+   "snippet": "deleteTags:e.mutation({query:({name:e})=>({url:`api/email/tags/${e}`,method:\"DELETE\"}),invalidatesTags:[\"getTags\"]})"
+  },
+  "notes": "Host from config key TRANSACTIONAL_EMAILS_API_URL (same host already observed live for other /api/email/* calls). The code does not URL-encode the name."
+ },
+ {
+  "id": "inferred.transactional.get_recipient_details",
+  "area": "Transactional email and developer settings",
+  "name": "Look up a transactional email recipient",
+  "description": "Returns what the transactional app knows about a recipient email address (contact panel opened from the logs / real-time feed).",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "description": "recipient email address"
+    }
+   },
+   "required": [
+    "email"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://transactional-app-backend.brevo.com/api/email/user/get_contact",
+   "body": {
+    "email": "{{email}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://transactional-email.brevo.com",
+   "file": "discovery/bundles/raw/a3d3f52c5e074841.js",
+   "snippet": "getContact:...query:({email:e})=>({url:\"api/email/user/get_contact\",method:\"POST\",body:{email:e}})"
+  },
+  "notes": "Host from config key TRANSACTIONAL_EMAILS_API_URL (same host already observed live for other /api/email/* calls). POST used as a read."
+ },
+ {
+  "id": "inferred.transactional.get_recipient_message_history",
+  "area": "Transactional email and developer settings",
+  "name": "Get the transactional emails sent to a recipient",
+  "description": "Lists the transactional emails sent to one email address in a period.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "description": "recipient email address"
+    },
+    "startDate": {
+     "type": "string",
+     "description": "start of period"
+    },
+    "endDate": {
+     "type": "string",
+     "description": "end of period"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "optional max number of messages"
+    }
+   },
+   "required": [
+    "email",
+    "startDate",
+    "endDate"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/user/message_history",
+   "query": {
+    "email": "{{email}}",
+    "startDate": "{{startDate}}",
+    "endDate": "{{endDate}}",
+    "limit": "{{limit}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://transactional-email.brevo.com",
+   "file": "discovery/bundles/raw/a3d3f52c5e074841.js",
+   "snippet": "const l=new URLSearchParams({email:e,startDate:t,endDate:n});return null!=a&&l.set(\"limit\",String(a)),{url:`api/email/user/message_history?${l"
+  },
+  "notes": "Host from config key TRANSACTIONAL_EMAILS_API_URL (same host already observed live for other /api/email/* calls). Date format not visible (probably ISO)."
+ },
+ {
+  "id": "inferred.transactional.update_log_anonymisation",
+  "area": "Transactional email and developer settings",
+  "name": "Turn anonymisation of transactional email logs on or off",
+  "description": "Changes the setting that hides recipient data and email content in transactional logs.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "settings": {
+     "type": "object",
+     "description": "whole request body; shape unknown"
+    }
+   },
+   "required": [
+    "settings"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://transactional-app-backend.brevo.com/api/email/anonymisation",
+   "body": "{{settings}}"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://transactional-email.brevo.com",
+   "file": "discovery/bundles/raw/a3d3f52c5e074841.js",
+   "snippet": "updateAnonymisation:e.mutation({query:e=>({url:\"api/email/anonymisation\",method:\"PUT\",body:e})})"
+  },
+  "notes": "Host from config key TRANSACTIONAL_EMAILS_API_URL (same host already observed live for other /api/email/* calls). Body shape not visible in the downloaded chunks; GET /api/email/user/info probably returns the current value."
+ },
+ {
+  "id": "inferred.contacts.list_calculated_values",
+  "area": "Contacts",
+  "name": "List calculated values (computed contact attributes)",
+  "description": "Lists the calculated values defined on the account: contact attributes computed by a function.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://dp-functions-api.brevo.com/api/functions"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "const s=\"/api/functions\"...listCalculatedValues:e.query({query:()=>({url:s,method:\"GET\"})"
+  },
+  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. "
+ },
+ {
+  "id": "inferred.contacts.create_calculated_value",
+  "area": "Contacts",
+  "name": "Create a calculated value",
+  "description": "Creates a calculated contact attribute computed by a function.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "definition": {
+     "type": "object",
+     "description": "fields of the calculated value (name, code/formula, output type...); shape unknown. The UI also adds source:\"Plat\""
+    }
+   },
+   "required": [
+    "definition"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://dp-functions-api.brevo.com/api/functions",
+   "body": "{{definition}}"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "createCalculatedValue:e.mutation({query:e=>({url:s,method:\"POST\",body:{...e,source:i}})"
+  },
+  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. Only the constant source:\"Plat\" is visible; the other body fields are built in a chunk that was not downloaded."
+ },
+ {
+  "id": "inferred.contacts.delete_calculated_value",
+  "area": "Contacts",
+  "name": "Delete a calculated value",
+  "description": "Deletes a calculated contact attribute.",
+  "kind": "destructive",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "calculated value (function) id"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://dp-functions-api.brevo.com/api/functions/{id}"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "deleteCalculatedValue:e.mutation({query:e=>({url:`${s}/${e}`,method:\"DELETE\"}),invalidatesTags:[\"CalcValues\"]})"
+  },
+  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. "
+ },
+ {
+  "id": "inferred.contacts.retry_calculated_value_initialization",
+  "area": "Contacts",
+  "name": "Retry the initialisation of a calculated value",
+  "description": "Restarts the initial computation of a calculated value whose initialisation failed.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "calculated value (function) id"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://dp-functions-api.brevo.com/api/functions/{id}/initialization/retry"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "retryInitialization:e.mutation({query:e=>({url:`${s}/${e}/initialization/retry`,method:\"POST\"})"
+  },
+  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. "
+ },
+ {
+  "id": "inferred.contacts.list_calculated_value_templates",
+  "area": "Contacts",
+  "name": "List calculated value templates",
+  "description": "Lists the ready-made templates from which a calculated value can be created.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://dp-functions-api.brevo.com/api/functions/templates"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "listTemplates:e.query({query:()=>({url:`${s}/templates`,method:\"GET\"})})"
+  },
+  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. "
+ },
+ {
+  "id": "inferred.contacts.create_calculated_value_from_template",
+  "area": "Contacts",
+  "name": "Create a calculated value from a template",
+  "description": "Creates a calculated contact attribute from one of the ready-made templates.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "definition": {
+     "type": "object",
+     "description": "template reference and options; shape unknown. The UI also adds source:\"Plat\""
+    }
+   },
+   "required": [
+    "definition"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://dp-functions-api.brevo.com/api/functions/from-template",
+   "body": "{{definition}}"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "createFromTemplate:e.mutation({query:e=>({url:`${s}/from-template`,method:\"POST\",body:{...e,source:i}})"
+  },
+  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. Body fields other than source:\"Plat\" are not visible."
+ },
+ {
+  "id": "inferred.contacts.generate_calculated_value_code",
+  "area": "Contacts",
+  "name": "Generate the code of a calculated value with AI",
+  "description": "Asks the assistant to write the function of a calculated value from a description.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "request": {
+     "type": "object",
+     "description": "generation request (prompt etc.); shape unknown. The UI also adds source:\"Plat\""
+    }
+   },
+   "required": [
+    "request"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://dp-functions-api.brevo.com/api/generate",
+   "body": "{{request}}"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "generate:e.mutation({query:e=>({url:\"/api/generate\",method:\"POST\",body:{...e,source:i}})})"
+  },
+  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. Body fields other than source:\"Plat\" are not visible; whether it consumes AI credits is unknown."
+ },
+ {
+  "id": "inferred.contacts.test_calculated_value_code",
+  "area": "Contacts",
+  "name": "Test-run the code of a calculated value",
+  "description": "Executes the function of a calculated value on sample data and returns the result, before saving it.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "payload": {
+     "type": "object",
+     "description": "code and sample data to run; shape unknown"
+    }
+   },
+   "required": [
+    "payload"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://dp-functions-api.brevo.com/api/execute",
+   "body": "{{payload}}"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "executeCode:e.mutation({query:e=>({url:\"/api/execute\",method:\"POST\",body:e})})"
+  },
+  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. Body shape not visible; kind read is a guess (a dry run)."
+ },
+ {
+  "id": "inferred.contacts.get_calculated_value_sample_contacts",
+  "area": "Contacts",
+  "name": "Get sample contacts to test a calculated value",
+  "description": "Returns live contact data used as sample input when testing a calculated value.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://dp-functions-api.brevo.com/api/live-data/contacts",
+   "body": {}
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "liveDataContacts:e.mutation({query:()=>({url:\"/api/live-data/contacts\",method:\"POST\",body:{}})})"
+  },
+  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. Always sent with an empty JSON body."
+ },
+ {
+  "id": "inferred.contacts.get_contact_column_preferences",
+  "area": "Contacts",
+  "name": "Get the columns shown in the contacts table",
+  "description": "Returns the saved choice and order of attribute columns for the contacts listing.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "replayed",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/contact/metadata/preferences_show_order"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "getOrderShowMetadata:...await n({method:\"GET\",url:`/app/objects/contact/metadata/${s.yg.SHOW_ORDER}`})",
+   "captures": [
+    "c162988"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c162988: HTTP 200"
+  },
+  "notes": "Host from config key UNIFIED_OBJECTS_APP_DOMAIN (host observed live for other /app/objects paths). Response: id, owner, is_default, data.attributes. Used only for accounts migrated to metadata preferences."
+ },
+ {
+  "id": "inferred.contacts.create_contact_column_preferences",
+  "area": "Contacts",
+  "name": "Save the columns shown in the contacts table (first time)",
+  "description": "Stores for the first time which attribute columns the contacts listing shows and in which order.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "captured",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "attributes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "ordered list of attribute keys to show as columns"
+    }
+   },
+   "required": [
+    "attributes"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-objects.brevo.com/app/objects/contact/metadata/preferences_show_order",
+   "body": {
+    "data": {
+     "attributes": "{{attributes}}"
+    }
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "createShowOrderMetadata:e.mutation({query:({attributes:e})=>({method:\"POST\",url:`/app/objects/contact/metadata/${s.yg.SHOW_ORDER}`,body:{data:{attributes:e}}})",
+   "captures": [
+    "c162977"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer"
+  },
+  "notes": "Host from config key UNIFIED_OBJECTS_APP_DOMAIN (host observed live for other /app/objects paths). The UI treats 409 as already created and then uses the update call."
+ },
+ {
+  "id": "inferred.contacts.update_contact_column_preferences",
+  "area": "Contacts",
+  "name": "Change the columns shown in the contacts table",
+  "description": "Updates which attribute columns the contacts listing shows and in which order.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "attributes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "ordered list of attribute keys to show as columns"
+    },
+    "id": {
+     "type": "string",
+     "description": "id of the saved preference, from the get call"
+    },
+    "is_default": {
+     "type": "boolean",
+     "description": "optional default flag"
+    }
+   },
+   "required": [
+    "id",
+    "attributes"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-objects.brevo.com/app/objects/contact/metadata/preferences_show_order/{id}",
+   "body": {
+    "data": {
+     "attributes": "{{attributes}}"
+    },
+    "is_default": "{{is_default}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "updateShowOrderMetadata:...({id:e,is_default:t,...a})=>({method:\"PATCH\",url:`/app/objects/contact/metadata/${s.yg.SHOW_ORDER}/${e}`,body:{data:a,is_default:t}})"
+  },
+  "notes": "Host from config key UNIFIED_OBJECTS_APP_DOMAIN (host observed live for other /app/objects paths). id comes from the GET call."
+ },
+ {
+  "id": "inferred.contacts.get_contact_export_preferences",
+  "area": "Contacts",
+  "name": "Get the saved contact export preferences",
+  "description": "Returns the saved settings for contact exports: attributes to include, delimiter, notification.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-objects.brevo.com/app/objects/contact/metadata/preferences_export"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "getExportMetadata:...await n({method:\"GET\",url:`/app/objects/contact/metadata/${s.yg.EXPORT}`})"
+  },
+  "notes": "Host from config key UNIFIED_OBJECTS_APP_DOMAIN (host observed live for other /app/objects paths). Response: id, owner, is_default, data{standard_attributes, custom_attributes, delimiter...}."
+ },
+ {
+  "id": "inferred.contacts.create_contact_export_preferences",
+  "area": "Contacts",
+  "name": "Save contact export preferences (first time)",
+  "description": "Stores for the first time the settings used for contact exports: attributes to include, delimiter, notification.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "save_export_settings": {
+     "type": "boolean",
+     "description": "remember these export settings"
+    },
+    "standard_attributes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "standard attribute keys to export"
+    },
+    "custom_attributes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "custom attribute keys to export"
+    },
+    "send_email_notification": {
+     "type": "boolean",
+     "description": "email me when the export is ready"
+    },
+    "delimiter": {
+     "type": "string",
+     "description": "CSV delimiter"
+    },
+    "subscriptions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "subscription columns, e.g. email_marketing, sms_marketing"
+    },
+    "system_data": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "system columns, e.g. listId"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-objects.brevo.com/app/objects/contact/metadata/preferences_export",
+   "body": {
+    "data": {
+     "save_export_settings": "{{save_export_settings}}",
+     "standard_attributes": "{{standard_attributes}}",
+     "custom_attributes": "{{custom_attributes}}",
+     "send_email_notification": "{{send_email_notification}}",
+     "delimiter": "{{delimiter}}",
+     "subscriptions": "{{subscriptions}}",
+     "system_data": "{{system_data}}"
+    }
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "createExportMetadata:e.mutation({query:e=>({method:\"POST\",url:`/app/objects/contact/metadata/${s.yg.EXPORT}`,body:e})"
+  },
+  "notes": "Host from config key UNIFIED_OBJECTS_APP_DOMAIN (host observed live for other /app/objects paths). Body {data:{...}} built in chunk 88294d15d0c9fa1e.js. 409 means it already exists."
+ },
+ {
+  "id": "inferred.contacts.update_contact_export_preferences",
+  "area": "Contacts",
+  "name": "Change the saved contact export preferences",
+  "description": "Updates the saved settings used for contact exports.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "save_export_settings": {
+     "type": "boolean",
+     "description": "remember these export settings"
+    },
+    "standard_attributes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "standard attribute keys to export"
+    },
+    "custom_attributes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "custom attribute keys to export"
+    },
+    "send_email_notification": {
+     "type": "boolean",
+     "description": "email me when the export is ready"
+    },
+    "delimiter": {
+     "type": "string",
+     "description": "CSV delimiter"
+    },
+    "subscriptions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "subscription columns, e.g. email_marketing, sms_marketing"
+    },
+    "system_data": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "system columns, e.g. listId"
+    },
+    "id": {
+     "type": "string",
+     "description": "id of the saved preference, from the get call"
+    },
+    "is_default": {
+     "type": "boolean",
+     "description": "optional default flag"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://unified-objects.brevo.com/app/objects/contact/metadata/preferences_export/{id}",
+   "body": {
+    "data": {
+     "save_export_settings": "{{save_export_settings}}",
+     "standard_attributes": "{{standard_attributes}}",
+     "custom_attributes": "{{custom_attributes}}",
+     "send_email_notification": "{{send_email_notification}}",
+     "delimiter": "{{delimiter}}",
+     "subscriptions": "{{subscriptions}}",
+     "system_data": "{{system_data}}"
+    },
+    "is_default": "{{is_default}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "updateExportMetadata:...({id:e,is_default:t,...a})=>({method:\"PATCH\",url:`/app/objects/contact/metadata/${s.yg.EXPORT}/${e}`,body:{...a,is_default:t}})"
+  },
+  "notes": "Host from config key UNIFIED_OBJECTS_APP_DOMAIN (host observed live for other /app/objects paths). id comes from the GET call."
+ },
+ {
+  "id": "inferred.security.set_2fa_for_members",
+  "area": "Account and settings",
+  "name": "Require or stop requiring two-factor authentication for team members",
+  "description": "Account owner setting: enforce (or stop enforcing) 2FA for the invited users of the account.",
+  "kind": "account_security",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "action": {
+     "type": "string",
+     "description": "enable_for_members to enforce; other value (probably disable_for_members) to stop"
+    }
+   },
+   "required": [
+    "action"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://account-app.brevo.com/account/api/two-factor-authentication/setup",
+   "body": {
+    "action": "{{action}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://two-factor-authentication.brevo.com",
+   "file": "discovery/bundles/raw/aa68775558e63273.js",
+   "snippet": "enableForMembers:e=>{const t=\"enable_for_members\"===e.action;return async a=>{try{a(l(!0)),await o.A.put(\"/setup\",e)"
+  },
+  "notes": "axios baseURL in the same chunk is https://account-app.brevo.com/account/api/two-factor-authentication (GET /setup observed live). Only the value enable_for_members is visible; the opposite value is a guess. The reducer sets has_premium_plan, so it looks plan gated."
+ },
+ {
+  "id": "inferred.security.disable_2fa",
+  "area": "Account and settings",
+  "name": "Turn off two-factor authentication",
+  "description": "Disables two-factor authentication on the signed-in user account.",
+  "kind": "account_security",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://account-app.brevo.com/account/api/two-factor-authentication/setup"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://two-factor-authentication.brevo.com",
+   "file": "discovery/bundles/raw/aa68775558e63273.js",
+   "snippet": "disable2fa:()=>async e=>{try{e((0,r.LR)()),e(p(!0)),await o.A.delete(\"/setup\")"
+  },
+  "notes": "axios baseURL in the same chunk is https://account-app.brevo.com/account/api/two-factor-authentication (GET /setup observed live). No body. May require a recent password / step-up check server side."
+ },
+ {
+  "id": "inferred.security.regenerate_2fa_backup_codes",
+  "area": "Account and settings",
+  "name": "Regenerate two-factor authentication backup codes",
+  "description": "Creates a new set of 2FA backup codes and invalidates the old ones.",
+  "kind": "account_security",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://account-app.brevo.com/account/api/two-factor-authentication/recovery-option/backup-codes"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://two-factor-authentication.brevo.com",
+   "file": "discovery/bundles/raw/aa68775558e63273.js",
+   "snippet": "const{data:{backup_verification_codes:t}}=await o.A.put(\"/recovery-option/backup-codes\")"
+  },
+  "notes": "axios baseURL in the same chunk is https://account-app.brevo.com/account/api/two-factor-authentication (GET /setup observed live). The response contains the new backup codes: treat it as secret."
+ },
+ {
+  "id": "inferred.security.request_2fa_sms_code",
+  "area": "Account and settings",
+  "name": "Start setting up SMS two-factor authentication",
+  "description": "Sends a verification code by SMS to a phone number in order to set it up as the 2FA method.",
+  "kind": "account_security",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "country_code": {
+     "type": "string",
+     "description": "phone country calling code"
+    },
+    "number": {
+     "type": "string",
+     "description": "phone number"
+    }
+   },
+   "required": [
+    "country_code",
+    "number"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://account-app.brevo.com/account/api/two-factor-authentication/method/phone-number/request",
+   "body": {
+    "country_code": "{{country_code}}",
+    "number": "{{number}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://two-factor-authentication.brevo.com",
+   "file": "discovery/bundles/raw/aa68775558e63273.js",
+   "snippet": "const{data:{identifier:o}}=await s.A.post(\"/method/phone-number/request\",e)"
+  },
+  "notes": "axios baseURL in the same chunk is https://account-app.brevo.com/account/api/two-factor-authentication (GET /setup observed live). Body fields inferred from the validation error keys (country_code, number). Returns an identifier used by confirm and enable."
+ },
+ {
+  "id": "inferred.security.confirm_2fa_sms_code",
+  "area": "Account and settings",
+  "name": "Confirm the SMS code for two-factor authentication",
+  "description": "Confirms the code received by SMS for the phone number being set up as 2FA method; returns backup codes.",
+  "kind": "account_security",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "request_id": {
+     "type": "string",
+     "description": "identifier returned by the request call"
+    },
+    "verification_code": {
+     "type": "string",
+     "description": "code received by SMS or phone call"
+    }
+   },
+   "required": [
+    "request_id",
+    "verification_code"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://account-app.brevo.com/account/api/two-factor-authentication/method/phone-number/request/{request_id}/confirm",
+   "body": {
+    "verification_code": "{{verification_code}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://two-factor-authentication.brevo.com",
+   "file": "discovery/bundles/raw/aa68775558e63273.js",
+   "snippet": "await s.A.put(`/method/phone-number/request/${t}/confirm`,{verification_code:e})"
+  },
+  "notes": "axios baseURL in the same chunk is https://account-app.brevo.com/account/api/two-factor-authentication (GET /setup observed live). The response contains backup codes: treat it as secret."
+ },
+ {
+  "id": "inferred.security.enable_2fa_sms",
+  "area": "Account and settings",
+  "name": "Turn on SMS two-factor authentication",
+  "description": "Activates two-factor authentication by SMS for a confirmed phone number.",
+  "kind": "account_security",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "identifier": {
+     "type": "string",
+     "description": "identifier of the confirmed phone number"
+    }
+   },
+   "required": [
+    "identifier"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://account-app.brevo.com/account/api/two-factor-authentication/method/phone-number/{identifier}/enable"
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://two-factor-authentication.brevo.com",
+   "file": "discovery/bundles/raw/aa68775558e63273.js",
+   "snippet": "const{data:{redirect_url:c}}=await s.A.post(`/method/phone-number/${e}/enable`)"
+  },
+  "notes": "axios baseURL in the same chunk is https://account-app.brevo.com/account/api/two-factor-authentication (GET /setup observed live). identifier comes from the confirm step. No body."
+ },
+ {
+  "id": "inferred.security.request_2fa_recovery_phone_code",
+  "area": "Account and settings",
+  "name": "Add a recovery phone number for two-factor authentication",
+  "description": "Sends a verification code by SMS to a phone number to add it as 2FA recovery option.",
+  "kind": "account_security",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "country_code": {
+     "type": "string",
+     "description": "phone country calling code"
+    },
+    "number": {
+     "type": "string",
+     "description": "phone number"
+    }
+   },
+   "required": [
+    "country_code",
+    "number"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://account-app.brevo.com/account/api/two-factor-authentication/recovery-option/phone-number/request",
+   "body": {
+    "country_code": "{{country_code}}",
+    "number": "{{number}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://two-factor-authentication.brevo.com",
+   "file": "discovery/bundles/raw/aa68775558e63273.js",
+   "snippet": "const{data:{identifier:o}}=await s.A.post(\"/recovery-option/phone-number/request\",e)"
+  },
+  "notes": "axios baseURL in the same chunk is https://account-app.brevo.com/account/api/two-factor-authentication (GET /setup observed live). Body fields inferred from the validation error keys."
+ },
+ {
+  "id": "inferred.security.confirm_2fa_recovery_phone_code",
+  "area": "Account and settings",
+  "name": "Confirm the recovery phone number for two-factor authentication",
+  "description": "Confirms the code received on the recovery phone number, which adds it as 2FA recovery option.",
+  "kind": "account_security",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "request_id": {
+     "type": "string",
+     "description": "identifier returned by the request call"
+    },
+    "verification_code": {
+     "type": "string",
+     "description": "code received by SMS or phone call"
+    }
+   },
+   "required": [
+    "request_id",
+    "verification_code"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://account-app.brevo.com/account/api/two-factor-authentication/recovery-option/phone-number/request/{request_id}/confirm",
+   "body": {
+    "verification_code": "{{verification_code}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://two-factor-authentication.brevo.com",
+   "file": "discovery/bundles/raw/aa68775558e63273.js",
+   "snippet": "await s.A.put(`/recovery-option/phone-number/request/${t}/confirm`,{verification_code:e})"
+  },
+  "notes": "axios baseURL in the same chunk is https://account-app.brevo.com/account/api/two-factor-authentication (GET /setup observed live). "
+ },
+ {
+  "id": "inferred.security.request_2fa_phone_call",
+  "area": "Account and settings",
+  "name": "Get the two-factor authentication code by phone call",
+  "description": "Asks Brevo to deliver the pending 2FA verification code by voice call instead of SMS.",
+  "kind": "account_security",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "request_type": {
+     "type": "string",
+     "description": "add_method_phone_number or add_recovery_option_phone_number"
+    }
+   },
+   "required": [
+    "request_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://account-app.brevo.com/account/api/two-factor-authentication/trigger/phone-call-request",
+   "body": {
+    "request_type": "{{request_type}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://two-factor-authentication.brevo.com",
+   "file": "discovery/bundles/raw/aa68775558e63273.js",
+   "snippet": "const o={request_type:t?c.Gp.ADD_RECOVERY_OPTION:c.Gp.ADD_METHOD};await s.A.post(\"/trigger/phone-call-request\",o)"
+  },
+  "notes": "axios baseURL in the same chunk is https://account-app.brevo.com/account/api/two-factor-authentication (GET /setup observed live). Works on the pending phone request of the session."
+ },
+ {
+  "id": "inferred.insights.send_agent_answer_feedback",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Rate an answer of the Brevo insights AI agent",
+  "description": "Sends a thumbs up / down, with optional reasons and comment, on one answer of the insights AI agent chat.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "run_id": {
+     "type": "string",
+     "description": "id of the agent run being rated"
+    },
+    "rating": {
+     "type": "string",
+     "description": "rating value (values not visible in code)"
+    },
+    "previous": {
+     "type": "string",
+     "description": "previous rating, if changed"
+    },
+    "question": {
+     "type": "string",
+     "description": "the user question"
+    },
+    "answer": {
+     "type": "string",
+     "description": "the agent answer"
+    },
+    "thread_id": {
+     "type": "string",
+     "description": "chat thread id"
+    },
+    "reasons": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "optional reasons"
+    },
+    "comment": {
+     "type": "string",
+     "description": "optional free text"
+    }
+   },
+   "required": [
+    "run_id",
+    "rating"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://agent-insight.brevo.com/api/agent/feedback",
+   "body": {
+    "run_id": "{{run_id}}",
+    "rating": "{{rating}}",
+    "previous": "{{previous}}",
+    "question": "{{question}}",
+    "answer": "{{answer}}",
+    "thread_id": "{{thread_id}}",
+    "reasons": "{{reasons}}",
+    "comment": "{{comment}}"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-brevo-agent-insights.brevo.com",
+   "file": "discovery/bundles/raw/6ad77e1a4a6e1f43.js",
+   "snippet": "await fetch(d,{method:\"POST\",credentials:\"include\",...body:JSON.stringify({run_id:n,rating:a,previous:r,question:s,answer:i,thread_id:l,reasons:o,comment:c})})"
+  },
+  "notes": "Host from config AGENT_CHAT_URL=https://agent-insight.brevo.com/api/agent/chat (sibling /chats and /organization observed live). Value set of rating is not visible. The feature is behind toggle brevo-agent-insight-enabled."
+ },
+ {
+  "id": "inferred.insights.get_agent_chat_thread",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Open a past conversation with the Brevo insights AI agent",
+  "description": "Returns the stored messages of one chat thread with the insights AI agent.",
+  "kind": "read",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "thread_id": {
+     "type": "string",
+     "description": "chat thread id from the chats listing"
+    }
+   },
+   "required": [
+    "thread_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://agent-insight.brevo.com/api/agent/chats/{thread_id}",
+   "headers": {
+    "Accept": "application/json"
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-brevo-agent-insights.brevo.com",
+   "file": "discovery/bundles/raw/6ad77e1a4a6e1f43.js",
+   "snippet": "nt=e=>e.endsWith(\"/api/agent/chat\")?`${e}s`:...;const e=await at(`${n}/${encodeURIComponent(t)}`);return e&&Array.isArray(e.messages)?e:null"
+  },
+  "notes": "Host from config AGENT_CHAT_URL=https://agent-insight.brevo.com/api/agent/chat (sibling /chats and /organization observed live). thread_id comes from the chats listing."
+ },
+ {
+  "id": "inferred.insights.ask_agent",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Ask the Brevo insights AI agent a question",
+  "description": "Sends a message to the insights AI agent (chat about campaign and account performance) and streams back its answer.",
+  "kind": "write",
+  "visibility": "private",
+  "status": "inferred",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "threadId": {
+     "type": "string",
+     "description": "chat thread id (new uuid for a new conversation)"
+    },
+    "runId": {
+     "type": "string",
+     "description": "new uuid for this run"
+    },
+    "message": {
+     "type": "string",
+     "description": "the question to ask"
+    }
+   },
+   "required": [
+    "threadId",
+    "runId",
+    "message"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://agent-insight.brevo.com/api/agent/chat",
+   "headers": {
+    "Accept": "text/event-stream"
+   },
+   "body": {
+    "threadId": "{{threadId}}",
+    "runId": "{{runId}}",
+    "messages": [
+     {
+      "id": "{{runId}}",
+      "role": "user",
+      "content": "{{message}}"
+     }
+    ],
+    "tools": [],
+    "context": [],
+    "state": {},
+    "forwardedProps": {}
+   }
+  },
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-brevo-agent-insights.brevo.com",
+   "file": "discovery/bundles/raw/6d85eeaf03c39bff.js",
+   "snippet": "class m extends n.qB{requestInit(e){...return{...super.requestInit({...e,context:t}),credentials:\"include\"}}}...new m({url:t,headers:h(),threadId:n})"
+  },
+  "notes": "Host from config AGENT_CHAT_URL=https://agent-insight.brevo.com/api/agent/chat (sibling /chats and /organization observed live). The call goes through an AG-UI HttpAgent subclass, so the body is assumed to be the standard AG-UI RunAgentInput and the response a server-sent event stream, not JSON; body field names are NOT visible in the bundle. Behind toggle brevo-agent-insight-enabled."
+ }
+]

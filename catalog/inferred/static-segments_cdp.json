@@ -1,0 +1,1714 @@
+[
+ {
+  "id": "inferred.segments.list_custom_events",
+  "area": "Lists, folders and segments",
+  "name": "List custom events for the segment builder",
+  "description": "Returns the account's custom (tracked) events so they can be picked as conditions in the segment / filter builder.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/events/custom"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/36489a7373c236c7.js",
+   "snippet": "c=\"events/custom\" ... reducerPath:\"segmentsApi\",baseQuery:(0,n.B)(\"segments_api\") ... getCustomEvents:e.query({query:()=>c,providesTags:[\"CustomEvents\"]",
+   "captures": [
+    "c162113"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c162113: HTTP 200"
+  },
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. Shared segment-builder library (also bundled in workflow.brevo.com, where it is called getCustomEventsLegacy). GET with no parameters; response shape not seen."
+ },
+ {
+  "id": "inferred.segments.list_object_attributes_for_segment_builder",
+  "area": "Lists, folders and segments",
+  "name": "List attributes of an associated object for the segment builder",
+  "description": "Returns the attributes of a unified object type (for example company, deal or a custom object) so that the segment builder can filter contacts on their associated objects.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "object_type": {
+     "type": "string",
+     "description": "unified object type associated with contacts, e.g. company, deal or a custom object key"
+    }
+   },
+   "required": [
+    "object_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/unified_object/properties/{object_type}/object-attributes"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/36489a7373c236c7.js",
+   "snippet": "h=\"unified_object/properties\" ... getUnifiedAssociationAttributes:e.query({query:e=>{let{objectType:t}=e;return{url:S(h,t,\"object-attributes\")}}"
+  },
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. Path is joined as unified_object/properties/<objectType>/object-attributes; the code reads data.attributes from the response. Object types come from the known associations endpoint."
+ },
+ {
+  "id": "inferred.segments.list_multi_category_attribute_options",
+  "area": "Lists, folders and segments",
+  "name": "List the options of a multiple-choice contact attribute",
+  "description": "Returns the selectable values of a multi-category (multiple choice) contact attribute, used by the segment builder to offer them as filter values.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "attribute_name": {
+     "type": "string",
+     "description": "contact attribute name"
+    },
+    "type": {
+     "type": "string",
+     "description": "attribute type; the code defaults to multi_category"
+    }
+   },
+   "required": [
+    "attribute_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/properties/attributes/{attribute_name}",
+   "query": {
+    "type": "{{type}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/36489a7373c236c7.js",
+   "snippet": "v=\"properties/attributes\" ... getMultiCategoriesByAttribute:e.query({query:e=>{let{attributeName:t,type:r=\"multi_category\"}=e;return{url:T(S(v,t),{type:r})}}"
+  },
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. The web app always sends type=multi_category; pass it explicitly. Response read as data[]."
+ },
+ {
+  "id": "inferred.contacts.get_contact_count_per_channel",
+  "area": "Contacts",
+  "name": "Get contact counts per channel",
+  "description": "Returns how many contacts are reachable on each channel (email, SMS, WhatsApp...), shown in the contacts listing header dropdown.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/channel/count"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "getContactsCountPerChannel:e.query({query:()=>({url:\"/channel/count\",method:\"GET\"}),keepUnusedDataFor:300})"
+  },
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. Fetched lazily when the count dropdown opens; response is an array or {data:[...]}."
+ },
+ {
+  "id": "inferred.segments.list_saved_filter_contacts",
+  "area": "Lists, folders and segments",
+  "name": "List the contacts of a saved filter",
+  "description": "Returns a page of the contacts matched by an archived (legacy) saved filter, as displayed on the filter view page of Contacts > Segments.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "filter_id": {
+     "type": "string",
+     "description": "saved filter id"
+    },
+    "page": {
+     "type": "integer",
+     "description": "page number"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "contacts per page"
+    },
+    "email": {
+     "type": "string",
+     "description": "search text matched against the email"
+    },
+    "sort": {
+     "type": "object",
+     "description": "optional {field, order, dataType}"
+    }
+   },
+   "required": [
+    "filter_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/filter/query/{filter_id}",
+   "body": {
+    "page": "{{page}}",
+    "limit": "{{limit}}",
+    "email": "{{email}}",
+    "sort": "{{sort}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "getFilterResults:e.query({query:e=>{...let c={page:t,limit:a};return n&&(c={...c,email:n}),o&&(c={...c,sort:{field:o,order:i,dataType:s}}),{url:`/filter/query/${r}`,method:\"POST\",body:c}}"
+  },
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. Read-only despite POST. Response {data:[], metadata:{}}. Filter ids come from the known /segment/filter/list."
+ },
+ {
+  "id": "inferred.segments.get_saved_filter",
+  "area": "Lists, folders and segments",
+  "name": "Get a saved filter",
+  "description": "Fetches one archived saved filter (its name and the text of its conditions), shown at the top of the filter view page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "filter_id": {
+     "type": "string",
+     "description": "saved filter id"
+    }
+   },
+   "required": [
+    "filter_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/filter/{filter_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "getFilterInfo:e.query({query:e=>({url:`/filter/${e}`,method:\"GET\"}),transformResponse:e=>({...e,data:e?.data??{}})})"
+  },
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. The page reads data.name and data.segments_query_txt."
+ },
+ {
+  "id": "inferred.segments.delete_saved_filter",
+  "area": "Lists, folders and segments",
+  "name": "Delete a saved filter",
+  "description": "Permanently deletes an archived saved filter from Contacts > Segments.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "filter_id": {
+     "type": "string",
+     "description": "saved filter id"
+    }
+   },
+   "required": [
+    "filter_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://segments-api.brevo.com/segment/filter/{filter_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "deleteFilter:e.mutation({query:e=>({url:`/filter/${e}`,method:\"DELETE\"}),invalidatesTags:[\"archived-filter-list\"]})"
+  },
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. No body. The UI shows an error when it is the last filter used by something (lastSegmentFilterDeletionError)."
+ },
+ {
+  "id": "inferred.segments.generate_segment_conditions_with_ai",
+  "area": "Lists, folders and segments",
+  "name": "Generate segment conditions from a prompt (AI)",
+  "description": "Turns a natural-language description into segment builder conditions (the AI segment assistant of the contacts listing).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "prompt": {
+     "type": "string",
+     "description": "natural-language description of the audience"
+    }
+   },
+   "required": [
+    "prompt"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/ai/fe-query",
+   "query": {
+    "prompt": "{{prompt}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "getSegmentAi:e.query({query:e=>({url:\"/ai/fe-query\",method:\"GET\",params:{prompt:e}}),transformResponse:e=>({...e,data:{...e?.data,fe_query:e?.data?.fe_query??null}})})"
+  },
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. Returns data.fe_query (null when nothing could be generated). Likely behind an AI feature toggle or plan."
+ },
+ {
+  "id": "inferred.segments.send_ai_segment_feedback",
+  "area": "Lists, folders and segments",
+  "name": "Send feedback on an AI-generated segment",
+  "description": "Submits thumbs up/down feedback about the conditions the AI segment assistant produced for a prompt.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "feedback": {
+     "type": "string",
+     "description": "feedback value chosen by the user"
+    },
+    "prompt": {
+     "type": "string",
+     "description": "the prompt that was sent to the assistant"
+    },
+    "feQuery": {
+     "type": "object",
+     "description": "the segment conditions the assistant returned"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/ai/feedback",
+   "body": {
+    "feedback": "{{feedback}}",
+    "prompt": "{{prompt}}",
+    "feQuery": "{{feQuery}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://contacts.brevo.com",
+   "file": "discovery/bundles/raw/807fdab037d29a65.js",
+   "snippet": "submitUsersFeedback:e.mutation({query:e=>({url:\"/ai/feedback\",method:\"POST\",body:e}),transformResponse:e=>({...e,data:e?.data??null})})"
+  },
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. Body fields taken from the caller in the contacts.brevo.com 1010 chunk (discovery/bundles/raw/49bf5a9ef21f8e4c.js: {feedback:e,prompt:d?.aiPrompt,feQuery:d?.aiQuery}); accepted feedback values not seen."
+ },
+ {
+  "id": "inferred.scores.update_score_settings",
+  "area": "Contacts",
+  "name": "Update a contact score's settings",
+  "description": "Changes the computation period of one contact score type from Contacts > Settings > Scores.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "score_type": {
+     "type": "string",
+     "description": "score type key, as returned in scores_settings[].score_type"
+    },
+    "computation_period": {
+     "type": "string",
+     "description": "period over which the score is computed, as offered by the settings screen (the private catalog's example is all_time)"
+    }
+   },
+   "required": [
+    "score_type",
+    "computation_period"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://scoring-engine-api-bff.brevo.com/app/scores/settings/{score_type}",
+   "body": {
+    "computation_period": "{{computation_period}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-scoring-engine.brevo.com",
+   "file": "discovery/bundles/raw/bd345f01203bab3d.js",
+   "snippet": "updateSettings:e.mutation({query:e=>{let{scoreType:t,body:n}=e;return{url:`/app/scores/settings/${t}`,method:\"PUT\",body:n}}})"
+  },
+  "notes": "Base URL = SCORING_ENGINE_API_URL (https://scoring-engine-api-bff.brevo.com, same host as the captured GET /app/scores/settings). The only caller (Setting chunk, discovery/bundles/raw/3d223f977a49e6e5.js) sends {scoreType: score_type, body:{computation_period}}. This is the code-backed form of contacts.update_score_period in catalog/private, which guesses PUT /app/scores/settings without the score type. Scores are plan-gated (the screen shows Upgrade)."
+ },
+ {
+  "id": "inferred.analytics.get_analytics_studio_embed_url",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Get the Analytics studio embed URL",
+  "description": "Returns the signed URL of the embedded Analytics studio dashboard that the Analytics page loads in an iframe.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "lang": {
+     "type": "string",
+     "description": "UI language code, e.g. en"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://cdp-analytics-api.brevo.com/embed-url",
+   "query": {
+    "lang": "{{lang}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-advanced-analytics.brevo.com",
+   "file": "discovery/bundles/raw/a064096c332c0e20.js",
+   "snippet": "baseQuery:x(\"CDP_ANALYTICS_API_URL\"),endpoints:function(e){return{getEmbedUrl:e.query({query:function(){return{url:\"/embed-url\",params:{lang:j()}}}})"
+  },
+  "notes": "Base URL = CDP_ANALYTICS_API_URL (no path prefix). A 401 makes the UI show the upgrade page: Analytics studio is plan-gated (Professional/Enterprise). The returned url is a short-lived embed link; do not store it."
+ },
+ {
+  "id": "inferred.event_logs.export_event_logs",
+  "area": "Ecommerce, payments, loyalty, analytics",
+  "name": "Export event logs",
+  "description": "Starts an export of the event logs matching the current sources, date range and filters; the file is delivered through the notifications centre.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sources": {
+     "type": "array",
+     "description": "source objects to export, as returned by the category endpoint"
+    },
+    "from_date": {
+     "type": "string",
+     "description": "start of the range"
+    },
+    "to_date": {
+     "type": "string",
+     "description": "end of the range"
+    },
+    "filters": {
+     "type": "object",
+     "description": "optional filters, same shape as the search"
+    }
+   },
+   "required": [
+    "sources",
+    "from_date",
+    "to_date"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://events-management-http.brevo.com/event-logs/export",
+   "body": {
+    "sources": "{{sources}}",
+    "from_date": "{{from_date}}",
+    "to_date": "{{to_date}}",
+    "filters": "{{filters}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-events-logs.brevo.com",
+   "file": "discovery/bundles/raw/3c0667bc993b0d96.js",
+   "snippet": "exportEventLogs:e.mutation({query:e=>({url:\"event-logs/export\",method:\"POST\",body:e})})"
+  },
+  "notes": "Base URL = EVENTS_MANAGEMENT (https://events-management-http.brevo.com/), same host as the captured GET /categories. Body = the search body without page_num/page_size. On success the UI links to /notifications, so the export is asynchronous."
+ },
+ {
+  "id": "inferred.ingestion.list_connectors",
+  "area": "Account and settings",
+  "name": "List data ingestion connectors",
+  "description": "Lists the connector types (external data sources such as databases or warehouses) available in the Data ingestion app.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/connectors"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getConnectors:e.query({query:()=>\"/connectors\",transformResponse:e=>e?.connectors.map((e=>({id:e.id,name:e.name,appId:e.app_id"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.get_connector_specification",
+  "area": "Account and settings",
+  "name": "Get a connector's configuration form",
+  "description": "Returns the specification (the fields to fill in, e.g. host, credentials) needed to configure an integration with one connector.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "connector_id": {
+     "type": "string",
+     "description": "connector id from the connectors list"
+    }
+   },
+   "required": [
+    "connector_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/connectors/{connector_id}/specification"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getConnectorSpecification:e.query({query:e=>{let{connectorId:t}=e;return`/connectors/${t}/specification`}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.enable_connector",
+  "area": "Account and settings",
+  "name": "Enable a connector for the account",
+  "description": "Prepares a connector for use in the account before an integration is created with it (the editor then polls its status until ready).",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "connector_id": {
+     "type": "string",
+     "description": "connector id from the connectors list"
+    }
+   },
+   "required": [
+    "connector_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-ingestion-api-bff.brevo.com/connectors/{connector_id}/enable"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "enableConnector:e.mutation({query:e=>{let{connectorId:t}=e;return{url:`/connectors/${t}/enable`,method:\"POST\"}}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. No body."
+ },
+ {
+  "id": "inferred.ingestion.get_connector_enabled_status",
+  "area": "Account and settings",
+  "name": "Check whether a connector is ready",
+  "description": "Returns the enablement status of a connector (ready, failed, timeout...) polled by the integration editor.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "connector_id": {
+     "type": "string",
+     "description": "connector id from the connectors list"
+    }
+   },
+   "required": [
+    "connector_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/connectors/{connector_id}/enabled"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getConnectorEnabled:e.query({query:e=>{let{connectorId:t}=e;return`/connectors/${t}/enabled`}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.list_integrations",
+  "area": "Account and settings",
+  "name": "List data integrations",
+  "description": "Lists the data integrations (configured connections to external sources) of the account.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getIntegrationsList:e.query({query:()=>\"/integrations\"})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.get_integration",
+  "area": "Account and settings",
+  "name": "Get a data integration",
+  "description": "Fetches one data integration with its connector and saved configuration.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    }
+   },
+   "required": [
+    "integration_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getIntegrationById:e.query({query:e=>{let{integrationId:t}=e;return`/integrations/${t}`}"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The response includes the stored configuration, which may contain connection settings."
+ },
+ {
+  "id": "inferred.ingestion.create_integration",
+  "area": "Account and settings",
+  "name": "Create a data integration",
+  "description": "Connects an external data source by creating an integration from a connector, with a name and the connector's configuration values.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "connector_id": {
+     "type": "string",
+     "description": "connector id"
+    },
+    "name": {
+     "type": "string",
+     "description": "integration name"
+    },
+    "configuration": {
+     "type": "object",
+     "description": "values for the connector's specification form"
+    }
+   },
+   "required": [
+    "connector_id",
+    "name",
+    "configuration"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations",
+   "body": {
+    "connector_id": "{{connector_id}}",
+    "name": "{{name}}",
+    "configuration": "{{configuration}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "createIntegration:e.mutation({query:e=>{let{connector_id:t,name:n,configuration:a}=e;return{url:\"/integrations\",method:\"POST\",body:{connector_id:t,name:n,configuration:a}}}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. configuration carries the third-party connection details the user types; never log it."
+ },
+ {
+  "id": "inferred.ingestion.update_integration",
+  "area": "Account and settings",
+  "name": "Update a data integration",
+  "description": "Renames a data integration or changes its connection configuration.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "name": {
+     "type": "string",
+     "description": "integration name"
+    },
+    "configuration": {
+     "type": "object",
+     "description": "values for the connector's specification form"
+    }
+   },
+   "required": [
+    "integration_id",
+    "name",
+    "configuration"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}",
+   "body": {
+    "name": "{{name}}",
+    "configuration": "{{configuration}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "updateIntegration:e.mutation({query:e=>{let{integrationId:t,name:n,configuration:a}=e;return{url:`/integrations/${t}`,method:\"PUT\",body:{name:n,configuration:a}}}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.test_connector_configuration",
+  "area": "Account and settings",
+  "name": "Test a new integration's connection settings",
+  "description": "Checks that the configuration typed for a connector can actually reach the external source, before the integration is created.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "connector_id": {
+     "type": "string",
+     "description": "connector id from the connectors list"
+    },
+    "config": {
+     "type": "object",
+     "description": "configuration values to test (the whole request body)"
+    }
+   },
+   "required": [
+    "connector_id",
+    "config"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-ingestion-api-bff.brevo.com/connectors/{connector_id}/test-configuration",
+   "body": "{{config}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "testIntegrationConfiguration:e.mutation({query:e=>{let{connectorId:t,config:n}=e;return{url:`/connectors/${t}/test-configuration`,method:\"POST\",body:n}}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The body is the configuration object itself, passed through."
+ },
+ {
+  "id": "inferred.ingestion.test_integration_configuration",
+  "area": "Account and settings",
+  "name": "Test an existing integration's connection settings",
+  "description": "Checks edited connection settings of an existing data integration against the external source.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "config": {
+     "type": "object",
+     "description": "configuration values to test (the whole request body)"
+    }
+   },
+   "required": [
+    "integration_id",
+    "config"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/test-configuration",
+   "body": "{{config}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "testEditIntegrationConfiguration:e.mutation({query:e=>{let{integrationId:t,config:n}=e;return{url:`/integrations/${t}/test-configuration`,method:\"POST\",body:n}}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The body is the configuration object itself, passed through."
+ },
+ {
+  "id": "inferred.ingestion.list_integration_streams",
+  "area": "Account and settings",
+  "name": "List the streams of a data integration",
+  "description": "Lists the streams (tables or collections with their fields) that the external source of an integration exposes, to pick what a source will sync.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "forceRefresh": {
+     "type": "boolean",
+     "description": "true to re-discover the streams instead of using the cached schema"
+    }
+   },
+   "required": [
+    "integration_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/streams",
+   "query": {
+    "forceRefresh": "{{forceRefresh}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getIntegrationStreams:e.query({query:e=>{let{integrationId:t,refreshKey:n}=e;return n?`/integrations/${t}/streams?forceRefresh=true`:`/integrations/${t}/streams`}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.list_sources",
+  "area": "Account and settings",
+  "name": "List the sources of a data integration",
+  "description": "Lists the sources (sync definitions from one stream to a Brevo object) of an integration, with their latest sync status.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "with_failure_details": {
+     "type": "boolean",
+     "description": "true to include the failure details of the latest sync"
+    }
+   },
+   "required": [
+    "integration_id",
+    "with_failure_details"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/sources",
+   "query": {
+    "with_failure_details": "{{with_failure_details}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getSourceList:e.query({query:e=>{let{integrationId:t,isWithFailureDetails:n}=e;return`/integrations/${t}/sources?with_failure_details=${n}`}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The app always sends with_failure_details (true on the integration details page)."
+ },
+ {
+  "id": "inferred.ingestion.get_source",
+  "area": "Account and settings",
+  "name": "Get a data source",
+  "description": "Fetches one source of a data integration: stream, target object, field mapping and schedule.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "source_id": {
+     "type": "string",
+     "description": "source id inside the integration"
+    }
+   },
+   "required": [
+    "integration_id",
+    "source_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/sources/{source_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getSourceById:e.query({query:e=>{let{integrationId:t,sourceId:n}=e;return`/integrations/${t}/sources/${n}`}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.create_source",
+  "area": "Account and settings",
+  "name": "Create a data source",
+  "description": "Adds a source to a data integration: which stream to read, which Brevo object it feeds, the field mapping, data preparations and sync schedule.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "body": {
+     "type": "object",
+     "description": "source definition built by the source editor (pass-through)"
+    }
+   },
+   "required": [
+    "integration_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/sources",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "createSource:e.mutation({query:e=>{let{integrationId:t,input:n}=e;return{url:`/integrations/${t}/sources`,method:\"POST\",body:n}}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The body is built by the source editor form and its fields are not visible at the call site: pass-through object."
+ },
+ {
+  "id": "inferred.ingestion.update_source",
+  "area": "Account and settings",
+  "name": "Update a data source",
+  "description": "Changes the definition (mapping, preparations, schedule) of an existing source.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "source_id": {
+     "type": "string",
+     "description": "source id inside the integration"
+    },
+    "body": {
+     "type": "object",
+     "description": "source definition built by the source editor (pass-through)"
+    }
+   },
+   "required": [
+    "integration_id",
+    "source_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/sources/{source_id}",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "updateSource:e.mutation({query:e=>{let{integrationId:t,sourceId:n,input:a}=e;return{url:`/integrations/${t}/sources/${n}`,method:\"PUT\",body:a}}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. Body fields not visible at the call site: pass-through object."
+ },
+ {
+  "id": "inferred.ingestion.delete_source",
+  "area": "Account and settings",
+  "name": "Delete a data source",
+  "description": "Deletes a source from a data integration, which stops its syncs.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "source_id": {
+     "type": "string",
+     "description": "source id inside the integration"
+    }
+   },
+   "required": [
+    "integration_id",
+    "source_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/sources/{source_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "u=e=>{let{integrationId:t,sourceId:n}=e;return{url:`/integrations/${t}/sources/${n}`,method:\"DELETE\"}} ... deleteSource:e.mutation({query:u"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The UI asks for confirmation first (source.action.confirmDeleteDescription)."
+ },
+ {
+  "id": "inferred.ingestion.run_source_sync",
+  "area": "Account and settings",
+  "name": "Run a data source sync now",
+  "description": "Triggers a sync of a source immediately, either an incremental sync or a full refresh; this imports or updates records in Brevo.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "source_id": {
+     "type": "string",
+     "description": "source id inside the integration"
+    },
+    "syncType": {
+     "type": "string",
+     "description": "sync or refresh"
+    }
+   },
+   "required": [
+    "integration_id",
+    "source_id",
+    "syncType"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/sources/{source_id}/execute",
+   "query": {
+    "syncType": "{{syncType}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "o=e=>{let{integrationId:t,sourceId:n,syncType:a}=e;return{url:`/integrations/${t}/sources/${n}/execute?syncType=${a}`,method:\"POST\"}} ... executeSource:e.mutation({query:o"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. syncType enum in the bundle: 'sync' and 'refresh'. No body; returns execution_status."
+ },
+ {
+  "id": "inferred.ingestion.cancel_source_sync",
+  "area": "Account and settings",
+  "name": "Cancel a running data source sync",
+  "description": "Cancels the sync currently running for a source.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "source_id": {
+     "type": "string",
+     "description": "source id inside the integration"
+    }
+   },
+   "required": [
+    "integration_id",
+    "source_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/sources/{source_id}/cancel"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "l=e=>{let{integrationId:t,sourceId:n}=e;return{url:`/integrations/${t}/sources/${n}/cancel`,method:\"POST\"}} ... cancelSourceExecution:e.mutation({query:l"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. No body; a 409 carries the current execution_status when nothing can be cancelled."
+ },
+ {
+  "id": "inferred.ingestion.list_source_syncs",
+  "area": "Account and settings",
+  "name": "List the sync history of a data source",
+  "description": "Returns the past sync jobs of a source with status, trigger, duration and processed/created/updated/failed counts.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "source_id": {
+     "type": "string",
+     "description": "source id inside the integration"
+    },
+    "pageToken": {
+     "type": "string",
+     "description": "next_page_token of the previous page"
+    },
+    "pageSize": {
+     "type": "integer",
+     "description": "jobs per page"
+    }
+   },
+   "required": [
+    "integration_id",
+    "source_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/sources/{source_id}/syncs",
+   "query": {
+    "pageToken": "{{pageToken}}",
+    "pageSize": "{{pageSize}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "p=e=>{...a&&s.set(\"pageToken\",a),void 0!==r&&s.set(\"pageSize\",String(r));...return`/integrations/${t}/sources/${n}/syncs${o?`?${o}`:\"\"}`}"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.get_source_sync",
+  "area": "Account and settings",
+  "name": "Get a data source sync job",
+  "description": "Returns the details of one sync job: type, trigger, status, error explanation and record statistics.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "source_id": {
+     "type": "string",
+     "description": "source id inside the integration"
+    },
+    "sync_job_id": {
+     "type": "string",
+     "description": "sync job id from the sync history"
+    }
+   },
+   "required": [
+    "integration_id",
+    "source_id",
+    "sync_job_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/sources/{source_id}/syncs/{sync_job_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getSyncJobDetails:e.query({query:e=>{let{integrationId:t,sourceId:n,syncJobId:a}=e;return`/integrations/${t}/sources/${n}/syncs/${a}`}"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.list_sync_error_samples",
+  "area": "Account and settings",
+  "name": "List sample records that failed in a sync",
+  "description": "Returns sample rows that could not be processed during a sync job, to help fix the mapping or the data.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "source_id": {
+     "type": "string",
+     "description": "source id inside the integration"
+    },
+    "sync_job_id": {
+     "type": "string",
+     "description": "sync job id from the sync history"
+    }
+   },
+   "required": [
+    "integration_id",
+    "source_id",
+    "sync_job_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/sources/{source_id}/syncs/{sync_job_id}/error-samples"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getSyncJobErrorSamples:e.query({query:e=>{let{sourceId:t,integrationId:n,syncJobId:a}=e;return`/integrations/${n}/sources/${t}/syncs/${a}/error-samples`}"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. Response read as items[]; samples can contain imported personal data."
+ },
+ {
+  "id": "inferred.ingestion.list_sync_destination_errors",
+  "area": "Account and settings",
+  "name": "List the destination errors of a sync",
+  "description": "Returns the reasons why records were rejected on the Brevo side during a sync job.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "integration_id": {
+     "type": "string",
+     "description": "data integration id"
+    },
+    "source_id": {
+     "type": "string",
+     "description": "source id inside the integration"
+    },
+    "sync_job_id": {
+     "type": "string",
+     "description": "sync job id from the sync history"
+    }
+   },
+   "required": [
+    "integration_id",
+    "source_id",
+    "sync_job_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/integrations/{integration_id}/sources/{source_id}/syncs/{sync_job_id}/destination-errors"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getSyncJobDestinationErrors:e.query({query:e=>{let{sourceId:t,integrationId:n,syncJobId:a}=e;return`/integrations/${n}/sources/${t}/syncs/${a}/destination-errors`}"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.list_target_object_definitions",
+  "area": "Account and settings",
+  "name": "List the Brevo objects a source can feed",
+  "description": "Lists the Brevo object types (contacts, companies, deals, custom objects...) that can receive ingested data.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/target-object-definitions"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getTargetObjectDefinitions:e.query({query:()=>\"/target-object-definitions\",transformResponse:e=>e.target_object_definitions?.map("
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.list_target_object_attributes",
+  "area": "Account and settings",
+  "name": "List the attributes of a target object",
+  "description": "Returns the attributes of a Brevo object type, and which groups of them are required, for the field mapping step of a source.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "target_object_definition_id": {
+     "type": "string",
+     "description": "id of the Brevo object type that receives the data"
+    }
+   },
+   "required": [
+    "target_object_definition_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/target-object-definitions/{target_object_definition_id}/attributes"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getMappingAttributes:e.query({query:e=>{let{targetObjectDefinitionId:t}=e;return`/target-object-definitions/${t}/attributes`}"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.create_target_object_attribute",
+  "area": "Account and settings",
+  "name": "Create an attribute on a target object",
+  "description": "Creates a new attribute on the Brevo object from the mapping step, so that an incoming field has somewhere to go.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "target_object_definition_id": {
+     "type": "string",
+     "description": "id of the Brevo object type that receives the data"
+    },
+    "body": {
+     "type": "object",
+     "description": "attribute definition (pass-through; the read side shows key, label, type)"
+    }
+   },
+   "required": [
+    "target_object_definition_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-ingestion-api-bff.brevo.com/target-object-definitions/{target_object_definition_id}/attributes",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "createTargetObjectAttribute:e.mutation({query:e=>{let{targetObjectDefinitionId:t,input:n}=e;return{url:`/target-object-definitions/${t}/attributes`,method:\"POST\",body:n}}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. Body fields not visible at the call site: pass-through object."
+ },
+ {
+  "id": "inferred.ingestion.list_assignable_attributes",
+  "area": "Account and settings",
+  "name": "List the attributes a field can be mapped to",
+  "description": "Given the fields of a source, returns which target-object attributes each one can be assigned to.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "target_object_definition_id": {
+     "type": "string",
+     "description": "id of the Brevo object type that receives the data"
+    },
+    "body": {
+     "type": "object",
+     "description": "source fields to evaluate (pass-through)"
+    }
+   },
+   "required": [
+    "target_object_definition_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-ingestion-api-bff.brevo.com/target-object-definitions/{target_object_definition_id}/assignable-attributes",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "m=e=>{let{targetObjectDefinitionId:t,input:n}=e;return{url:`/target-object-definitions/${t}/assignable-attributes`,method:\"POST\",body:n}} ... getAssignableAttributes:e.query({query:m"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. Read-only despite POST (defined as a query). Body fields not visible: pass-through object; response read as assignable_attributes."
+ },
+ {
+  "id": "inferred.ingestion.list_target_object_associations",
+  "area": "Account and settings",
+  "name": "List the associations of a target object",
+  "description": "Returns the associations a Brevo object type supports (to which objects, with which identifiers and cardinality), to link ingested records.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "target_object_definition_id": {
+     "type": "string",
+     "description": "id of the Brevo object type that receives the data"
+    }
+   },
+   "required": [
+    "target_object_definition_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/target-object-definitions/{target_object_definition_id}/associations"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getAssociationsByTargetObjectId:e.query({query:e=>{let{targetObjectDefinitionId:t}=e;return`/target-object-definitions/${t}/associations`}"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+ },
+ {
+  "id": "inferred.ingestion.validate_data_preparations",
+  "area": "Account and settings",
+  "name": "Validate the data preparation formulas of a source",
+  "description": "Checks the computed fields (formulas) defined in a source's data preparation step and returns, per field, validity, dependencies, resulting type and errors.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "data preparations to validate (pass-through)"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-ingestion-api-bff.brevo.com/validate-data-preparations",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "validatePreparations:e.mutation({query:e=>{let{input:t}=e;return{url:\"/validate-data-preparations\",method:\"POST\",body:t}}"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. Validation only, nothing is saved. Body fields not visible at the call site: pass-through object."
+ },
+ {
+  "id": "inferred.ingestion.get_formula_editor_config",
+  "area": "Account and settings",
+  "name": "Get the formula editor configuration",
+  "description": "Returns the configuration (available functions, fields and types) for the formula editor used in data preparations.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "editor context (pass-through)"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-ingestion-api-bff.brevo.com/cel-editor/config",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "d=e=>{let{input:t}=e;return{url:\"/cel-editor/config\",method:\"POST\",body:t}} ... generateCelEditorConfig:e.query({query:d})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. Read-only despite POST (defined as a query). Formulas are CEL expressions. Body fields not visible: pass-through object."
+ },
+ {
+  "id": "inferred.ingestion.generate_formula_with_ai",
+  "area": "Account and settings",
+  "name": "Generate a data preparation formula from a prompt (AI)",
+  "description": "Asks the AI assistant to write the formula of a computed field from a natural-language request and the list of source fields.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "context_field": {
+     "type": "string",
+     "description": "field the formula is written for"
+    },
+    "user_message": {
+     "type": "string",
+     "description": "what the formula should do, in plain language"
+    },
+    "source_fields": {
+     "type": "array",
+     "description": "fields available in the source"
+    },
+    "target_object_type": {
+     "type": "string",
+     "description": "Brevo object type the source feeds"
+    }
+   },
+   "required": [
+    "user_message"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://unified-ingestion-api-bff.brevo.com/prompt-to-code/invoke",
+   "body": {
+    "context_field": "{{context_field}}",
+    "user_message": "{{user_message}}",
+    "source_fields": "{{source_fields}}",
+    "target_object_type": "{{target_object_type}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "promptToCode:e.mutation({query:e=>{...return{url:\"/prompt-to-code/invoke\",method:\"POST\",body:{context_field:t,user_message:n,source_fields:a,target_object_type:r}}}})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. Generates text only; nothing is saved until the source is created or updated."
+ },
+ {
+  "id": "inferred.ingestion.get_my_ingestion_permissions",
+  "area": "Account and settings",
+  "name": "Get my permissions for the Data ingestion app",
+  "description": "Returns whether the current user is the owner or holds the app-store permissions (install, configure) required to open the Data ingestion app.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://unified-ingestion-api-bff.brevo.com/app-store-permissions"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "https://fe-unified-ingestion-customer-app.brevo.com",
+   "file": "discovery/bundles/raw/74ad32f2f7158008.js",
+   "snippet": "getAppStorePermissions:e.query({query:()=>\"/app-store-permissions\"})"
+  },
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The app reads isOwner and appStorePermissions from the response and shows a no-access page otherwise."
+ }
+]

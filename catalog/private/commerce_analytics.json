@@ -1,0 +1,1599 @@
+[
+ {
+  "id": "commerce_analytics.get_home_dashboard_info",
+  "name": "Get home dashboard account summary",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Account context the home dashboard is built from: user profile, activated apps, conversion currency, whether meetings/deals/campaigns are active. Use it to know what the account has switched on.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://onboarding-api-v2.brevo.com/dashboard-information",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "organization_id": "userInfo.organizationId",
+   "activated_apps": "userInfo.activatedApplications"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c192536"
+   ],
+   "ui_path": "Home",
+   "mark": "home.get_dashboard",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; userInfo.organizationId=10000001, 10 activated apps listed",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.list_home_widget_catalog",
+  "name": "List available home dashboard widgets",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Every widget that can be placed on the home dashboard (calendar, contacts, plan usage, last campaigns, transactional, deliverability...) with its widget_id. Use it to find the widget_id to add.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://onboarding-backend-api.brevo.com/homepage/widget/list",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "first_widget_id": "0.widget_id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c192716"
+   ],
+   "ui_path": "Home > Customize page > Manage widgets",
+   "mark": "home.get_dashboard",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "widget_id values seen: 1 calendar, 2 last campaigns, 3 contacts, 4 automation & transactional, 5 plan usage, 42 deliverability score.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; 6 widgets (ids 1,2,3,4,5,42) matching notes",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.list_home_widgets",
+  "name": "List the widgets on my home dashboard",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Widgets currently placed on the signed-in user's home dashboard, in order (sequence), each with its user_widget_id (needed to remove it).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://onboarding-backend-api.brevo.com/homepage/user/widget/list",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "first_user_widget_id": "0.user_widget_id",
+   "first_widget_id": "0.widget_id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c192684",
+    "c193320",
+    "c193567"
+   ],
+   "ui_path": "Home",
+   "mark": "home.get_dashboard",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; 6 user widgets with user_widget_id + widget_id",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.add_home_widget",
+  "name": "Add a widget to the home dashboard",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Places a widget on the signed-in user's home dashboard (appended at the end).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "widget_id": {
+     "type": "integer",
+     "description": "widget_id from commerce_analytics.list_home_widget_catalog that is not already in list_home_widgets",
+     "example": 42
+    }
+   },
+   "required": [
+    "widget_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "POST",
+   "url": "https://onboarding-backend-api.brevo.com/homepage/user/widget/manage",
+   "body": [
+    {
+     "widget_id": "{{widget_id}}",
+     "action": "add"
+    }
+   ],
+   "bodyType": "json",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "success": "success"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c193565"
+   ],
+   "ui_path": "Home > Customize page > Manage widgets > tick a widget > Confirm selection > Save page",
+   "mark": "home.add_widget",
+   "replay": "bin/brevo run add_home_widget {widget_id:4} -> success; list_home_widgets shows 20440707:4 again (the user_widget_id is reused, position restored)"
+  },
+  "notes": "The body is an array: the UI sends one entry per change when several widgets are toggled. Adding a widget that is already present is not deduplicated by the UI check; check list_home_widgets first. Per user, not per organization.",
+  "verification": {
+   "result": "skipped",
+   "status": 400,
+   "test": "Tried add widget_id 42 (already on dashboard) to create a removable duplicate of my own",
+   "confirmed_by": "list_home_widgets unchanged (6 widgets)",
+   "error": "{error: str}",
+   "diagnosis": "Server rejects duplicates (contradicts note that adds are not deduplicated). All 6 catalog widgets are already on the dashboard, so a real add needs removing a pre-existing widget first, which this run must not touch. Request shape was accepted far enough to reach the duplicate check.",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.remove_home_widget",
+  "name": "Remove a widget from the home dashboard",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Takes a widget off the signed-in user's home dashboard. It can be added back with add_home_widget.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "user_widget_id": {
+     "type": "integer",
+     "description": "user_widget_id from commerce_analytics.list_home_widgets",
+     "example": 20440708
+    },
+    "widget_id": {
+     "type": "integer",
+     "description": "widget_id of the same entry in list_home_widgets",
+     "example": 42
+    }
+   },
+   "required": [
+    "user_widget_id",
+    "widget_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "POST",
+   "url": "https://onboarding-backend-api.brevo.com/homepage/user/widget/manage",
+   "body": [
+    {
+     "user_widget_id": "{{user_widget_id}}",
+     "widget_id": "{{widget_id}}",
+     "action": "remove"
+    }
+   ],
+   "bodyType": "json",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "success": "success"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c193317"
+   ],
+   "ui_path": "Home > Customize page > Manage widgets > untick a widget > Confirm selection > Save page (or the Remove widget button on a card)",
+   "mark": "home.update_widgets",
+   "replay": "bin/brevo run remove_home_widget {user_widget_id:20440707, widget_id:4} -> success; list_home_widgets no longer had widget 4"
+  },
+  "notes": "Reordering widgets (drag and drop in Customize page) did not produce any request in two attempts, so no reorder action is recorded.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Only pre-existing widgets exist (no fixture could be created, see add_home_widget); removing one would touch an object this run did not create.",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.list_calendar_event_dates",
+  "name": "List days with planned events in the home calendar",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Days in a date range that have campaigns, tasks or meetings planned (the dots on the home calendar).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "startDate": {
+     "type": "string",
+     "description": "first day, YYYY-MM-DD",
+     "example": "2026-12-01"
+    },
+    "endDate": {
+     "type": "string",
+     "description": "last day, YYYY-MM-DD",
+     "example": "2026-12-31"
+    },
+    "timezone": {
+     "type": "string",
+     "description": "IANA time zone of the account",
+     "example": "America/Sao_Paulo"
+    }
+   },
+   "required": [
+    "startDate",
+    "endDate",
+    "timezone"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://onboarding-backend-api.brevo.com/events/dates",
+   "query": {
+    "startDate": "{{startDate}}",
+    "endDate": "{{endDate}}",
+    "timezone": "{{timezone}}"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c192708",
+    "c196095"
+   ],
+   "ui_path": "Home > calendar widget (month arrows)",
+   "mark": "home.get_dashboard",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "Returns an array of YYYY-MM-DD strings.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "startDate 2026-11-01..2026-12-31 and 2026-01-01..2027-12-31, timezone America/Sao_Paulo",
+   "confirmed_by": "200; array of dates, empty for this account (no calendar events)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.list_calendar_events",
+  "name": "List planned events for a day in the home calendar",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Campaigns, tasks and meetings planned for one day (\"Planned for today\" on the home calendar).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "startAt": {
+     "type": "integer",
+     "description": "start of the day, unix seconds",
+     "example": 1796180400
+    },
+    "endAt": {
+     "type": "integer",
+     "description": "end of the day, unix seconds",
+     "example": 1796266799
+    },
+    "date": {
+     "type": "string",
+     "description": "the day, YYYY-MM-DD",
+     "example": "2026-12-02"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "max items",
+     "example": 5
+    },
+    "eventType": {
+     "type": "string",
+     "description": "all or a single event type",
+     "example": "all"
+    },
+    "status": {
+     "type": "string",
+     "description": "event statuses, as the UI sends",
+     "example": "sent_queued"
+    }
+   },
+   "required": [
+    "startAt",
+    "endAt",
+    "date"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://onboarding-backend-api.brevo.com/events/list",
+   "query": {
+    "startAt": "{{startAt}}",
+    "endAt": "{{endAt}}",
+    "date": "{{date}}",
+    "limit": "{{limit}}",
+    "sort": "asc",
+    "eventType": "{{eventType}}",
+    "status": "{{status}}"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c192697",
+    "c196097"
+   ],
+   "ui_path": "Home > calendar widget > click a day",
+   "mark": "home.list_calendar_events",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "items is null when nothing matches.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "startAt/endAt for 2026-12-02 (unix s), date 2026-12-02, limit 5",
+   "confirmed_by": "200; {items:null}, documented behavior when nothing matches",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_home_campaign_status",
+  "name": "Check whether a campaign is scheduled",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Tells whether the account has at least one scheduled campaign (drives the home calendar empty state).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://onboarding-api-v2.brevo.com/dashboard-campaign-status",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "scheduled": "isCampaignScheduled"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c192711"
+   ],
+   "ui_path": "Home",
+   "mark": "home.get_dashboard",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; isCampaignScheduled=true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_home_contacts_summary",
+  "name": "Get contacts summary for the home dashboard",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Total contacts and contacts added in the last 30 days (Your contacts widget).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://onboarding-api-v2.brevo.com/dashboard-contacts",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "total": "totalContacts",
+   "last_30_days": "last30DaysData"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c192712"
+   ],
+   "ui_path": "Home > Your contacts widget",
+   "mark": "home.get_dashboard",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; totalContacts=5, last30DaysData=5",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_home_transactional_summary",
+  "name": "Get transactional email summary for the home dashboard",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Transactional emails sent, delivered %, estimated openers %, hard bounces and blocked (Automation & transactional widget).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://onboarding-api-v2.brevo.com/dashboard-transactional-stats",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "sent": "emailSent",
+   "delivered_pct": "delivered"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c192715"
+   ],
+   "ui_path": "Home > Automation and transactional widget",
+   "mark": "home.get_dashboard",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; emailSent=3, delivered 100%",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_deliverability_score_history",
+  "name": "Get email deliverability score history",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "History of the account's email deliverability score (Deliverability score widget).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://onboarding-backend-api.brevo.com/scores-history",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "data": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c192713"
+   ],
+   "ui_path": "Home > Deliverability score widget",
+   "mark": "home.get_dashboard",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; status + organization_id + data[] (empty: no scores yet)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_deliverability_score_days",
+  "name": "Get email deliverability score by day",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Daily deliverability score points for the home deliverability widget chart.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://onboarding-backend-api.brevo.com/scores-days",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "data": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c192714"
+   ],
+   "ui_path": "Home > Deliverability score widget",
+   "mark": "home.get_dashboard",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; status + organization_id + data{} (empty)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_feature_gates",
+  "name": "Get which sidebar features are plan-gated",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "For each optional product (conversions, analytics studio, coupons, product feeds, loyalty, rewards, custom objects...) whether it is disabled for the account plan and where the upgrade link goes. Check it before trying a gated action.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://sidebar-backend.brevo.com/sidebar/api/v2/brevo/config/listing",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "conversions_disabled": "brevo_analytics_conversions.isDisabled",
+   "loyalty_disabled": "brevo_loyalty.isDisabled"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c187471",
+    "c192633"
+   ],
+   "ui_path": "every app page (sidebar)",
+   "mark": "ecommerce.get_onboarding_state",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; per-feature gate config (conversions/loyalty disabled), consistent with free plan",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.export_sms_statistics_csv",
+  "name": "Export SMS campaign statistics (CSV)",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Downloads the SMS campaigns table of Marketing > Statistics for a date range as a semicolon-separated CSV (Campaign ID, name, send date, from, sent, delivered, bounces, replied).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "startDate": {
+     "type": "string",
+     "description": "YYYY-MM-DD",
+     "example": "2026-11-02"
+    },
+    "endDate": {
+     "type": "string",
+     "description": "YYYY-MM-DD",
+     "example": "2026-12-02"
+    }
+   },
+   "required": [
+    "startDate",
+    "endDate"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://marketing-report-statistics.brevo.com/campaigns/sms/csv",
+   "query": {
+    "startDate": "{{startDate}}",
+    "endDate": "{{endDate}}"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c195483"
+   ],
+   "ui_path": "Marketing > Statistics > SMS campaigns > Export (.csv file)",
+   "mark": "marketing_stats.export_sms_csv",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "Email counterpart: email_campaigns.export_marketing_statistics_csv; table data: email_campaigns.get_marketing_statistics (campaignType=email|sms). Response is CSV text; use --out to save it.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "startDate 2026-11-02, endDate 2026-12-02, --out csv",
+   "confirmed_by": "200; CSV text with header row (Campaign ID;Campaign Name;...); no SMS campaigns in range",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_ecommerce_settings",
+  "name": "Get ecommerce app settings",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Whether the ecommerce app is enabled, the store integration sync state, permissions and plan flags. Use it before any ecommerce action.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://analytics-api.brevo.com/settings",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "ecommerce_enabled": "ecommerce.ecommerce_enabled",
+   "free_plan": "plan.free"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c187343",
+    "c189913"
+   ],
+   "ui_path": "Commerce > E-commerce (and E-commerce > Settings)",
+   "mark": "ecommerce.get_settings",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "The response includes an account auth_token (a secret): never log or forward the raw body. This account has ecommerce_enabled=false and no store connected, so orders, products, coupons and feeds screens only show the \"Connect your store\" onboarding.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {} (body not logged: contains auth_token)",
+   "confirmed_by": "200; ecommerce_enabled=false, plan.free=true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_ecommerce_onboarding",
+  "name": "Get ecommerce onboarding state",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Whether a store is connected and whether the account is eligible for the guided ecommerce onboarding (and why not).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://analytics-api.brevo.com/v1/ecommerce-onboarding",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "store_connected": "store_connected",
+   "eligible": "onboarding_eligible",
+   "reason": "onboarding_ineligibility_reason"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c187381",
+    "c189954"
+   ],
+   "ui_path": "Commerce > E-commerce",
+   "mark": "ecommerce.get_onboarding_state",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "Observed: store_connected=false, onboarding_eligible=false, reason \"business_unit\".",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; store_connected=false, eligible=false, reason business_unit (as notes say)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.detect_store",
+  "name": "Detect the account's online store platform",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Checks whether Brevo detected a known store platform for the account (used to suggest the right plugin).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://analytics-api.brevo.com/store/detection",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "matched": "matched"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c187449"
+   ],
+   "ui_path": "Commerce > E-commerce",
+   "mark": "ecommerce.get_onboarding_state",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; {matched:false}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.list_store_plugins",
+  "name": "List ecommerce store plugins",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "The ecommerce platform plugins offered on the \"Connect your store\" screen (WooCommerce, Shopify, PrestaShop, Magento...).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string",
+     "description": "JSON array of app-store category ids; 12 is ecommerce",
+     "example": "[12]"
+    },
+    "offset": {
+     "type": "integer",
+     "description": "pagination offset",
+     "example": 0
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size",
+     "example": 100
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://app-store-backend.brevo.com/apps",
+   "query": {
+    "category": "{{category}}",
+    "offset": "{{offset}}",
+    "limit": "{{limit}}"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "total": "totalCount",
+   "first_app": "appList.0"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c187477"
+   ],
+   "ui_path": "Commerce > E-commerce > Choose your platform",
+   "mark": "ecommerce.get_onboarding_state",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "Installing a plugin connects a third-party store (integration): not executed.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "category [1 x int], offset 0, limit 20",
+   "confirmed_by": "200; appList of ecommerce apps (WooCommerce first) + totalCount",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_payments_account",
+  "name": "Get Brevo Payments account status",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Brevo Payments status: whether payments are enabled, KYC status and onboarding steps, currency, and whether a payment link was ever created.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://finance-service.brevo.com/account",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "payments_enabled": "isPaymentEnabled",
+   "kyc_status": "kycStatus",
+   "currency": "currencyCode"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c190370"
+   ],
+   "ui_path": "Commerce > Payments (app.brevo.com/payment)",
+   "mark": "view-payment",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "Response also echoes a session id (secret). Observed accountStatus \"demo\", kycStatus \"notStarted\": the Payments screens show \"Brevo Payments is not available\" so links, requests and transactions could not be opened.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {} (body not logged: contains sessionID)",
+   "confirmed_by": "200; accountStatus/kycStatus notStarted, currency EUR",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.list_loyalty_programs",
+  "name": "List loyalty programs",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Loyalty programs of the account (empty when the Loyalty app is not on the plan).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://loyalty-api.brevo.com/loyalty/programs",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "items": "items",
+   "first_program_id": "items.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getLPList",
+  "evidence": {
+   "captures": [
+    "c190718"
+   ],
+   "ui_path": "Commerce > Loyalty",
+   "mark": "view-loyalty",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "Loyalty is plan-gated (UI: \"Upgrade to Enterprise\"); the list endpoint still answers {items: []}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; {items: []} as notes say",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_loyalty_permissions",
+  "name": "Get my loyalty permissions",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Loyalty actions the signed-in user may perform (manage_program, publish_program, manage_balance, manage_tier, manage_rewards, manage_rules) and whether they are the owner.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://loyalty-api.brevo.com/loyalty/get-user-permissions",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "actions": "actions",
+   "is_owner": "is_owner"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c190782"
+   ],
+   "ui_path": "Commerce > Loyalty",
+   "mark": "view-loyalty",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; 6 actions, is_owner=true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_conversions_config",
+  "name": "Get conversions plan configuration",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Whether the account may use Conversions (user_type free/paid) and whether it is excluded from conversion tracking.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://conversions-backend.brevo.com/conversions-goals/config",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "user_type": "user_type"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c191384",
+    "c192216"
+   ],
+   "ui_path": "Analytics > Conversions",
+   "mark": "view-conversions",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "user_type \"free\": the Conversions screens show an upgrade page; app.brevo.com/conversions/goals shows \"Something went wrong\".",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; user_type free",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_analytics_studio_account",
+  "name": "Get Analytics Studio plan status",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Analytics Studio plan type and whether it is enabled for the organization.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://cdp-analytics-api.brevo.com/account",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "enabled": "analytics_enabled",
+   "plan": "analytics_plan_type"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c191621"
+   ],
+   "ui_path": "Analytics > Analytics studio",
+   "mark": "view-analytics",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "analytics_enabled=false on this plan: the page only offers \"Select Professional\" / \"Contact us\".",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; analytics_enabled=false, plan free",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_missions_organization",
+  "name": "Get Missions (AI sales agent) status",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Organization record of the AI assistant backend behind Missions: enterprise flag, lock state and whether Missions onboarding is done.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://ai-assistant-backend.brevo.com/organization",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "enterprise": "is_enterprise",
+   "onboarding_done": "mission_onboarding_done"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c191825"
+   ],
+   "ui_path": "Analytics > Missions (redirects to /missions/upgrade)",
+   "mark": "view-missions",
+   "replay": "bin/brevo run with new values (dates/params where it has inputs) -> 200 with the expected fields"
+  },
+  "notes": "",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "200; organization record, is_enterprise=false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.list_orders",
+  "name": "List ecommerce orders",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Orders synced from the connected store.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "period_from": {
+     "type": "string",
+     "description": "start date YYYY-MM-DD",
+     "example": "2026-11-01"
+    },
+    "period_to": {
+     "type": "string",
+     "description": "end date YYYY-MM-DD",
+     "example": "2026-12-02"
+    },
+    "period_field": {
+     "type": "string",
+     "description": "date field the period applies to",
+     "example": "created_at"
+    }
+   },
+   "required": [
+    "period_from",
+    "period_to",
+    "period_field"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://analytics-api.brevo.com/orders",
+   "query": {
+    "period_from": "{{period_from}}",
+    "period_to": "{{period_to}}",
+    "period_field": "{{period_field}}"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": "getOrders",
+  "evidence": {
+   "captures": [],
+   "ui_path": "Commerce > E-commerce > Orders",
+   "replay": "probe: without period_from/period_to/period_field the server answers 400 naming them; with them: 401 (no ecommerce on this account)"
+  },
+  "notes": "plan-gated: no store connected / ecommerce app disabled (UI shows \"Connect your store to Brevo\"); endpoint from catalog/inferred/static-commerce_loyalty.json Probe: without period_from/period_to/period_field the server answers 400 naming them; with them: 401 (no ecommerce on this account).",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred: skipped by test policy",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.list_products_performance",
+  "name": "List product performance",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Revenue and orders per product from the connected store.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "current_period_from": {
+     "type": "string",
+     "description": "YYYY-MM-DD",
+     "example": "2026-11-01"
+    },
+    "current_period_to": {
+     "type": "string",
+     "description": "YYYY-MM-DD",
+     "example": "2026-12-02"
+    }
+   },
+   "required": [
+    "current_period_from",
+    "current_period_to"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://analytics-api.brevo.com/products/performance",
+   "query": {
+    "current_period_from": "{{current_period_from}}",
+    "current_period_to": "{{current_period_to}}"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Commerce > E-commerce > Products",
+   "replay": "probe: 400 without current_period_from/current_period_to; with them: 401"
+  },
+  "notes": "plan-gated: no store connected / ecommerce app disabled (UI shows \"Connect your store to Brevo\"); endpoint from catalog/inferred/static-commerce_loyalty.json Probe: 400 without current_period_from/current_period_to; with them: 401.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred: skipped by test policy",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.list_coupon_collections",
+  "name": "List coupon collections",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Coupon collections used to insert unique coupon codes in campaigns.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://analytics-api.brevo.com/coupon_collections",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": "getCouponCollections",
+  "evidence": {
+   "captures": [],
+   "ui_path": "Commerce > E-commerce > Coupons",
+   "replay": "probe: 401"
+  },
+  "notes": "plan-gated: no store connected / ecommerce app disabled (UI shows \"Connect your store to Brevo\"); endpoint from catalog/inferred/static-commerce_loyalty.json; sidebar gate brevo_ecommerce_coupons.isDisabled=true Probe: 401.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred: skipped by test policy",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.create_coupon_collection",
+  "name": "Create a coupon collection",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Creates a coupon collection (name + default coupon) that campaigns can draw unique codes from.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "POST",
+   "url": "https://analytics-api.brevo.com/coupon_collections",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": "createCouponCollection",
+  "evidence": {
+   "captures": [],
+   "ui_path": "Commerce > E-commerce > Coupons > Create"
+  },
+  "notes": "plan-gated: no store connected / ecommerce app disabled (UI shows \"Connect your store to Brevo\"); endpoint from catalog/inferred/static-commerce_loyalty.json; sidebar gate brevo_ecommerce_coupons.isDisabled=true. Body shape unknown (public API createCouponCollection takes name, defaultCoupon).",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred: skipped by test policy",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.get_ecommerce_dashboard",
+  "name": "Get ecommerce performance dashboard",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Revenue, orders and attributed sales KPIs of the ecommerce dashboard.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "current_period_from": {
+     "type": "string",
+     "description": "YYYY-MM-DD",
+     "example": "2026-11-01"
+    },
+    "current_period_to": {
+     "type": "string",
+     "description": "YYYY-MM-DD",
+     "example": "2026-12-02"
+    },
+    "previous_period_from": {
+     "type": "string",
+     "description": "YYYY-MM-DD",
+     "example": "2026-10-01"
+    },
+    "previous_period_to": {
+     "type": "string",
+     "description": "YYYY-MM-DD",
+     "example": "2026-10-31"
+    }
+   },
+   "required": [
+    "current_period_from",
+    "current_period_to",
+    "previous_period_from",
+    "previous_period_to"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://analytics-api.brevo.com/dashboard/performance",
+   "query": {
+    "current_period_from": "{{current_period_from}}",
+    "current_period_to": "{{current_period_to}}",
+    "previous_period_from": "{{previous_period_from}}",
+    "previous_period_to": "{{previous_period_to}}"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Commerce > E-commerce > Dashboard",
+   "replay": "probe: 400 without the four period params; with them: 401"
+  },
+  "notes": "plan-gated: no store connected / ecommerce app disabled (UI shows \"Connect your store to Brevo\"); endpoint from catalog/inferred/static-commerce_loyalty.json Probe: 400 without the four period params; with them: 401.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred: skipped by test policy",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.create_loyalty_program",
+  "name": "Create a loyalty program",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Creates a loyalty program draft.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "POST",
+   "url": "https://loyalty-api.brevo.com/loyalty/programs",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": "createNewLP",
+  "evidence": {
+   "captures": [],
+   "ui_path": "Commerce > Loyalty"
+  },
+  "notes": "plan-gated: Enterprise (UI: \"Upgrade to Enterprise\" on Commerce > Loyalty). Body shape not observed.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred: skipped by test policy",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.list_wallet_passes",
+  "name": "List wallet passes",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Apple/Google Wallet passes (loyalty cards, coupons) of the account.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://wallet-app.brevo.com/passes",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Commerce > Wallet",
+   "replay": "probe: 200 {passes:[], total:0, pageSize:9}: the read works even though the Wallet screen is blank; never seen in UI traffic, so it stays inferred"
+  },
+  "notes": "plan-gated: app.brevo.com/wallet renders an empty page and makes no wallet-app call on this account (Wallet not activated). Probe: 200 {passes:[], total:0, pageSize:9}: the read works even though the Wallet screen is blank; never seen in UI traffic, so it stays inferred.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred: skipped by test policy",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.list_conversion_goals",
+  "name": "List conversion goals",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Conversion goals with their revenue and conversion counts.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "model": {
+     "type": "integer",
+     "description": "attribution model id (positive integer)",
+     "example": 1
+    }
+   },
+   "required": [
+    "model"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://conversions-backend.brevo.com/conversions-goals/list",
+   "query": {
+    "model": "{{model}}"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Analytics > Conversions > Goals",
+   "replay": "probe: 400 \"invalid model\" without model; with model=1: 422 operation_not_allowed"
+  },
+  "notes": "plan-gated: upgrade required (UI \"Upgrade\" on Analytics > Conversions; sidebar redirect billing/account/plans/upgrade). Probe: 400 \"invalid model\" without model; with model=1: 422 operation_not_allowed.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred: skipped by test policy",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ },
+ {
+  "id": "commerce_analytics.create_conversion_goal",
+  "name": "Create a conversion goal",
+  "area": "Ecommerce, payments, loyalty & analytics",
+  "description": "Defines a conversion goal (event, value attribute) to attribute revenue to campaigns.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "POST",
+   "url": "https://conversions-backend.brevo.com/conversions-goals/create",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Analytics > Conversions > Create goal"
+  },
+  "notes": "plan-gated: upgrade required (Analytics > Conversions). Body shape not observed.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred: skipped by test policy",
+   "ts": "2026-12-03T01:29:57+00:00",
+   "file": "verification/commerce_analytics.jsonl"
+  }
+ }
+]

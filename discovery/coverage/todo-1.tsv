@@ -1,0 +1,177 @@
+contacts.contact_directory.list_contacts	List contacts	CRM > Contacts (https://app.brevo.com/contact/list)	getContacts
+contacts.contact_directory.search_contacts_by_keyword	Search contacts by keyword	CRM > Contacts > search box	
+contacts.contact_directory.filter_contacts_with_segment_conditions	Filter contacts with segment conditions	CRM > Contacts > Add filter	getContacts
+contacts.contact_directory.load_list_or_segment_on_contacts_page	Load a list or a segment on the Contacts page	CRM > Contacts > Load a list or a segment	getContactsFromList,getContacts
+contacts.contact_directory.save_contact_filter_as_segment	Save a contact filter as a segment	CRM > Contacts > Add filter > Save as segment	
+contacts.contact_directory.view_contact_details_page	View a contact details page	CRM > Contacts > click the contact	getContactInfo
+contacts.contact_directory.view_contact_s_subscription_status_per_channel	View a contact's subscription status per channel	CRM > Contacts > Blocklisted column; contact details > Preferences tab	getContactInfo
+contacts.contact_directory.create_contact	Create a contact	CRM > Contacts > Create a contact (https://app.brevo.com/contact/list)	createContact
+contacts.contact_directory.create_transaction_for_contact_manually	Create a transaction for a contact manually	CRM > Contacts > contact > Transactions section > Manage transactions > Create new transaction || contact details > Statistics > Transactions	
+contacts.contact_directory.customize_and_reorder_attribute_columns_on_contacts_page	Customize and reorder the attribute columns on the Contacts page	CRM > Contacts > Customize columns > Save || CRM > Contacts > edit columns	
+contacts.contact_directory.edit_definition_of_unengaged_contacts_segment	Edit the definition of the unengaged contacts segment	Unengaged Contacts setting (https://my.brevo.com/users/list/q/unengaged-segment)	
+contacts.contact_directory.create_segment_from_pre_made_ecommerce_segment	Create a segment from a pre-made ecommerce segment	Contacts > Segments (https://app.brevo.com/contact/segment) > Create a segment > Ecommerce tab	
+contacts.contact_listing.view_contacts	View the contact listing and total contact count by channel	CRM > Contacts (https://app.brevo.com/contact/list)	getContacts
+contacts.contact_listing.search_contacts	Search contacts by name, email, SMS, WhatsApp or landline number	CRM > Contacts > search bar (https://app.brevo.com/contact/list)	
+contacts.contact_listing.load_list_or_segment	Load a list or a saved segment in the contact listing	CRM > Contacts > Load a list or a segment	getContactsFromList
+contacts.contact_listing.filter_contacts	Filter the contact listing with ad-hoc conditions (Add filter, AND/OR)	CRM > Contacts > Add filter	
+contacts.contact_import.import_contacts_from_file_or_by_copy_paste	Import contacts from a file or by copy/paste	CRM > Contacts > Import contacts; Lists > three-dot menu > Import contacts to the list	importContacts
+contacts.contact_import.erase_existing_contact_attribute_data_by_importing_empty_fields	Erase existing contact attribute data by importing empty fields	CRM > Contacts > Import contacts > Finalize your import > Import empty fields to erase existing attribute data	importContacts
+contacts.contact_import.import_list_of_blocklisted_contacts	Import a list of blocklisted contacts	CRM > Contacts > Import contacts > Finalize your import > Blocklist the imported Email / SMS / WhatsApp contacts	importContacts
+contacts.contact_import.view_contact_import_report	View a contact import report	Import confirmation banner > See import report; bell icon > last notification || import banner > See import report, or Notifications bell	
+contacts.contact_import.download_contact_import_report_pdf_or_its_error_table	Download a contact import report (PDF) or its error table	Contact import report > printer icon > Save as PDF	
+contacts.import_updates.reimport_contacts_to_update	Re-import a contact file to update existing contacts (update attributes, erase with empty fields, blocklist)	Contacts > Import contacts > Finalize your import > Contacts management	importContacts
+contacts.import_updates.import_blocklisted_contacts	Import a file of contacts as blocklisted	Contacts > Import contacts > Finalize your import > Blocklist the imported Email contacts	importContacts
+contacts.subscription_status_and_blocklist.blocklist_contact_from_email_sms_or_whatsapp_campaigns_or_push_notifications	Blocklist a contact from email, SMS, or WhatsApp campaigns or push notifications	CRM > Contacts > contact > Preferences tab > Campaigns and automations > Blocklisted	updateContact
+contacts.subscription_status_and_blocklist.resubscribe_blocklisted_contact_to_email_sms_or_whatsapp_campaigns_or_push_notifications	Resubscribe a blocklisted contact to email, SMS, or WhatsApp campaigns or push notifications	CRM > Contacts > contact > Preferences tab > Campaigns and automations > Subscribed	updateContact
+contacts.subscription_status_and_blocklist.edit_contact_s_consent_groups	Edit a contact's consent groups	CRM > Contacts > contact > Preferences tab > edit icon || contact details > Preferences tab > edit icon	
+contacts.subscription_status_and_blocklist.block_transactional_emails_to_contact_all_or_selected_senders	Block transactional emails to a contact (all or selected senders)	CRM > Contacts > contact > Preferences tab > Transactional > Transactional emails > Blocklisted; pen icon next to Senders	
+contacts.subscription_status_and_blocklist.approve_transactional_emails_to_blocked_contact_all_or_selected_senders	Approve transactional emails to a blocked contact (all or selected senders)	CRM > Contacts > contact > Preferences tab > Transactional > Transactional emails > Subscribed	unblockOrResubscribeATransactionalContact
+contacts.subscription_status_and_blocklist.block_or_approve_transactional_sms_to_contact	Block or approve transactional SMS to a contact	CRM > Contacts > contact > Preferences tab > Transactional > Transactional SMS	
+contacts.subscription_status_and_blocklist.blocklist_multiple_contacts_from_email_campaigns	Blocklist multiple contacts from email campaigns	CRM > Contacts > select contacts > Blocklist	updateBatchContacts
+contacts.subscription_status_and_blocklist.view_contacts_blocklisted_from_email_sms_or_whatsapp_campaigns	View contacts blocklisted from email, SMS, or WhatsApp campaigns	CRM > Contacts > Add filter > Email / SMS / WhatsApp campaigns subscriptions > Blocklisted	
+contacts.subscription_status_and_blocklist.view_contacts_who_unsubscribed_from_campaigns_or_transactional_emails	View contacts who unsubscribed from campaigns or transactional emails	CRM > Contacts > Add a filter > Email / SMS / WhatsApp > Unsubscribed	
+contacts.lists_and_folders.list_sort_and_search_contact_lists	List, sort, and search contact lists	CRM > Contacts > Lists (https://app.brevo.com/contact/list-listing)	getLists,getFolderLists
+contacts.lists_and_folders.create_folder	Create a folder	CRM > Contacts > Lists > folder dropdown > Create a new folder	createFolder
+contacts.lists_and_folders.rename_folder	Rename a folder	CRM > Contacts > Lists > folder dropdown > select folder > Edit folder	updateFolder
+contacts.lists_and_folders.delete_folder_and_its_lists	Delete a folder and its lists	CRM > Contacts > Lists > folder dropdown > select folder > Delete folder	deleteFolder
+contacts.lists_and_folders.create_list	Create a list	CRM > Contacts > Lists > Create a list	createList
+contacts.lists_and_folders.duplicate_list	Duplicate a list	CRM > Contacts > Lists > three-dot menu > Duplicate	
+contacts.lists_and_folders.rename_list	Rename a list	CRM > Contacts > Lists > three-dot menu > Rename	updateList
+contacts.lists_and_folders.move_list_to_another_folder	Move a list to another folder	CRM > Contacts > Lists > three-dot menu > Move	updateList
+contacts.lists_and_folders.delete_list	Delete a list	CRM > Contacts > Lists > three-dot menu > Delete list	deleteList
+contacts.lists_and_folders.configure_list_s_custom_campaign_settings_from_name_from_email_reply_to_header_footer_description	Configure a list's custom campaign settings (From name, From email, Reply-to, header, footer, description)	CRM > Contacts > Lists > three-dot menu > List settings	
+contacts.lists_and_folders.remove_list_s_contacts_from_all_other_lists	Remove a list's contacts from all other lists	CRM > Contacts > Lists > three-dot menu > List settings > Delete contacts that are in this list from other lists	
+contacts.lists_and_folders.remove_from_list_contacts_that_exist_in_other_lists	Remove from a list the contacts that exist in other lists	CRM > Contacts > Lists > three-dot menu > List settings > Delete contacts that exist in other lists from this list	
+contacts.lists_and_folders.add_existing_contacts_to_one_or_several_lists	Add existing contacts to one or several lists	CRM > Contacts > select contacts > Add to a list(s)	addContactToList
+contacts.lists_and_folders.move_contacts_from_one_list_to_another	Move contacts from one list to another	CRM > Contacts > load a list > select contacts > Add to a list(s) > Remove also the contacts from this list	addContactToList,removeContactFromList
+contacts.lists_and_folders.remove_contacts_from_one_list_or_from_all_lists	Remove contacts from one list or from all lists	CRM > Contacts > load a list > select contacts > More actions > Remove from list(s)	removeContactFromList
+contacts.lists_and_folders.create_new_list_from_segment_of_contacts	Create a new list from a segment of contacts	CRM > Contacts > load a segment > select all contacts > Add to a list(s) > Add a new list	createList,addContactToList
+contacts.lists_and_folders.split_segment_into_lists	Split a segment into lists	CRM > Contacts > Segments (https://app.brevo.com/contact/segment) > three-dot icon > Split into lists	
+contacts.lists_and_folders.set_up_test_list_for_test_emails	Set up the test list for test emails	Settings > Campaigns (https://my.brevo.com/users/settings) > Test List > Set up	
+contacts.lists.delete_duplicate_contacts	Delete duplicate contacts between a list and other lists (List settings)	Lists (https://my.brevo.com/lists) > Actions > List settings	
+contacts.lists.view_archived_dynamic_lists	View legacy dynamic lists (now static) in the Dynamic Lists folder	CRM > Contacts > Lists (https://app.brevo.com/contact/list-listing) > Dynamic Lists folder	getFolderLists
+contacts.consent_groups.activate_consent_groups_feature	Activate the consent groups feature	Settings > Contacts > Consent groups (https://app.brevo.com/contact/settings/consent-groups)	
+contacts.consent_groups.list_consent_groups	List consent groups	CRM > Contacts > Consent groups (https://app.brevo.com/contact/consent-groups)	getConsentGroups
+contacts.consent_groups.view_contacts_of_consent_group	View the contacts of a consent group	CRM > Contacts > Consent groups > click the consent group name	getConsentGroup
+contacts.consent_groups.create_consent_group	Create a consent group	CRM > Contacts > Consent groups > + Create consent groups	createConsentGroup
+contacts.consent_groups.add_contacts_to_consent_group	Add contacts to a consent group	CRM > Contacts > select contacts > More actions > Add to consent group	
+contacts.consent_groups.edit_consent_group	Edit a consent group	CRM > Contacts > Consent groups > three-dot icon > edit	updateConsentGroup
+contacts.consent_groups.delete_consent_group	Delete a consent group	CRM > Contacts > Consent groups > three-dot icon > delete	deleteConsentGroup
+contacts.contact_attributes.view_contact_attributes_and_their_category_value_ids	View contact attributes and their category value IDs	Settings > Contacts > Contact attributes (https://my.brevo.com/lists/add-attributes)	getAttributes
+contacts.contact_attributes.create_custom_contact_attribute	Create a custom contact attribute	Settings > Contacts > Contact attributes > Normal Attributes tab > + Add a new attribute || Settings > Contacts > Contact attributes (https://my.brevo.com/lists/add-attributes)	createAttribute
+contacts.contact_attributes.edit_categories_of_category_or_multiple_choice_contact_attribute	Edit the categories of a category or multiple-choice contact attribute	Settings > Contacts > Contact attributes > Normal Attributes tab > three-dot icon > Edit > Save	updateAttribute
+contacts.contact_attributes.delete_custom_contact_attribute	Delete a custom contact attribute	Settings > Contacts > Contact attributes > Normal Attributes tab > three-dot icon > Delete	deleteAttribute
+contacts.contact_attributes.create_transactional_attribute	Create a transactional attribute	Settings > Contacts > Contact attributes > Transactional Attributes tab > + Add a new attribute > OK	createAttribute
+contacts.contact_attributes.delete_transactional_attribute	Delete a transactional attribute	Settings > Contacts > Contact attributes > Transactional Attributes tab > cross icon	deleteAttribute
+contacts.contact_attributes.list_calculated_values	List calculated values	Settings > Contacts > Calculated values (https://app.brevo.com/contact/settings/calculated-values)	
+contacts.contact_attributes.create_calculated_value_with_ai_or_from_template	Create a calculated value with AI or from a template	Settings > Contacts > Calculated values > Create calculated value || Settings > Contacts > Calculated values (https://app.brevo.com/contact/settings/calculated-values) > Create calculated value > Generate with AI || Settings > Contacts > Calculated values > Create calculated value > With a template	
+contacts.contact_attributes.delete_calculated_value	Delete a calculated value	Settings > Contacts > Calculated values > list	
+contacts.contact_attributes.view_available_contact_scores	View the available contact scores	Settings > Contacts > Scores (https://app.brevo.com/contact/settings/scores)	
+contacts.contact_attributes.choose_scores_shown_on_contact_details_pages	Choose the scores shown on contact details pages	Attributes visible on contact details pages (https://app.brevo.com/contact/settings/visible-attributes)	
+contacts.contact_attributes.change_calculation_window_of_score	Change the calculation window of a score	Settings > Contacts > Scores (https://app.brevo.com/contact/settings/scores)	
+contacts.contact_attributes.edit_transactional_attribute	Edit a transactional attribute	Settings > Contacts > Contact attributes > Transactional Attributes tab > edit (article heading 'Edit a transactional attribute')	updateAttribute
+contacts.custom_objects.list_custom_objects_with_their_record_counts	List custom objects with their record counts	CRM > Custom objects (https://app.brevo.com/objects/list)	
+contacts.custom_objects.create_custom_object_names_primary_attribute_associations	Create a custom object (names, primary attribute, associations)	Custom objects settings (https://app.brevo.com/objects/settings) > Create custom objects	
+contacts.custom_objects.create_attribute_for_custom_object	Create an attribute for a custom object	Settings > Custom objects (https://app.brevo.com/objects/settings) > object > Attributes tab	
+contacts.custom_objects.rename_custom_object_attribute	Rename a custom object attribute	Settings > Custom objects > object > Attributes tab > three-dot icon	
+contacts.custom_objects.set_custom_object_attribute_as_primary_attribute	Set a custom object attribute as the primary attribute	Settings > Custom objects > object > Attributes tab > three-dot icon	
+contacts.custom_objects.delete_custom_object_attribute	Delete a custom object attribute	Settings > Custom objects > object > Attributes tab > three-dot icon	
+contacts.custom_objects.create_association_between_custom_object_and_contacts_or_another_object	Create an association between a custom object and contacts or another object	Settings > Custom objects > object > Associations tab	
+contacts.custom_objects.list_records_of_custom_object	List the records of a custom object	CRM > Custom objects (https://app.brevo.com/objects/list) > click the object name	getrecords
+contacts.custom_objects.view_custom_object_record_details_page	View a custom object record details page	CRM > Custom objects > object > click the record name	
+contacts.custom_objects.customize_columns_of_custom_object_s_records_page	Customize the columns of a custom object's records page	CRM > Custom objects > object > Customize columns	
+contacts.custom_objects.create_custom_object_record	Create a custom object record	CRM > Custom objects > object > Create record	upsertrecords
+contacts.custom_objects.edit_custom_object_record	Edit a custom object record	CRM > Custom objects > object > record > Information section > Save	upsertrecords
+contacts.custom_objects.associate_contacts_with_custom_object_record	Associate contacts with a custom object record	CRM > Custom objects > object > record > Associations section	
+contacts.custom_objects.edit_or_remove_association_of_custom_object_record	Edit or remove an association of a custom object record	CRM > Custom objects > object > record > Associations section > pen icon / three-dot icon	
+contacts.custom_objects.delete_custom_object_records	Delete custom object records	CRM > Custom objects > object > select records > Delete	batchDeleteObjectRecords
+contacts.custom_objects.api_get_associated_records	Get the records associated with an object record	(no help-center article; public API only: GET /objects/{object_type}/associated-records)	getAssociatedRecords
+contacts.bulk_actions.add_contacts_to_list	Add or move selected contacts to an existing or new list	CRM > Contacts > select contacts > Add to list	addContactToList
+contacts.bulk_actions.blocklist_contacts	Blocklist selected contacts (type the count to confirm)	CRM > Contacts > select contacts > Blocklist	updateBatchContacts
+contacts.bulk_actions.edit_attribute_for_contacts	Set one attribute (date, boolean or category) to the same value for selected contacts	CRM > Contacts > select contacts > More actions > Edit > Update	updateBatchContacts
+contacts.bulk_actions.assign_contact_owner	Assign an owner (user) to selected contacts, or remove the owner (No owner)	CRM > Contacts > select contacts > More actions > Assign	
+contacts.bulk_actions.copy_sms_to_whatsapp	Copy the SMS attribute of selected contacts into their WhatsApp attribute	CRM > Contacts > select contacts > More actions || Contacts > select contacts > More action > Copy SMS number to WhatsApp > confirm consent > Copy	
+contacts.bulk_actions.export_contacts	Export contacts (all, a loaded list/segment, or a selection) as CSV with chosen attributes and separator	CRM > Contacts > select contacts > More actions > Export > Start export	requestContactExport
+contacts.bulk_actions.save_export_preferences	Save contact export attributes and file setup as default (Remember my preferences)	CRM > Contacts > More actions > Export > Remember my preferences for next time	
+contacts.bulk_actions.download_contact_export	Download a finished contact export file from Notifications	Notifications bell (https://app.brevo.com/notifications)	
+contacts.bulk_actions.delete_contacts	Permanently delete selected contacts (type the count to confirm)	CRM > Contacts > select contacts > More actions > Delete permanently	
+contacts.filters_and_bulk_edits.filter_contacts_by_link_clicked_in_an_email	Filter contacts by link clicked in an email	CRM > Contacts > Add filter > Marketing > Email > Link clicked in an email	
+contacts.filters_and_bulk_edits.add_selected_contacts_to_a_new_list	Add selected contacts to a new list	Contacts > Select all > Add to a list(s) > Add a new list > Create > Add	createList,addContactToList
+contacts.filters_and_bulk_edits.filter_contacts_by_soft_or_hard_bounce	Filter contacts by soft or hard bounce	CRM > Contacts > Add filter > Marketing > Email > Email classed as soft bounce or hard bounce	
+contacts.filters_and_bulk_edits.view_bounce_details_in_a_contact_s_history	View bounce details in a contact's history	Contact details > History > bounce event > Show details	
+contacts.filters_and_bulk_edits.bulk_update_the_pixel_tracking_consent_attribute	Bulk-update the pixel tracking consent attribute	Contacts > Select all contacts > More actions > Edit > PIXEL TRACKING CONSENT > Update	
+contacts.contact_details.view_contact_details	Open a contact's details page (overview)	CRM > Contacts > click contact	getContactInfo
+contacts.contact_details.update_contact_attributes	Edit a single contact's attributes from the Information section	CRM > Contacts > contact > Information > edit field > Save	updateContact
+contacts.contact_details.generate_contact_summary	Generate an AI summary of a contact	contact details > Contact summary > Generate summary	
+contacts.contact_details.enrich_contact_with_aura	Enrich a contact's information with Aura (AI)	contact details page	
+contacts.contact_details.view_contact_history	View and filter a contact's activity history (notes, marketing, revenue, 1-to-1, updates)	contact details > History tab	
+contacts.contact_details.view_contact_statistics	View a contact's email campaign, transaction and e-commerce statistics	contact details > Statistics	getContactStats
+contacts.contact_details.manage_contact_lists	Add a contact to lists (or create one) and remove it from lists	contact details > Lists tab > Manage lists > Save changes	addContactToList,removeContactFromList
+contacts.contact_details.update_contact_subscriptions	Set a contact's email, SMS, WhatsApp or push campaign status to Subscribed or Blocklisted	contact details > Preferences tab > Campaigns and automations	updateContact
+contacts.contact_details.edit_contact_transactional_senders	Edit the transactional senders a contact is subscribed to	contact details > Preferences tab > Transactional > edit icon	
+contacts.contact_details.manage_contact_associations	Add or remove companies and deals associated with a contact	contact details > Associated objects	linkAndUnlinkCompanyWithContactAndDeal,linkAndUnlinkADealWithContactsAndCompanies
+contacts.contact_details.add_contact_to_automation	Manually add a contact to an active automation	contact details > More > Add to automation	
+contacts.contact_details.remove_contact_from_automation	Remove a contact from an active automation	contact details > Active automations	
+contacts.contact_details.delete_contact	Permanently delete a single contact	contact details > three-dot icon > Delete permanently	deleteContact
+contacts.contact_settings.configure_pixel_tracking_consent	Activate per-contact pixel tracking consent and set the default for unknown-consent contacts	Settings > Contacts > Per-contact pixel tracking consent (https://app.brevo.com/contact/settings/pixel-tracking-consent)	
+contacts.contact_settings.view_daily_exports	View previously exported daily export lists (feature deprecated)	Contacts > Settings > Daily exports (https://app.brevo.com/contact/settings/daily-exports)	
+contacts.contact_settings.customize_unengaged_criteria	Customize the criteria that define unengaged contacts	Unengaged Contacts page (https://my.brevo.com/users/list/q/unengaged-segment)	
+contacts.contact_settings.activate_geolocation	Activate geolocation (store last detected location in contact records)	Settings > Contacts > Last detected location (https://app.brevo.com/contact/settings/location) > Store location in records	
+contacts.contact_settings.deactivate_geolocation	Deactivate geolocation (stop updating location in records)	Settings > Contacts > Last detected location > Stop updating location in records	
+contacts.segments.create_segment	Create and save a segment from scratch (conditions joined with AND/OR, name, category)	CRM > Contacts > Segments > Create a segment > Create segment from scratch (https://app.brevo.com/contact/segment), or CRM > Contacts > Add filter > Save as segment	
+contacts.segments.generate_segment_with_aura	Generate a segment from a natural-language prompt with Aura	CRM > Contacts > Generate segment	
+contacts.segments.create_segment_from_template	Create a segment from a segment template (optionally tailored)	CRM > Contacts > Segments > + Create a segment > domain tab > template > Save segment	
+contacts.segments.list_segments	View and search the segments listing (by name, ID or folder)	CRM > Contacts > Segments (https://app.brevo.com/contact/segment)	getSegments
+contacts.segments.view_segment_conditions	View the conditions of a segment	CRM > Contacts > Segments > click segment name	
+contacts.segments.edit_segment	Edit a segment's conditions	CRM > Contacts > Segments > click segment name > Update segment	
+contacts.segments.duplicate_segment	Duplicate a segment into a folder	CRM > Contacts > Segments > three dots > Duplicate > Duplicate segment	
+contacts.segments.rename_segment	Rename a segment	CRM > Contacts > Segments > three dots > Rename > Rename segment	
+contacts.segments.move_segment	Move a segment to another folder	CRM > Contacts > Segments > three dots > Move segment	
+contacts.segments.delete_segment	Delete a segment	CRM > Contacts > Segments > three dots > Delete segment	
+contacts.segments.split_segment_into_lists	Split a segment into randomized lists	CRM > Contacts > Segments > segment actions > split into lists	
+contacts.segments.view_archived_filters	View legacy saved filters and dynamic-list filters (non-editable archived segments)	CRM > Contacts > Segments > Archived Filters / Dynamic List filters folders	
+contacts.segments.segment_back_in_stock_shoppers	Segment shoppers by back-in-stock events or create a pre-made back-in-stock segment	Contacts > Add filter > Contact events > Other events > product_alert, or Segments > Create a segment > Ecommerce tab	
+contacts.segments.create_a_segment_of_contacts_by_transactional_email_tag	Create a segment of contacts by transactional email tag	Segments > Create a segment > + Add a filter > Email > event > Transactional email > Email tag > Is exactly > tags > Save as segment	
+contacts.segment_folders.create_segment_folder	Create a segment folder	CRM > Contacts > Segments > All folders > + Create a new folder	
+contacts.segment_folders.rename_segment_folder	Rename a segment folder	CRM > Contacts > Segments > All folders > folder > Edit folder	
+contacts.segment_folders.delete_segment_folder	Delete a segment folder together with its segments	CRM > Contacts > Segments > All folders > folder > Delete folder > Delete folder and segments	
+contacts.views.create_view	Create a saved view (filters, columns, sorting) for contacts, deals or companies	CRM > Contacts / Deals / Companies > plus icon next to Views tabs > Create view || CRM > Contacts / Deals / Companies > plus icon next to the Views tabs > Create view	
+contacts.views.save_view	Save changes to a view, or save it as a new view	view tab > save icon > Save changes / Save as new view || View tab > save icon > Save changes || View tab > save icon > Save as new view	
+contacts.views.toggle_view_tab	Display (add) or close a view tab	plus icon next to tabs > select view, or cross icon on tab || Views tabs > plus icon / cross icon	
+contacts.views.rename_view	Rename a view	gear icon next to tabs > three-dot icon > Rename || Views tabs > gear icon > Actions > Rename	
+contacts.views.delete_view	Delete a view	gear icon next to tabs > three-dot icon > Delete || Views tabs > gear icon > Actions > Delete	
+contacts.whatsapp_and_sms_contact_data.create_a_contact_with_a_whatsapp_number	Create a contact with a WhatsApp number	Contacts > Create a contact > WHATSAPP field > Create a contact	createContact
+contacts.whatsapp_and_sms_contact_data.add_a_whatsapp_number_to_an_existing_contact	Add a WhatsApp number to an existing contact	Contacts > contact > WHATSAPP field > Save changes	updateContact
+contacts.whatsapp_and_sms_contact_data.filter_contacts_who_soft_or_hard_bounced_on_an_sms_campaign	Filter contacts who soft or hard bounced on an SMS campaign	Contacts > + Add a filter > SMS > SMS classed as soft/hard bounce > SMS Name	
+contacts.whatsapp_and_sms_contact_data.view_sms_bounce_details_in_contact_history	View SMS bounce details in contact history	Contact > History > Marketing tab > SMS campaign event > Show details	
+contacts.contacts_and_lists.import_contacts_from_a_csv_file	Import contacts from a CSV file	CRM > Contacts > Import contacts	importContacts
+contacts.contacts_and_lists.view_the_contacts_of_a_list	View the contacts of a list	CRM > Contacts > Lists (https://app.brevo.com/contact/list-listing) > folder > list	getContactsFromList
+contacts.contacts_and_lists.filter_contacts_by_an_attribute_value	Filter contacts by an attribute value	CRM > Contacts > Load a list or a segment > Add filter > Contact attributes > attribute (e.g. SF_ENTITY_TYPE)	
+contacts.contacts_and_lists.filter_contacts_by_a_loyalty_condition	Filter contacts by a loyalty condition	CRM > Contacts > Add filters > Loyalty > condition (e.g. Balance value updated)	
+contacts.contacts_and_lists.view_a_contact_s_details_and_event_history	View a contact's details and event history	CRM > Contacts > contact (Information, Overview, History)	getContactInfo
+contacts.contacts_api.api_delete_multi_attribute_options	Delete a multiple-choice attribute option	(no help-center article; public API only: DELETE /contacts/attributes/{attributeType}/{multipleChoiceAttribute}/{multipleChoiceAttributeOption})	deleteMultiAttributeOptions
+contacts.contacts_api.api_create_doi_contact	Create Contact via DOI (Double-Opt-In) Flow	(no help-center article; public API only: POST /contacts/doubleOptinConfirmation)	createDoiContact
+contacts.contacts_api.api_get_folders	Get all folders	(no help-center article; public API only: GET /contacts/folders)	getFolders
+contacts.contacts_api.api_get_folder	Returns a folder's details	(no help-center article; public API only: GET /contacts/folders/{folderId})	getFolder
+contacts.contacts_api.api_get_list	Get a list's details	(no help-center article; public API only: GET /contacts/lists/{listId})	getList
+sales_crm.companies.list_companies	List companies	CRM > Companies (https://app.brevo.com/companies)	getAllCompanies
+sales_crm.companies.filter_companies_by_attributes	Filter companies by attributes	CRM > Companies > Filter > Attributes	getAllCompanies
+sales_crm.companies.view_company_details_page	View a company details page	CRM > Companies > click the company name	getACompany
+sales_crm.companies.create_company	Create a company	CRM > Companies > Create company (https://app.brevo.com/companies)	createACompany
+sales_crm.companies.enable_or_disable_automatic_company_creation_and_association_with_contacts	Enable or disable automatic company creation and association with contacts	Settings > Companies > Automated company management (https://app.brevo.com/companies/settings/company-automation)	
+sales_crm.companies.enable_or_disable_automatic_company_data_enrichment	Enable or disable automatic company data enrichment	Settings > Companies > Automated company management (https://app.brevo.com/companies/settings/company-automation)	
+sales_crm.companies.enrich_company_s_information_with_aura	Enrich a company's information with Aura	Company details page	
+sales_crm.companies.merge_duplicate_companies	Merge duplicate companies	CRM > Companies > company details > three-dot icon > Merge	
+sales_crm.companies.export_companies_to_csv	Export companies to CSV	CRM > Companies > select companies > Export	
+sales_crm.companies.import_companies_from_file_create_or_update	Import companies from a file (create or update)	CRM > Companies > Import companies (https://app.brevo.com/import-export?type=companies)	importCompaniesCreationAndUpdation
+sales_crm.companies.view_company_import_report	View a company import report	Import confirmation banner > View import report; Notifications (https://app.brevo.com/notifications)	
+sales_crm.companies.download_company_import_error_report	Download a company import error report	Company import report	
+sales_crm.companies.assign_multiple_companies_to_owner	Assign multiple companies to an owner	CRM > Companies > select companies > Assign	updateACompany
+sales_crm.companies.edit_one_attribute_for_multiple_companies	Edit one attribute for multiple companies	CRM > Companies > select companies > Edit	updateACompany
+sales_crm.companies.erase_existing_company_attribute_data_by_importing_empty_fields	Erase existing company attribute data by importing empty fields	CRM > Companies > Import companies > Import empty fields to erase existing attribute data	importCompaniesCreationAndUpdation
+sales_crm.companies.api_delete_a_company	Delete a company	(no help-center article; public API only: DELETE /companies/{id})	deleteACompany
+sales_crm.deals.list_deals_in_cards_view_or_list_view	List deals in Cards view or List view	CRM > Deals (https://app.brevo.com/crm/deals/kanban); List view (https://app.brevo.com/crm/deals/list)	getAllDeals
+sales_crm.deals.sort_deals	Sort deals	CRM > Deals > List view column headers; Cards view sorting	getAllDeals
+sales_crm.deals.filter_deals_by_attributes_or_activities	Filter deals by attributes or activities	CRM > Deals > Filter > Add filter	getAllDeals
+sales_crm.deals.view_deal_details_page	View a deal details page	CRM > Deals > click the deal	getADeal
+sales_crm.deals.create_deal	Create a deal	CRM > Deals > Create Deal (https://app.brevo.com/crm/deals/kanban); contact details > More > Deal; company details > Deal icon || Deals > Create deal > Create	createADeal

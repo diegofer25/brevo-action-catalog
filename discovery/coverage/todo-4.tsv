@@ -1,0 +1,177 @@
+email_design_editor.content_library.use_a_canva_design_in_an_email	Use a Canva design in an email	Content library > Canva tab > Use design > Convert to JPG/PNG and insert	
+email_design_editor.simple_editor.edit_the_html_version_in_the_simple_editor	Edit the HTML version in the Simple editor	Design > Simple editor	
+email_design_editor.simple_editor.format_text_in_the_simple_editor	Format text in the Simple editor	Design > Simple editor	
+email_design_editor.simple_editor.add_a_link_in_the_simple_editor	Add a link in the Simple editor	Simple editor > Insert link icon (placeholders such as {{ mirror }}, {{ unsubscribe }}, {{ update_profile }})	
+email_design_editor.simple_editor.insert_an_image_in_the_simple_editor	Insert an image in the Simple editor	Design > Simple editor	
+email_design_editor.simple_editor.insert_a_variable_in_the_simple_editor	Insert a variable in the Simple editor	Design > Simple editor	
+email_design_editor.simple_editor.insert_a_table_in_the_simple_editor	Insert a table in the Simple editor	Design > Simple editor	
+email_design_editor.html_editor.paste_custom_html_code_as_the_design	Paste custom HTML code as the design	Design > HTML custom code editor	updateEmailCampaign,updateSmtpTemplate
+email_campaigns.recipients.exclude_lists_or_unengaged_contacts_from_email_campaign_s_recipients	Exclude lists or unengaged contacts from an email campaign's recipients	Email campaign > Recipients / To step > Advanced options > Don't send to; Filter recipients	updateEmailCampaign
+email_campaigns.recipients.target_consent_groups_in_email_campaign_s_recipients	Target consent groups in an email campaign's recipients	Email campaign > Recipients section > consent groups	
+email_campaigns.recipients.select_segment_recipients	Select a segment (or exclude one) as email campaign recipients	Marketing > Campaigns > Email (https://app.brevo.com/campaigns/listing) > Create an email campaign > Recipients	updateEmailCampaign
+email_campaigns.email_content.insert_revoke_tracking_link	Insert a revoke pixel tracking consent link in an email footer	email editor > Button block > Link settings > Revoke pixel tracking consent link	
+email_campaigns.email_content.insert_product_block	Insert a product block with a dynamic product feed into an email	Drag and drop editor > product block > Dynamic display	
+email_campaigns.email_content.insert_coupon_variable	Insert a unique coupon code variable in an email or SMS	editor > Add variable { } > Data feeds > collection > coupon	
+email_campaigns.email_content.view_campaign_html	View and copy an email's HTML code	campaign > ··· > View the HTML Code || Design > ... > View the HTML Code	getEmailCampaign
+email_campaigns.email_content.create_html_campaign	Create an email campaign coded in the HTML editor	Campaigns > Email > Create an email campaign (https://app.brevo.com/marketing-campaign/campaign-setup) > Design > Code your own > Use HTML Editor	createEmailCampaign
+email_campaigns.testing.send_test_email	Send a test email to check variables and rendering	email campaign or template > send a test	sendTestEmail
+email_campaigns.scheduling.schedule_with_ip_warmup	Schedule a campaign with the Dedicated IP warm-up option (daily volume, daily increase)	email campaign > Schedule step > Dedicated IP warm-up	
+email_campaigns.scheduling.schedule_with_domain_warmup	Send a campaign gradually to warm up a new domain on shared IPs	email campaign > Schedule step > New domain? Send gradually	
+email_campaigns.scheduling.schedule_send_at_best_time	Schedule a campaign with Send at best time	email campaign > Schedule step > Send at best time || Campaign > Schedule > Send at best time > date > Send at best time	updateEmailCampaign
+email_campaigns.sender.select_campaign_sender	Select the sender of an email campaign	email campaign > Sender step	updateEmailCampaign
+email_campaigns.reports.view_campaign_deliverability_tab	View a campaign report's Deliverability tab (soft bounces, reasons, by domain)	Marketing > Campaigns > Statistics (https://my.brevo.com/camp/message/stats/sms) > report > Deliverability tab	getEmailCampaign
+email_campaigns.reports.view_soft_bounce_contacts	List contacts whose emails soft-bounced and inspect bounce error details	campaign report > Deliverability details > Soft bounces > View > contact > Show details	
+email_campaigns.create_and_configure.list_email_campaigns	List email campaigns	Marketing > Campaigns (https://app.brevo.com/campaigns/listing/email)	getEmailCampaigns
+email_campaigns.create_and_configure.filter_the_campaign_listing_by_status	Filter the campaign listing by status	Marketing > Campaigns > Email > status dropdown	getEmailCampaigns
+email_campaigns.create_and_configure.create_an_email_campaign	Create an email campaign	Marketing > Campaigns > Create campaign > Email > Regular > name > folder > Create campaign	createEmailCampaign
+email_campaigns.create_and_configure.set_the_campaign_sender	Set the campaign sender	Campaign > Select sender > Save	updateEmailCampaign
+email_campaigns.create_and_configure.set_campaign_recipients	Set campaign recipients	Campaign > Recipients > lists, segments or up to 10 contacts > Save	updateEmailCampaign
+email_campaigns.create_and_configure.select_consent_groups_to_target	Select consent groups to target	Campaign > Recipients	
+email_campaigns.create_and_configure.exclude_unengaged_contacts_from_a_campaign	Exclude unengaged contacts from a campaign	Campaign > Recipients	
+email_campaigns.create_and_configure.exclude_lists_segments_or_contacts_from_a_campaign	Exclude lists, segments or contacts from a campaign	Campaign > Recipients > Advanced options > Don't send to	
+email_campaigns.create_and_configure.filter_campaign_recipients_with_conditions	Filter campaign recipients with conditions	Campaign > Recipients > Advanced options > + Add a condition > Apply condition	
+email_campaigns.create_and_configure.set_subject_line_and_preview_text	Set subject line and preview text	Campaign > Subject	updateEmailCampaign
+email_campaigns.create_and_configure.personalize_the_send_to_field	Personalize the Send To field	Campaign > Additional settings > Edit settings > Save	updateEmailCampaign
+email_campaigns.create_and_configure.use_a_different_reply_to_address_for_a_campaign	Use a different Reply-to address for a campaign	Campaign > Additional settings > Edit settings > Save	updateEmailCampaign
+email_campaigns.create_and_configure.activate_or_override_utm_tracking_for_a_campaign	Activate or override UTM tracking for a campaign	Campaign > Additional settings > Edit settings > Activate UTM tracking > Save	updateEmailCampaign
+email_campaigns.create_and_configure.ignore_list_custom_settings	Ignore list custom settings	Campaign > Additional settings > Edit settings > Save	
+email_campaigns.create_and_configure.embed_images_in_the_email	Embed images in the email	Campaign > Additional settings > Edit settings > Save	updateEmailCampaign
+email_campaigns.create_and_configure.add_an_attachment_to_a_campaign	Add an attachment to a campaign	Campaign > Additional settings > Edit settings > Save	updateEmailCampaign
+email_campaigns.create_and_configure.set_a_campaign_expiration_date	Set a campaign expiration date	Campaign > Additional settings > Edit settings > Save	updateEmailCampaign
+email_campaigns.create_and_configure.use_a_custom_unsubscribe_page_for_a_campaign	Use a custom unsubscribe page for a campaign	Campaign > Additional settings > Subscription > Use a custom unsubscribe page > Save	updateEmailCampaign
+email_campaigns.create_and_configure.use_a_profile_update_form_for_a_campaign	Use a profile update form for a campaign	Campaign > Additional settings > Subscription > Use an update profile form > Save	updateEmailCampaign
+email_campaigns.create_and_configure.edit_the_default_header_or_footer_for_a_campaign	Edit the default header or footer for a campaign	Campaign > Additional settings > Design > Edit default footer > Save	updateEmailCampaign
+email_campaigns.create_and_configure.enable_or_disable_the_mirror_link_for_a_campaign	Enable or disable the mirror link for a campaign	Campaign > Additional settings > Edit settings > Save	updateEmailCampaign
+email_campaigns.create_and_configure.api_delete_email_campaign	Delete an email campaign	(no help-center article; public API only: DELETE /emailCampaigns/{campaignId})	deleteEmailCampaign
+email_campaigns.schedule_and_send.send_a_campaign_now	Send a campaign now	Campaign > Schedule	sendEmailCampaignNow
+email_campaigns.schedule_and_send.schedule_a_campaign_for_later	Schedule a campaign for later	Campaign > Schedule	updateEmailCampaign
+email_campaigns.schedule_and_send.send_a_campaign_in_batches	Send a campaign in batches	Campaign > Schedule	
+email_campaigns.resend_and_manage.duplicate_an_email_campaign	Duplicate an email campaign	Campaign listing > More action > Duplicate > choose elements > Duplicate campaign	
+email_campaigns.resend_and_manage.send_a_sent_campaign_to_new_contacts	Send a sent campaign to new contacts	Campaign listing > Sent > More action > Send to new contacts > Confirm	
+email_campaigns.resend_and_manage.resend_a_campaign_to_non_openers	Resend a campaign to non-openers	Campaign listing > three-dot > Resend campaign > date and time > optional new subject > Schedule resend	
+email_campaigns.resend_and_manage.resume_a_suspended_campaign	Resume a suspended campaign	Campaign listing > Suspended > reload icon or More action > Resume campaign > Confirm	
+email_campaigns.resend_and_manage.archive_email_campaigns	Archive email campaigns	Campaign listing > Sent, Suspended or Canceled > select > Archive > Confirm	updateCampaignStatus
+email_campaigns.resend_and_manage.bulk_archive_campaigns_exceeding_the_limit	Bulk-archive campaigns exceeding the limit	Campaign listing > Archive all campaigns exceeding the limit	
+email_campaigns.resend_and_manage.edit_links_in_a_sent_campaign	Edit links in a sent campaign	Sent campaign three-dot > Edit links > check icon > Save (within 24 hours)	
+email_campaigns.resend_and_manage.suspend_or_cancel_scheduled_campaign	Suspend or cancel a scheduled email campaign	UI path not documented (guess: campaign listing > three-dot); API status values 'suspended' and 'cancel'. The help center says Resume applies to campaigns 'manually suspended'	updateCampaignStatus
+email_campaigns.resend_and_manage.unarchive_campaign	Unarchive (restore) an archived email campaign	UI path not documented; API status value 'darchive' on PUT /emailCampaigns/{campaignId}/status	updateCampaignStatus
+email_campaigns.a_b_test.create_an_a_b_test_campaign	Create an A/B test campaign	Create an email campaign > A/B test tab > Create A/B campaign	createEmailCampaign
+email_campaigns.a_b_test.set_subject_lines_a_and_b	Set subject lines A and B	Marketing > Campaigns > Create campaign > A/B test	updateEmailCampaign
+email_campaigns.a_b_test.design_a_b_versions	Design A/B versions	A/B campaign > Design > version A, version B or duplicate A to B	
+email_campaigns.a_b_test.define_a_b_split_rules	Define A/B split rules	A/B campaign > test group size, winner criteria, duration	updateEmailCampaign
+email_campaigns.a_b_test.view_the_a_b_test_report	View the A/B test report	Campaign report > A/B testing details	getAbTestCampaignResult
+email_campaigns.folders.create_a_folder_or_sub_folder	Create a folder or sub-folder	Marketing > Campaigns or Templates listing	
+email_campaigns.folders.open_a_folder	Open a folder	Marketing > Campaigns or Templates listing	
+email_campaigns.folders.rename_a_folder	Rename a folder	Marketing > Campaigns or Templates listing	
+email_campaigns.folders.move_a_folder_into_another_folder	Move a folder into another folder	Marketing > Campaigns or Templates listing	
+email_campaigns.folders.delete_a_folder	Delete a folder	Marketing > Campaigns or Templates listing	
+email_campaigns.folders.move_campaigns_or_templates_to_a_folder	Move campaigns or templates to a folder	Marketing > Campaigns or Templates listing	
+email_campaigns.folders.remove_a_campaign_or_template_from_a_folder	Remove a campaign or template from a folder	Marketing > Campaigns or Templates listing	
+email_campaigns.multi_language_campaigns.add_languages_to_a_campaign	Add languages to a campaign	Campaign > Add languages > Manage languages > Save	
+email_campaigns.multi_language_campaigns.generate_a_translation_with_aura	Generate a translation with Aura	Campaign language > Generate translation > confirm	
+email_campaigns.multi_language_campaigns.reset_a_translation	Reset a translation	Campaign > Add languages	
+email_campaigns.multi_language_campaigns.customize_additional_settings_per_language	Customize additional settings per language	Campaign > Add languages	
+email_campaigns.multi_language_campaigns.deactivate_multi_language_for_a_campaign	Deactivate multi-language for a campaign	Campaign > Add languages	
+email_campaigns.multi_language_campaigns.remove_a_language_from_a_campaign	Remove a language from a campaign	Campaign > Add languages	
+email_campaigns.aura_ai_content.generate_a_full_email_campaign_with_ai	Generate a full email campaign with AI	Marketing > Campaigns > Generate campaign with AI > prompt > Generate	
+email_campaigns.aura_ai_content.generate_a_subject_line_with_ai	Generate a subject line with AI	Campaign > Subject > Write with AI	
+email_campaigns.aura_ai_content.generate_or_refine_text_with_ai_in_the_editor	Generate or refine text with AI in the editor		
+email_campaigns.aura_ai_content.generate_or_refine_sms_content_with_ai	Generate or refine SMS content with AI		
+email_campaigns.preview_and_test.preview_an_email_as_a_contact	Preview an email as a contact	Preview & test > Preview tab > Select a contact	
+email_campaigns.preview_and_test.preview_an_email_with_transactional_json_data	Preview an email with transactional JSON data	Preview & test	
+email_campaigns.preview_and_test.generate_inbox_previews_across_email_clients	Generate inbox previews across email clients	Preview & test > View in inbox > Generate previews	
+email_campaigns.preview_and_test.send_a_test_email_to_test_recipients	Send a test email to test recipients	Preview & test > Send test email > Recipients > Send test	sendTestEmail
+email_campaigns.preview_and_test.manage_the_test_list	Manage the test list	Preview & test > Send test email > Manage test list (https://my.brevo.com/advanced/batlist)	
+email_campaigns.share_and_export_a_campaign.view_the_plain_text_version_of_an_email	View the plain-text version of an email	Design > ... > View the plain text version	
+email_campaigns.share_and_export_a_campaign.edit_the_plain_text_version_of_an_email	Edit the plain-text version of an email	Plain text version > Edit > Save	
+email_campaigns.share_and_export_a_campaign.create_a_social_share_preview_for_a_sent_campaign	Create a social share preview for a sent campaign	More action > Share on Social Media > Create preview	
+email_campaigns.share_and_export_a_campaign.update_social_share_content	Update social share content	Marketing > Campaigns > Email > More action	
+email_campaigns.share_and_export_a_campaign.copy_the_public_share_url_of_a_campaign	Copy the public share URL of a campaign	Marketing > Campaigns > Email > More action	
+email_campaigns.share_and_export_a_campaign.share_a_campaign_on_facebook_or_x	Share a campaign on Facebook or X	More action > Share on Social Media	
+email_campaigns.share_and_export_a_campaign.get_a_share_link_for_a_sent_campaign_s_design	Get a share link for a sent campaign's design	More action > Share template > Copy	getSharedTemplateUrl
+email_campaigns.share_and_export_a_campaign.download_a_draft_campaign_as_pdf	Download a draft campaign as PDF	Editor three-dot > Save as PDF	
+email_campaigns.share_and_export_a_campaign.download_a_sent_campaign_as_pdf	Download a sent campaign as PDF	More action > Download PDF	
+email_campaigns.campaign_report.open_an_email_campaign_report	Open an email campaign report	Campaign listing > report icon (or More action > Report)	getEmailCampaign
+email_campaigns.campaign_report.view_the_report_overview_tab	View the report Overview tab	Campaign report > Overview (performance, audience, timeline)	getEmailCampaign
+email_campaigns.campaign_report.select_the_report_language_for_a_multi_language_campaign	Select the report language for a multi-language campaign	Marketing > Emails (https://app.brevo.com/campaigns/listing/email) > report icon	
+email_campaigns.campaign_report.view_the_deliverability_tab	View the Deliverability tab	Campaign report > Deliverability	getEmailCampaign
+email_campaigns.campaign_report.view_deliverability_breakdown_by_lists_or_domains	View deliverability breakdown by lists or domains	Campaign report > Deliverability > Lists dropdown	
+email_campaigns.campaign_report.view_the_opens_tab	View the Opens tab	Campaign report > Opens	getEmailCampaign
+email_campaigns.campaign_report.view_opens_by_hour_distribution_and_breakdown	View opens by hour, distribution and breakdown	Campaign report > Opens	
+email_campaigns.campaign_report.view_the_clicks_tab	View the Clicks tab	Campaign report > Clicks	getEmailCampaign
+email_campaigns.campaign_report.view_the_clicks_heatmap_distribution_and_breakdown	View the clicks heatmap, distribution and breakdown	Campaign report > Clicks	
+email_campaigns.campaign_report.view_the_conversions_tab	View the Conversions tab	Campaign report > Conversions	
+email_campaigns.campaign_report.view_the_revenue_tab	View the Revenue tab	Campaign report > Revenue	
+email_campaigns.campaign_report.view_the_unsubscribes_tab	View the Unsubscribes tab	Campaign report > Unsubscribes	getEmailCampaign
+email_campaigns.campaign_report.view_contacts_behind_a_report_metric	View contacts behind a report metric	Campaign report > View contacts icon	
+email_campaigns.campaign_report.share_a_campaign_report_by_email	Share a campaign report by email	Campaign report > Share icon > recipients > message > Share	sendReport
+email_campaigns.campaign_report.download_a_campaign_report_as_pdf	Download a campaign report as PDF	Campaign report > Export report > Download PDF	
+email_campaigns.campaign_report.export_a_campaign_report_as_csv	Export a campaign report as CSV	Campaign report > Export report > Export CSV > Contact, List or Domain > Export CSV	emailExportRecipients
+email_campaigns.campaign_report.export_a_report_section_as_csv	Export a report section as CSV	Campaign report > Export icon next to a section	
+email_campaigns.campaign_report.view_geography_and_device_report	View the geography and device report of an email campaign	pricing matrix 'Geography & device reports' (Standard and up); report tab name not observed	
+email_campaigns.email_editor.insert_a_canva_design_from_the_content_library	Insert a Canva design from the content library	email editor > Image block > Select an image (or Replace) > Canva folder > Use design > Convert to JPG/PNG and insert (or Edit in Canva > Refresh list)	
+email_campaigns.email_editor.insert_third_party_html_code_into_an_email_design	Insert third-party HTML code into an email design	email editor > HTML block (or text block Source Code) > paste code (e.g. NiftyImages image tag, Nosto widget) > Save	
+account_and_settings.notifications.download_export_file_from_notifications	Download an export file from Notifications	Notifications (https://app.brevo.com/notifications)	getProcesses,getProcess
+account_settings.notifications.view_in_app_notifications	View in-app notifications	Notifications page (e.g. integration sync completed) || https://app.brevo.com/notifications	
+account_settings.notifications.mark_notifications_read	Mark in-app notifications as read	INFERRED from endpoint strings marketing-notification.brevo.com /marketing/notification-list and /marketing/update-notification (header bell, guess)	
+account_settings.notifications.dismiss_announcement_banner	Dismiss an in-app announcement banner	INFERRED from endpoint strings notifications-banner-api.brevo.com /banner-info and /banner-info/closed-date	
+campaigns.tags.assign_tags_to_campaign_email_sms_whatsapp_or_push	Assign tags to a campaign (email, SMS, WhatsApp, or push)	Marketing > Campaigns (https://app.brevo.com/campaigns/listing) > three dots icon > Assign tag; or campaign settings while creating it || Campaign settings, or campaign listing three dots > Assign tag > Continue	
+campaigns.tags.filter_campaigns_by_tags	Filter campaigns by tags	Marketing > Campaigns (https://app.brevo.com/campaigns/listing) > Select tags dropdown || https://app.brevo.com/global/tags	
+account_and_settings.tags.list_tags	List tags	https://app.brevo.com/global/tags	
+account_and_settings.tags.create_a_tag	Create a tag	https://app.brevo.com/global/tags > + Create tag > Save tag || Manage tags (https://app.brevo.com/global/tags) > + Create tag > Save tag	
+account_and_settings.tags.edit_a_tag	Edit a tag	https://app.brevo.com/global/tags || Manage tags (https://app.brevo.com/global/tags) > three dots icon > Edit > Save	
+account_and_settings.tags.delete_a_tag	Delete a tag	https://app.brevo.com/global/tags || Manage tags (https://app.brevo.com/global/tags) > three dots icon > Delete > Delete tag	
+account_and_settings.tags.reorder_tags	Reorder tags	https://app.brevo.com/global/tags || Manage tags (https://app.brevo.com/global/tags) > drag and drop	
+account_and_settings.tags.create_a_tag_group	Create a tag group	https://app.brevo.com/global/tags || Manage tags (https://app.brevo.com/global/tags) > Tags groups column > Create group	
+account_and_settings.tags.add_a_tag_to_a_group	Add a tag to a group	https://app.brevo.com/global/tags > drag and drop	
+account_and_settings.tags.delete_a_tag_group	Delete a tag group	https://app.brevo.com/global/tags || Manage tags (https://app.brevo.com/global/tags) > group > three dots icon > Delete > Delete tag group	
+account_and_settings.tags.assign_tags_to_multiple_campaigns	Assign tags to multiple campaigns	https://app.brevo.com/global/tags	
+account_and_settings.tags.assign_tags_to_an_automation	Assign tags to an automation	Automation editor top bar or automation listing || Automations > Workflows > three dots icon > Assign tag; or automation editor > down arrow next to the title > Assign tag	
+account_and_settings.tags.remove_a_tag_from_a_campaign_or_automation	Remove a tag from a campaign or automation	Tag cross icon || Automations > Workflows > cross icon on the tag || Marketing > Campaigns (https://app.brevo.com/campaigns/listing) > cross icon on the tag	
+account_and_settings.tags.filter_automations_by_tags	Filter automations by tags	https://app.brevo.com/global/tags || Automations > Workflows > Tags dropdown	
+account_and_settings.tags.filter_contacts_by_campaign_tag_interactions	Filter contacts by campaign-tag interactions	CRM > Contacts > Add filter	
+account_and_settings.tags.add_a_classic_tag_to_an_email_campaign	Add a classic tag to an email campaign	Campaign > Additional settings > Edit settings > Add a tag	updateEmailCampaign
+account_and_settings.tags.create_a_segment_filtering_by_email_tag	Create a segment filtering by email tag	CRM > Contacts > Segments (https://app.brevo.com/contact/segment) > Create a segment > + Add a filter > Save as segment	
+account_settings.company_profile.edit_company_information	Edit the account's company information (name shown on payment pages)	Settings > Profile > Company information	
+account_settings.account_lifecycle.close_account	Definitively close the Brevo account	Settings (https://account.brevo.com/advanced/settings) > Close your account > Definitively close your account || Settings > General > Definitively close your account > type DELETE > Delete organization	
+account_and_settings.general.view_usage_and_plan	View usage and plan		getAccount
+account_and_settings.general.add_channels_or_manage_the_subscription	Add channels or manage the subscription	https://app.brevo.com/billing/account/plans/subscriptions	
+account_and_settings.general.edit_profile	Edit profile	https://app.brevo.com/profile/information	
+account_and_settings.general.view_the_carbon_footprint_report	View the carbon footprint report	Account name > Carbon footprint (https://app.brevo.com/global/carbon-footprint)	
+account_and_settings.general.switch_account	Switch account		
+account_and_settings.general.log_out	Log out		
+account_and_settings.general.customize_contacts_page_columns	Customize Contacts page columns		
+account_and_settings.general.view_smtp_and_api_keys_page	View SMTP and API keys page	Settings > SMTP & API (https://app.brevo.com/settings/keys/smtp)	
+account_and_settings.general.view_email_sending_status_in_the_deliverability_center	View email sending status in the Deliverability center	https://app.brevo.com/compliance	
+account_and_settings.general.purchase_the_remove_brevo_logo_add_on	Purchase the remove Brevo logo add-on		
+account_and_settings.localization.view_localization_settings	View localization settings	Settings > Localization (https://app.brevo.com/localization)	
+account_and_settings.localization.set_up_languages	Set up languages	Settings > Localization > Set up languages > language attribute and default language > Continue	
+account_and_settings.localization.add_a_translation_language	Add a translation language	Settings > Localization (https://app.brevo.com/localization)	
+account_and_settings.localization.edit_a_language	Edit a language	Settings > Localization (https://app.brevo.com/localization)	
+account_and_settings.localization.delete_a_language	Delete a language	Settings > Localization (https://app.brevo.com/localization)	
+account_settings.localization.set_the_contact_language_attribute_and_default_language	Set the contact language attribute and default language	Localization > Set up languages > Select attribute > Default language > Continue	
+account_settings.localization.add_a_communication_language	Add a communication language	Localization > + Add Language > Language value > Add language > Save	
+account_settings.localization.view_edit_or_delete_configured_languages	View, edit or delete configured languages	Settings > Localization (https://app.brevo.com/localization)	
+account_and_settings.data_feeds.list_data_feeds	List data feeds	Settings > Data management > Data feeds (https://app.brevo.com/external-feeds/listing)	getAllExternalFeeds
+account_and_settings.data_feeds.create_a_global_data_feed	Create a global data feed	Data feeds > Add data feed > name > URL > auth > Continue > preview > Save	createExternalFeed
+account_and_settings.data_feeds.create_a_personalized_data_feed	Create a personalized data feed	Settings > Data management > Data feeds (https://app.brevo.com/external-feeds/listing)	createExternalFeed
+account_and_settings.data_feeds.preview_feed_data_for_a_test_contact	Preview feed data for a test contact	Settings > Data management > Data feeds (https://app.brevo.com/external-feeds/listing)	getExternalFeedByUUID
+account_and_settings.data_feeds.edit_a_data_feed	Edit a data feed	Settings > Data management > Data feeds (https://app.brevo.com/external-feeds/listing)	updateExternalFeed
+account_and_settings.data_feeds.delete_a_data_feed	Delete a data feed	Settings > Data management > Data feeds (https://app.brevo.com/external-feeds/listing)	deleteExternalFeed
+account_and_settings.sending_cadence.enable_the_frequency_cap	Enable the frequency cap	Settings > Campaigns > Sending cadence > Save frequency cap	
+account_and_settings.sending_cadence.include_or_exclude_an_automation_email_in_the_frequency_cap	Include or exclude an automation email in the frequency cap	Send an email action > Additional settings > Frequency cap > Save	
+account_and_settings.sending_cadence.include_or_exclude_an_email_campaign_in_the_frequency_cap	Include or exclude an email campaign in the frequency cap	Campaign Recipients step checkbox	
+account_and_settings.sending_cadence.enable_email_overload_prevention	Enable email overload prevention	https://app.brevo.com/senders/email-overload-prevention > Save period	
+account_and_settings.sending_cadence.mark_a_classic_automation_email_to_be_skipped_under_overload_prevention	Mark a classic automation email to be skipped under overload prevention		
+account_and_settings.sending_cadence.view_automation_logs_for_skipped_contacts	View automation logs for skipped contacts	Automations > Logs (https://automation.brevo.com/log/scenarios)	
+account_and_settings.sending_cadence.enable_a_delay_time_between_campaigns	Enable a delay time between campaigns	Settings > Campaigns > Default settings (https://my.brevo.com/advanced/config)	
+account_and_settings.campaign_default_settings.set_the_default_reply_to_address	Set the default Reply-to address	Settings > Campaigns > Default settings (https://my.brevo.com/advanced/config)	
+account_and_settings.campaign_default_settings.change_the_campaign_sending_time_zone	Change the campaign sending time zone	Settings > Campaigns > Default settings (https://my.brevo.com/advanced/config)	
+account_and_settings.campaign_default_settings.enable_the_view_in_browser_link_by_default	Enable the View in browser link by default	Default settings > Yes > Save	
+account_and_settings.campaign_default_settings.set_the_default_footer_for_html_and_simple_editor_campaigns	Set the default footer for HTML and Simple editor campaigns	Default settings > Default campaign settings > [DEFAULT_FOOTER] > Save	
+account_and_settings.unsubscribe_pages.list_unsubscribe_pages	List unsubscribe pages	Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription)	
+account_and_settings.unsubscribe_pages.create_a_custom_unsubscribe_page	Create a custom unsubscribe page	Unsubscribe pages > Create an unsubscription page > name > Next > design > settings > Done	
+account_and_settings.unsubscribe_pages.edit_an_unsubscribe_page_design	Edit an unsubscribe page design	Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription)	
+account_and_settings.unsubscribe_pages.set_the_unsubscribe_survey_language	Set the unsubscribe survey language	Settings > Campaigns > Unsubscribe pages (https://app.brevo.com/campaign/pages/unsubscription)	
+account_and_settings.unsubscribe_pages.configure_unsubscribe_confirmation	Configure unsubscribe confirmation	Unsubscribe page settings > redirect URL or message	
+account_and_settings.unsubscribe_pages.view_unsubscribe_reasons_in_a_campaign_report	View unsubscribe reasons in a campaign report	Campaign report > Unsubscribes tab	

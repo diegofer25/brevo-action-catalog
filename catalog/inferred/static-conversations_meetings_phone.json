@@ -1,0 +1,2824 @@
+[
+ {
+  "id": "inferred.meetings.upload_booking_page_avatar",
+  "area": "Conversations, meetings and phone",
+  "name": "Upload the booking page profile picture",
+  "description": "Uploads the profile picture shown on the public booking page (Meetings > Booking page).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "file_path": {
+     "type": "string",
+     "description": "local path of the image file"
+    }
+   },
+   "required": [
+    "file_path"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/users/avatar/",
+   "bodyType": "multipart",
+   "files": {
+    "avatar": "file_path"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/650972742da423ac.js",
+   "snippet": "l.avatar={file:c,name:\"avatar.jpg\"}}this.apiService.request({method:\"put\",url:\"/users/avatar/\",upload:!0,uploadFiles:l,headers:!1})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Multipart upload with one file field 'avatar' (the app sends an image/png blob)."
+ },
+ {
+  "id": "inferred.meetings.upload_booking_page_logo",
+  "area": "Conversations, meetings and phone",
+  "name": "Upload the booking page logo",
+  "description": "Uploads the logo shown on the public booking page (Meetings > Booking page).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "file_path": {
+     "type": "string",
+     "description": "local path of the image file"
+    }
+   },
+   "required": [
+    "file_path"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/users/logo/",
+   "bodyType": "multipart",
+   "files": {
+    "logo": "file_path"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/650972742da423ac.js",
+   "snippet": "l.logo={file:c,name:\"logo.png\"}}this.apiService.request({method:\"put\",url:\"/users/logo/\",upload:!0,uploadFiles:l,headers:!1})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Multipart upload with one file field 'logo' (the app sends an image/png blob)."
+ },
+ {
+  "id": "inferred.meetings.upload_booking_page_favicon",
+  "area": "Conversations, meetings and phone",
+  "name": "Upload the booking page favicon",
+  "description": "Uploads the favicon shown on the public booking page (Meetings > Booking page).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "file_path": {
+     "type": "string",
+     "description": "local path of the image file"
+    }
+   },
+   "required": [
+    "file_path"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/users/favicon/",
+   "bodyType": "multipart",
+   "files": {
+    "favicon": "file_path"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/650972742da423ac.js",
+   "snippet": "l.favicon={file:c,name:\"favicon.png\"}}this.apiService.request({method:\"put\",url:\"/users/favicon/\",upload:!0,uploadFiles:l,headers:!1})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Multipart upload with one file field 'favicon' (the app sends an image/png blob)."
+ },
+ {
+  "id": "inferred.meetings.check_booking_link_available",
+  "area": "Conversations, meetings and phone",
+  "name": "Check if a booking link is available",
+  "description": "Checks whether a personal booking page slug is free (validation of the booking link field).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "slug": {
+     "type": "string",
+     "description": "booking link slug to test"
+    }
+   },
+   "required": [
+    "slug"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/users/slug/",
+   "query": {
+    "slug": "{{slug}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/830cba438aa406a7.js",
+   "snippet": "(0,o.switchMap)(Y=>this.apiService.request({method:\"get\",url:\"/users/slug/\",params:{slug:Y}})),(0,o.map)(Y=>!0===Y?null:{slugAvailable:!0}"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Answers true when the slug is free."
+ },
+ {
+  "id": "inferred.meetings.check_team_booking_link_available",
+  "area": "Conversations, meetings and phone",
+  "name": "Check if a team booking link is available",
+  "description": "Checks whether a team booking page slug is free (validation of the team page link field).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "slug": {
+     "type": "string",
+     "description": "team booking link slug to test"
+    },
+    "team_hash": {
+     "type": "string",
+     "description": "hash of the team (for team meeting types)"
+    }
+   },
+   "required": [
+    "slug"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/teams/slug/",
+   "query": {
+    "slug": "{{slug}}",
+    "team_hash": "{{team_hash}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/830cba438aa406a7.js",
+   "snippet": "this.apiService.request({method:\"get\",url:\"/teams/slug/\",params:{slug:n0,team_hash:Y}})),(0,o.map)(n0=>!0===n0?null:{teamSlugAvailable:!0}"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.list_meeting_type_members",
+  "area": "Conversations, meetings and phone",
+  "name": "List the team members of a meeting type",
+  "description": "Lists the team members who can host a team meeting type (round robin / collective), as shown in the meeting type editor.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "team_hash": {
+     "type": "string",
+     "description": "hash of the team (for team meeting types)"
+    },
+    "meeting_type_id": {
+     "type": "integer",
+     "description": "meeting type id; omit for a new meeting type"
+    },
+    "length_hash": {
+     "type": "string",
+     "description": "meeting type hash, alternative to meeting_type_id (new dashboard)"
+    }
+   },
+   "required": [
+    "team_hash"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/teams/meeting_type_members/",
+   "query": {
+    "team_hash": "{{team_hash}}",
+    "meeting_type_id": "{{meeting_type_id}}",
+    "length_hash": "{{length_hash}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/7707eae0b724a56b.js",
+   "snippet": "url:\"/teams/meeting_type_members/\",params:\"new\"!==u?{team_hash:c,meeting_type_id:u}:{team_hash:c}"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.reorder_meeting_types",
+  "area": "Conversations, meetings and phone",
+  "name": "Reorder meeting types",
+  "description": "Saves the display order of the meeting types after a drag and drop in the Meeting types list (new Meetings dashboard).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "length_category": {
+     "type": "integer",
+     "enum": [
+      0,
+      1
+     ],
+     "description": "0 = personal meeting types, 1 = team meeting types"
+    },
+    "ordered_hashes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "meeting type hashes in the new order (preferred by the app)"
+    },
+    "ordered_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "meeting type ids in the new order, used when a type has no hash"
+    },
+    "team_hash": {
+     "type": "string",
+     "description": "hash of the team, sent with length_category 1"
+    }
+   },
+   "required": [
+    "length_category"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/users/lengths/reorder",
+   "body": {
+    "length_category": "{{length_category}}",
+    "ordered_hashes": "{{ordered_hashes}}",
+    "ordered_ids": "{{ordered_ids}}",
+    "team_hash": "{{team_hash}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-meetings-dashboard-frontend.brevo.com",
+   "file": "discovery/bundles/raw/8127106fe1719452.js",
+   "snippet": "mutationKey:l,scope:{id:d},mutationFn:e=>(0,s.S)(\"/users/lengths/reorder\",{data:e,method:\"PUT\",formEncoded:!1})"
+  },
+  "notes": "Seen only in the React dashboard (fe-meetings-dashboard-frontend), whose fetch wrapper is not in the corpus: the host is assumed to be meetings-api.brevo.com because every sibling path of that wrapper is a path the Angular Meetings app sends to its apiBase. JSON body (formEncoded:false): length_category plus either ordered_hashes or ordered_ids, and team_hash for team types. The 'application_hash' header of the Meetings app config may be required."
+ },
+ {
+  "id": "inferred.meetings.update_meeting_type_availability",
+  "area": "Conversations, meetings and phone",
+  "name": "Update the availability of one meeting type",
+  "description": "Saves a weekly schedule specific to one meeting type, overriding the default availability.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "length_id": {
+     "type": "integer",
+     "description": "meeting type id"
+    },
+    "availability": {
+     "type": "string",
+     "description": "JSON-encoded list of [from, to] ranges per day"
+    }
+   },
+   "required": [
+    "length_id",
+    "availability"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/availability/length_schedule/",
+   "body": {
+    "length_id": "{{length_id}}",
+    "availability": "{{availability}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/06c9db331c4ab942.js",
+   "snippet": "const C={length_id:this.lengthId,availability:JSON.stringify(m)};this.apiService.request({method:\"put\",url:\"/availability/length_schedule/\",params:C"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. POST/PUT fields go form-urlencoded, as the app's request wrapper does."
+ },
+ {
+  "id": "inferred.meetings.list_date_specific_availability",
+  "area": "Conversations, meetings and phone",
+  "name": "List date-specific availability",
+  "description": "Lists the date overrides (special hours on given dates) between two dates, for the availability calendar.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "string",
+     "description": "range start, ISO date-time"
+    },
+    "end": {
+     "type": "string",
+     "description": "range end, ISO date-time"
+    },
+    "length_id": {
+     "type": "integer",
+     "description": "meeting type id"
+    }
+   },
+   "required": [
+    "start",
+    "end"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/availability/date_schedule/",
+   "query": {
+    "start": "{{start}}",
+    "end": "{{end}}",
+    "length_id": "{{length_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/06c9db331c4ab942.js",
+   "snippet": "const G={start:m.startStr,end:m.endStr};this.lengthId&&Object.assign(G,{length_id:this.lengthId}),this.apiService.request({method:\"get\",url:\"/availability/date_schedule/\",params:G})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.update_date_specific_availability",
+  "area": "Conversations, meetings and phone",
+  "name": "Set date-specific availability",
+  "description": "Saves special bookable hours for given dates (date override dialog of the Availability screen).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "schedules": {
+     "type": "string",
+     "description": "JSON-encoded date schedules"
+    },
+    "length_id": {
+     "type": "integer",
+     "description": "meeting type id"
+    }
+   },
+   "required": [
+    "schedules"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/availability/date_schedule/",
+   "body": {
+    "schedules": "{{schedules}}",
+    "length_id": "{{length_id}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/06c9db331c4ab942.js",
+   "snippet": "const A={schedules:JSON.stringify(m)};this.data.lengthId&&Object.assign(A,{length_id:this.data.lengthId}),this.apiService.request({method:\"put\",url:\"/availability/date_schedule/\",params:A})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. POST/PUT fields go form-urlencoded, as the app's request wrapper does."
+ },
+ {
+  "id": "inferred.meetings.create_unavailability",
+  "area": "Conversations, meetings and phone",
+  "name": "Block a time slot in my calendar",
+  "description": "Adds an unavailability (blocked time slot) in the Meetings calendar so that nobody can book it.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "type": "string",
+     "description": "label of the unavailable slot"
+    },
+    "from": {
+     "type": "string",
+     "description": "start, 'YYYY-MM-DD HH:mm:ss'"
+    },
+    "to": {
+     "type": "string",
+     "description": "end, 'YYYY-MM-DD HH:mm:ss'"
+    }
+   },
+   "required": [
+    "from",
+    "to"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://meetings-api.brevo.com/availability/unavailable/",
+   "body": {
+    "title": "{{title}}",
+    "from": "{{from}}",
+    "to": "{{to}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/cf0ef20bd3f75e2a.js",
+   "snippet": "let _t=\"post\";typeof this.data.id<\"u\"&&(Ze.id=this.data.id,_t=\"put\"),this.apiService.request({method:_t,url:\"/availability/unavailable/\",params:Ze})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. POST/PUT fields go form-urlencoded, as the app's request wrapper does. Answers the id of the new slot. The time zone handling of from/to is a guess (the app formats them from the user's time zone)."
+ },
+ {
+  "id": "inferred.meetings.update_unavailability",
+  "area": "Conversations, meetings and phone",
+  "name": "Edit a blocked time slot",
+  "description": "Changes the title or the times of an unavailability in the Meetings calendar.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "integer",
+     "description": "unavailability id"
+    },
+    "title": {
+     "type": "string",
+     "description": "label of the unavailable slot"
+    },
+    "from": {
+     "type": "string",
+     "description": "start, 'YYYY-MM-DD HH:mm:ss'"
+    },
+    "to": {
+     "type": "string",
+     "description": "end, 'YYYY-MM-DD HH:mm:ss'"
+    }
+   },
+   "required": [
+    "id",
+    "from",
+    "to"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/availability/unavailable/",
+   "body": {
+    "id": "{{id}}",
+    "title": "{{title}}",
+    "from": "{{from}}",
+    "to": "{{to}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/cf0ef20bd3f75e2a.js",
+   "snippet": "let _t=\"post\";typeof this.data.id<\"u\"&&(Ze.id=this.data.id,_t=\"put\"),this.apiService.request({method:_t,url:\"/availability/unavailable/\",params:Ze})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. POST/PUT fields go form-urlencoded, as the app's request wrapper does."
+ },
+ {
+  "id": "inferred.meetings.delete_unavailability",
+  "area": "Conversations, meetings and phone",
+  "name": "Delete a blocked time slot",
+  "description": "Removes an unavailability from the Meetings calendar.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "integer",
+     "description": "unavailability id"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://meetings-api.brevo.com/availability/unavailable/",
+   "query": {
+    "id": "{{id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/cf0ef20bd3f75e2a.js",
+   "snippet": "this.apiService.request({method:\"delete\",url:\"/availability/unavailable/\",params:{id:this.data.id}})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.get_reschedule_availability",
+  "area": "Conversations, meetings and phone",
+  "name": "Get the slots available to reschedule a meeting",
+  "description": "Lists the free slots that can be proposed when rescheduling a booked meeting.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "appointment_hash": {
+     "type": "string",
+     "description": "hash of the booked meeting"
+    }
+   },
+   "required": [
+    "appointment_hash"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/availability/reschedule/",
+   "query": {
+    "appointment_hash": "{{appointment_hash}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/639fb05f8ab95820.js",
+   "snippet": "this.apiService.request({method:\"get\",url:\"/availability/reschedule/\",params:{appointment_hash:this.appointment.hash}})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.get_google_main_calendar",
+  "area": "Conversations, meetings and phone",
+  "name": "Get the connected Google calendar",
+  "description": "Reads the main connected Google account and its sub-calendars (Meetings > Availability > Calendar sync).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/users/google/main/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/06c9db331c4ab942.js",
+   "snippet": "m.push(this.apiService.request({method:\"get\",url:\"/users/google/main/\"}))"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.get_google_secondary_calendars",
+  "area": "Conversations, meetings and phone",
+  "name": "Get the secondary Google calendars",
+  "description": "Reads the secondary connected Google account(s) and their sub-calendars.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/users/google/secondary/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/06c9db331c4ab942.js",
+   "snippet": "m.push(this.apiService.request({method:\"get\",url:\"/users/google/secondary/\"}))"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. The answer is an array; the app uses its first item."
+ },
+ {
+  "id": "inferred.meetings.update_google_subcalendars",
+  "area": "Conversations, meetings and phone",
+  "name": "Choose which Google sub-calendars block availability",
+  "description": "Saves which sub-calendars of a connected Google account are checked for conflicts and receive bookings.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "id of the connected Google account, as returned by the main / secondary calendar reads"
+    },
+    "subcalendars": {
+     "type": "string",
+     "description": "JSON-encoded sub-calendar selection of that account"
+    }
+   },
+   "required": [
+    "id",
+    "subcalendars"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/users/google/subcalendars",
+   "body": {
+    "id": "{{id}}",
+    "subcalendars": "{{subcalendars}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/06c9db331c4ab942.js",
+   "snippet": "A.apiService.request({method:\"put\",url:\"/users/google/subcalendars\",params:G,headers:!1})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Form-urlencoded PUT of the form group {id, subcalendars}; subcalendars is JSON-stringified by the app (the React dashboard does JSON.stringify of the selection). The inner shape of the selection is not visible."
+ },
+ {
+  "id": "inferred.meetings.start_google_calendar_connection",
+  "area": "Conversations, meetings and phone",
+  "name": "Connect a Google calendar to Meetings",
+  "description": "Starts the Google Calendar connection for Meetings: answers the Google consent URL (authUrl) the browser must open.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "is_secondary": {
+     "type": "integer",
+     "description": "1 to act on the secondary Google account"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/users/sync-calendar/google/",
+   "query": {
+    "isSecondary": "{{is_secondary}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/06c9db331c4ab942.js",
+   "snippet": "this.apiService.request({method:\"get\",url:\"/users/sync-calendar/google/\"}).subscribe(m=>{m.authUrl&&(window.location.href=m.authUrl)}"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. The connection completes only after the user consents on Google. More than one calendar is plan-gated (the app opens billing otherwise)."
+ },
+ {
+  "id": "inferred.meetings.disconnect_google_calendar",
+  "area": "Conversations, meetings and phone",
+  "name": "Disconnect a Google calendar from Meetings",
+  "description": "Removes the Google Calendar connection of the Meetings profile (main or secondary account).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "is_secondary": {
+     "type": "integer",
+     "description": "1 to act on the secondary Google account"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/users/sync-calendar/google/disconnect/",
+   "query": {
+    "isSecondary": "{{is_secondary}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/06c9db331c4ab942.js",
+   "snippet": "googleDisconnect(){...this.apiService.request({method:\"get\",url:\"/users/sync-calendar/google/disconnect/\"})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. A GET that changes state. Marked destructive: it removes the connection, and reconnecting needs a new OAuth consent by the user."
+ },
+ {
+  "id": "inferred.meetings.start_microsoft_calendar_connection",
+  "area": "Conversations, meetings and phone",
+  "name": "Connect an Outlook calendar to Meetings",
+  "description": "Starts the Microsoft (Outlook) calendar connection for Meetings: answers the Microsoft consent URL (authUrl) to open.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/users/sync-calendar/microsoft/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/06c9db331c4ab942.js",
+   "snippet": "this.apiService.request({method:\"get\",url:\"/users/sync-calendar/microsoft/\"}).subscribe(m=>{m.authUrl&&(window.location.href=m.authUrl)}"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. The connection completes only after the user consents on Microsoft."
+ },
+ {
+  "id": "inferred.meetings.disconnect_microsoft_calendar",
+  "area": "Conversations, meetings and phone",
+  "name": "Disconnect the Outlook calendar from Meetings",
+  "description": "Removes the Microsoft (Outlook) calendar connection of the Meetings profile.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/users/sync-calendar/microsoft/disconnect/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/06c9db331c4ab942.js",
+   "snippet": "microsoftDisconnect(){...this.apiService.request({method:\"get\",url:\"/users/sync-calendar/microsoft/disconnect/\"})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. A GET that changes state. Marked destructive: it removes the connection, and reconnecting needs a new OAuth consent by the user."
+ },
+ {
+  "id": "inferred.meetings.start_zoom_connection",
+  "area": "Conversations, meetings and phone",
+  "name": "Connect Zoom to Meetings",
+  "description": "Starts the Zoom connection (Meetings > Video call tool): answers the Zoom consent URL (authUrl) to open.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/zoom/auth/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/5afd928dada4b7ca.js",
+   "snippet": "connectZoom(){...this.apiService.request({method:\"get\",url:\"/zoom/auth/\"}).subscribe(t=>{t.authUrl&&(window.location.href=t.authUrl)"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.disconnect_zoom",
+  "area": "Conversations, meetings and phone",
+  "name": "Disconnect Zoom from Meetings",
+  "description": "Removes the Zoom connection of the Meetings profile (Meetings > Video call tool).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/zoom/disconnect/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/5afd928dada4b7ca.js",
+   "snippet": "t.apiService.request({method:\"get\",url:\"/zoom/disconnect/\"}).subscribe(()=>{t.loadingService.remove(\"disconnecting_zoom\")"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. A GET that changes state. Marked destructive: it removes the connection, and reconnecting needs a new OAuth consent by the user."
+ },
+ {
+  "id": "inferred.meetings.start_stripe_connection",
+  "area": "Conversations, meetings and phone",
+  "name": "Connect Stripe to take payments for meetings",
+  "description": "Starts the Stripe connection of Meetings > Payments: answers the Stripe onboarding URL (authUrl) to open.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/stripe-payments/auth/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/efac2fc6f572d952.js",
+   "snippet": "this.apiService.request({method:\"get\",url:\"/stripe-payments/auth/\"}).subscribe(o=>{o.authUrl&&(window.location.href=o.authUrl)"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.disconnect_stripe",
+  "area": "Conversations, meetings and phone",
+  "name": "Disconnect Stripe from Meetings",
+  "description": "Removes the Stripe account used to charge for paid meetings (Meetings > Payments).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/stripe-payments/disconnect/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/efac2fc6f572d952.js",
+   "snippet": "this.apiService.request({method:\"put\",url:\"/stripe-payments/disconnect/\"}).subscribe(()=>{this.authService.userGet()"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. No body is sent. Marked destructive: it removes the connection, and reconnecting needs a new OAuth consent by the user."
+ },
+ {
+  "id": "inferred.meetings.list_payment_currencies",
+  "area": "Conversations, meetings and phone",
+  "name": "List currencies for paid meetings",
+  "description": "Lists the currencies selectable in Meetings > Payments.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/system/currencies/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/efac2fc6f572d952.js",
+   "snippet": "o.push(this.apiService.request({method:\"get\",url:\"/system/currencies/\"}))"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.list_payment_taxes",
+  "area": "Conversations, meetings and phone",
+  "name": "List tax options for paid meetings",
+  "description": "Lists the tax rates selectable in Meetings > Payments.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/system/taxes/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/efac2fc6f572d952.js",
+   "snippet": "o.push(this.apiService.request({method:\"get\",url:\"/system/taxes/\"}))"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.list_cancellation_policies",
+  "area": "Conversations, meetings and phone",
+  "name": "List cancellation policy options",
+  "description": "Lists the cancellation policies selectable in Meetings > Payments.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/system/cancellation-policies/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/efac2fc6f572d952.js",
+   "snippet": "o.push(this.apiService.request({method:\"get\",url:\"/system/cancellation-policies/\"}))"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.get_legal_documents",
+  "area": "Conversations, meetings and phone",
+  "name": "Get the booking page legal documents",
+  "description": "Reads the terms of service and data policy links shown to guests on the booking page (Meetings > Data policy and terms of service).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/documents/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/5e13086a19d64925.js",
+   "snippet": "resolve(){const C=[];return C.push(this.apiService.request({method:\"get\",url:\"/documents/\"})),(0,G.forkJoin)(C)}"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.update_legal_documents",
+  "area": "Conversations, meetings and phone",
+  "name": "Set the booking page legal documents",
+  "description": "Saves your own terms of service and data policy links and legal entity name for the booking page.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "toggleTerms": {
+     "type": "boolean",
+     "description": "use my own legal documents"
+    },
+    "ownTermsAgreement": {
+     "type": "boolean",
+     "description": "confirmation checkbox of the form"
+    },
+    "termsConditionsLink": {
+     "type": "string",
+     "description": "URL of the terms and conditions"
+    },
+    "dataPolicyLink": {
+     "type": "string",
+     "description": "URL of the data policy"
+    },
+    "legalName": {
+     "type": "string",
+     "description": "legal entity name"
+    }
+   },
+   "required": [
+    "dataPolicyLink",
+    "legalName"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/documents/",
+   "body": {
+    "toggleTerms": "{{toggleTerms}}",
+    "ownTermsAgreement": "{{ownTermsAgreement}}",
+    "termsConditionsLink": "{{termsConditionsLink}}",
+    "dataPolicyLink": "{{dataPolicyLink}}",
+    "legalName": "{{legalName}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/5e13086a19d64925.js",
+   "snippet": "const T=Object.assign({},this.form.value);T.toggleTerms?this.apiService.request({method:\"put\",url:\"/documents/\",params:T,headers:!1})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. POST/PUT fields go form-urlencoded, as the app's request wrapper does. Field names are those of the screen's form."
+ },
+ {
+  "id": "inferred.meetings.delete_legal_documents",
+  "area": "Conversations, meetings and phone",
+  "name": "Remove the booking page legal documents",
+  "description": "Removes your own terms of service and data policy from the booking page (when the toggle is switched off).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://meetings-api.brevo.com/documents/"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/5e13086a19d64925.js",
+   "snippet": "this.apiService.request({method:\"delete\",url:\"/documents/\",headers:!1}).subscribe(()=>{this.authService.userGet()"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.update_reminder_settings",
+  "area": "Conversations, meetings and phone",
+  "name": "Update meeting reminder and confirmation email settings",
+  "description": "Saves the email reminders sent before meetings and the automatic confirmation email toggle.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "email_reminder_participants": {
+     "type": "integer",
+     "enum": [
+      0,
+      1
+     ],
+     "description": "1 to email a reminder to the participants"
+    },
+    "email_reminder_myself": {
+     "type": "integer",
+     "enum": [
+      0,
+      1
+     ],
+     "description": "1 to email a reminder to the host"
+    },
+    "sms_reminder_participants": {
+     "type": "integer",
+     "enum": [
+      0,
+      1
+     ],
+     "description": "1 to text a reminder to the participants"
+    },
+    "sms_reminder_myself": {
+     "type": "integer",
+     "enum": [
+      0,
+      1
+     ],
+     "description": "1 to text a reminder to the host (needs a phone number on the profile)"
+    },
+    "auto_confirmation_email": {
+     "type": "integer",
+     "enum": [
+      0,
+      1
+     ],
+     "description": "1 to let Brevo send the booking confirmation email"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/users/reminders/",
+   "body": {
+    "email_reminder_participants": "{{email_reminder_participants}}",
+    "email_reminder_myself": "{{email_reminder_myself}}",
+    "sms_reminder_participants": "{{sms_reminder_participants}}",
+    "sms_reminder_myself": "{{sms_reminder_myself}}",
+    "auto_confirmation_email": "{{auto_confirmation_email}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/aa1c08cb3cddc211.js",
+   "snippet": "this.apiService.request({method:\"put\",url:\"/users/reminders/\",params:i,headers:!1})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Form-urlencoded PUT, booleans sent as 1/0. The Reminders screen sends the four *_reminder_* fields together; the Confirmation emails screen (React dashboard) sends auto_confirmation_email alone."
+ },
+ {
+  "id": "inferred.meetings.get_meeting",
+  "area": "Conversations, meetings and phone",
+  "name": "Get one booked meeting",
+  "description": "Loads one booked meeting (guest, time, type, status) for the meeting detail page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "appointment_hash": {
+     "type": "string",
+     "description": "hash of the booked meeting"
+    }
+   },
+   "required": [
+    "appointment_hash"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/appointments/",
+   "query": {
+    "appointment_hash": "{{appointment_hash}}",
+    "single_appointment": "1"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/639fb05f8ab95820.js",
+   "snippet": "this.apiService.request({method:\"get\",url:\"/appointments/\",params:{appointment_hash:this.appointment.hash,single_appointment:1}})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Answers an array with one item."
+ },
+ {
+  "id": "inferred.meetings.archive_meeting",
+  "area": "Conversations, meetings and phone",
+  "name": "Delete a past or canceled meeting from the list",
+  "description": "Archives (removes from the lists) a past or canceled meeting.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "appointment_hash": {
+     "type": "string",
+     "description": "hash of the booked meeting"
+    }
+   },
+   "required": [
+    "appointment_hash"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/appointments/archive",
+   "body": {
+    "appointment_hash": "{{appointment_hash}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/830cba438aa406a7.js",
+   "snippet": "n0.apiService.request({method:\"put\",url:\"/appointments/archive\",params:{appointment_hash:t0}})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. POST/PUT fields go form-urlencoded, as the app's request wrapper does."
+ },
+ {
+  "id": "inferred.meetings.set_meeting_recording",
+  "area": "Conversations, meetings and phone",
+  "name": "Turn recording on or off for a meeting",
+  "description": "Switches the recording of an upcoming video meeting on or off.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "appointment_hash": {
+     "type": "string",
+     "description": "hash of the booked meeting"
+    },
+    "is_recorded": {
+     "type": "integer",
+     "description": "1 to record, 0 not to"
+    }
+   },
+   "required": [
+    "appointment_hash",
+    "is_recorded"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/appointments/is_recorded/",
+   "body": {
+    "appointment_hash": "{{appointment_hash}}",
+    "is_recorded": "{{is_recorded}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/830cba438aa406a7.js",
+   "snippet": "Y.apiService.request({method:\"put\",url:\"/appointments/is_recorded/\",params:{appointment_hash:t0,is_recorded:I}})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. POST/PUT fields go form-urlencoded, as the app's request wrapper does."
+ },
+ {
+  "id": "inferred.meetings.add_meeting_guests",
+  "area": "Conversations, meetings and phone",
+  "name": "Add guests to a booked meeting",
+  "description": "Adds participants to an already booked meeting (Add participants dialog).",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "appointment_hash": {
+     "type": "string",
+     "description": "hash of the booked meeting"
+    },
+    "new_meeting_guests": {
+     "type": "string",
+     "description": "JSON-encoded array of guests"
+    }
+   },
+   "required": [
+    "appointment_hash",
+    "new_meeting_guests"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://meetings-api.brevo.com/appointments/add_guests/",
+   "body": {
+    "appointment_hash": "{{appointment_hash}}",
+    "new_meeting_guests": "{{new_meeting_guests}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/639fb05f8ab95820.js",
+   "snippet": "z.appointment_hash=this.appointment.hash,z.new_meeting_guests=JSON.stringify(this.listGuests),this.apiService.request({method:\"post\",url:\"/appointments/add_guests/\",params:z})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. POST/PUT fields go form-urlencoded, as the app's request wrapper does. Kind is a guess: new guests are presumably invited by email. new_meeting_guests is a JSON string of objects with first_name, last_name, email, phone, timezone, long_locale_code (seen in the React dashboard)."
+ },
+ {
+  "id": "inferred.meetings.get_meeting_recordings",
+  "area": "Conversations, meetings and phone",
+  "name": "Get the recordings of a meeting",
+  "description": "Fetches the download links of the recordings of a past video meeting.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "appointment_hash": {
+     "type": "string",
+     "description": "hash of the booked meeting"
+    }
+   },
+   "required": [
+    "appointment_hash"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://meetings-api.brevo.com/appointments/archive-recordings/",
+   "body": {
+    "appointment_hash": "{{appointment_hash}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/830cba438aa406a7.js",
+   "snippet": "this.apiService.request({method:\"post\",url:\"/appointments/archive-recordings/\",params:{appointment_hash:this.appointmentHash}})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. POST/PUT fields go form-urlencoded, as the app's request wrapper does. A POST used as a read: answers a list of {url}."
+ },
+ {
+  "id": "inferred.meetings.check_meeting_can_be_rescheduled",
+  "area": "Conversations, meetings and phone",
+  "name": "Check if a meeting can be rescheduled",
+  "description": "Checks whether an upcoming meeting can still be rescheduled (answers canReschedule, noLengthWithName, interval).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "appointment_hash": {
+     "type": "string",
+     "description": "hash of the booked meeting"
+    }
+   },
+   "required": [
+    "appointment_hash"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://meetings-api.brevo.com/reschedule/can-reschedule/",
+   "query": {
+    "appointment_hash": "{{appointment_hash}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/639fb05f8ab95820.js",
+   "snippet": "this.apiService.request({method:\"get\",url:\"/reschedule/can-reschedule/\",params:{appointment_hash:this.appointment.hash}})"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+ },
+ {
+  "id": "inferred.meetings.reschedule_meeting",
+  "area": "Conversations, meetings and phone",
+  "name": "Reschedule a booked meeting",
+  "description": "Moves a booked meeting to a new start time (Reschedule dialog).",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "appointment_hash": {
+     "type": "string",
+     "description": "hash of the booked meeting"
+    },
+    "start": {
+     "type": "string",
+     "description": "new start date-time"
+    },
+    "reason": {
+     "type": "string",
+     "description": "message for the guest"
+    }
+   },
+   "required": [
+    "appointment_hash",
+    "start"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://meetings-api.brevo.com/reschedule/request/",
+   "body": {
+    "appointment_hash": "{{appointment_hash}}",
+    "start": "{{start}}",
+    "reason": "{{reason}}"
+   },
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/639fb05f8ab95820.js",
+   "snippet": "this.apiService.request({method:\"put\",url:\"/reschedule/request/\",params:E}).subscribe(N=>{...this.translate.instant(\"RESCHEDULE.SUCCESS\",{guestName:"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. POST/PUT fields go form-urlencoded, as the app's request wrapper does. Kind is a guess: the guest is presumably notified. Fields appointment_hash, start, reason are those the React dashboard sends for the same path."
+ },
+ {
+  "id": "inferred.meetings.track_dashboard_event",
+  "area": "Conversations, meetings and phone",
+  "name": "Log a Meetings usage event",
+  "description": "Sends a usage-tracking event of the Meetings dashboard (internal analytics, not a business change).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request fields, passed through as-is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://meetings-api.brevo.com/tracking/",
+   "body": "{{body}}",
+   "bodyType": "form"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/830cba438aa406a7.js",
+   "snippet": "this.isTrackingCalled=!0,this.apiService.request({method:\"post\",url:\"/tracking/\",params:x}).subscribe(()=>{this.isTrackingCalled=!1}"
+  },
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. POST/PUT fields go form-urlencoded, as the app's request wrapper does. Event fields are not visible at the call site: pass them in 'body'."
+ },
+ {
+  "id": "inferred.meetings.get_sales_google_calendar",
+  "area": "Conversations, meetings and phone",
+  "name": "Get the Google Calendar linked to Sales",
+  "description": "Reads the state of the Google Calendar integration for Sales (route /google-calendar-integration): whether a calendar is connected and its name.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://google-calendar-sales-integration.brevo.com/calendar"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/e94972120be6ce5a.js",
+   "snippet": "t.push(this.apiService.requestExternal({method:\"get\",url:`${p.c.googleApiBase}/calendar`,isGoogleCalendarSalesIntegration:!0}))"
+  },
+  "notes": "Host = googleApiBase of the Meetings app config; called with credentials through the app's requestExternal wrapper (flag isGoogleCalendarSalesIntegration). Not one of the meetings-api paths. Answer includes calendar_name."
+ },
+ {
+  "id": "inferred.meetings.start_sales_google_calendar_connection",
+  "area": "Conversations, meetings and phone",
+  "name": "Connect Google Calendar to Sales",
+  "description": "Starts the Google Calendar connection for Sales: answers the Google consent URL (oauth_url) to open.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://google-calendar-sales-integration.brevo.com/calendar/connect"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/e94972120be6ce5a.js",
+   "snippet": "this.apiService.requestExternal({method:\"get\",url:`${p.c.googleApiBase}/calendar/connect`,isGoogleCalendarSalesIntegration:!0}).subscribe(t=>{t.oauth_url&&"
+  },
+  "notes": "Host = googleApiBase of the Meetings app config; called with credentials through the app's requestExternal wrapper (flag isGoogleCalendarSalesIntegration). Not one of the meetings-api paths. The connection completes only after the user consents on Google."
+ },
+ {
+  "id": "inferred.meetings.disconnect_sales_google_calendar",
+  "area": "Conversations, meetings and phone",
+  "name": "Disconnect Google Calendar from Sales",
+  "description": "Removes the Google Calendar connection of the Sales integration.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://google-calendar-sales-integration.brevo.com/calendar/disconnect"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "meetings.brevo.com",
+   "file": "discovery/bundles/raw/e94972120be6ce5a.js",
+   "snippet": "this.apiService.requestExternal({method:\"post\",url:`${p.c.googleApiBase}/calendar/disconnect`,isGoogleCalendarSalesIntegration:!0})"
+  },
+  "notes": "Host = googleApiBase of the Meetings app config; called with credentials through the app's requestExternal wrapper (flag isGoogleCalendarSalesIntegration). Not one of the meetings-api paths. No body is sent. Marked destructive: it removes the connection, and reconnecting needs a new OAuth consent by the user."
+ },
+ {
+  "id": "inferred.calendar_sync.get_google_connection",
+  "area": "Conversations, meetings and phone",
+  "name": "Get the Google Calendar sync connection",
+  "description": "Reads the Google Calendar sync connection of the account: status (ACTIVE, NEEDS_REAUTH, DISCONNECTED) and the calendars with their sync state.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://calendar-sync-engine.brevo.com/connections/google"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-calendar-sync.brevo.com",
+   "file": "discovery/bundles/raw/b7dd4d9ffdcd25fc.js",
+   "snippet": "I=\"/connections/google\";...async function B(){try{const n=await A(I);return n.status===S?null:{...n,calendars:"
+  },
+  "notes": "Host is a literal in the bundle's fetch wrapper (credentials included, JSON bodies). Screen: /calendar-sync, reached from the app store integrations. 404 means no connection yet. Each calendar has id, name, primary, enabled, initial_sync_status."
+ },
+ {
+  "id": "inferred.calendar_sync.start_google_connection",
+  "area": "Conversations, meetings and phone",
+  "name": "Connect Google Calendar for calendar sync",
+  "description": "Starts the Google Calendar sync connection: answers the Google consent URL (authorize_url) the browser must open.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://calendar-sync-engine.brevo.com/connections/google"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-calendar-sync.brevo.com",
+   "file": "discovery/bundles/raw/b7dd4d9ffdcd25fc.js",
+   "snippet": "async function O(){const{authorize_url:e}=await A(I,{method:\"POST\"});return e}"
+  },
+  "notes": "Host is a literal in the bundle's fetch wrapper (credentials included, JSON bodies). Screen: /calendar-sync, reached from the app store integrations. No body. The connection completes only after the user consents on Google (the app returns with ?calendar_sync=connected)."
+ },
+ {
+  "id": "inferred.calendar_sync.set_calendar_sync_enabled",
+  "area": "Conversations, meetings and phone",
+  "name": "Turn sync on or off for one Google calendar",
+  "description": "Enables or disables the synchronisation of one calendar of the connected Google account.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "calendar_id": {
+     "type": "string",
+     "description": "id of the Google calendar"
+    },
+    "enabled": {
+     "type": "boolean",
+     "description": "true to sync this calendar"
+    }
+   },
+   "required": [
+    "calendar_id",
+    "enabled"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://calendar-sync-engine.brevo.com/connections/google/calendars/{calendar_id}",
+   "body": {
+    "enabled": "{{enabled}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-calendar-sync.brevo.com",
+   "file": "discovery/bundles/raw/b7dd4d9ffdcd25fc.js",
+   "snippet": "function G({id:e,enabled:n}){return A(`${I}/calendars/${encodeURIComponent(e)}`,{method:\"PATCH\",data:{enabled:n}})}"
+  },
+  "notes": "Host is a literal in the bundle's fetch wrapper (credentials included, JSON bodies). Screen: /calendar-sync, reached from the app store integrations."
+ },
+ {
+  "id": "inferred.calendar_sync.disconnect_google_connection",
+  "area": "Conversations, meetings and phone",
+  "name": "Disconnect Google Calendar sync",
+  "description": "Removes the Google Calendar sync connection of the account.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://calendar-sync-engine.brevo.com/connections/google"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "fe-calendar-sync.brevo.com",
+   "file": "discovery/bundles/raw/b7dd4d9ffdcd25fc.js",
+   "snippet": "function $(){return A(I,{method:\"DELETE\"})}"
+  },
+  "notes": "Host is a literal in the bundle's fetch wrapper (credentials included, JSON bodies). Screen: /calendar-sync, reached from the app store integrations. Marked destructive: it removes the connection, and reconnecting needs a new OAuth consent by the user."
+ },
+ {
+  "id": "inferred.phone.get_credits",
+  "area": "Conversations, meetings and phone",
+  "name": "Get the phone credit balance",
+  "description": "Reads the remaining Brevo Phone credits of the organisation (phone dashboard and home page widget).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/credits"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/29e533a79ca662e2.js",
+   "snippet": "function h(){return(0,o.f)(n.A.PHONE_API_URL,\"credits\")}"
+  },
+  "notes": "Host = PHONE_API_URL, called by the home page through its generic fetch helper (base + '/' + path)."
+ },
+ {
+  "id": "inferred.phone.list_call_history",
+  "area": "Conversations, meetings and phone",
+  "name": "List call history",
+  "description": "Lists phone calls (newest first by default), with paging and sorting, as the home page phone widget and the Calls history screen do.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "from": {
+     "type": "integer",
+     "description": "1-based index of the first call"
+    },
+    "amount": {
+     "type": "integer",
+     "description": "number of calls to return"
+    },
+    "order_by_field": {
+     "type": "string",
+     "description": "sort field, the app uses 'time'"
+    },
+    "order_by_direction": {
+     "type": "string",
+     "enum": [
+      "asc",
+      "desc"
+     ],
+     "description": "sort direction"
+    }
+   },
+   "required": [
+    "from",
+    "amount"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/history",
+   "query": {
+    "from": "{{from}}",
+    "amount": "{{amount}}",
+    "order_by_field": "{{order_by_field}}",
+    "order_by_direction": "{{order_by_direction}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/29e533a79ca662e2.js",
+   "snippet": "function f(e){return(0,o.f)(n.A.PHONE_API_URL,`history?from=1&amount=5&order_by_field=time&order_by_direction=desc&${e?.toString()}`)}"
+  },
+  "notes": "Host = PHONE_API_URL, called by the home page through its generic fetch helper (base + '/' + path). Extra filters are appended from a URLSearchParams object not visible here."
+ },
+ {
+  "id": "inferred.phone.list_call_history_users",
+  "area": "Conversations, meetings and phone",
+  "name": "List the users appearing in call history",
+  "description": "Lists the Brevo users who made or received calls, to fill the user filter of the call history.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/history/accounts"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/29e533a79ca662e2.js",
+   "snippet": "function y(){return(0,o.f)(n.A.PHONE_API_URL,\"history/accounts\")}"
+  },
+  "notes": "Host = PHONE_API_URL, called by the home page through its generic fetch helper (base + '/' + path)."
+ },
+ {
+  "id": "inferred.phone.list_call_history_phone_lines",
+  "area": "Conversations, meetings and phone",
+  "name": "List the phone lines appearing in call history",
+  "description": "Lists the phone numbers (lines) that appear in the call history, to fill the line filter.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/history/endpoints"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/29e533a79ca662e2.js",
+   "snippet": "function b(){return(0,o.f)(n.A.PHONE_API_URL,\"history/endpoints\")}"
+  },
+  "notes": "Host = PHONE_API_URL, called by the home page through its generic fetch helper (base + '/' + path)."
+ },
+ {
+  "id": "inferred.phone.get_call",
+  "area": "Conversations, meetings and phone",
+  "name": "Get the details of a call",
+  "description": "Loads one call for the call details panel: participants, duration, recording, transcript and AI summary.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "call_id": {
+     "type": "string",
+     "description": "internal id of the call"
+    }
+   },
+   "required": [
+    "call_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/history/{call_id}",
+   "headers": {
+    "query_from": "phone-dashboard-frontend"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/7c774b1ee775990c.js",
+   "snippet": "r=`/history/${t}`;return(0,On.useQuery)({queryKey:`history/${t}`,queryFn:async()=>n?kn:xn(e,r),enabled:!1,cacheTime:500})"
+  },
+  "notes": "Host = PHONE_API_URL; the call-details helper sends credentials and a 'query_from: phone-dashboard-frontend' header."
+ },
+ {
+  "id": "inferred.phone.delete_calls",
+  "area": "Conversations, meetings and phone",
+  "name": "Delete calls from the call history",
+  "description": "Permanently deletes one or more calls from the call history (Delete call button of the call details panel).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "call_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "UUIDs of the calls to delete"
+    }
+   },
+   "required": [
+    "call_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://phone-management-api.brevo.com/history/archive",
+   "headers": {
+    "query_from": "phone-dashboard-frontend"
+   },
+   "body": {
+    "call_ids": "{{call_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/7c774b1ee775990c.js",
+   "snippet": "useMutation)(async e=>xn(t,\"/history/archive\",{data:e,method:\"PUT\"}),e) ... deleteCall:()=>h({call_ids:[t]})"
+  },
+  "notes": "Host = PHONE_API_URL; the call-details helper sends credentials and a 'query_from: phone-dashboard-frontend' header. The UI says the deletion cannot be undone. JSON body."
+ },
+ {
+  "id": "inferred.phone.generate_call_transcript",
+  "area": "Conversations, meetings and phone",
+  "name": "Generate the transcript and summary of a call",
+  "description": "Asks for the AI transcript and summary of a recorded call (call details panel).",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "call_id": {
+     "type": "string",
+     "description": "internal id of the call"
+    }
+   },
+   "required": [
+    "call_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://phone-management-api.brevo.com/history/{call_id}/generate-transcript",
+   "headers": {
+    "query_from": "phone-dashboard-frontend"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/7c774b1ee775990c.js",
+   "snippet": "useMutation)(async()=>xn(t,`/history/${n}/generate-transcript`,{method:\"POST\"}),e)"
+  },
+  "notes": "Host = PHONE_API_URL; the call-details helper sends credentials and a 'query_from: phone-dashboard-frontend' header. No body. Processing is asynchronous. The button shows only when AI is enabled for the call (is_ai_enabled), which may be plan-gated or consume credits."
+ },
+ {
+  "id": "inferred.phone.download_call_recording",
+  "area": "Conversations, meetings and phone",
+  "name": "Download the recording of a call",
+  "description": "Downloads the audio recording of a call (Download call recording button).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "call_id": {
+     "type": "string",
+     "description": "internal id of the call"
+    }
+   },
+   "required": [
+    "call_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/history/{call_id}/download-recording"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/7c774b1ee775990c.js",
+   "snippet": "onClick:()=>{window.open(`${c}/history/${i}/download-recording`)}"
+  },
+  "notes": "Host = PHONE_API_URL; opened in a new window, so the answer is an audio file, not JSON."
+ },
+ {
+  "id": "inferred.phone.get_csrf_token",
+  "area": "Conversations, meetings and phone",
+  "name": "Get a CSRF token for a protected phone action",
+  "description": "Fetches a one-time CSRF token that the phone helper then sends as 'x-csrf-token' with a protected request.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "csrf_name": {
+     "type": "string",
+     "description": "name of the protected action"
+    }
+   },
+   "required": [
+    "csrf_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/settings/generate/csrf-token/{csrf_name}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "product-homepage.brevo.com",
+   "file": "discovery/bundles/raw/7c774b1ee775990c.js",
+   "snippet": "window.fetch(`${l}/settings/generate/csrf-token/${i.csrfName}`,{method:\"GET\",credentials:\"include\"}) ... s={\"x-csrf-token\":t}"
+  },
+  "notes": "Host = PHONE_API_URL. Answers {csrf}. No caller passing a csrfName is in the corpus, so the valid names are unknown."
+ },
+ {
+  "id": "inferred.phone.export_call_history",
+  "area": "Conversations, meetings and phone",
+  "name": "Export call history to CSV",
+  "description": "Exports one month of call records as a CSV file (Calls history > Export call history).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "from": {
+     "type": "string",
+     "description": "ISO 8601 UTC timestamp of the first day of the month to export, e.g. 2026-11-01T00:00:00.000Z"
+    }
+   },
+   "required": [
+    "from"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/history/export",
+   "query": {
+    "from": "{{from}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/67a084a5b8713907.js",
+   "snippet": "window.open(`https://phone-management-api.brevo.com/history/export?from=${r[0].value}`)"
+  },
+  "notes": "Literal URL in the bundle, opened in a new window: the answer is a CSV file. The month picker offers every month since the organisation was created; its value is dayjs.utc().date(1) at 00:00 .toISOString()."
+ },
+ {
+  "id": "inferred.phone.get_calls_report",
+  "area": "Conversations, meetings and phone",
+  "name": "Get the calls report",
+  "description": "Loads the call statistics of the Calls report screen for a period, filtered by call type, user and phone line.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "include_types": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "call types to include"
+    },
+    "include_sib_account_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Brevo user ids to include"
+    },
+    "include_endpoint_numbers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "phone lines to include"
+    },
+    "timestamp_from": {
+     "type": "string",
+     "description": "start of the period, ISO 8601 timestamp (start of day)"
+    },
+    "timestamp_to": {
+     "type": "string",
+     "description": "end of the period, ISO 8601 timestamp (end of day)"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/report",
+   "query": {
+    "include_types[]": "{{include_types}}",
+    "include_sib_account_ids[]": "{{include_sib_account_ids}}",
+    "include_endpoint_numbers[]": "{{include_endpoint_numbers}}",
+    "timestamp_from": "{{timestamp_from}}",
+    "timestamp_to": "{{timestamp_to}}"
+   }
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/3fedc29ad21da299.js",
+   "snippet": "o=`/report?${M(e)}`;return(0,A.useQuery)([\"report\",a,n,s,l,r],()=>(0,y.S)(o),{keepPreviousData:!0},t)",
+   "captures": [
+    "c195110"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c195110: HTTP 200"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET). Timestamps are dayjs toISOString() values."
+ },
+ {
+  "id": "inferred.phone.export_calls_report",
+  "area": "Conversations, meetings and phone",
+  "name": "Export the calls report",
+  "description": "Exports the calls report of a period as a file (Calls report > Export call report), with the current filters if any.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "include_types": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "call types to include"
+    },
+    "include_sib_account_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Brevo user ids to include"
+    },
+    "include_endpoint_numbers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "phone lines to include"
+    },
+    "timestamp_from": {
+     "type": "string",
+     "description": "start of the period, ISO 8601 timestamp (start of day)"
+    },
+    "timestamp_to": {
+     "type": "string",
+     "description": "end of the period, ISO 8601 timestamp (end of day)"
+    },
+    "has_filters": {
+     "type": "boolean",
+     "description": "true when the include_* filters are sent"
+    }
+   },
+   "required": [
+    "timestamp_from",
+    "timestamp_to"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/report/export",
+   "query": {
+    "include_types[]": "{{include_types}}",
+    "include_sib_account_ids[]": "{{include_sib_account_ids}}",
+    "include_endpoint_numbers[]": "{{include_endpoint_numbers}}",
+    "timestamp_from": "{{timestamp_from}}",
+    "timestamp_to": "{{timestamp_to}}",
+    "has_filters": "{{has_filters}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/3fedc29ad21da299.js",
+   "snippet": "window.open(`https://phone-management-api.brevo.com/report/export?timestamp_from=${s}&timestamp_to=${l}`)"
+  },
+  "notes": "Literal URL in the bundle, opened in a new window: the answer is a file. With filters the app also adds has_filters=true. Timestamps are dayjs toISOString() values."
+ },
+ {
+  "id": "inferred.phone.list_report_users",
+  "area": "Conversations, meetings and phone",
+  "name": "List the users available in the calls report",
+  "description": "Lists the Brevo users to fill the user filter of the Calls report.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/report/accounts"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/3fedc29ad21da299.js",
+   "snippet": "queryKey:\"report/accounts\",queryFn:async()=>(0,y.S)(\"/report/accounts\"),enabled:!1"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+ },
+ {
+  "id": "inferred.phone.list_report_phone_lines",
+  "area": "Conversations, meetings and phone",
+  "name": "List the phone lines available in the calls report",
+  "description": "Lists the phone lines to fill the line filter of the Calls report.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/report/endpoints"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/3fedc29ad21da299.js",
+   "snippet": "queryKey:\"report/endpoints\",queryFn:async()=>(0,y.S)(\"/report/endpoints\"),enabled:!1"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+ },
+ {
+  "id": "inferred.phone.list_phone_lines",
+  "area": "Conversations, meetings and phone",
+  "name": "List phone lines",
+  "description": "Lists the phone numbers (lines) of the organisation with their status (Phone > Phone lines).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/endpoints"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/680148a0f1015df2.js",
+   "snippet": "queryKey:\"endpoints\",queryFn:async()=>(0,i.S)(\"/endpoints\"),enabled:!1",
+   "captures": [
+    "c195019"
+   ],
+   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
+   "replay": "re-run through bin/brevo with the parameters of capture c195019: HTTP 200"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+ },
+ {
+  "id": "inferred.phone.get_phone_line",
+  "area": "Conversations, meetings and phone",
+  "name": "Get a phone line",
+  "description": "Loads the settings of one phone line (name, assigned users, call handling) for the line settings page.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "endpoint_id": {
+     "type": "string",
+     "description": "id of the phone line"
+    }
+   },
+   "required": [
+    "endpoint_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/endpoints/{endpoint_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/680148a0f1015df2.js",
+   "snippet": "function i(e){const t=`/endpoints/${e}`;return(0,n.useQuery)({queryKey:`endpoints/${e}`,queryFn:async()=>(0,s.S)(t)"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+ },
+ {
+  "id": "inferred.phone.update_phone_line",
+  "area": "Conversations, meetings and phone",
+  "name": "Update a phone line",
+  "description": "Saves the settings of a phone line from the line settings page.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "endpoint_id": {
+     "type": "string",
+     "description": "id of the phone line"
+    },
+    "body": {
+     "type": "object",
+     "description": "request fields, passed through as-is"
+    }
+   },
+   "required": [
+    "endpoint_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://phone-management-api.brevo.com/endpoints/{endpoint_id}",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/680148a0f1015df2.js",
+   "snippet": "function l(e={},t){return(0,n.useMutation)(async e=>(0,s.S)(`/endpoints/${t}`,{data:e,method:\"PUT\"}),e)}"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET). JSON body built from the settings form, not visible at the call site: pass it in 'body'."
+ },
+ {
+  "id": "inferred.phone.delete_phone_line",
+  "area": "Conversations, meetings and phone",
+  "name": "Delete a phone number",
+  "description": "Asks for the deletion of a phone number (Phone lines > Delete this phone number?).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "endpoint_id": {
+     "type": "string",
+     "description": "id of the phone line"
+    },
+    "is_instant_deletion": {
+     "type": "boolean",
+     "description": "delete now instead of at the end of the period"
+    }
+   },
+   "required": [
+    "endpoint_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://phone-management-api.brevo.com/endpoints/deleting/{endpoint_id}",
+   "body": {
+    "is_instant_deletion": "{{is_instant_deletion}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/680148a0f1015df2.js",
+   "snippet": "async e=>(0,s.S)(`/endpoints/deleting/${t}`,{data:e,method:\"PUT\"}) ... w({is_instant_deletion:y})"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET). Without instant deletion the UI speaks of a removal at the end of the billing month; instant deletion looks reserved to back-office admins."
+ },
+ {
+  "id": "inferred.phone.get_phone_line_documents",
+  "area": "Conversations, meetings and phone",
+  "name": "Get the regulatory documents of a phone line",
+  "description": "Reads the regulatory document bundle (identity and address proofs) attached to a phone number.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "endpoint_id": {
+     "type": "string",
+     "description": "id of the phone line"
+    }
+   },
+   "required": [
+    "endpoint_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/endpoints/{endpoint_id}/document_bundle"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/680148a0f1015df2.js",
+   "snippet": "const t=`/endpoints/${e}/document_bundle`;return(0,n.useQuery)({queryKey:`endpoints/${e}/document_bundle`,queryFn:async()=>(0,s.S)(t)"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+ },
+ {
+  "id": "inferred.phone.update_phone_line_documents",
+  "area": "Conversations, meetings and phone",
+  "name": "Submit regulatory documents for a phone line",
+  "description": "Sends or replaces the regulatory documents required to activate a phone number.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "endpoint_id": {
+     "type": "string",
+     "description": "id of the phone line"
+    },
+    "body": {
+     "type": "object",
+     "description": "request fields, passed through as-is"
+    }
+   },
+   "required": [
+    "endpoint_id",
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://phone-management-api.brevo.com/endpoints/{endpoint_id}/document_bundle",
+   "body": "{{body}}",
+   "bodyType": "multipart"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/680148a0f1015df2.js",
+   "snippet": "async e=>(0,s.S)(`/endpoints/${t}/document_bundle`,{body:e,method:\"PATCH\",customContentType:\"none\"})"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET). The body is a multipart FormData built elsewhere; its field names are not visible: non-file fields go in 'body'."
+ },
+ {
+  "id": "inferred.phone.list_team_members",
+  "area": "Conversations, meetings and phone",
+  "name": "List the users who can be assigned to phone lines",
+  "description": "Lists the organisation's team members for the user pickers of the phone line settings.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/organizations/team-members"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/680148a0f1015df2.js",
+   "snippet": "queryKey:\"organizations/team-members\",queryFn:async()=>(0,s.S)(\"/organizations/team-members\"),enabled:!1"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+ },
+ {
+  "id": "inferred.phone.search_available_phone_numbers",
+  "area": "Conversations, meetings and phone",
+  "name": "Search phone numbers available to buy",
+  "description": "Searches the phone numbers that can be bought in a country, optionally containing given digits (Buy phone numbers panel).",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "country_code": {
+     "type": "string",
+     "description": "country code of the number"
+    },
+    "contains": {
+     "type": "string",
+     "description": "digits the number must contain"
+    }
+   },
+   "required": [
+    "country_code"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/organizations/available_phone_numbers",
+   "query": {
+    "country_code": "{{country_code}}",
+    "contains": "{{contains}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/680148a0f1015df2.js",
+   "snippet": "const i=`/organizations/available_phone_numbers?country_code=${e}&contains=${encodeURIComponent(t)}`"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+ },
+ {
+  "id": "inferred.phone.buy_phone_number",
+  "area": "Conversations, meetings and phone",
+  "name": "Buy a phone number",
+  "description": "Buys a phone number for the organisation (Buy phone numbers panel).",
+  "kind": "billing",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "request fields, passed through as-is"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://phone-management-api.brevo.com/organizations/buy_phone_number",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/680148a0f1015df2.js",
+   "snippet": "function o(e){return(0,n.useMutation)(async e=>(0,s.S)(\"/organizations/buy_phone_number\",{data:e}),e)}"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET). Spends money or plan allowance. The body is not visible at the call site (pass it in 'body'). Some countries first need an approved regulatory bundle."
+ },
+ {
+  "id": "inferred.phone.hide_trial_ended_notice",
+  "area": "Conversations, meetings and phone",
+  "name": "Dismiss the phone trial ended notice",
+  "description": "Hides the 'trial ended' message of the phone dashboard for the organisation.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://phone-management-api.brevo.com/organizations/hide_trial_ended"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/680148a0f1015df2.js",
+   "snippet": "async()=>(0,s.S)(\"/organizations/hide_trial_ended\",{method:\"PUT\"})"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET). No body."
+ },
+ {
+  "id": "inferred.phone.list_provisioning_countries",
+  "area": "Conversations, meetings and phone",
+  "name": "List the countries where phone numbers can be ordered",
+  "description": "Lists the countries available for phone number provisioning.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/provisioning/available_countries"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/0daa3b7b7938e39f.js",
+   "snippet": "queryKey:\"provisioning/available_countries\",queryFn:async()=>(0,a.S)(\"/provisioning/available_countries\"),enabled:!0"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+ },
+ {
+  "id": "inferred.phone.get_provisioning_bundle",
+  "area": "Conversations, meetings and phone",
+  "name": "Get the regulatory bundle of the organisation",
+  "description": "Reads the organisation's regulatory bundle (identity verification needed to order numbers in some countries) and its status.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://phone-management-api.brevo.com/provisioning/bundle"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/0daa3b7b7938e39f.js",
+   "snippet": "queryKey:\"provisioning/bundle\",queryFn:async()=>(0,a.S)(\"/provisioning/bundle\"),enabled:!1"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET). Answer has status and, while pending, inquiry_id and inquiry_session_token of the identity check."
+ },
+ {
+  "id": "inferred.phone.create_provisioning_bundle",
+  "area": "Conversations, meetings and phone",
+  "name": "Start the regulatory verification for a country",
+  "description": "Creates the organisation's regulatory bundle for a country, which starts the identity verification needed to order phone numbers there.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "country_code": {
+     "type": "string",
+     "description": "country to verify for"
+    }
+   },
+   "required": [
+    "country_code"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://phone-management-api.brevo.com/organizations/bundle",
+   "body": {
+    "country_code": "{{country_code}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/0daa3b7b7938e39f.js",
+   "snippet": "async e=>(0,a.S)(\"/organizations/bundle\",{data:e}) ... q({country_code:e})"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+ },
+ {
+  "id": "inferred.phone.delete_provisioning_bundle",
+  "area": "Conversations, meetings and phone",
+  "name": "Delete a rejected regulatory bundle",
+  "description": "Deletes the organisation's regulatory bundle for a country (offered when the bundle was rejected).",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "country_code": {
+     "type": "string",
+     "description": "country of the bundle"
+    }
+   },
+   "required": [
+    "country_code"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://phone-management-api.brevo.com/provisioning/bundle",
+   "query": {
+    "country_code": "{{country_code}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "js-bundle",
+   "bundle": "phone-dashboard.brevo.com",
+   "file": "discovery/bundles/raw/0daa3b7b7938e39f.js",
+   "snippet": "async e=>(0,a.S)(`/provisioning/bundle?country_code=${e}`,{method:\"DELETE\"})"
+  },
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+ }
+]

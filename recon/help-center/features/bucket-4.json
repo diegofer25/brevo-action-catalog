@@ -1,0 +1,3580 @@
+[
+ {
+  "area": "Landing pages",
+  "capabilities": [
+   {
+    "capability": "Landing pages",
+    "actions": [
+     {
+      "id": "landing_pages.landing_pages.list_landing_pages",
+      "name": "List landing pages",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Landing pages (https://my.brevo.com/pages)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049979",
+       "hc:360000049160"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_pages.create_a_landing_page_from_scratch",
+      "name": "Create a landing page from scratch",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Landing pages > Create a landing page > from scratch",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049879"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_pages.create_a_landing_page_from_a_template",
+      "name": "Create a landing page from a template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Landing pages > Create a landing page > template gallery",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049879"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_pages.preview_a_landing_page_template",
+      "name": "Preview a landing page template",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Create a landing page > hover template > Preview",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049879"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_pages.duplicate_a_landing_page",
+      "name": "Duplicate a landing page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Create a landing page > Your Pages > Clone page > Clone page",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049160",
+       "hc:360000049879"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_pages.preview_a_landing_page",
+      "name": "Preview a landing page",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Landing page editor > Preview",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049979"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_pages.publish_a_landing_page",
+      "name": "Publish a landing page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Landing page editor > Launch > Publish Now",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049979",
+       "hc:360000218940"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_pages.re_publish_a_landing_page",
+      "name": "Re-publish a landing page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Landing page editor > Launch > Re-Publish",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049979",
+       "hc:360000048820",
+       "hc:7978656575506"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_pages.view_landing_page_url",
+      "name": "View landing page URL",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Launch page (URL below preview) or Landing pages list",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049979",
+       "hc:360000048820",
+       "hc:4796656936082"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_pages.get_landing_page_iframe_embed_code",
+      "name": "Get landing page iframe embed code",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Launch page > Iframe embed",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049979"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Landing page settings",
+    "actions": [
+     {
+      "id": "landing_pages.landing_page_settings.edit_landing_page_general_settings_name_brand_colors_text_button_and_link_styles",
+      "name": "Edit landing page general settings (name, brand colors, text, button and link styles)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > General",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049879",
+       "hc:360000462800"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_settings.replace_landing_page_brand_logo",
+      "name": "Replace landing page brand logo",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Replace brand logo",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049879"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_settings.set_landing_page_favicon_url",
+      "name": "Set landing page favicon URL",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Favicon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049879",
+       "hc:360000462800"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_settings.add_the_conversations_chat_widget_to_a_landing_page",
+      "name": "Add the Conversations chat widget to a landing page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Chat widget > Add the chat widget to your page",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049879"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_settings.edit_landing_page_social_share_opengraph_settings",
+      "name": "Edit landing page social share (OpenGraph) settings",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Social Share Settings (OpenGraph) > Done",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048820",
+       "hc:360000462800"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_settings.add_tracking_scripts_or_custom_code_to_landing_page_head_body_tags",
+      "name": "Add tracking scripts or custom code to landing page head/body tags",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Tracking > Head tag / After opening body / Before closing body > Done",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017431319",
+       "hc:360000218940",
+       "hc:7978656575506",
+       "hc:360000462800"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Landing page structure",
+    "actions": [
+     {
+      "id": "landing_pages.landing_page_structure.add_a_sub_page_to_a_landing_page",
+      "name": "Add a sub-page to a landing page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Pages panel > + Create a new page / + Create a blank page",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180",
+       "hc:360000050079",
+       "hc:360017431319"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.edit_sub_page_settings",
+      "name": "Edit sub-page settings",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Pages panel > gear icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000050079"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.duplicate_a_sub_page",
+      "name": "Duplicate a sub-page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Pages panel > paper sheets icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000050079"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.replace_sub_page_layout",
+      "name": "Replace sub-page layout",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Pages panel > arrow icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000050079"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.delete_a_sub_page",
+      "name": "Delete a sub-page",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Pages panel > bin icon > confirm",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000050079"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.add_a_section_to_a_landing_page",
+      "name": "Add a section to a landing page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Sections or Layout panel > Add a blank section / pre-made section",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.rename_a_section",
+      "name": "Rename a section",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Click section > Name this section",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180",
+       "hc:360000049060"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.reorder_sections",
+      "name": "Reorder sections",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Layout panel > drag and drop",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.duplicate_a_section",
+      "name": "Duplicate a section",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Layout panel > Duplicate icon / Section > Copy Section",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.swap_a_section",
+      "name": "Swap a section",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Section > Swap Section",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.delete_a_section",
+      "name": "Delete a section",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Section > Delete Section",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.add_a_row_or_column_classic_editor",
+      "name": "Add a row or column (classic editor)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Layout panel > + Add row / + Add column / ADD ROW OR SECTION",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.add_an_element_to_a_section",
+      "name": "Add an element to a section",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "+ Elements > drag and drop",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180",
+       "hc:360000049060",
+       "hc:360000218940"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.move_an_element",
+      "name": "Move an element",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "drag and drop in design",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.resize_an_element",
+      "name": "Resize an element",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "drag bottom-right corner",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.duplicate_an_element",
+      "name": "Duplicate an element",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "select element > Duplicate icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.delete_an_element",
+      "name": "Delete an element",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "select element > Delete icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000048180"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.edit_section_row_or_column_settings_background_spacing_visibility_style",
+      "name": "Edit section, row or column settings (background, spacing, visibility, style)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "click section / Layout panel > settings panel",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049060"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_structure.edit_element_settings_text_image_logo_button_divider_icon_video_container_code",
+      "name": "Edit element settings (text, image, logo, button, divider, icon, video, container, code)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "click element > settings panel",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000049060",
+       "hc:360000218940"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Landing page forms",
+    "actions": [
+     {
+      "id": "landing_pages.landing_page_forms.add_a_form_to_a_landing_page",
+      "name": "Add a form to a landing page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Sections > Filter pre-made sections > Forms, or Elements > Form",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017431319",
+       "hc:4796656936082"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_forms.select_the_contact_list_for_form_submissions",
+      "name": "Select the contact list for form submissions",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Manage Fields > folder and list drop-downs",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017431319",
+       "hc:4796656936082"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_forms.add_reorder_or_remove_form_fields",
+      "name": "Add, reorder or remove form fields",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Manage Fields > Add a contact field / drag / bin icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017431319"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_forms.create_a_contact_attribute_from_a_landing_page_form",
+      "name": "Create a contact attribute from a landing page form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Manage Fields > Create a new field",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017431319"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_forms.configure_form_field_settings_label_hidden_required_placeholder_default_value_url_param",
+      "name": "Configure form field settings (label, hidden, required, placeholder, default value, URL param)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Manage Fields > click field",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017431319",
+       "hc:4796656936082"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_forms.configure_form_redirect_after_submission",
+      "name": "Configure form redirect after submission",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Redirect Options",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017431319",
+       "hc:360000050079"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_forms.configure_form_double_opt_in",
+      "name": "Configure form double opt-in",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Double Opt-in",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017431319",
+       "hc:360000050079"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_forms.configure_form_subscription_controls_update_existing_contacts_disable_recaptcha_hide_url_parameters",
+      "name": "Configure form subscription controls (update existing contacts, disable reCAPTCHA, hide URL parameters)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Form Subscription Controls",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017431319",
+       "hc:4796656936082"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_forms.edit_form_design_and_style",
+      "name": "Edit form design and style",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Form > Design / Style",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017431319"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Landing page custom domains",
+    "actions": [
+     {
+      "id": "landing_pages.landing_page_custom_domains.connect_a_custom_domain_or_subdomain_to_a_landing_page",
+      "name": "Connect a custom domain or subdomain to a landing page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Launch > Custom Domains field > Connect",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000050019",
+       "hc:360000049979"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_custom_domains.view_dns_records_for_a_landing_page_domain",
+      "name": "View DNS records for a landing page domain",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Launch > Custom Domains",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000050019"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_custom_domains.check_landing_page_domain_dns_status",
+      "name": "Check landing page domain DNS status",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Launch > Click to check your DNS status",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000050019"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_custom_domains.verify_a_landing_page_custom_domain",
+      "name": "Verify a landing page custom domain",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Launch > Verify",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000050019"
+      ]
+     },
+     {
+      "id": "landing_pages.landing_page_custom_domains.unlink_a_custom_domain_from_a_landing_page",
+      "name": "Unlink a custom domain from a landing page",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Launch > Unlink",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360000050019"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Push & pop-ups",
+  "capabilities": [
+   {
+    "capability": "Push setup",
+    "actions": [
+     {
+      "id": "push_pop_ups.push_setup.add_a_website_for_web_push_and_pop_ups",
+      "name": "Add a website for web push and pop-ups",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Push > Website > + Add website > Continue",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4609653630354"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_setup.verify_web_push_setup_files_and_brevo_tracker_installation",
+      "name": "Verify web push setup files and Brevo tracker installation",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Push > Website > Verify setup files / Verify Brevo tracker",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4609653630354"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_setup.configure_web_push_icon_and_name",
+      "name": "Configure web push icon and name",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Push > Web push icon and name > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4609653630354"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_setup.configure_web_push_subscription_prompts",
+      "name": "Configure web push subscription prompts",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Push > Subscription prompts (https://app.brevo.com/push-settings/subscription-prompts) > Configure > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4609653630354"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_setup.set_up_push_and_in_app_messaging_for_an_android_or_ios_app",
+      "name": "Set up push and in-app messaging for an Android or iOS app",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Push > Android application / iOS application > upload Firebase or Apple credentials",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4609653630354",
+       "hc:26084951366802"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_setup.deactivate_push_notifications_and_pop_ups",
+      "name": "Deactivate push notifications and pop-ups",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Push > Advanced settings (https://app.brevo.com/push-settings/advanced-settings) > deactivate Brevo Tracker integration > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4609653630354"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_setup.open_the_wonderpush_dashboard_to_configure_push",
+      "name": "Open the WonderPush dashboard to configure push",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns > Create campaign > Push > Configure push notifications",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:26084951366802"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Push pressure and tracking settings",
+    "actions": [
+     {
+      "id": "push_pop_ups.push_pressure_and_tracking_settings.configure_push_subscriber_protection_frequency_cap",
+      "name": "Configure push subscriber protection (frequency cap)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Push > Pressure settings (https://app.brevo.com/push-settings/pressure-settings)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28639885605010",
+       "hc:26084951366802"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_pressure_and_tracking_settings.edit_push_pressure_categories_name_cap_ttl",
+      "name": "Edit push pressure categories (name, cap, TTL)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Push > Pressure settings (https://app.brevo.com/push-settings/pressure-settings)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28639885605010"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_pressure_and_tracking_settings.configure_push_delivery_speed",
+      "name": "Configure push delivery speed",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Push > Pressure settings (https://app.brevo.com/push-settings/pressure-settings)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28639885605010"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_pressure_and_tracking_settings.configure_push_utm_parameters",
+      "name": "Configure push UTM parameters",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Push > UTM parameters (https://app.brevo.com/push-settings/utm-parameters)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28639885605010",
+       "hc:26084951366802"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Push campaigns",
+    "actions": [
+     {
+      "id": "push_pop_ups.push_campaigns.create_a_push_campaign",
+      "name": "Create a push campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns > Create campaign > Push > Create campaign",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4639174252178",
+       "hc:26084951366802"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_campaigns.design_push_campaign_content_title_message_image_link_json_payload_utm",
+      "name": "Design push campaign content (title, message, image, link, JSON payload, UTM)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Push campaign > Design",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4639174252178"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_campaigns.select_push_campaign_recipients_and_platforms",
+      "name": "Select push campaign recipients and platforms",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Push campaign > Recipients > Advanced settings > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4639174252178"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_campaigns.set_push_campaign_sending_cadence",
+      "name": "Set push campaign sending cadence",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Push campaign > Sending cadence > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4639174252178"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_campaigns.send_a_push_campaign_now",
+      "name": "Send a push campaign now",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Send now or later > Send it now > Send now",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4639174252178"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_campaigns.schedule_a_push_campaign",
+      "name": "Schedule a push campaign",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Send now or later > Send later (optional timezone, periodic) > Send later",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4639174252178"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_campaigns.create_and_launch_a_notification_or_popup_in_the_wonderpush_dashboard",
+      "name": "Create and launch a notification or popup in the WonderPush dashboard",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "dashboard.wonderpush.com > Notifications or Popups > Save > FIRE / activate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:26084951366802"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_campaigns.list_push_campaigns_with_quick_statistics",
+      "name": "List push campaigns with quick statistics",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Campaigns > Push",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4997371769618",
+       "hc:14899635179026"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_campaigns.view_push_campaign_detailed_report",
+      "name": "View push campaign detailed report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Push campaign three-dot icon > Details",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4997371769618"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_campaigns.duplicate_a_push_campaign",
+      "name": "Duplicate a push campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Push campaign list > Duplicate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4997371769618",
+       "hc:14899635179026"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_campaigns.move_a_push_campaign_to_a_folder",
+      "name": "Move a push campaign to a folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Push campaign list > Add to a folder",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4997371769618",
+       "hc:14899635179026"
+      ]
+     },
+     {
+      "id": "push_pop_ups.push_campaigns.delete_a_push_campaign",
+      "name": "Delete a push campaign",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Push campaign list > Delete",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4997371769618",
+       "hc:14899635179026"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Pop-up and in-app campaigns",
+    "actions": [
+     {
+      "id": "push_pop_ups.pop_up_and_in_app_campaigns.create_a_pop_up_or_in_app_messaging_campaign",
+      "name": "Create a pop-up or in-app messaging campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Create campaign > Pop-up > name, tags, folder > Create pop-up",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:36487953771538",
+       "hc:4609653630354"
+      ]
+     },
+     {
+      "id": "push_pop_ups.pop_up_and_in_app_campaigns.design_a_pop_up_with_the_drag_and_drop_editor",
+      "name": "Design a pop-up with the drag and drop editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Create design > Drag & drop editor > Save and exit",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:36487953771538",
+       "hc:4609653630354"
+      ]
+     },
+     {
+      "id": "push_pop_ups.pop_up_and_in_app_campaigns.design_a_pop_up_with_the_html_css_editor",
+      "name": "Design a pop-up with the HTML/CSS editor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Create design > HTML/CSS editor > Save and exit",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:36487953771538",
+       "hc:4609653630354"
+      ]
+     },
+     {
+      "id": "push_pop_ups.pop_up_and_in_app_campaigns.reset_a_pop_up_design",
+      "name": "Reset a pop-up design",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "three-dot icon next to Edit > Reset design",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:36487953771538",
+       "hc:4609653630354"
+      ]
+     },
+     {
+      "id": "push_pop_ups.pop_up_and_in_app_campaigns.set_pop_up_audience",
+      "name": "Set pop-up audience",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Configure > Everyone / in lists / not in lists > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:36487953771538",
+       "hc:4609653630354"
+      ]
+     },
+     {
+      "id": "push_pop_ups.pop_up_and_in_app_campaigns.set_pop_up_platforms_and_pages",
+      "name": "Set pop-up platforms and pages",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Configure > platform and pages > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:36487953771538",
+       "hc:4609653630354"
+      ]
+     },
+     {
+      "id": "push_pop_ups.pop_up_and_in_app_campaigns.set_pop_up_trigger_and_display_frequency",
+      "name": "Set pop-up trigger and display frequency",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Configure > when, visits, repetitions, delay > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:36487953771538",
+       "hc:4609653630354"
+      ]
+     },
+     {
+      "id": "push_pop_ups.pop_up_and_in_app_campaigns.activate_or_schedule_a_pop_up",
+      "name": "Activate or schedule a pop-up",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Activate now or later > Activate now / Schedule pop-up",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:36487953771538",
+       "hc:4609653630354"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "SMS campaigns",
+  "capabilities": [
+   {
+    "capability": "SMS campaigns",
+    "actions": [
+     {
+      "id": "sms_campaigns.sms_campaigns.list_sms_campaigns_by_status",
+      "name": "List SMS campaigns by status",
+      "kind": "read",
+      "public_api": [
+       "getSmsCampaigns"
+      ],
+      "ui_hint": "Marketing > Campaigns > SMS (tabs e.g. In review, Rejected, Sent)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4439515713810",
+       "hc:10638317370642"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.create_an_sms_campaign",
+      "name": "Create an SMS campaign",
+      "kind": "write",
+      "public_api": [
+       "createSmsCampaign"
+      ],
+      "ui_hint": "Marketing > Campaigns > Create campaign > SMS > Create campaign",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16603051344146"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.edit_sms_campaign_message_content",
+      "name": "Edit SMS campaign message content",
+      "kind": "write",
+      "public_api": [
+       "updateSmsCampaign"
+      ],
+      "ui_hint": "Message content > Create > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16603051344146",
+       "hc:209447285"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.generate_sms_content_with_aura_ai",
+      "name": "Generate SMS content with Aura AI",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "SMS editor > Aura AI assistant icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16603051344146",
+       "hc:25951005963666"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.insert_contact_attribute_variables_in_an_sms",
+      "name": "Insert contact attribute variables in an SMS",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "SMS editor > { } > Contact variables, or {{contact.ATTRIBUTE}}",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360017239679",
+       "hc:16603051344146"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.insert_data_feed_variables_in_an_sms",
+      "name": "Insert data feed variables in an SMS",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "SMS editor > { } Add variable > Data feeds",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:24079026844050"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.add_an_image_to_an_sms_campaign_mms",
+      "name": "Add an image to an SMS campaign (MMS)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "SMS editor > Message > Select an image",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:13746111441938",
+       "hc:16603051344146"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.enable_us_compliance_on_an_sms_campaign",
+      "name": "Enable US compliance on an SMS campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Options > Manage US compliance > Organization prefix, Unsubscribe instructions",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:8840663406738",
+       "hc:13746111441938",
+       "hc:16603051344146"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.configure_sms_special_characters_and_link_shortening_options",
+      "name": "Configure SMS special characters and link shortening options",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Options > Special characters / Automatically shorten links",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16603051344146",
+       "hc:208718649",
+       "hc:209447285"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.select_sms_campaign_sender_ids",
+      "name": "Select SMS campaign Sender IDs",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Sender > Sender ID dropdown",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16603051344146",
+       "hc:28255350696466"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.select_sms_campaign_recipients",
+      "name": "Select SMS campaign recipients",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Recipients > Send to (lists, segments), Don't send to unengaged contacts, Advanced options",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16603051344146"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.send_a_test_sms",
+      "name": "Send a test SMS",
+      "kind": "sends_messages",
+      "public_api": [
+       "sendTestSms"
+      ],
+      "ui_hint": "Send a test > country code, phone number, Sender ID > Send test",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16603051344146"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.send_an_sms_campaign_now",
+      "name": "Send an SMS campaign now",
+      "kind": "sends_messages",
+      "public_api": [
+       "sendSmsCampaignNow"
+      ],
+      "ui_hint": "Send now > Send now",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16603051344146",
+       "hc:208723909"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.schedule_an_sms_campaign",
+      "name": "Schedule an SMS campaign",
+      "kind": "sends_messages",
+      "public_api": [
+       "updateSmsCampaign"
+      ],
+      "ui_hint": "Send later > Date and Time > Send later",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16603051344146",
+       "hc:208723909"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaigns.send_an_sms_campaign_in_batches",
+      "name": "Send an SMS campaign in batches",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Send now or Send later > Send in batches",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:16603051344146"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "SMS campaign reports",
+    "actions": [
+     {
+      "id": "sms_campaigns.sms_campaign_reports.view_an_sms_campaign_report",
+      "name": "View an SMS campaign report",
+      "kind": "read",
+      "public_api": [
+       "getSmsCampaign"
+      ],
+      "ui_hint": "Marketing > Campaigns > SMS > report icon (or More action > Report)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4439515713810"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaign_reports.view_contacts_behind_an_sms_report_metric",
+      "name": "View contacts behind an SMS report metric",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Report tab > View contacts",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4439515713810"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaign_reports.export_an_sms_report_data_item",
+      "name": "Export an SMS report data item",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Report tab > Export icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4439515713810"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaign_reports.share_an_sms_campaign_report_by_email",
+      "name": "Share an SMS campaign report by email",
+      "kind": "sends_messages",
+      "public_api": [
+       "sendSmsReport"
+      ],
+      "ui_hint": "Report > Share icon > recipients, message > Share",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4439515713810"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaign_reports.download_an_sms_campaign_report_as_pdf",
+      "name": "Download an SMS campaign report as PDF",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Report > Export report > Download PDF (delivered via Notifications)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4439515713810"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_campaign_reports.export_an_sms_campaign_report_as_csv",
+      "name": "Export an SMS campaign report as CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Report > Export report > Export CSV (delivered via Notifications)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4439515713810"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "SMS Sender IDs",
+    "actions": [
+     {
+      "id": "sms_campaigns.sms_sender_ids.list_sms_sender_ids_and_their_status",
+      "name": "List SMS Sender IDs and their status",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > SMS Sender ID (https://app.brevo.com/sms-compliance/listing)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28255350696466",
+       "hc:40506012973202"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_sender_ids.request_an_sms_sender_id_registration",
+      "name": "Request an SMS Sender ID registration",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "SMS Sender ID > Request Sender ID > country > Continue > company, content, contact, opt-in proof > Submit",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28255350696466",
+       "hc:16603051344146",
+       "hc:13746111441938"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_sender_ids.complete_missing_sender_id_information",
+      "name": "Complete missing Sender ID information",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "SMS Sender ID > Edit icon > Submit",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28255350696466"
+      ]
+     },
+     {
+      "id": "sms_campaigns.sms_sender_ids.resubmit_an_sms_sender_id",
+      "name": "Resubmit an SMS Sender ID",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "SMS Sender ID > Resubmission required badge > Resubmit Sender ID > Submit",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:40506012973202"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "SMS settings",
+    "actions": [
+     {
+      "id": "sms_campaigns.sms_settings.enable_email_notifications_for_sms_campaign_replies",
+      "name": "Enable email notifications for SMS campaign replies",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > Default settings (https://my.brevo.com/advanced/config) > SMS Replies > Yes > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209447465"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Forms",
+  "capabilities": [
+   {
+    "capability": "Unsubscribe forms",
+    "actions": [
+     {
+      "id": "forms.unsubscribe_forms.create_an_sms_unsubscribe_form",
+      "name": "Create an SMS unsubscribe form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Unsubscribe > Create unsubscribe form > Setup",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:115001945670"
+      ]
+     },
+     {
+      "id": "forms.unsubscribe_forms.customize_an_unsubscribe_form_design_settings_messages",
+      "name": "Customize an unsubscribe form (design, settings, messages)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Unsubscribe form > Design (Attribute list: SMS) / Settings / Messages",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:115001945670"
+      ]
+     },
+     {
+      "id": "forms.unsubscribe_forms.preview_an_unsubscribe_form_and_copy_its_share_link",
+      "name": "Preview an unsubscribe form and copy its share link",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Unsubscribe form > Share > eye icon / Quick share link",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:115001945670"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Transactional",
+  "capabilities": [
+   {
+    "capability": "Transactional SMS",
+    "actions": [
+     {
+      "id": "transactional.transactional_sms.view_transactional_sms_statistics",
+      "name": "View transactional SMS statistics",
+      "kind": "read",
+      "public_api": [
+       "getTransacAggregatedSmsReport",
+       "getTransacSmsReport"
+      ],
+      "ui_hint": "Transactional > SMS > Statistics (https://app-sms.sendinblue.com/statistics)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4445471869458"
+      ]
+     },
+     {
+      "id": "transactional.transactional_sms.list_and_filter_transactional_sms_logs",
+      "name": "List and filter transactional SMS logs",
+      "kind": "read",
+      "public_api": [
+       "getSmsEvents"
+      ],
+      "ui_hint": "Transactional > SMS > Logs (https://app-sms.sendinblue.com/log) > period, event, tag filters",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4445508727698",
+       "hc:12355366391442"
+      ]
+     },
+     {
+      "id": "transactional.transactional_sms.search_transactional_sms_logs",
+      "name": "Search transactional SMS logs",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Logs > search by message ID, name or sender",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4445508727698"
+      ]
+     },
+     {
+      "id": "transactional.transactional_sms.download_transactional_sms_logs_as_csv",
+      "name": "Download transactional SMS logs as CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Logs > Download icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4445508727698"
+      ]
+     },
+     {
+      "id": "transactional.transactional_sms.view_transactional_sms_log_details_and_history",
+      "name": "View transactional SMS log details and history",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Logs > click a log",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4445508727698"
+      ]
+     },
+     {
+      "id": "transactional.transactional_sms.resend_a_transactional_sms",
+      "name": "Resend a transactional SMS",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Logs > click a log > Resend",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4445508727698"
+      ]
+     },
+     {
+      "id": "transactional.transactional_sms.delete_a_transactional_sms_log",
+      "name": "Delete a transactional SMS log",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Logs > click a log > Delete",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4445508727698"
+      ]
+     },
+     {
+      "id": "transactional.transactional_sms.set_transactional_sms_log_retention_period",
+      "name": "Set transactional SMS log retention period",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Automations > Transactional SMS > Retention rules",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4445508727698"
+      ]
+     },
+     {
+      "id": "transactional.transactional_sms.enable_email_notifications_for_transactional_sms_replies",
+      "name": "Enable email notifications for transactional SMS replies",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Automations > Transactional SMS (https://app-sms.sendinblue.com/advanced) > Configuration > Transactional SMS Replies > Yes",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209447465"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "WhatsApp",
+  "capabilities": [
+   {
+    "capability": "WhatsApp account",
+    "actions": [
+     {
+      "id": "whatsapp.whatsapp_account.link_a_whatsapp_business_account_to_brevo",
+      "name": "Link a WhatsApp Business account to Brevo",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > WhatsApp > Configure > Login with Facebook > embedded signup",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4417084910866",
+       "hc:4417368315538",
+       "hc:5726755315090"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_account.connect_a_whatsapp_account_to_the_conversations_inbox",
+      "name": "Connect a WhatsApp account to the Conversations inbox",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > WhatsApp (https://conversations-app.brevo.com/settings/integrations/whatsapp) > + Connect an account",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4417084910866"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_account.view_whatsapp_phone_number_status_quality_rating_and_messaging_limit",
+      "name": "View WhatsApp phone number status, quality rating and messaging limit",
+      "kind": "read",
+      "public_api": [
+       "getWhatsAppConfig"
+      ],
+      "ui_hint": "Settings > Campaigns > WhatsApp",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7761132396434",
+       "hc:4416154854546"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_account.view_whatsapp_phone_number_notifications",
+      "name": "View WhatsApp phone number notifications",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > WhatsApp > notification number",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7761132396434"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_account.add_a_phone_number_to_the_whatsapp_business_account",
+      "name": "Add a phone number to the WhatsApp Business Account",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > WhatsApp tile > Configure > Add a phone number",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5726755315090"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_account.set_the_default_whatsapp_sender_phone_number",
+      "name": "Set the default WhatsApp sender phone number",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > WhatsApp > star icon next to phone number",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5726755315090"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_account.disconnect_a_whatsapp_phone_number",
+      "name": "Disconnect a WhatsApp phone number",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Campaigns > WhatsApp > X (Disconnect phone number)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7761132396434"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_account.migrate_a_whatsapp_phone_number_from_another_business_solution_provider",
+      "name": "Migrate a WhatsApp phone number from another Business Solution Provider",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > WhatsApp > Configure > Log in With Facebook > Migrate phone number > migration form > Verify",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:7516552096786"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "WhatsApp templates",
+    "actions": [
+     {
+      "id": "whatsapp.whatsapp_templates.list_whatsapp_templates_and_their_approval_status",
+      "name": "List WhatsApp templates and their approval status",
+      "kind": "read",
+      "public_api": [
+       "getWhatsAppTemplates"
+      ],
+      "ui_hint": "Marketing > Templates > WhatsApp (https://app.brevo.com/templates/listing/whatsapp)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16898068220306",
+       "hc:12941559878290",
+       "hc:21632424353682"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_templates.create_a_whatsapp_template",
+      "name": "Create a WhatsApp template",
+      "kind": "write",
+      "public_api": [
+       "createWhatsAppTemplate"
+      ],
+      "ui_hint": "Templates > WhatsApp > Create a template > name, type, language, WhatsApp Business account > Start",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:12941559878290"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_templates.design_whatsapp_template_content_header_body_footer",
+      "name": "Design WhatsApp template content (header, body, footer)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Template editor > Text or Media header, Body, Footer",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:12941559878290"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_templates.insert_contact_attribute_variables_in_a_whatsapp_template",
+      "name": "Insert contact attribute variables in a WhatsApp template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Template editor > Variable > Contact attribute > Value if empty > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:12941559878290"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_templates.insert_transactional_parameters_in_a_whatsapp_template",
+      "name": "Insert transactional parameters in a WhatsApp template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Template editor > Body > Variable > Attribute: params.NAME > Create > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:15923206071826"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_templates.add_buttons_to_a_whatsapp_template_marketing_opt_out_custom_reply_link_call",
+      "name": "Add buttons to a WhatsApp template (marketing opt-out, custom reply, link, call)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Template editor > Buttons",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:12941559878290",
+       "hc:4455755772434"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_templates.submit_a_whatsapp_template_for_approval",
+      "name": "Submit a WhatsApp template for approval",
+      "kind": "write",
+      "public_api": [
+       "sendWhatsAppTemplateApproval"
+      ],
+      "ui_hint": "Template editor > Save > Submit for approval",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:12941559878290",
+       "hc:16898068220306"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_templates.edit_a_whatsapp_template",
+      "name": "Edit a WhatsApp template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Templates > WhatsApp > edit icon > Save > Submit for approval",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16898068220306",
+       "hc:21632424353682"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_templates.duplicate_a_whatsapp_template",
+      "name": "Duplicate a WhatsApp template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Templates > WhatsApp > three-dot icon > Duplicate",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16898068220306",
+       "hc:12590283784594"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_templates.delete_a_whatsapp_template",
+      "name": "Delete a WhatsApp template",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Templates > WhatsApp > three-dot icon > Delete",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16898068220306"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "WhatsApp campaigns",
+    "actions": [
+     {
+      "id": "whatsapp.whatsapp_campaigns.list_whatsapp_campaigns_with_quick_statistics",
+      "name": "List WhatsApp campaigns with quick statistics",
+      "kind": "read",
+      "public_api": [
+       "getWhatsAppCampaigns"
+      ],
+      "ui_hint": "Marketing > Campaigns > WhatsApp (https://app.brevo.com/campaigns/listing/whatsapp)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4456442559762"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_campaigns.create_a_whatsapp_campaign",
+      "name": "Create a WhatsApp campaign",
+      "kind": "write",
+      "public_api": [
+       "createWhatsAppCampaign"
+      ],
+      "ui_hint": "Marketing > Campaigns > Create campaign > WhatsApp > name > Start",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4416169133074"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_campaigns.select_the_whatsapp_campaign_sender_number",
+      "name": "Select the WhatsApp campaign sender number",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "From > Edit > phone number > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4416169133074"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_campaigns.select_whatsapp_campaign_recipients",
+      "name": "Select WhatsApp campaign recipients",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "To > Edit > lists or segments, Exclude lists > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4416169133074"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_campaigns.design_whatsapp_campaign_message_from_scratch_or_a_saved_template",
+      "name": "Design WhatsApp campaign message from scratch or a saved template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Message content > Start creating > Create from scratch / Saved templates",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4416169133074"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_campaigns.schedule_a_whatsapp_campaign",
+      "name": "Schedule a WhatsApp campaign",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Schedule > date and time > Save the date",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4416169133074",
+       "hc:4417377413010"
+      ]
+     },
+     {
+      "id": "whatsapp.whatsapp_campaigns.download_a_whatsapp_campaign_report",
+      "name": "Download a WhatsApp campaign report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "WhatsApp campaign > More actions > Download Report > Notifications bell > download link",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4456442559762"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Wallet",
+  "capabilities": [
+   {
+    "capability": "Wallet credentials",
+    "actions": [
+     {
+      "id": "wallet.wallet_credentials.list_wallet_credentials",
+      "name": "List wallet credentials",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Account drop-down > Settings > Marketing > Wallet credentials (https://app.brevo.com/wallet-settings)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:34186084458642",
+       "hc:34986587997330"
+      ]
+     },
+     {
+      "id": "wallet.wallet_credentials.add_an_apple_wallet_certificate",
+      "name": "Add an Apple Wallet certificate",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Wallet credentials > Add credentials > Apple Wallet > name, file, password > Save credentials",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:34186084458642",
+       "hc:34270248470674"
+      ]
+     },
+     {
+      "id": "wallet.wallet_credentials.extend_an_apple_wallet_certificate",
+      "name": "Extend an Apple Wallet certificate",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Wallet credentials > three-dot icon > Extend validity > upload PKCS#12 file > Extend validity",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:34186084458642"
+      ]
+     },
+     {
+      "id": "wallet.wallet_credentials.add_google_wallet_credentials",
+      "name": "Add Google Wallet credentials",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Wallet credentials > Add credentials > Google Wallet > name, Issuer ID, JSON key > Save credentials",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:34986587997330",
+       "hc:34270248470674"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Wallet passes",
+    "actions": [
+     {
+      "id": "wallet.wallet_passes.list_wallet_passes",
+      "name": "List wallet passes",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Marketing > Wallet (https://app.brevo.com/wallet/passes)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:34478335097490",
+       "hc:35524052561554"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.create_a_wallet_pass",
+      "name": "Create a wallet pass",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Wallet > Create pass > name, type (loyalty card, coupon, ticket) > Create pass",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:34478335097490",
+       "hc:34270248470674"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.set_wallet_pass_style_brand_colors_logo",
+      "name": "Set wallet pass style (brand colors, logo)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Wallet pass editor > Save & quit",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35524052561554",
+       "hc:34478335097490"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.add_or_reorder_wallet_pass_fields",
+      "name": "Add or reorder wallet pass fields",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Wallet pass editor > + Add field > Save / drag icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35524052561554"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.add_a_barcode_or_qr_code_to_a_wallet_pass",
+      "name": "Add a barcode or QR code to a wallet pass",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Wallet pass editor > barcode section > Show barcode",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35524052561554",
+       "hc:34478335097490"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.insert_personalization_variables_or_if_statements_in_a_wallet_pass",
+      "name": "Insert personalization variables or if statements in a wallet pass",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Wallet pass editor > Insert variable { } > Contact attributes / Loyalty / Expression",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35524052561554",
+       "hc:38255225216786"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.customize_the_wallet_pass_enrollment_page",
+      "name": "Customize the wallet pass enrollment page",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Wallet pass editor > Advanced > Enrollment page settings",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35524052561554"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.customize_wallet_pass_notification_name_and_icon",
+      "name": "Customize wallet pass notification name and icon",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Wallet pass editor > Advanced > Notification settings",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35524052561554"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.enable_wallet_pass_sharing_across_devices",
+      "name": "Enable wallet pass sharing across devices",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Wallet pass editor > Advanced > Sharing > Enable pass sharing",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35524052561554"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.add_languages_to_a_wallet_pass",
+      "name": "Add languages to a wallet pass",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Wallet pass editor > Content > Add languages > Activate multi-language > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:36492074995090",
+       "hc:36491323877266"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.translate_a_wallet_pass_language_version",
+      "name": "Translate a wallet pass language version",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Content > language selector > edit manually or Generate translation (Aura)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36492074995090"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.remove_a_wallet_pass_translation_or_deactivate_multi_language",
+      "name": "Remove a wallet pass translation or deactivate multi-language",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Content > language selector > Manage languages > deselect / toggle off > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36492074995090"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.get_a_wallet_pass_installation_link_for_a_contact",
+      "name": "Get a wallet pass installation link for a contact",
+      "kind": "read",
+      "public_api": [
+       "getWalletPassInstallUrl"
+      ],
+      "ui_hint": "Wallet > three-dot icon > Share pass > Contact > Share pass",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:34478335097490"
+      ]
+     },
+     {
+      "id": "wallet.wallet_passes.insert_a_wallet_pass_installation_link_in_an_email",
+      "name": "Insert a wallet pass installation link in an email",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Email editor > button, image or text link > Type: Brevo links > Wallet Pass",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:34478335097490"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Wallet geofencing",
+    "actions": [
+     {
+      "id": "wallet.wallet_geofencing.list_store_locations",
+      "name": "List store locations",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Marketing > Locations (https://app.brevo.com/wallet-settings/locations)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36305430795282"
+      ]
+     },
+     {
+      "id": "wallet.wallet_geofencing.add_a_store_location",
+      "name": "Add a store location",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Marketing > Locations > Add a location > Continue",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36305430795282"
+      ]
+     },
+     {
+      "id": "wallet.wallet_geofencing.edit_a_store_location",
+      "name": "Edit a store location",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Marketing > Locations",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36305430795282"
+      ]
+     },
+     {
+      "id": "wallet.wallet_geofencing.delete_a_store_location",
+      "name": "Delete a store location",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Marketing > Locations",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36305430795282"
+      ]
+     },
+     {
+      "id": "wallet.wallet_geofencing.connect_store_locations_to_a_wallet_pass",
+      "name": "Connect store locations to a wallet pass",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Marketing > Wallet > pass > Geofence tab > Connect locations > Connect [X] locations",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36305430795282",
+       "hc:35524052561554"
+      ]
+     },
+     {
+      "id": "wallet.wallet_geofencing.customize_the_proximity_message_for_a_location",
+      "name": "Customize the proximity message for a location",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Wallet pass > Geofence tab > edit icon > Save changes",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36305430795282"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Wallet campaigns",
+    "actions": [
+     {
+      "id": "wallet.wallet_campaigns.create_a_wallet_campaign",
+      "name": "Create a wallet campaign",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Create campaign > Wallet > name > Create campaign",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35543261891090"
+      ]
+     },
+     {
+      "id": "wallet.wallet_campaigns.edit_wallet_notification_content",
+      "name": "Edit wallet notification content",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Message content > Create > title, content > Save & exit",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35543261891090"
+      ]
+     },
+     {
+      "id": "wallet.wallet_campaigns.select_wallet_campaign_recipients",
+      "name": "Select wallet campaign recipients",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Recipients > Wallet Pass, Lists and segments > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35543261891090"
+      ]
+     },
+     {
+      "id": "wallet.wallet_campaigns.send_a_wallet_campaign_now",
+      "name": "Send a wallet campaign now",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Send now > Send now",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35543261891090"
+      ]
+     },
+     {
+      "id": "wallet.wallet_campaigns.schedule_a_wallet_campaign",
+      "name": "Schedule a wallet campaign",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Send later > Date and Time > Send later",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35543261891090"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Automations",
+  "capabilities": [
+   {
+    "capability": "Automation workflows",
+    "actions": [
+     {
+      "id": "automations.automation_workflows.create_an_automation_workflow",
+      "name": "Create an automation workflow",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow"
+      ],
+      "ui_hint": "Automations > Create an automation > editor > name, description, re-entry > Create automation",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4424283046418",
+       "hc:9722708011026"
+      ]
+     },
+     {
+      "id": "automations.automation_workflows.add_a_trigger_or_entry_point_to_an_automation",
+      "name": "Add a trigger or entry point to an automation",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflow"
+      ],
+      "ui_hint": "Triggers tab > drag trigger > Save (classic: Add an entry point > OK)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4424283046418",
+       "hc:9722708011026"
+      ]
+     },
+     {
+      "id": "automations.automation_workflows.add_a_delay_condition_or_split_rule_to_an_automation",
+      "name": "Add a delay, condition or split rule to an automation",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflow"
+      ],
+      "ui_hint": "Rules tab > Time delay > Save (classic: + > Add a delay > OK)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4424283046418",
+       "hc:9722708011026"
+      ]
+     },
+     {
+      "id": "automations.automation_workflows.test_an_automation_workflow",
+      "name": "Test an automation workflow",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "flask icon > test email address > DONE",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4424283046418",
+       "hc:9722708011026"
+      ]
+     },
+     {
+      "id": "automations.automation_workflows.activate_an_automation_workflow",
+      "name": "Activate an automation workflow",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflowStatus"
+      ],
+      "ui_hint": "Activate automation (optional re-entry) > Activate automation",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4424283046418",
+       "hc:9722708011026",
+       "hc:33745344426898",
+       "hc:35552990382226"
+      ]
+     },
+     {
+      "id": "automations.automation_workflows.view_automation_statistics_and_logs",
+      "name": "View automation statistics and logs",
+      "kind": "read",
+      "public_api": [
+       "getWorkflowMetrics"
+      ],
+      "ui_hint": "Automation > Logs (https://automation.brevo.com/log/scenarios) or More actions > See all statistics",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:9722708011026"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Messaging automation steps",
+    "actions": [
+     {
+      "id": "automations.messaging_automation_steps.add_a_send_an_sms_step_to_an_automation",
+      "name": "Add a Send an SMS step to an automation",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflow"
+      ],
+      "ui_hint": "Actions > Messaging > Send an SMS > type, sender, content > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4424283046418",
+       "hc:360017239679",
+       "hc:24079026844050"
+      ]
+     },
+     {
+      "id": "automations.messaging_automation_steps.restrict_sms_sending_days_and_hours_in_an_automation_step",
+      "name": "Restrict SMS sending days and hours in an automation step",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Send an SMS > Set up when to send the SMS",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4424283046418"
+      ]
+     },
+     {
+      "id": "automations.messaging_automation_steps.add_a_send_a_whatsapp_message_step_to_an_automation",
+      "name": "Add a Send a WhatsApp message step to an automation",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflow"
+      ],
+      "ui_hint": "Actions > Messaging > Send a WhatsApp message > account > Select template > Use > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:9722708011026",
+       "hc:33745344426898"
+      ]
+     },
+     {
+      "id": "automations.messaging_automation_steps.restrict_whatsapp_sending_days_and_hours_in_an_automation_step",
+      "name": "Restrict WhatsApp sending days and hours in an automation step",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Send a WhatsApp message > sending time",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:9722708011026"
+      ]
+     },
+     {
+      "id": "automations.messaging_automation_steps.trigger_an_automation_when_a_whatsapp_reply_is_received",
+      "name": "Trigger an automation when a WhatsApp reply is received",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Triggers > WhatsApp reply received > WhatsApp filters, Contact filters > Apply to step",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33745344426898"
+      ]
+     },
+     {
+      "id": "automations.messaging_automation_steps.trigger_an_automation_when_a_loyalty_tier_association_is_updated",
+      "name": "Trigger an automation when a loyalty tier association is updated",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Triggers > Loyalty > Tier association updated > Confirm trigger",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35552990382226"
+      ]
+     },
+     {
+      "id": "automations.messaging_automation_steps.add_a_wallet_step_to_an_automation_notify_move_to_pass_or_both",
+      "name": "Add a Wallet step to an automation (notify, move to pass, or both)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Actions > Wallet > Send a wallet notification / Move to a wallet pass / Move to a wallet pass and notify > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35552990382226",
+       "hc:34478335097490"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Analytics",
+  "capabilities": [
+   {
+    "capability": "Conversions",
+    "actions": [
+     {
+      "id": "analytics.conversions.configure_conversion_attribution_model_currency_and_windows",
+      "name": "Configure conversion attribution model, currency and windows",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Account drop-down > Settings > Marketing > Conversions > Save settings",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:35522505101586",
+       "hc:35522507004306"
+      ]
+     },
+     {
+      "id": "analytics.conversions.create_a_conversion_metric",
+      "name": "Create a conversion metric",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Analytics > Conversions > Create metric > name, event, filters, Track revenue > Create metric",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:35522505101586",
+       "hc:35522507004306"
+      ]
+     },
+     {
+      "id": "analytics.conversions.list_conversion_metrics_and_global_conversion_statistics",
+      "name": "List conversion metrics and global conversion statistics",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Analytics > Conversions (https://app.brevo.com/conversions/listing)",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:35522505101586",
+       "hc:35522507004306"
+      ]
+     },
+     {
+      "id": "analytics.conversions.view_a_conversion_metric_report",
+      "name": "View a conversion metric report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversions > metric name > date range",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:35522505101586",
+       "hc:35522507004306"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Contacts",
+  "capabilities": [
+   {
+    "capability": "WhatsApp and SMS contact data",
+    "actions": [
+     {
+      "id": "contacts.whatsapp_and_sms_contact_data.create_a_contact_with_a_whatsapp_number",
+      "name": "Create a contact with a WhatsApp number",
+      "kind": "write",
+      "public_api": [
+       "createContact"
+      ],
+      "ui_hint": "Contacts > Create a contact > WHATSAPP field > Create a contact",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5962095306770"
+      ]
+     },
+     {
+      "id": "contacts.whatsapp_and_sms_contact_data.add_a_whatsapp_number_to_an_existing_contact",
+      "name": "Add a WhatsApp number to an existing contact",
+      "kind": "write",
+      "public_api": [
+       "updateContact"
+      ],
+      "ui_hint": "Contacts > contact > WHATSAPP field > Save changes",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5962095306770"
+      ]
+     },
+     {
+      "id": "contacts.whatsapp_and_sms_contact_data.copy_sms_numbers_to_the_whatsapp_attribute_for_selected_contacts",
+      "name": "Copy SMS numbers to the WhatsApp attribute for selected contacts",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Contacts > select contacts > More action > Copy SMS number to WhatsApp > confirm consent > Copy",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5962095306770"
+      ]
+     },
+     {
+      "id": "contacts.whatsapp_and_sms_contact_data.filter_contacts_who_soft_or_hard_bounced_on_an_sms_campaign",
+      "name": "Filter contacts who soft or hard bounced on an SMS campaign",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Contacts > + Add a filter > SMS > SMS classed as soft/hard bounce > SMS Name",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:12355366391442"
+      ]
+     },
+     {
+      "id": "contacts.whatsapp_and_sms_contact_data.view_sms_bounce_details_in_contact_history",
+      "name": "View SMS bounce details in contact history",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Contact > History > Marketing tab > SMS campaign event > Show details",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:12355366391442"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Account & settings",
+  "capabilities": [
+   {
+    "capability": "Profile and preferences",
+    "actions": [
+     {
+      "id": "account_settings.profile_and_preferences.change_the_account_email_address",
+      "name": "Change the account email address",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Profile (https://account-app.brevo.com/account/profile/#profile_form) > Email address > Update my profile > verification code > confirmation link",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208676729",
+       "hc:31626937065618"
+      ]
+     },
+     {
+      "id": "account_settings.profile_and_preferences.change_your_password",
+      "name": "Change your password",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Profile > Password tab > Update my password > verification code",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208676729"
+      ]
+     },
+     {
+      "id": "account_settings.profile_and_preferences.change_the_account_owner",
+      "name": "Change the account owner",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Profile > change account email address to the new owner's",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:31626937065618"
+      ]
+     },
+     {
+      "id": "account_settings.profile_and_preferences.change_the_interface_language",
+      "name": "Change the interface language",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Account dropdown > My profile (https://app.brevo.com/account/localization) > Language > Save the preferences",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:6961371487762"
+      ]
+     },
+     {
+      "id": "account_settings.profile_and_preferences.change_time_zone_and_date_time_formats",
+      "name": "Change time zone and date/time formats",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > General (https://app.brevo.com/settings/advanced) > Save",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:6674821171730",
+       "hc:6961371487762"
+      ]
+     },
+     {
+      "id": "account_settings.profile_and_preferences.customize_the_home_page_widgets",
+      "name": "Customize the home page widgets",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Home (https://app.brevo.com/) > Customize page > Manage widgets > Confirm selection > Save page",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:26524401876754"
+      ]
+     },
+     {
+      "id": "account_settings.profile_and_preferences.view_the_home_page_dashboard",
+      "name": "View the home page dashboard",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Home (https://app.brevo.com/)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:26524401876754"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Localization",
+    "actions": [
+     {
+      "id": "account_settings.localization.set_the_contact_language_attribute_and_default_language",
+      "name": "Set the contact language attribute and default language",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Localization > Set up languages > Select attribute > Default language > Continue",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36491297522834",
+       "hc:36491323877266"
+      ]
+     },
+     {
+      "id": "account_settings.localization.add_a_communication_language",
+      "name": "Add a communication language",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Localization > + Add Language > Language value > Add language > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:36491297522834",
+       "hc:36491323877266"
+      ]
+     },
+     {
+      "id": "account_settings.localization.view_edit_or_delete_configured_languages",
+      "name": "View, edit or delete configured languages",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Localization (https://app.brevo.com/localization)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36491297522834",
+       "hc:36491323877266"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "AI assistant and MCP",
+    "actions": [
+     {
+      "id": "account_settings.ai_assistant_and_mcp.ask_aura_ai_assistant_to_answer_a_question_or_perform_a_task",
+      "name": "Ask Aura (AI assistant) to answer a question or perform a task",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Aura icon in the top bar > chat window",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:25951005963666"
+      ]
+     },
+     {
+      "id": "account_settings.ai_assistant_and_mcp.create_an_mcp_server_api_key",
+      "name": "Create an MCP server API key",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Create an API key > Copy your key now > Create MCP server API key > I've saved my key",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:27978590646802"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Support",
+    "actions": [
+     {
+      "id": "account_settings.support.open_a_support_ticket",
+      "name": "Open a support ticket",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "question mark icon > Support and Tickets > Contact your support team (https://help.brevo.com/hc/en-us/requests/new) > Submit",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360020434360"
+      ]
+     },
+     {
+      "id": "account_settings.support.view_support_phone_numbers_and_support_id",
+      "name": "View support phone numbers and support ID",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "question mark icon > Support and Tickets (https://account-app.brevo.com/account/zendesk-support)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:360020434360"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Users and permissions",
+    "actions": [
+     {
+      "id": "account_settings.users_and_permissions.list_users_invitation_status_and_roles",
+      "name": "List users, invitation status and roles",
+      "kind": "read",
+      "public_api": [
+       "getInvitedUsersList"
+      ],
+      "ui_hint": "Settings > Users (https://app.brevo.com/account/organization/invited/users)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360001096239",
+       "hc:360001079439"
+      ]
+     },
+     {
+      "id": "account_settings.users_and_permissions.invite_users_and_assign_permissions",
+      "name": "Invite users and assign permissions",
+      "kind": "account_security",
+      "public_api": [
+       "inviteuser"
+      ],
+      "ui_hint": "Settings > Users > Add users > verification code > emails > permissions > Confirm permissions > Pay and send the invitation now",
+      "plan_gated": "Standard",
+      "sources": [
+       "hc:360001079439",
+       "hc:360001096239",
+       "hc:360003465399"
+      ]
+     },
+     {
+      "id": "account_settings.users_and_permissions.cancel_a_user_invitation",
+      "name": "Cancel a user invitation",
+      "kind": "account_security",
+      "public_api": [
+       "putresendcancelinvitation"
+      ],
+      "ui_hint": "Settings > Users > user > Cancel the invitation > Yes, cancel",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360001079439",
+       "hc:360001096239"
+      ]
+     },
+     {
+      "id": "account_settings.users_and_permissions.resend_a_user_invitation",
+      "name": "Resend a user invitation",
+      "kind": "account_security",
+      "public_api": [
+       "putresendcancelinvitation"
+      ],
+      "ui_hint": "Settings > Users > user > Resend invitation",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360001079439",
+       "hc:360001096239"
+      ]
+     },
+     {
+      "id": "account_settings.users_and_permissions.view_a_user_s_permissions",
+      "name": "View a user's permissions",
+      "kind": "read",
+      "public_api": [
+       "getUserPermission"
+      ],
+      "ui_hint": "Settings > Users > user email",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360001079439",
+       "hc:360001096239"
+      ]
+     },
+     {
+      "id": "account_settings.users_and_permissions.edit_a_user_s_permissions",
+      "name": "Edit a user's permissions",
+      "kind": "account_security",
+      "public_api": [
+       "EditUserPermission"
+      ],
+      "ui_hint": "Settings > Users > user email > Save the changes > verification code > confirm",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360001079439",
+       "hc:360001096239"
+      ]
+     },
+     {
+      "id": "account_settings.users_and_permissions.revoke_an_active_user_s_access",
+      "name": "Revoke an active user's access",
+      "kind": "account_security",
+      "public_api": [
+       "putRevokeUserPermission"
+      ],
+      "ui_hint": "Settings > Users > user > Revoke access > Yes, revoke access",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360001079439",
+       "hc:360001096239"
+      ]
+     },
+     {
+      "id": "account_settings.users_and_permissions.delete_a_rejected_user",
+      "name": "Delete a rejected user",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Users > user > Delete the user > Yes, delete",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360001079439",
+       "hc:360001096239"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "User roles",
+    "actions": [
+     {
+      "id": "account_settings.user_roles.list_user_roles",
+      "name": "List user roles",
+      "kind": "read",
+      "public_api": [
+       "getCustomRoles"
+      ],
+      "ui_hint": "Settings > Users > User roles (https://account-app.brevo.com/account/user/roles)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16185997557266"
+      ]
+     },
+     {
+      "id": "account_settings.user_roles.create_a_user_role",
+      "name": "Create a user role",
+      "kind": "account_security",
+      "public_api": [
+       "createCustomRole"
+      ],
+      "ui_hint": "User roles > + Create a user role > permissions > Continue > name > Create the user role",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16185997557266"
+      ]
+     },
+     {
+      "id": "account_settings.user_roles.edit_a_user_role",
+      "name": "Edit a user role",
+      "kind": "account_security",
+      "public_api": [
+       "updateCustomRole"
+      ],
+      "ui_hint": "User roles > role name > Edit the user role name / permissions > Save the changes",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16185997557266"
+      ]
+     },
+     {
+      "id": "account_settings.user_roles.delete_a_user_role",
+      "name": "Delete a user role",
+      "kind": "destructive",
+      "public_api": [
+       "deleteCustomRole"
+      ],
+      "ui_hint": "User roles > three dots > Delete the user role > Delete this user role",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16185997557266"
+      ]
+     },
+     {
+      "id": "account_settings.user_roles.assign_a_user_role_to_a_user",
+      "name": "Assign a user role to a user",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Users (https://app.brevo.com/user/member) > user > User role > Send invitation or confirm",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16185997557266"
+      ]
+     },
+     {
+      "id": "account_settings.user_roles.remove_a_user_role_from_a_user",
+      "name": "Remove a user role from a user",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Users > user > select new permissions > Save the changes > confirm",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16185997557266"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Security",
+    "actions": [
+     {
+      "id": "account_settings.security.enable_two_factor_authentication",
+      "name": "Enable two-factor authentication",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Security (https://account-app.brevo.com/account/security/two-factor-authentication/) > Enable two-factor authentication > authenticator app or SMS > Confirm",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021203440",
+       "hc:4409685261714"
+      ]
+     },
+     {
+      "id": "account_settings.security.enforce_two_factor_authentication_for_all_users",
+      "name": "Enforce two-factor authentication for all users",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Security > Two-factor authentication > Activate 2FA for all users > Save",
+      "plan_gated": "Standard",
+      "sources": [
+       "hc:360021203440"
+      ]
+     },
+     {
+      "id": "account_settings.security.add_a_2fa_recovery_option_backup_codes_fallback_sms_number",
+      "name": "Add a 2FA recovery option (backup codes, fallback SMS number)",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Security",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021203440"
+      ]
+     },
+     {
+      "id": "account_settings.security.change_the_2fa_method",
+      "name": "Change the 2FA method",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Security > Edit next to the new verification method",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021203440"
+      ]
+     },
+     {
+      "id": "account_settings.security.disable_two_factor_authentication",
+      "name": "Disable two-factor authentication",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Security > Disable two-factor authentication > Disable > verification code",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021203440"
+      ]
+     },
+     {
+      "id": "account_settings.security.verify_your_identity_for_a_sensitive_action",
+      "name": "Verify your identity for a sensitive action",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Verification code prompt > Verify",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:39362080737554",
+       "hc:208676729",
+       "hc:360001079439"
+      ]
+     },
+     {
+      "id": "account_settings.security.activate_saml_sso",
+      "name": "Activate SAML SSO",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Security > SAML (https://app.brevo.com/security/saml) (Admin: corporate.brevo.com/saml/configure) > Allow SAML Authentication",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:26603296222226",
+       "hc:4409354969746"
+      ]
+     },
+     {
+      "id": "account_settings.security.configure_the_saml_identity_provider_settings",
+      "name": "Configure the SAML identity provider settings",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SAML > Metadata address, Sign-on URL, Entity ID, Email fieldname, User ID, Certificate > Save the settings",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:26603296222226",
+       "hc:4409354969746"
+      ]
+     },
+     {
+      "id": "account_settings.security.download_brevo_s_saml_certificate_or_metadata",
+      "name": "Download Brevo's SAML certificate or metadata",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SAML > Generate and download Brevo's certificate > Download Brevo's certification / Metadata",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:26603296222226"
+      ]
+     },
+     {
+      "id": "account_settings.security.exempt_users_from_saml_sso",
+      "name": "Exempt users from SAML SSO",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SAML > Fallback Access Control > select user > Add > Save the settings",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:26603296222226"
+      ]
+     },
+     {
+      "id": "account_settings.security.verify_the_saml_configuration",
+      "name": "Verify the SAML configuration",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SAML > Verify > Save the settings",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:26603296222226"
+      ]
+     },
+     {
+      "id": "account_settings.security.view_authorized_and_unauthorized_ip_addresses",
+      "name": "View authorized and unauthorized IP addresses",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Security > Authorized IPs (https://app.brevo.com/security/authorised_ips)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5740111683858",
+       "hc:4409685261714"
+      ]
+     },
+     {
+      "id": "account_settings.security.activate_blocking_of_unknown_ip_addresses_for_api_or_smtp_keys",
+      "name": "Activate blocking of unknown IP addresses for API or SMTP keys",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Authorized IPs > Activate for API / Activate for SMTP > Activate blocking",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5740111683858"
+      ]
+     },
+     {
+      "id": "account_settings.security.deactivate_blocking_of_unknown_ip_addresses_for_api_or_smtp_keys",
+      "name": "Deactivate blocking of unknown IP addresses for API or SMTP keys",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Authorized IPs > Deactivate for API / Deactivate for SMTP > Deactivate blocking",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5740111683858"
+      ]
+     },
+     {
+      "id": "account_settings.security.authorize_ip_addresses",
+      "name": "Authorize IP addresses",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Authorized IPs > Authorize IP addresses (or from Unauthorized IP addresses list or email notification)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5740111683858"
+      ]
+     },
+     {
+      "id": "account_settings.security.remove_an_authorized_ip_address",
+      "name": "Remove an authorized IP address",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Authorized IPs > bin icon > Delete IP address",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5740111683858",
+       "hc:4409685261714"
+      ]
+     },
+     {
+      "id": "account_settings.security.export_authorized_ip_addresses",
+      "name": "Export authorized IP addresses",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Authorized IPs > Export CSV",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5740111683858"
+      ]
+     },
+     {
+      "id": "account_settings.security.regenerate_the_smtp_master_password",
+      "name": "Regenerate the SMTP master password",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "SMTP & API keys (https://app.brevo.com/settings/keys/smtp)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4409685261714"
+      ]
+     },
+     {
+      "id": "account_settings.security.view_account_activity_logs",
+      "name": "View account activity logs",
+      "kind": "read",
+      "public_api": [
+       "getAccountActivity"
+      ],
+      "ui_hint": "Settings > Users > Activity logs (https://app.brevo.com/user/activity-logs)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33135225696914"
+      ]
+     },
+     {
+      "id": "account_settings.security.filter_account_activity_logs",
+      "name": "Filter account activity logs",
+      "kind": "read",
+      "public_api": [
+       "getAccountActivity"
+      ],
+      "ui_hint": "Activity logs > Action type, Users, Date range",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33135225696914"
+      ]
+     },
+     {
+      "id": "account_settings.security.export_account_activity_logs",
+      "name": "Export account activity logs",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Activity logs > Export CSV",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:33135225696914"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Account closure",
+    "actions": [
+     {
+      "id": "account_settings.account_closure.permanently_close_the_brevo_account",
+      "name": "Permanently close the Brevo account",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > General > Definitively close your account > type DELETE > Delete organization",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208677629"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Conversations",
+  "capabilities": [
+   {
+    "capability": "Individual mailbox",
+    "actions": [
+     {
+      "id": "conversations.individual_mailbox.connect_an_individual_mailbox_google_microsoft_or_other_provider",
+      "name": "Connect an individual mailbox (Google, Microsoft or other provider)",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Individual email > Connect individual email > provider > Continue > sign in / forwarding",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33949194347154"
+      ]
+     },
+     {
+      "id": "conversations.individual_mailbox.verify_email_forwarding_for_a_mailbox",
+      "name": "Verify email forwarding for a mailbox",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Individual email > Verify forwarding setup / Re-send test email",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33949194347154"
+      ]
+     },
+     {
+      "id": "conversations.individual_mailbox.configure_custom_smtp_for_an_individual_mailbox",
+      "name": "Configure custom SMTP for an individual mailbox",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Send emails with your own email address > SMTP host, port, username, password > Connect mailbox",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33949194347154"
+      ]
+     },
+     {
+      "id": "conversations.individual_mailbox.set_the_default_individual_mailbox",
+      "name": "Set the default individual mailbox",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Individual email > Default individual email dropdown",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33949194347154"
+      ]
+     },
+     {
+      "id": "conversations.individual_mailbox.edit_individual_mailbox_settings_name_sender_name_signature_auto_reply_and_mass_mailing_filters",
+      "name": "Edit individual mailbox settings (name, sender name, signature, auto-reply and mass mailing filters)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Individual email > Settings next to mailbox",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33949194347154"
+      ]
+     },
+     {
+      "id": "conversations.individual_mailbox.disconnect_an_individual_mailbox",
+      "name": "Disconnect an individual mailbox",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Individual email > Settings > Disconnect mailbox > Disconnect mailbox",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33949194347154"
+      ]
+     },
+     {
+      "id": "conversations.individual_mailbox.exclude_emails_or_domains_from_mailbox_sync",
+      "name": "Exclude emails or domains from mailbox sync",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Individual email > Add email or domain > Add",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33949194347154"
+      ]
+     },
+     {
+      "id": "conversations.individual_mailbox.view_and_reply_to_synced_emails_from_a_contact",
+      "name": "View and reply to synced emails from a contact",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > contact > History > email card > View in Conversations",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33949194347154"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Billing & plans",
+  "capabilities": [
+   {
+    "capability": "Plan management",
+    "actions": [
+     {
+      "id": "billing_plans.plan_management.view_current_plan_add_ons_and_usage",
+      "name": "View current plan, add-ons and usage",
+      "kind": "read",
+      "public_api": [
+       "getAccount"
+      ],
+      "ui_hint": "Account name > My plan",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209296725",
+       "hc:8292912279954",
+       "hc:26524401876754"
+      ]
+     },
+     {
+      "id": "billing_plans.plan_management.view_remaining_sms_and_whatsapp_credits",
+      "name": "View remaining SMS and WhatsApp credits",
+      "kind": "read",
+      "public_api": [
+       "getAccount"
+      ],
+      "ui_hint": "Usage and plan (top-right)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208717449",
+       "hc:4416961286674"
+      ]
+     },
+     {
+      "id": "billing_plans.plan_management.upgrade_to_a_higher_plan",
+      "name": "Upgrade to a higher plan",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > Upgrade plan tab > choose plan > Proceed to checkout",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209296725"
+      ]
+     },
+     {
+      "id": "billing_plans.plan_management.switch_to_annual_billing",
+      "name": "Switch to annual billing",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > Switch to annual billing",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208589409"
+      ]
+     },
+     {
+      "id": "billing_plans.plan_management.add_or_remove_monthly_emails_from_the_plan",
+      "name": "Add or remove monthly emails from the plan",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > Manage email credits > slider > Update your subscription",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:8292912279954"
+      ]
+     },
+     {
+      "id": "billing_plans.plan_management.pause_a_monthly_subscription",
+      "name": "Pause a monthly subscription",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > Pause subscription > 1, 2 or 3 months > Pause my subscription",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:8817303571602"
+      ]
+     },
+     {
+      "id": "billing_plans.plan_management.resume_a_paused_subscription",
+      "name": "Resume a paused subscription",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > Resume my plan",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:8817303571602"
+      ]
+     },
+     {
+      "id": "billing_plans.plan_management.cancel_a_subscription_downgrade_to_free",
+      "name": "Cancel a subscription (downgrade to Free)",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan (https://app.brevo.com/billing/my-plan) > Cancel subscription > No, cancel > reason > Yes, I want to cancel my subscription",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:208593449",
+       "hc:17629099685394"
+      ]
+     },
+     {
+      "id": "billing_plans.plan_management.downgrade_to_a_lower_paid_plan",
+      "name": "Downgrade to a lower paid plan",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Cancel subscription, then purchase a new plan (https://app.brevo.com/billing/account/plans/marketing)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:17629099685394"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Add-ons and credits",
+    "actions": [
+     {
+      "id": "billing_plans.add_ons_and_credits.buy_prepaid_email_credits",
+      "name": "Buy prepaid email credits",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > prepaid email credits > Proceed to checkout",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4409354969746"
+      ]
+     },
+     {
+      "id": "billing_plans.add_ons_and_credits.buy_prepaid_sms_or_whatsapp_credits",
+      "name": "Buy prepaid SMS or WhatsApp credits",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > SMS & WhatsApp messages (https://app.brevo.com/billing/account/customize/message-credits) > type, destination > Proceed to checkout",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4409354969746",
+       "hc:4416961286674",
+       "hc:16603051344146",
+       "hc:208717449"
+      ]
+     },
+     {
+      "id": "billing_plans.add_ons_and_credits.buy_additional_push_subscribers",
+      "name": "Buy additional push subscribers",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > push subscribers > Update your subscription",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4409354969746"
+      ]
+     },
+     {
+      "id": "billing_plans.add_ons_and_credits.buy_additional_marketing_seats",
+      "name": "Buy additional marketing seats",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > marketing seats > Update your subscription",
+      "plan_gated": "Standard",
+      "sources": [
+       "hc:4409354969746"
+      ]
+     },
+     {
+      "id": "billing_plans.add_ons_and_credits.add_a_sales_package_or_sales_seats",
+      "name": "Add a Sales package or sales seats",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > Sales package > Update your subscription",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:4409354969746"
+      ]
+     },
+     {
+      "id": "billing_plans.add_ons_and_credits.buy_the_remove_brevo_logo_add_on",
+      "name": "Buy the Remove Brevo logo add-on",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > Remove Brevo logo > Update your subscription",
+      "plan_gated": "Starter",
+      "sources": [
+       "hc:4409354969746"
+      ]
+     },
+     {
+      "id": "billing_plans.add_ons_and_credits.buy_additional_landing_pages",
+      "name": "Buy additional landing pages",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > Additional landing pages > - / +",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4409354969746"
+      ]
+     },
+     {
+      "id": "billing_plans.add_ons_and_credits.buy_a_dedicated_ip",
+      "name": "Buy a dedicated IP",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > Dedicated IPs > Proceed to checkout",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4409354969746"
+      ]
+     },
+     {
+      "id": "billing_plans.add_ons_and_credits.buy_multi_language_packages",
+      "name": "Buy Multi-language packages",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My plan > Multi-language package > - / + > Update your subscription",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:4409354969746"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Payment methods",
+    "actions": [
+     {
+      "id": "billing_plans.payment_methods.add_a_payment_method",
+      "name": "Add a payment method",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Payment methods > Add a new payment method > billing information > Confirm",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14144483264402"
+      ]
+     },
+     {
+      "id": "billing_plans.payment_methods.set_the_default_payment_method",
+      "name": "Set the default payment method",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Payment methods > select method > Set default",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14144483264402",
+       "hc:209296265"
+      ]
+     },
+     {
+      "id": "billing_plans.payment_methods.remove_a_payment_method",
+      "name": "Remove a payment method",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Payment methods > select method > Delete > Delete",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:14144483264402"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Invoices",
+    "actions": [
+     {
+      "id": "billing_plans.invoices.list_invoices_billing_history",
+      "name": "List invoices (billing history)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Account name > My plan > Invoices (https://app.brevo.com/billing/account/plans/billing-history)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209298225",
+       "hc:19334031563666"
+      ]
+     },
+     {
+      "id": "billing_plans.invoices.download_an_invoice_pdf_or_e_invoice",
+      "name": "Download an invoice (PDF or e-invoice)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Invoices > three-dot icon > Download PDF invoice / Download e-invoice",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209298225",
+       "hc:19334031563666"
+      ]
+     },
+     {
+      "id": "billing_plans.invoices.export_the_account_statement_as_csv",
+      "name": "Export the account statement as CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Invoices > Export account statement > date range > Export CSV (download from Notifications)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209298225"
+      ]
+     },
+     {
+      "id": "billing_plans.invoices.add_a_purchase_order_number_to_an_invoice",
+      "name": "Add a purchase order number to an invoice",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Invoices > three-dot icon > Add PO number > Add PO number",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:19334031563666"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Billing information",
+    "actions": [
+     {
+      "id": "billing_plans.billing_information.update_billing_details",
+      "name": "Update billing details",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Billing information > name, company, address, country > Confirm billing information",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:209408765"
+      ]
+     },
+     {
+      "id": "billing_plans.billing_information.add_or_change_the_tax_number_vat_gst_sst",
+      "name": "Add or change the tax number (VAT, GST, SST)",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Billing information > I have a VAT number > Confirm billing information",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4408849201554",
+       "hc:209408765",
+       "hc:22936798525202"
+      ]
+     },
+     {
+      "id": "billing_plans.billing_information.set_the_invoice_recipient_email_and_enable_invoices_by_email",
+      "name": "Set the invoice recipient email and enable invoices by email",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Billing information > Billing notifications > Invoice recipient email, receive invoices by email > Confirm billing information",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:22855546530962",
+       "hc:209408765"
+      ]
+     },
+     {
+      "id": "billing_plans.billing_information.fill_in_french_e_invoicing_compliance_details_siren_siret_e_invoicing_address",
+      "name": "Fill in French e-invoicing compliance details (SIREN, SIRET, e-invoicing address)",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Billing information > E-invoicing compliance > Confirm billing information",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:36617337057682",
+       "hc:209408765"
+      ]
+     },
+     {
+      "id": "billing_plans.billing_information.switch_billing_entity_to_brevo_india",
+      "name": "Switch billing entity to Brevo India",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Billing information > Country: India > State > accept > GSTIN > Confirm billing information",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:40268912953106"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,4917 @@
+[
+ {
+  "area": "Contacts",
+  "capabilities": [
+   {
+    "capability": "Contact listing",
+    "actions": [
+     {
+      "id": "contacts.contact_listing.view_contacts",
+      "name": "View the contact listing and total contact count by channel",
+      "kind": "read",
+      "public_api": [
+       "getContacts"
+      ],
+      "ui_hint": "CRM > Contacts (https://app.brevo.com/contact/list)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4408399178898"
+      ]
+     },
+     {
+      "id": "contacts.contact_listing.search_contacts",
+      "name": "Search contacts by name, email, SMS, WhatsApp or landline number",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > search bar (https://app.brevo.com/contact/list)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5314479575826",
+       "hc:4408399178898"
+      ]
+     },
+     {
+      "id": "contacts.contact_listing.load_list_or_segment",
+      "name": "Load a list or a saved segment in the contact listing",
+      "kind": "read",
+      "public_api": [
+       "getContactsFromList"
+      ],
+      "ui_hint": "CRM > Contacts > Load a list or a segment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5314479575826",
+       "hc:4408399178898",
+       "hc:5310065850642"
+      ]
+     },
+     {
+      "id": "contacts.contact_listing.filter_contacts",
+      "name": "Filter the contact listing with ad-hoc conditions (Add filter, AND/OR)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Add filter",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5314479575826",
+       "hc:5313915904914",
+       "hc:15130130771474",
+       "hc:4408399178898"
+      ]
+     },
+     {
+      "id": "contacts.contact_listing.edit_listing_columns",
+      "name": "Customize and reorder the attribute columns of the contact listing",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > edit columns",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4408399178898"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Bulk contact actions",
+    "actions": [
+     {
+      "id": "contacts.bulk_actions.add_contacts_to_list",
+      "name": "Add or move selected contacts to an existing or new list",
+      "kind": "write",
+      "public_api": [
+       "addContactToList"
+      ],
+      "ui_hint": "CRM > Contacts > select contacts > Add to list",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5314479575826",
+       "hc:4408399178898"
+      ]
+     },
+     {
+      "id": "contacts.bulk_actions.blocklist_contacts",
+      "name": "Blocklist selected contacts (type the count to confirm)",
+      "kind": "write",
+      "public_api": [
+       "updateBatchContacts"
+      ],
+      "ui_hint": "CRM > Contacts > select contacts > Blocklist",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15130130771474",
+       "hc:5314479575826",
+       "hc:4408399178898"
+      ]
+     },
+     {
+      "id": "contacts.bulk_actions.edit_attribute_for_contacts",
+      "name": "Set one attribute (date, boolean or category) to the same value for selected contacts",
+      "kind": "write",
+      "public_api": [
+       "updateBatchContacts"
+      ],
+      "ui_hint": "CRM > Contacts > select contacts > More actions > Edit > Update",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10227982847762",
+       "hc:37113920427922",
+       "hc:37114679474706",
+       "hc:5314479575826"
+      ]
+     },
+     {
+      "id": "contacts.bulk_actions.assign_contact_owner",
+      "name": "Assign an owner (user) to selected contacts, or remove the owner (No owner)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > select contacts > More actions > Assign",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360001192599",
+       "hc:5314479575826"
+      ]
+     },
+     {
+      "id": "contacts.bulk_actions.copy_sms_to_whatsapp",
+      "name": "Copy the SMS attribute of selected contacts into their WhatsApp attribute",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > select contacts > More actions",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5314479575826"
+      ]
+     },
+     {
+      "id": "contacts.bulk_actions.export_contacts",
+      "name": "Export contacts (all, a loaded list/segment, or a selection) as CSV with chosen attributes and separator",
+      "kind": "read",
+      "public_api": [
+       "requestContactExport"
+      ],
+      "ui_hint": "CRM > Contacts > select contacts > More actions > Export > Start export",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5310065850642",
+       "hc:15130130771474",
+       "hc:10227982847762",
+       "hc:5314479575826"
+      ]
+     },
+     {
+      "id": "contacts.bulk_actions.save_export_preferences",
+      "name": "Save contact export attributes and file setup as default (Remember my preferences)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > More actions > Export > Remember my preferences for next time",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5310065850642"
+      ]
+     },
+     {
+      "id": "contacts.bulk_actions.download_contact_export",
+      "name": "Download a finished contact export file from Notifications",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Notifications bell (https://app.brevo.com/notifications)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5310065850642",
+       "hc:15130130771474",
+       "hc:10227982847762"
+      ]
+     },
+     {
+      "id": "contacts.bulk_actions.delete_contacts",
+      "name": "Permanently delete selected contacts (type the count to confirm)",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > select contacts > More actions > Delete permanently",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5313915904914",
+       "hc:5314479575826",
+       "hc:4408399178898"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Contact import updates",
+    "actions": [
+     {
+      "id": "contacts.import_updates.reimport_contacts_to_update",
+      "name": "Re-import a contact file to update existing contacts (update attributes, erase with empty fields, blocklist)",
+      "kind": "write",
+      "public_api": [
+       "importContacts"
+      ],
+      "ui_hint": "Contacts > Import contacts > Finalize your import > Contacts management",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10227982847762"
+      ]
+     },
+     {
+      "id": "contacts.import_updates.import_blocklisted_contacts",
+      "name": "Import a file of contacts as blocklisted",
+      "kind": "write",
+      "public_api": [
+       "importContacts"
+      ],
+      "ui_hint": "Contacts > Import contacts > Finalize your import > Blocklist the imported Email contacts",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15130130771474"
+      ]
+     },
+     {
+      "id": "contacts.import_updates.view_import_report",
+      "name": "View (and print/save as PDF) a contact import report",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "import banner > See import report, or Notifications bell",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10227982847762"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Contact details",
+    "actions": [
+     {
+      "id": "contacts.contact_details.view_contact_details",
+      "name": "Open a contact's details page (overview)",
+      "kind": "read",
+      "public_api": [
+       "getContactInfo"
+      ],
+      "ui_hint": "CRM > Contacts > click contact",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.update_contact_attributes",
+      "name": "Edit a single contact's attributes from the Information section",
+      "kind": "write",
+      "public_api": [
+       "updateContact"
+      ],
+      "ui_hint": "CRM > Contacts > contact > Information > edit field > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10227982847762",
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.generate_contact_summary",
+      "name": "Generate an AI summary of a contact",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "contact details > Contact summary > Generate summary",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.enrich_contact_with_aura",
+      "name": "Enrich a contact's information with Aura (AI)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "contact details page",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:10227982847762"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.view_contact_history",
+      "name": "View and filter a contact's activity history (notes, marketing, revenue, 1-to-1, updates)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "contact details > History tab",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.view_contact_statistics",
+      "name": "View a contact's email campaign, transaction and e-commerce statistics",
+      "kind": "read",
+      "public_api": [
+       "getContactStats"
+      ],
+      "ui_hint": "contact details > Statistics",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.create_contact_transaction",
+      "name": "Manually create a transaction for a contact",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "contact details > Statistics > Transactions",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.manage_contact_lists",
+      "name": "Add a contact to lists (or create one) and remove it from lists",
+      "kind": "write",
+      "public_api": [
+       "addContactToList",
+       "removeContactFromList"
+      ],
+      "ui_hint": "contact details > Lists tab > Manage lists > Save changes",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.update_contact_subscriptions",
+      "name": "Set a contact's email, SMS, WhatsApp or push campaign status to Subscribed or Blocklisted",
+      "kind": "write",
+      "public_api": [
+       "updateContact"
+      ],
+      "ui_hint": "contact details > Preferences tab > Campaigns and automations",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.edit_contact_consent_groups",
+      "name": "Edit a contact's email consent groups",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "contact details > Preferences tab > edit icon",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.edit_contact_transactional_senders",
+      "name": "Edit the transactional senders a contact is subscribed to",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "contact details > Preferences tab > Transactional > edit icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.manage_contact_associations",
+      "name": "Add or remove companies and deals associated with a contact",
+      "kind": "write",
+      "public_api": [
+       "linkAndUnlinkCompanyWithContactAndDeal",
+       "linkAndUnlinkADealWithContactsAndCompanies"
+      ],
+      "ui_hint": "contact details > Associated objects",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.add_contact_to_automation",
+      "name": "Manually add a contact to an active automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "contact details > More > Add to automation",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.remove_contact_from_automation",
+      "name": "Remove a contact from an active automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "contact details > Active automations",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "contacts.contact_details.delete_contact",
+      "name": "Permanently delete a single contact",
+      "kind": "destructive",
+      "public_api": [
+       "deleteContact"
+      ],
+      "ui_hint": "contact details > three-dot icon > Delete permanently",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5313915904914",
+       "hc:360021862279"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Contact settings",
+    "actions": [
+     {
+      "id": "contacts.contact_settings.configure_pixel_tracking_consent",
+      "name": "Activate per-contact pixel tracking consent and set the default for unknown-consent contacts",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Per-contact pixel tracking consent (https://app.brevo.com/contact/settings/pixel-tracking-consent)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:37113920427922",
+       "hc:37114679474706"
+      ]
+     },
+     {
+      "id": "contacts.contact_settings.view_daily_exports",
+      "name": "View previously exported daily export lists (feature deprecated)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Contacts > Settings > Daily exports (https://app.brevo.com/contact/settings/daily-exports)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5310065850642"
+      ]
+     },
+     {
+      "id": "contacts.contact_settings.customize_unengaged_criteria",
+      "name": "Customize the criteria that define unengaged contacts",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Unengaged Contacts page (https://my.brevo.com/users/list/q/unengaged-segment)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:5313915904914"
+      ]
+     },
+     {
+      "id": "contacts.contact_settings.activate_geolocation",
+      "name": "Activate geolocation (store last detected location in contact records)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Last detected location (https://app.brevo.com/contact/settings/location) > Store location in records",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36510105387666"
+      ]
+     },
+     {
+      "id": "contacts.contact_settings.deactivate_geolocation",
+      "name": "Deactivate geolocation (stop updating location in records)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Last detected location > Stop updating location in records",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36510105387666"
+      ]
+     },
+     {
+      "id": "contacts.contact_settings.create_calculated_value_ai",
+      "name": "Create a calculated value (auto-updating attribute) with AI",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Calculated values (https://app.brevo.com/contact/settings/calculated-values) > Create calculated value > Generate with AI",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:37476915280786"
+      ]
+     },
+     {
+      "id": "contacts.contact_settings.create_calculated_value_template",
+      "name": "Create a calculated value from a template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Calculated values > Create calculated value > With a template",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:37476915280786"
+      ]
+     },
+     {
+      "id": "contacts.contact_settings.list_calculated_values",
+      "name": "View the list of calculated values",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Calculated values (https://app.brevo.com/contact/settings/calculated-values)",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:37476915280786"
+      ]
+     },
+     {
+      "id": "contacts.contact_settings.delete_calculated_value",
+      "name": "Delete a calculated value",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Contacts > Calculated values > list",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:37476915280786"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Lists",
+    "actions": [
+     {
+      "id": "contacts.lists.delete_duplicate_contacts",
+      "name": "Delete duplicate contacts between a list and other lists (List settings)",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Lists (https://my.brevo.com/lists) > Actions > List settings",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4408399178898"
+      ]
+     },
+     {
+      "id": "contacts.lists.view_archived_dynamic_lists",
+      "name": "View legacy dynamic lists (now static) in the Dynamic Lists folder",
+      "kind": "read",
+      "public_api": [
+       "getFolderLists"
+      ],
+      "ui_hint": "CRM > Contacts > Lists (https://app.brevo.com/contact/list-listing) > Dynamic Lists folder",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4408399178898",
+       "hc:8401757299602"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Segments",
+    "actions": [
+     {
+      "id": "contacts.segments.create_segment",
+      "name": "Create and save a segment from scratch (conditions joined with AND/OR, name, category)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > Create a segment > Create segment from scratch (https://app.brevo.com/contact/segment), or CRM > Contacts > Add filter > Save as segment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7943906808594",
+       "hc:4411804163090",
+       "hc:30623024801682",
+       "hc:4407116794002",
+       "hc:14902945335954",
+       "hc:4408399178898"
+      ]
+     },
+     {
+      "id": "contacts.segments.generate_segment_with_aura",
+      "name": "Generate a segment from a natural-language prompt with Aura",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Generate segment",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:7943906808594"
+      ]
+     },
+     {
+      "id": "contacts.segments.create_segment_from_template",
+      "name": "Create a segment from a segment template (optionally tailored)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > + Create a segment > domain tab > template > Save segment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:11482358925458",
+       "hc:30623024801682",
+       "hc:4408399178898"
+      ]
+     },
+     {
+      "id": "contacts.segments.list_segments",
+      "name": "View and search the segments listing (by name, ID or folder)",
+      "kind": "read",
+      "public_api": [
+       "getSegments"
+      ],
+      "ui_hint": "CRM > Contacts > Segments (https://app.brevo.com/contact/segment)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4411804163090",
+       "hc:5175058666386"
+      ]
+     },
+     {
+      "id": "contacts.segments.view_segment_conditions",
+      "name": "View the conditions of a segment",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > click segment name",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5175058666386",
+       "hc:4411804163090"
+      ]
+     },
+     {
+      "id": "contacts.segments.edit_segment",
+      "name": "Edit a segment's conditions",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > click segment name > Update segment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5175058666386",
+       "hc:4411804163090"
+      ]
+     },
+     {
+      "id": "contacts.segments.duplicate_segment",
+      "name": "Duplicate a segment into a folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > three dots > Duplicate > Duplicate segment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5175058666386",
+       "hc:4411804163090"
+      ]
+     },
+     {
+      "id": "contacts.segments.rename_segment",
+      "name": "Rename a segment",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > three dots > Rename > Rename segment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5175058666386",
+       "hc:4411804163090"
+      ]
+     },
+     {
+      "id": "contacts.segments.move_segment",
+      "name": "Move a segment to another folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > three dots > Move segment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5175058666386",
+       "hc:5196818217618",
+       "hc:4411804163090"
+      ]
+     },
+     {
+      "id": "contacts.segments.delete_segment",
+      "name": "Delete a segment",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > three dots > Delete segment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5175058666386",
+       "hc:4411804163090"
+      ]
+     },
+     {
+      "id": "contacts.segments.split_segment_into_lists",
+      "name": "Split a segment into randomized lists",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > segment actions > split into lists",
+      "plan_gated": "Enterprise",
+      "sources": [
+       "hc:4408399178898",
+       "hc:4411804163090"
+      ]
+     },
+     {
+      "id": "contacts.segments.view_archived_filters",
+      "name": "View legacy saved filters and dynamic-list filters (non-editable archived segments)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > Archived Filters / Dynamic List filters folders",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8401757299602",
+       "hc:4408399178898"
+      ]
+     },
+     {
+      "id": "contacts.segments.segment_back_in_stock_shoppers",
+      "name": "Segment shoppers by back-in-stock events or create a pre-made back-in-stock segment",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Contacts > Add filter > Contact events > Other events > product_alert, or Segments > Create a segment > Ecommerce tab",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36032338541970"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Segment folders",
+    "actions": [
+     {
+      "id": "contacts.segment_folders.create_segment_folder",
+      "name": "Create a segment folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > All folders > + Create a new folder",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5196818217618",
+       "hc:4411804163090"
+      ]
+     },
+     {
+      "id": "contacts.segment_folders.rename_segment_folder",
+      "name": "Rename a segment folder",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > All folders > folder > Edit folder",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5196818217618"
+      ]
+     },
+     {
+      "id": "contacts.segment_folders.delete_segment_folder",
+      "name": "Delete a segment folder together with its segments",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Segments > All folders > folder > Delete folder > Delete folder and segments",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5196818217618"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Views",
+    "actions": [
+     {
+      "id": "contacts.views.create_view",
+      "name": "Create a saved view (filters, columns, sorting) for contacts, deals or companies",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts / Deals / Companies > plus icon next to Views tabs > Create view",
+      "plan_gated": "no",
+      "sources": [
+       "hc:32896470268050",
+       "hc:4408399178898"
+      ]
+     },
+     {
+      "id": "contacts.views.save_view",
+      "name": "Save changes to a view, or save it as a new view",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "view tab > save icon > Save changes / Save as new view",
+      "plan_gated": "no",
+      "sources": [
+       "hc:32896470268050"
+      ]
+     },
+     {
+      "id": "contacts.views.toggle_view_tab",
+      "name": "Display (add) or close a view tab",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "plus icon next to tabs > select view, or cross icon on tab",
+      "plan_gated": "no",
+      "sources": [
+       "hc:32896470268050"
+      ]
+     },
+     {
+      "id": "contacts.views.rename_view",
+      "name": "Rename a view",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "gear icon next to tabs > three-dot icon > Rename",
+      "plan_gated": "no",
+      "sources": [
+       "hc:32896470268050"
+      ]
+     },
+     {
+      "id": "contacts.views.delete_view",
+      "name": "Delete a view",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "gear icon next to tabs > three-dot icon > Delete",
+      "plan_gated": "no",
+      "sources": [
+       "hc:32896470268050"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Contact attributes",
+    "actions": [
+     {
+      "id": "contacts.attributes.create_contact_attribute",
+      "name": "Create a contact attribute (text, number, date or boolean)",
+      "kind": "write",
+      "public_api": [
+       "createAttribute"
+      ],
+      "ui_hint": "Settings > Contacts > Contact attributes (https://my.brevo.com/lists/add-attributes)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:33978060748690"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Sales CRM",
+  "capabilities": [
+   {
+    "capability": "Contact activities",
+    "actions": [
+     {
+      "id": "sales_crm.contact_activities.create_note",
+      "name": "Add a note to a contact",
+      "kind": "write",
+      "public_api": [
+       "createANote"
+      ],
+      "ui_hint": "contact details > Note",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "sales_crm.contact_activities.edit_note",
+      "name": "Edit a note",
+      "kind": "write",
+      "public_api": [
+       "updateANote"
+      ],
+      "ui_hint": "contact details > Pinned notes > three-dot icon > Edit",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "sales_crm.contact_activities.pin_note",
+      "name": "Pin or unpin a note on a contact",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "contact details > Pinned notes > three-dot icon > Unpin",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "sales_crm.contact_activities.delete_note",
+      "name": "Delete a note",
+      "kind": "destructive",
+      "public_api": [
+       "deleteANote"
+      ],
+      "ui_hint": "contact details > Pinned notes > three-dot icon > Delete",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "sales_crm.contact_activities.create_task",
+      "name": "Create a task for a contact",
+      "kind": "write",
+      "public_api": [
+       "createATask"
+      ],
+      "ui_hint": "contact details > Task",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "sales_crm.contact_activities.complete_task",
+      "name": "Mark a contact's task as done",
+      "kind": "write",
+      "public_api": [
+       "updateATask"
+      ],
+      "ui_hint": "contact details > Upcoming activities",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "sales_crm.contact_activities.edit_task",
+      "name": "Edit a contact's task",
+      "kind": "write",
+      "public_api": [
+       "updateATask"
+      ],
+      "ui_hint": "contact details > Upcoming activities > expand > edit",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "sales_crm.contact_activities.delete_task",
+      "name": "Delete a contact's task",
+      "kind": "destructive",
+      "public_api": [
+       "deleteATask"
+      ],
+      "ui_hint": "contact details > Upcoming activities > expand > delete",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "sales_crm.contact_activities.create_deal",
+      "name": "Create a deal from a contact",
+      "kind": "write",
+      "public_api": [
+       "createADeal"
+      ],
+      "ui_hint": "contact details > More > Deal",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "sales_crm.contact_activities.add_file",
+      "name": "Add a file (quote, invoice) to a contact",
+      "kind": "write",
+      "public_api": [
+       "uploadAFile"
+      ],
+      "ui_hint": "contact details > More > File",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "sales_crm.contact_activities.plan_meeting",
+      "name": "Plan an in-person or remote meeting with a contact",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "contact details > More > Meeting",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "sales_crm.contact_activities.call_contact",
+      "name": "Call a contact on their landline, SMS or WhatsApp number",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "contact details > Call",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "sales_crm.contact_activities.send_whatsapp_to_contact",
+      "name": "Send a one-to-one WhatsApp message to a contact",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "contact details > WhatsApp",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:360021862279"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Forms",
+  "capabilities": [
+   {
+    "capability": "Form fields",
+    "actions": [
+     {
+      "id": "forms.form_fields.add_pixel_tracking_checkbox",
+      "name": "Add a pixel tracking consent checkbox to a sign-up or profile update form",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Forms > open form > Build tab > Pixel tracking checkbox",
+      "plan_gated": "no",
+      "sources": [
+       "hc:37113920427922",
+       "hc:37114679474706"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Email campaigns",
+  "capabilities": [
+   {
+    "capability": "Email content",
+    "actions": [
+     {
+      "id": "email_campaigns.email_content.insert_revoke_tracking_link",
+      "name": "Insert a revoke pixel tracking consent link in an email footer",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "email editor > Button block > Link settings > Revoke pixel tracking consent link",
+      "plan_gated": "no",
+      "sources": [
+       "hc:37113920427922",
+       "hc:37114679474706"
+      ]
+     },
+     {
+      "id": "email_campaigns.email_content.insert_product_block",
+      "name": "Insert a product block with a dynamic product feed into an email",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Drag and drop editor > product block > Dynamic display",
+      "plan_gated": "no",
+      "sources": [
+       "hc:13965840471186",
+       "hc:36029681874962"
+      ]
+     },
+     {
+      "id": "email_campaigns.email_content.insert_coupon_variable",
+      "name": "Insert a unique coupon code variable in an email or SMS",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "editor > Add variable { } > Data feeds > collection > coupon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15260359423762"
+      ]
+     },
+     {
+      "id": "email_campaigns.email_content.view_campaign_html",
+      "name": "View and copy an email's HTML code",
+      "kind": "read",
+      "public_api": [
+       "getEmailCampaign"
+      ],
+      "ui_hint": "campaign > ··· > View the HTML Code",
+      "plan_gated": "no",
+      "sources": [
+       "hc:37189368916114"
+      ]
+     },
+     {
+      "id": "email_campaigns.email_content.create_html_campaign",
+      "name": "Create an email campaign coded in the HTML editor",
+      "kind": "write",
+      "public_api": [
+       "createEmailCampaign"
+      ],
+      "ui_hint": "Campaigns > Email > Create an email campaign (https://app.brevo.com/marketing-campaign/campaign-setup) > Design > Code your own > Use HTML Editor",
+      "plan_gated": "no",
+      "sources": [
+       "hc:37189368916114"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Recipients",
+    "actions": [
+     {
+      "id": "email_campaigns.recipients.select_segment_recipients",
+      "name": "Select a segment (or exclude one) as email campaign recipients",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "Marketing > Campaigns > Email (https://app.brevo.com/campaigns/listing) > Create an email campaign > Recipients",
+      "plan_gated": "no",
+      "sources": [
+       "hc:30623024801682",
+       "hc:8423408941330",
+       "hc:36510105387666"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Templates",
+    "actions": [
+     {
+      "id": "email_campaigns.templates.create_email_template",
+      "name": "Create an email template",
+      "kind": "write",
+      "public_api": [
+       "createSmtpTemplate"
+      ],
+      "ui_hint": "Marketing > Templates (https://app.brevo.com/templates/listing/email) > Create Template > Email Template",
+      "plan_gated": "no",
+      "sources": [
+       "hc:32547914468370"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Testing",
+    "actions": [
+     {
+      "id": "email_campaigns.testing.send_test_email",
+      "name": "Send a test email to check variables and rendering",
+      "kind": "sends_messages",
+      "public_api": [
+       "sendTestEmail"
+      ],
+      "ui_hint": "email campaign or template > send a test",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15260359423762"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Scheduling",
+    "actions": [
+     {
+      "id": "email_campaigns.scheduling.schedule_with_ip_warmup",
+      "name": "Schedule a campaign with the Dedicated IP warm-up option (daily volume, daily increase)",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "email campaign > Schedule step > Dedicated IP warm-up",
+      "plan_gated": "legacy Free",
+      "sources": [
+       "hc:115000204270"
+      ]
+     },
+     {
+      "id": "email_campaigns.scheduling.schedule_with_domain_warmup",
+      "name": "Send a campaign gradually to warm up a new domain on shared IPs",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "email campaign > Schedule step > New domain? Send gradually",
+      "plan_gated": "no",
+      "sources": [
+       "hc:40508217606674"
+      ]
+     },
+     {
+      "id": "email_campaigns.scheduling.schedule_send_at_best_time",
+      "name": "Schedule a campaign with Send at best time",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "email campaign > Schedule step > Send at best time",
+      "plan_gated": "Standard",
+      "sources": [
+       "hc:37189362011026"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Sender",
+    "actions": [
+     {
+      "id": "email_campaigns.sender.select_campaign_sender",
+      "name": "Select the sender of an email campaign",
+      "kind": "write",
+      "public_api": [
+       "updateEmailCampaign"
+      ],
+      "ui_hint": "email campaign > Sender step",
+      "plan_gated": "no",
+      "sources": [
+       "hc:208836149",
+       "hc:4410613910418"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Reports",
+    "actions": [
+     {
+      "id": "email_campaigns.reports.view_campaign_deliverability_tab",
+      "name": "View a campaign report's Deliverability tab (soft bounces, reasons, by domain)",
+      "kind": "read",
+      "public_api": [
+       "getEmailCampaign"
+      ],
+      "ui_hint": "Marketing > Campaigns > Statistics (https://my.brevo.com/camp/message/stats/sms) > report > Deliverability tab",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8847188389650"
+      ]
+     },
+     {
+      "id": "email_campaigns.reports.view_soft_bounce_contacts",
+      "name": "List contacts whose emails soft-bounced and inspect bounce error details",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "campaign report > Deliverability details > Soft bounces > View > contact > Show details",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8847188389650"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Automations",
+  "capabilities": [
+   {
+    "capability": "CRM steps",
+    "actions": [
+     {
+      "id": "automations.crm_steps.add_assign_user_step",
+      "name": "Add an \"Assign a user to the contact\" step (single user or round-robin) to an automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > workflow > Perform a CRM action > Assign a user to the contact",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360001192599"
+      ]
+     },
+     {
+      "id": "automations.crm_steps.create_delete_contacts_automation",
+      "name": "Create and activate an automation that permanently deletes contacts matching filters",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows (https://app.brevo.com/automation/automations) > Create an automation > new editor > Contacts - Delete a contact",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5313915904914"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Segment entry points",
+    "actions": [
+     {
+      "id": "automations.segment_entry.add_segment_entry_point",
+      "name": "Start an automation when a contact matches a segment",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > entry point: A contact is in a segment at a given time",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8423408941330",
+       "hc:36510105387666"
+      ]
+     },
+     {
+      "id": "automations.segment_entry.add_segment_condition",
+      "name": "Add an If/Else (conditional split) step on segment membership",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > If/Else conditions > Contact details > A contact is added to a segment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8423408941330",
+       "hc:36510105387666"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Workflows",
+    "actions": [
+     {
+      "id": "automations.workflows.create_automation_from_scratch",
+      "name": "Create an automation from scratch with a trigger and a Send an email step",
+      "kind": "write",
+      "public_api": [
+       "createWorkflow"
+      ],
+      "ui_hint": "Automations (https://app.brevo.com/automation/automations) > + Create an automation > Create from scratch",
+      "plan_gated": "no",
+      "sources": [
+       "hc:32547914468370"
+      ]
+     },
+     {
+      "id": "automations.workflows.add_wait_and_condition_steps",
+      "name": "Add a Wait step and a condition (e.g. did not open) followed by a reminder email",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflow"
+      ],
+      "ui_hint": "Automations > workflow editor",
+      "plan_gated": "no",
+      "sources": [
+       "hc:32547914468370"
+      ]
+     },
+     {
+      "id": "automations.workflows.edit_time_delay_step",
+      "name": "Adjust the duration of a Time delay (wait) step",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "automation editor > Time delay step",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36029681874962"
+      ]
+     },
+     {
+      "id": "automations.workflows.edit_automation_email_design",
+      "name": "Edit the email template of a Send an email step (Use this design in automation)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "automation editor > Send an email > Edit",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36029681874962",
+       "hc:36032338541970"
+      ]
+     },
+     {
+      "id": "automations.workflows.configure_send_email_step",
+      "name": "Configure a Send an email step (subject, preview text, sender, sending time, reply-to, tags, attachment, forms)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "automation editor > Send an email step > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36029681874962",
+       "hc:36032338541970",
+       "hc:32547914468370"
+      ]
+     },
+     {
+      "id": "automations.workflows.preview_automation_email_event",
+      "name": "Preview an automation email with sample or real event data",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "automation > Send an email step > Preview > Preview event",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36029681874962",
+       "hc:36032338541970"
+      ]
+     },
+     {
+      "id": "automations.workflows.activate_automation",
+      "name": "Activate an automation (optionally set re-entry window or re-entry after exit)",
+      "kind": "write",
+      "public_api": [
+       "updateWorkflowStatus"
+      ],
+      "ui_hint": "automation editor > Activate automation",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36029681874962",
+       "hc:36032338541970",
+       "hc:5313915904914"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "eCommerce automations",
+    "actions": [
+     {
+      "id": "automations.ecommerce_automations.create_price_drop_automation",
+      "name": "Create a Price drop alert automation from the pre-built template (choose template language)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows (https://app.brevo.com/automation/automations) > Create an automation > Pre-built: Price drop alert",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36029681874962"
+      ]
+     },
+     {
+      "id": "automations.ecommerce_automations.configure_price_drop_trigger",
+      "name": "Configure the price drop trigger (minimum amount or percentage, audience, product filters)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "price drop automation > Step 1/3 > Next",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36029681874962"
+      ]
+     },
+     {
+      "id": "automations.ecommerce_automations.create_back_in_stock_automation",
+      "name": "Create a Product is back in stock automation from the pre-built template",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Workflows > Create an automation > Pre-built: Product is back in stock",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36032338541970"
+      ]
+     },
+     {
+      "id": "automations.ecommerce_automations.configure_back_in_stock_trigger",
+      "name": "Refine the back-in-stock trigger (product and contact filters, restock minimum)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "back-in-stock automation > Step 1/3 > Next",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36032338541970"
+      ]
+     },
+     {
+      "id": "automations.ecommerce_automations.create_back_in_stock_companion_automation",
+      "name": "Create a Back-in-stock subscription confirmation or While you wait: cross-sell automation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Automations > Create an automation > Pre-built",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36032338541970"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Deliverability",
+  "capabilities": [
+   {
+    "capability": "Paused campaigns",
+    "actions": [
+     {
+      "id": "deliverability.paused_campaigns.open_clean_contacts_segment",
+      "name": "Open the segment of contacts to clean after campaigns were paused",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Deliverability Center (https://app.brevo.com/compliance) > Clean your database > Clean my contacts",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15130130771474"
+      ]
+     },
+     {
+      "id": "deliverability.paused_campaigns.resume_campaigns",
+      "name": "Resume paused email campaigns from the Deliverability center",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Deliverability center (https://app.brevo.com/compliance) > Resume my campaigns",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15130130771474"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Domains",
+    "actions": [
+     {
+      "id": "deliverability.domains.list_domains",
+      "name": "View sender domains with authentication and branding status",
+      "kind": "read",
+      "public_api": [
+       "getDomains"
+      ],
+      "ui_hint": "Settings > Senders, Domains, IPs > Domains (https://app.brevo.com/senders/domain/list)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:12163873383186",
+       "hc:35337929909778",
+       "hc:17286219877778",
+       "hc:16045394674066"
+      ]
+     },
+     {
+      "id": "deliverability.domains.add_domain",
+      "name": "Add a sending domain (root domain or subdomain)",
+      "kind": "write",
+      "public_api": [
+       "createDomain"
+      ],
+      "ui_hint": "Settings > Senders, Domains, IPs > Domains > Add a domain",
+      "plan_gated": "no",
+      "sources": [
+       "hc:12163873383186",
+       "hc:35337929909778",
+       "hc:39952969613970",
+       "hc:4410613910418"
+      ]
+     },
+     {
+      "id": "deliverability.domains.set_branded_subdomain",
+      "name": "Set up a branded subdomain for tracking, image links and return-path",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Domains > Add a domain > Set up a branded subdomain",
+      "plan_gated": "no",
+      "sources": [
+       "hc:35337929909778",
+       "hc:35946791638802"
+      ]
+     },
+     {
+      "id": "deliverability.domains.associate_domain_with_ip_in_flow",
+      "name": "Associate the new domain with a dedicated IP during domain setup",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Domains > Add a domain > Associate your domain with a dedicated IP",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:35337929909778"
+      ]
+     },
+     {
+      "id": "deliverability.domains.choose_dns_setup_method",
+      "name": "Choose individual DNS records or Brevo-managed setup (NS delegation)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Domains > Add a domain > Choose how to authenticate and brand your domain",
+      "plan_gated": "no",
+      "sources": [
+       "hc:35337929909778"
+      ]
+     },
+     {
+      "id": "deliverability.domains.authenticate_domain_automatically",
+      "name": "Authenticate (and brand) a domain automatically by connecting to the domain provider",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Domains > Authenticate / Add a domain > Automatic > Continue",
+      "plan_gated": "no",
+      "sources": [
+       "hc:12163873383186",
+       "hc:35337929909778",
+       "hc:17286219877778"
+      ]
+     },
+     {
+      "id": "deliverability.domains.view_dns_records",
+      "name": "Display the DNS records (Brevo code, DKIM, DMARC, branding, NS) to add manually",
+      "kind": "read",
+      "public_api": [
+       "getDomainConfiguration"
+      ],
+      "ui_hint": "Domains > Authenticate > Authenticate the domain yourself / Manual",
+      "plan_gated": "no",
+      "sources": [
+       "hc:12163873383186",
+       "hc:35337929909778"
+      ]
+     },
+     {
+      "id": "deliverability.domains.delegate_dns_setup",
+      "name": "Send the DNS records to someone else to add (Ask someone else / Delegate)",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Domains > Add a domain > Delegate > Send request",
+      "plan_gated": "no",
+      "sources": [
+       "hc:12163873383186",
+       "hc:35337929909778"
+      ]
+     },
+     {
+      "id": "deliverability.domains.verify_domain",
+      "name": "Verify a domain's authentication and branding status",
+      "kind": "write",
+      "public_api": [
+       "authenticateDomain"
+      ],
+      "ui_hint": "Domains > Authenticate > Authenticate this email domain / Authenticate domain",
+      "plan_gated": "no",
+      "sources": [
+       "hc:12163873383186",
+       "hc:35337929909778",
+       "hc:16045394674066",
+       "hc:17286219877778"
+      ]
+     },
+     {
+      "id": "deliverability.domains.switch_dkim_to_cname",
+      "name": "Switch DKIM from a TXT record to two CNAME records",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Domains > open domain > banner > Authenticate this email domain",
+      "plan_gated": "no",
+      "sources": [
+       "hc:16045394674066",
+       "hc:12163873383186"
+      ]
+     },
+     {
+      "id": "deliverability.domains.delete_domain",
+      "name": "Delete a sender domain",
+      "kind": "destructive",
+      "public_api": [
+       "deleteDomain"
+      ],
+      "ui_hint": "Settings > Senders, Domains, IPs > Domains > delete",
+      "plan_gated": "no",
+      "sources": [
+       "hc:39952969613970"
+      ]
+     },
+     {
+      "id": "deliverability.domains.remove_branded_subdomain",
+      "name": "Remove the branded subdomain by re-adding the domain without branding",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Domains > delete domain > Add a new domain > skip Set up a branded subdomain > Authenticate domain",
+      "plan_gated": "no",
+      "sources": [
+       "hc:39952969613970"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Senders",
+    "actions": [
+     {
+      "id": "deliverability.senders.list_senders",
+      "name": "View senders and their DKIM signature and DMARC status",
+      "kind": "read",
+      "public_api": [
+       "getSenders"
+      ],
+      "ui_hint": "Settings > Senders, Domains, IPs > Senders (https://app.brevo.com/senders/list)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:208836149",
+       "hc:14925263522578"
+      ]
+     },
+     {
+      "id": "deliverability.senders.create_sender",
+      "name": "Create a sender (From name and From email, optional IP pool)",
+      "kind": "write",
+      "public_api": [
+       "createSender"
+      ],
+      "ui_hint": "Settings > Senders, Domains, IPs > Senders > Add a sender > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:208836149",
+       "hc:4410613910418",
+       "hc:115000240344"
+      ]
+     },
+     {
+      "id": "deliverability.senders.verify_sender",
+      "name": "Verify a sender with the 6-digit code sent to its address",
+      "kind": "account_security",
+      "public_api": [
+       "validateSenderByOTP"
+      ],
+      "ui_hint": "Senders > Add a sender > Verify sender",
+      "plan_gated": "no",
+      "sources": [
+       "hc:208836149"
+      ]
+     },
+     {
+      "id": "deliverability.senders.edit_sender",
+      "name": "Edit a sender",
+      "kind": "write",
+      "public_api": [
+       "updateSender"
+      ],
+      "ui_hint": "Settings > Senders, Domains, IPs > Senders > Edit",
+      "plan_gated": "no",
+      "sources": [
+       "hc:209576945",
+       "hc:115000240344"
+      ]
+     },
+     {
+      "id": "deliverability.senders.assign_ips_to_sender",
+      "name": "Assign dedicated IPs (IP pool) to a sender",
+      "kind": "write",
+      "public_api": [
+       "updateSender"
+      ],
+      "ui_hint": "Senders > Add a sender / Edit > Manage the pool of IPs > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:209576945",
+       "hc:115000240344",
+       "hc:11036762967954",
+       "hc:208836149"
+      ]
+     },
+     {
+      "id": "deliverability.senders.set_ip_weighting",
+      "name": "Set the sending rate (weight %) of each dedicated IP for a sender",
+      "kind": "write",
+      "public_api": [
+       "updateSender"
+      ],
+      "ui_hint": "Senders > Edit > Sending rate column > Save",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:209576945"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Dedicated IPs",
+    "actions": [
+     {
+      "id": "deliverability.dedicated_ips.purchase_dedicated_ip",
+      "name": "Purchase a dedicated IP add-on",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "My Plan (https://app.brevo.com/billing/account/plans/subscriptions) > Add-ons > Add dedicated IP > Proceed to checkout > Pay now",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:115000240344",
+       "hc:208835449"
+      ]
+     },
+     {
+      "id": "deliverability.dedicated_ips.list_dedicated_ips",
+      "name": "View dedicated IPs",
+      "kind": "read",
+      "public_api": [
+       "getIps"
+      ],
+      "ui_hint": "Settings > Senders, Domains, IPs > Dedicated IPs (https://app.brevo.com/senders/ip/list)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:115000240344",
+       "hc:33359225915154"
+      ]
+     },
+     {
+      "id": "deliverability.dedicated_ips.associate_ip_subdomain",
+      "name": "Associate a subdomain with a dedicated IP and verify the DNS records",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Dedicated IPs > Associate a domain > Associate > Verify and associate",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:115000240344"
+      ]
+     },
+     {
+      "id": "deliverability.dedicated_ips.start_auto_warmup",
+      "name": "Start automatic warm-up of a dedicated IP",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Dedicated IPs > Start automatic warmup",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:33359225915154"
+      ]
+     },
+     {
+      "id": "deliverability.dedicated_ips.stop_auto_warmup",
+      "name": "Stop automatic warm-up of a dedicated IP",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Dedicated IPs > Stop automatic warmup",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:33359225915154"
+      ]
+     },
+     {
+      "id": "deliverability.dedicated_ips.request_warmup_restart",
+      "name": "Ask deliverability specialists to restart a warm-up",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Dedicated IPs > Contact deliverability specialists",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:33359225915154"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Deliverability center and support",
+    "actions": [
+     {
+      "id": "deliverability.deliverability_center.view_deliverability_score",
+      "name": "View the deliverability score (breakdown and history) and recommendations",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Deliverability center (https://app.brevo.com/compliance)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:30678193344402"
+      ]
+     },
+     {
+      "id": "deliverability.deliverability_center.contact_deliverability_specialists",
+      "name": "Send a request to the deliverability strategists",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "My plan (https://app.brevo.com/billing/account/plans/subscriptions) > Deliverability Specialist Support > Contact our specialists > Send request",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:209576665"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Loyalty",
+  "capabilities": [
+   {
+    "capability": "Loyalty programs",
+    "actions": [
+     {
+      "id": "loyalty.programs.create_loyalty_program",
+      "name": "Create a loyalty program",
+      "kind": "write",
+      "public_api": [
+       "createNewLP"
+      ],
+      "ui_hint": "Commerce > Loyalty (https://app.brevo.com/loyalty) > Create a loyalty program",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28562151712146"
+      ]
+     },
+     {
+      "id": "loyalty.programs.list_loyalty_programs",
+      "name": "View the list of loyalty programs",
+      "kind": "read",
+      "public_api": [
+       "getLPList"
+      ],
+      "ui_hint": "Commerce > Loyalty (https://app.brevo.com/loyalty)",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28562151712146"
+      ]
+     },
+     {
+      "id": "loyalty.programs.configure_membership",
+      "name": "Configure membership (ID generation: automatic, custom or code pool upload; join and leave conditions; birthday and anniversary events)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Commerce > Loyalty > program > Membership tab",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28562151712146"
+      ]
+     },
+     {
+      "id": "loyalty.programs.publish_loyalty_program",
+      "name": "Publish a loyalty program",
+      "kind": "write",
+      "public_api": [
+       "publishLoyaltyProgram"
+      ],
+      "ui_hint": "Commerce > Loyalty > program > Publish program",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28562151712146"
+      ]
+     },
+     {
+      "id": "loyalty.programs.update_loyalty_program",
+      "name": "Apply changes to a published loyalty program",
+      "kind": "write",
+      "public_api": [
+       "updateLoyaltyProgram"
+      ],
+      "ui_hint": "Commerce > Loyalty > program > Update Program",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28562151712146"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Balances",
+    "actions": [
+     {
+      "id": "loyalty.balances.create_balance",
+      "name": "Create a points or cash balance (info, limits and capping, expiration and rounding)",
+      "kind": "write",
+      "public_api": [
+       "createBalanceDefinition",
+       "createBalanceLimit"
+      ],
+      "ui_hint": "Commerce > Loyalty > program > Balances tab > Create balance > Save balance",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28562151712146"
+      ]
+     },
+     {
+      "id": "loyalty.balances.add_balance_earn_rule",
+      "name": "Add a balance earn rule (When condition, Then credit amount and options)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Balances tab > Balance rules > Add new rule > Save Rule",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28562151712146"
+      ]
+     },
+     {
+      "id": "loyalty.balances.add_balance_redeem_rule",
+      "name": "Add a redeem rule to a cash balance",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Balances tab > Redeem rules > Add new rules",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28562151712146"
+      ]
+     },
+     {
+      "id": "loyalty.balances.set_balance_merge_strategy",
+      "name": "Set what happens to balances when contacts are merged",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Balances tab > Contact merging > Save contact merging",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28562151712146"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Tiers",
+    "actions": [
+     {
+      "id": "loyalty.tiers.create_tier_group",
+      "name": "Create a tier group with tiers, thresholds, rewards, upgrade timing and merge strategy",
+      "kind": "write",
+      "public_api": [
+       "createTierGroup",
+       "createTierForTierGroup"
+      ],
+      "ui_hint": "Commerce > Loyalty > program > Tiers tab > Create tiers group > Finish setup",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28562151712146"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Rewards",
+    "actions": [
+     {
+      "id": "loyalty.rewards.create_reward",
+      "name": "Create a reward (attribution trigger, type, redeem rules, code generation, merge strategy)",
+      "kind": "write",
+      "public_api": [
+       "createReward"
+      ],
+      "ui_hint": "Commerce > Loyalty > program > Rewards tab > Create reward",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28562151712146"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Rules",
+    "actions": [
+     {
+      "id": "loyalty.rules.create_loyalty_rule",
+      "name": "Create a loyalty rule (When event, Then action such as attribute voucher or assign tier)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Commerce > Loyalty > program > Rules tab > Create rule > Save Rule",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:28562151712146"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Account & settings",
+  "capabilities": [
+   {
+    "capability": "API keys",
+    "actions": [
+     {
+      "id": "account_settings.api_keys.generate_api_key",
+      "name": "Generate a new API key",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > SMTP & API > API Keys & MCP (https://app.brevo.com/settings/keys/api) > Generate a new API key",
+      "plan_gated": "no",
+      "sources": [
+       "hc:33978060748690"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Company profile",
+    "actions": [
+     {
+      "id": "account_settings.company_profile.edit_company_information",
+      "name": "Edit the account's company information (name shown on payment pages)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Profile > Company information",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9120546477458",
+       "hc:10143185267602"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Account lifecycle",
+    "actions": [
+     {
+      "id": "account_settings.account_lifecycle.close_account",
+      "name": "Definitively close the Brevo account",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings (https://account.brevo.com/advanced/settings) > Close your account > Definitively close your account",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7848887055378"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Integrations",
+  "capabilities": [
+   {
+    "capability": "Cohort",
+    "actions": [
+     {
+      "id": "integrations.cohort.connect_cohort",
+      "name": "Connect Cohort to Brevo with an API key and configure import/export attribute mappings",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "in Cohort: install the Brevo app and paste the API key",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:33978060748690"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "eCommerce plugins",
+    "actions": [
+     {
+      "id": "integrations.ecommerce_plugins.enable_woocommerce_ecommerce_sync",
+      "name": "Enable e-commerce attribute sync on the WooCommerce integration",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Integrations > My integrations (https://app.brevo.com/app-store/manage-integrations) > WooCommerce > Ecommerce Attribute Synchronization",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8848506050706"
+      ]
+     },
+     {
+      "id": "integrations.ecommerce_plugins.activate_shopware_ecommerce_dashboard",
+      "name": "Update the Shopware 6 plugin and activate the eCommerce dashboard from its settings",
+      "kind": "integration",
+      "public_api": [
+       "activateTheECommerceApp"
+      ],
+      "ui_hint": "Shopware admin > Extensions > My extensions > Brevo > Open extension",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8848506050706"
+      ]
+     },
+     {
+      "id": "integrations.ecommerce_plugins.enable_product_alerts",
+      "name": "Activate back-in-stock product alert widget in the store plugin settings",
+      "kind": "integration",
+      "public_api": [
+       "createProductAlert"
+      ],
+      "ui_hint": "plugin settings (Shopify, WooCommerce, Shopware 6, PrestaShop)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:36032338541970"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "CMS plugins",
+    "actions": [
+     {
+      "id": "integrations.cms_plugins.connect_wordpress_plugin",
+      "name": "Connect the WordPress or WooCommerce Brevo plugin to the Brevo account (API key or Allow access)",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "WordPress: Brevo > Home; WooCommerce: WooCommerce > Brevo > Connect your account > Allow access",
+      "plan_gated": "no",
+      "sources": [
+       "hc:18528701257362"
+      ]
+     },
+     {
+      "id": "integrations.cms_plugins.activate_wordpress_tracker",
+      "name": "Activate Marketing Automation (Brevo tracker) in the WordPress plugin",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "WordPress > Brevo plugin > Automation > Activate",
+      "plan_gated": "no",
+      "sources": [
+       "hc:18528701257362"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Payments",
+  "capabilities": [
+   {
+    "capability": "Payments account activation",
+    "actions": [
+     {
+      "id": "payments.activation.submit_payments_activation",
+      "name": "Submit the Payments account activation request (company type and industry, company details, financial info, terms)",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments (https://app.brevo.com/payment) > Activate your account",
+      "plan_gated": "no",
+      "sources": [
+       "hc:11604012398994"
+      ]
+     },
+     {
+      "id": "payments.activation.upload_registration_documents",
+      "name": "Upload or delete company registration and bank-details documents for activation",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Activate your account > Company / Financial info step",
+      "plan_gated": "no",
+      "sources": [
+       "hc:11604012398994"
+      ]
+     },
+     {
+      "id": "payments.activation.add_owner_or_executive",
+      "name": "Add an owner or executive (personal info, address, ID document)",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Activate your account > Owners and executives > Add a name > Submit",
+      "plan_gated": "no",
+      "sources": [
+       "hc:11604012398994"
+      ]
+     },
+     {
+      "id": "payments.activation.edit_owner_or_executive",
+      "name": "Edit an owner or executive",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Activate your account > Owners and executives > Edit",
+      "plan_gated": "no",
+      "sources": [
+       "hc:11604012398994"
+      ]
+     },
+     {
+      "id": "payments.activation.delete_owner_or_executive",
+      "name": "Remove an owner or executive",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Activate your account > Owners and executives > bin icon > Yes, remove this person",
+      "plan_gated": "no",
+      "sources": [
+       "hc:11604012398994"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Payment links",
+    "actions": [
+     {
+      "id": "payments.payment_links.list_payment_links",
+      "name": "View the payment links dashboard (status, views, payments, revenue)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Links (https://app.brevo.com/payment/links)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9646245477010"
+      ]
+     },
+     {
+      "id": "payments.payment_links.create_payment_link",
+      "name": "Create a payment link (name, description, logo, items, quantities, shipping address, invoice, success page, auto-deactivation, notifications)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Links > Create a new link > Create a payment link",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9120546477458",
+       "hc:11604012398994",
+       "hc:9646245477010"
+      ]
+     },
+     {
+      "id": "payments.payment_links.add_payment_item",
+      "name": "Add a product or service item to a payment link (saved to the item catalog)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "payment link editor > Add an item > Add item",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9120546477458"
+      ]
+     },
+     {
+      "id": "payments.payment_links.edit_payment_link",
+      "name": "Edit a payment link",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Links > click link name",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9646245477010"
+      ]
+     },
+     {
+      "id": "payments.payment_links.toggle_payment_link",
+      "name": "Activate or deactivate a payment link",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Links > Active toggle",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9646245477010"
+      ]
+     },
+     {
+      "id": "payments.payment_links.duplicate_payment_link",
+      "name": "Duplicate a payment link",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Links > More options > Duplicate link",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9646245477010"
+      ]
+     },
+     {
+      "id": "payments.payment_links.delete_payment_link",
+      "name": "Delete a payment link",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Links > More options > Delete link > Yes, delete this link",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9646245477010"
+      ]
+     },
+     {
+      "id": "payments.payment_links.copy_payment_link_url",
+      "name": "Copy a payment link URL to share it",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Links > copy icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9646245477010",
+       "hc:10143185267602"
+      ]
+     },
+     {
+      "id": "payments.payment_links.preview_payment_page",
+      "name": "Open a payment link's payment page",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Links > Open link icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9646245477010"
+      ]
+     },
+     {
+      "id": "payments.payment_links.insert_payment_link_in_message",
+      "name": "Insert a payment link as a CTA or URL in an email, SMS, WhatsApp message, chat or form confirmation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Email/SMS/WhatsApp editors, Conversations, Forms",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10143185267602"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Payment requests",
+    "actions": [
+     {
+      "id": "payments.payment_requests.list_payment_requests",
+      "name": "View, search and filter payment requests by status",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Requests (https://app.brevo.com/payment/requests)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15535425234962"
+      ]
+     },
+     {
+      "id": "payments.payment_requests.create_payment_request",
+      "name": "Create a one-time payment request for a contact (amount, reason, attachment)",
+      "kind": "write",
+      "public_api": [
+       "createPaymentRequest"
+      ],
+      "ui_hint": "Commerce > Payments > Requests > Create request > Create payment request",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15535425234962"
+      ]
+     },
+     {
+      "id": "payments.payment_requests.send_payment_request",
+      "name": "Send a payment request by email (or copy its URL)",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "after creation > Send by email",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15535425234962"
+      ]
+     },
+     {
+      "id": "payments.payment_requests.view_payment_request",
+      "name": "Open a payment request's details",
+      "kind": "read",
+      "public_api": [
+       "getPaymentRequest"
+      ],
+      "ui_hint": "Commerce > Payments > Requests > click request reason",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15535425234962"
+      ]
+     },
+     {
+      "id": "payments.payment_requests.send_payment_reminder",
+      "name": "Send a payment reminder for an unpaid request",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Requests > request > Send reminder",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15535425234962"
+      ]
+     },
+     {
+      "id": "payments.payment_requests.delete_payment_request",
+      "name": "Delete a payment request",
+      "kind": "destructive",
+      "public_api": [
+       "deletePaymentRequest"
+      ],
+      "ui_hint": "Commerce > Payments > Requests > request > Delete > Yes, delete payment request",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15535425234962"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Transactions",
+    "actions": [
+     {
+      "id": "payments.transactions.view_transactions",
+      "name": "View the Transactions dashboard (current and pending balance, payments, transfers, refunds)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments (https://app.brevo.com/payment/transactions)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10182811960722",
+       "hc:9734684995986"
+      ]
+     },
+     {
+      "id": "payments.transactions.filter_transactions",
+      "name": "Search and filter transactions by type, status and date",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Transactions > search / filters",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10182811960722"
+      ]
+     },
+     {
+      "id": "payments.transactions.view_transaction_details",
+      "name": "Open a payment, transfer, card spending or refund details",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Transactions > click Reference",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10182811960722",
+       "hc:9734684995986"
+      ]
+     },
+     {
+      "id": "payments.transactions.refund_payment",
+      "name": "Refund a customer payment",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Transactions > Reference > Refund",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10182811960722",
+       "hc:9733560453010"
+      ]
+     },
+     {
+      "id": "payments.transactions.download_transactions",
+      "name": "Download transactional data or invoices (sent by email)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Transactions > Download > Download transactions / Download invoices",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10182811960722"
+      ]
+     },
+     {
+      "id": "payments.transactions.transfer_to_bank",
+      "name": "Transfer Payments balance to the registered bank account",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments (https://app.brevo.com/payment/transactions) > Transfer to your bank account > Continue/Confirm",
+      "plan_gated": "no",
+      "sources": [
+       "hc:9734684995986",
+       "hc:10182811960722"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Payments settings",
+    "actions": [
+     {
+      "id": "payments.payments_settings.set_invoice_footer",
+      "name": "Set the default invoice footer text",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Payments (https://app.brevo.com/payment/settings) > Invoices tab > Save changes",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10182811960722",
+       "hc:9120546477458"
+      ]
+     },
+     {
+      "id": "payments.payments_settings.set_payment_webhook",
+      "name": "Set the webhook URL that receives successful payment info",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Payments (https://app.brevo.com/payment/settings) > Webhooks tab > Save Changes",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10182811960722"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Brevo card",
+    "actions": [
+     {
+      "id": "payments.card.create_card",
+      "name": "Request a Brevo card (virtual and physical Mastercard) with 3D Secure password and shipping address",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Cards (https://app.brevo.com/payment/cards) > + New card > Create card",
+      "plan_gated": "no",
+      "sources": [
+       "hc:14826924124178"
+      ]
+     },
+     {
+      "id": "payments.card.activate_physical_card",
+      "name": "Confirm receipt of the physical card to activate it",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Cards > Yes, I received it > Yes, I confirm",
+      "plan_gated": "no",
+      "sources": [
+       "hc:14826924124178"
+      ]
+     },
+     {
+      "id": "payments.card.view_card",
+      "name": "Open a card's details and limits",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > Payments > Cards > click card name",
+      "plan_gated": "no",
+      "sources": [
+       "hc:14826924124178"
+      ]
+     },
+     {
+      "id": "payments.card.reveal_card_details",
+      "name": "Reveal card number, expiry date and CVV (OTP required)",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Cards > card > Reveal",
+      "plan_gated": "no",
+      "sources": [
+       "hc:14826924124178"
+      ]
+     },
+     {
+      "id": "payments.card.show_card_pin",
+      "name": "Show the PIN of the physical card",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Cards > card > Show",
+      "plan_gated": "no",
+      "sources": [
+       "hc:14826924124178"
+      ]
+     },
+     {
+      "id": "payments.card.freeze_card",
+      "name": "Freeze or unfreeze a card",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Cards > card > Active > Freeze card",
+      "plan_gated": "no",
+      "sources": [
+       "hc:14826924124178"
+      ]
+     },
+     {
+      "id": "payments.card.terminate_card",
+      "name": "Terminate a card permanently",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Cards > card > Active > Terminate card > Yes, terminate my card",
+      "plan_gated": "no",
+      "sources": [
+       "hc:14826924124178"
+      ]
+     },
+     {
+      "id": "payments.card.change_3ds_password",
+      "name": "Change the card's 3D Secure password (OTP required)",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Cards > card > Change 3D Secure password > Save password",
+      "plan_gated": "no",
+      "sources": [
+       "hc:14826924124178"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Commerce",
+  "capabilities": [
+   {
+    "capability": "eCommerce dashboard",
+    "actions": [
+     {
+      "id": "commerce.ecommerce_dashboard.view_ecommerce_dashboard",
+      "name": "View the eCommerce dashboard (revenue, orders, new customers, popular products, live feed)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > E-commerce (https://app.brevo.com/ecommerce)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6009780106002",
+       "hc:8848506050706"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_dashboard.filter_ecommerce_dashboard",
+      "name": "Select period, comparison period and filters on an eCommerce dashboard",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > E-commerce > period selector / Add filters",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6009780106002",
+       "hc:8962983712658",
+       "hc:6049870282386"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_dashboard.export_ecommerce_dashboard",
+      "name": "Export the eCommerce dashboard as CSV (sent by email)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > E-commerce > Export",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6009780106002"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_dashboard.switch_store_dashboard",
+      "name": "Switch between connected stores' dashboards",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > E-commerce > store switcher",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6009780106002"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_dashboard.monitor_store_sync",
+      "name": "Monitor the sync status of connected stores",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > E-commerce > store syncs",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6009780106002",
+       "hc:8848506050706"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_dashboard.view_revenue_dashboard",
+      "name": "Analyze revenue grouped by order status, coupon, billing location, payment method, device, traffic source or medium",
+      "kind": "read",
+      "public_api": [
+       "getOrders"
+      ],
+      "ui_hint": "Commerce > E-commerce > Revenue (https://app.brevo.com/ecommerce/revenue)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8962983712658"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_dashboard.view_product_performance",
+      "name": "View product performance (bought together, variants, orders, quantity, revenue, retention)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > E-commerce > Product Performance (https://app.brevo.com/ecommerce/products)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6049870282386",
+       "hc:6009780106002"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_dashboard.view_retention_dashboard",
+      "name": "View retention analysis and customer cohorts",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > E-commerce > Retention (https://app.brevo.com/ecommerce/retention)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7834865938962"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_dashboard.view_product_demand_report",
+      "name": "View the back-in-stock product demand report (filter by period, category, product/SKU)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Commerce > E-commerce > Product demand (https://app.brevo.com/ecommerce/back-in-stock)",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:36032338541970"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "eCommerce settings",
+    "actions": [
+     {
+      "id": "commerce.ecommerce_settings.set_loyalty_barrier",
+      "name": "Set the number of orders that makes a customer Loyal",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > E-commerce (https://app.brevo.com/ecommerce/settings) > Loyalty barrier",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6072781283346"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_settings.set_first_day_of_week",
+      "name": "Set the first day of week (Sunday or Monday) for dashboards",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > E-commerce > First day of week",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6072781283346",
+       "hc:6009780106002"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_settings.set_store_currency",
+      "name": "Change the store currency",
+      "kind": "write",
+      "public_api": [
+       "setConfigDisplayCurrency"
+      ],
+      "ui_hint": "Settings > E-commerce > Store currency (https://app.brevo.com/ecommerce/settings)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6072781283346",
+       "hc:6009780106002",
+       "hc:6049870282386"
+      ]
+     },
+     {
+      "id": "commerce.ecommerce_settings.select_revenue_order_statuses",
+      "name": "Select which order statuses count as revenue",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > E-commerce > Order statuses",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6072781283346",
+       "hc:6009780106002"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Product feeds",
+    "actions": [
+     {
+      "id": "commerce.product_feeds.create_product_feed",
+      "name": "Create a bestseller or static product feed (period, filters, selected products)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Commerce > E-commerce > Product feeds (https://app.brevo.com/ecommerce/feeds) > Create product feed > Create feed",
+      "plan_gated": "no",
+      "sources": [
+       "hc:13965840471186"
+      ]
+     },
+     {
+      "id": "commerce.product_feeds.create_personalized_product_feed",
+      "name": "Create a recently viewed or personalized (AI) product feed with a default fallback feed",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Commerce > E-commerce > Product feeds > Create product feed",
+      "plan_gated": "Professional",
+      "sources": [
+       "hc:13965840471186"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Coupon collections",
+    "actions": [
+     {
+      "id": "commerce.coupons.list_coupon_collections",
+      "name": "View coupon collections",
+      "kind": "read",
+      "public_api": [
+       "getCouponCollections"
+      ],
+      "ui_hint": "Commerce > E-commerce > Coupon collections (https://app.brevo.com/ecommerce/coupons)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15260359423762"
+      ]
+     },
+     {
+      "id": "commerce.coupons.create_coupon_collection",
+      "name": "Create a coupon collection (name, fallback code, expiry, notifications, follow-ups) and upload a CSV of codes",
+      "kind": "write",
+      "public_api": [
+       "createCouponCollection",
+       "createCoupons"
+      ],
+      "ui_hint": "Commerce > E-commerce > Coupon collections > Create a coupon collection > Upload coupons",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15260359423762"
+      ]
+     },
+     {
+      "id": "commerce.coupons.upload_more_coupons",
+      "name": "Upload more coupon codes to an existing collection",
+      "kind": "write",
+      "public_api": [
+       "createCoupons"
+      ],
+      "ui_hint": "Coupon collections > Upload more",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15260359423762"
+      ]
+     },
+     {
+      "id": "commerce.coupons.edit_coupon_collection",
+      "name": "Edit coupon collection settings (expiry, notifications, follow-ups)",
+      "kind": "write",
+      "public_api": [
+       "updateCouponCollection"
+      ],
+      "ui_hint": "Coupon collections > pen icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15260359423762"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Conversations",
+  "capabilities": [
+   {
+    "capability": "Inbox",
+    "actions": [
+     {
+      "id": "conversations.inbox.view_conversation_visitor_info",
+      "name": "Open a conversation and view the visitor's current page, page history, device and location",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox (https://conversations-app.brevo.com/conversations/) > conversation > right panel",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4957221510546"
+      ]
+     },
+     {
+      "id": "conversations.inbox.search_conversations",
+      "name": "Search and filter conversations (status, assignee, channel, date, group, search history)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > search icon (https://conversations-app.brevo.com/conversations/search)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4819097107218"
+      ]
+     },
+     {
+      "id": "conversations.inbox.sort_conversations",
+      "name": "Sort conversations newest-first or oldest-first",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox > sorting icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4819097107218"
+      ]
+     },
+     {
+      "id": "conversations.inbox.close_conversation",
+      "name": "Close one conversation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > conversation > checkmark icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4819097107218"
+      ]
+     },
+     {
+      "id": "conversations.inbox.close_conversations_bulk",
+      "name": "Close conversations in bulk",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > select checkboxes > checkmark icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4819097107218"
+      ]
+     },
+     {
+      "id": "conversations.inbox.delete_conversation",
+      "name": "Permanently delete one conversation",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Conversations > conversation > bin icon > Delete conversation",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4819097107218"
+      ]
+     },
+     {
+      "id": "conversations.inbox.delete_conversations_bulk",
+      "name": "Permanently delete conversations in bulk",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Conversations > select checkboxes > bin icon > Delete conversations",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4819097107218"
+      ]
+     },
+     {
+      "id": "conversations.inbox.check_reply_forwarding",
+      "name": "Check whether a reply was forwarded to a visitor by email",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "conversation > (forwarded to ...) marker",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360011213679"
+      ]
+     },
+     {
+      "id": "conversations.inbox.browse_inbox_sections",
+      "name": "View My messages, Unassigned or All messages conversation lists",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox > My messages / Unassigned / All messages (https://conversations-app.brevo.com/conversations/open)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:16862902322066"
+      ]
+     },
+     {
+      "id": "conversations.inbox.filter_conversations_channel_status",
+      "name": "Filter conversations by channel (email, chat and social, SMS) and Open/Closed status",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox > All channels / Open",
+      "plan_gated": "no",
+      "sources": [
+       "hc:16862902322066",
+       "hc:4819097107218",
+       "hc:29257056512274",
+       "hc:360019036199"
+      ]
+     },
+     {
+      "id": "conversations.inbox.reply_to_conversation",
+      "name": "Reply to a visitor or contact in a conversation (formatting, links, saved replies, attachments)",
+      "kind": "sends_messages",
+      "public_api": [
+       "sendAMessageAsAnAgent"
+      ],
+      "ui_hint": "Conversations > conversation > message box > Reply",
+      "plan_gated": "no",
+      "sources": [
+       "hc:16862902322066",
+       "hc:16735684091026",
+       "hc:4416263556242",
+       "hc:4416263637906",
+       "hc:10668659564818"
+      ]
+     },
+     {
+      "id": "conversations.inbox.add_internal_comment",
+      "name": "Add an internal comment visible only to agents",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > conversation > message box > Comment",
+      "plan_gated": "no",
+      "sources": [
+       "hc:16862902322066",
+       "hc:16735684091026"
+      ]
+     },
+     {
+      "id": "conversations.inbox.block_contact",
+      "name": "Block or ban a contact from a conversation",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > conversation > block icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:16862902322066"
+      ]
+     },
+     {
+      "id": "conversations.inbox.open_contact_from_conversation",
+      "name": "Open the contact details page from a conversation",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > conversation > contact details",
+      "plan_gated": "no",
+      "sources": [
+       "hc:16862902322066"
+      ]
+     },
+     {
+      "id": "conversations.inbox.generate_reply_with_aura",
+      "name": "Summarize a conversation as an internal comment, or expand / make friendlier / more formal a reply with Aura",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox > conversation > Aura icon",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:16735684091026"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Tickets",
+    "actions": [
+     {
+      "id": "conversations.tickets.create_ticket",
+      "name": "Create a ticket from a conversation (title, description, tags, priority, assignee)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox > All messages (https://conversations-app.brevo.com/conversations/open) > conversation > TICKET > Create ticket",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:39400582740754"
+      ]
+     },
+     {
+      "id": "conversations.tickets.update_ticket",
+      "name": "Update a ticket's status, title, priority, assignee, tags, description or custom attributes",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "conversation > TICKET section > expand ticket",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:39400582740754"
+      ]
+     },
+     {
+      "id": "conversations.tickets.filter_conversations_with_tickets",
+      "name": "Filter conversations that have at least one ticket",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox > ticket icon",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:39400582740754"
+      ]
+     },
+     {
+      "id": "conversations.tickets.create_ticket_attribute",
+      "name": "Create a custom ticket attribute (text, list, number, decimal, boolean, date and time)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Ticket attributes (https://conversations-app.brevo.com/settings/ticket-attributes) > Create attribute",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:39400582740754"
+      ]
+     },
+     {
+      "id": "conversations.tickets.list_tickets",
+      "name": "View, search and filter all tickets (status, priority, channel, assignee)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Tickets (https://app.brevo.com/tickets)",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:39400582740754"
+      ]
+     },
+     {
+      "id": "conversations.tickets.view_ticket",
+      "name": "Open a ticket (overview, history, linked conversation)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Tickets > click ticket ID",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:39400582740754"
+      ]
+     },
+     {
+      "id": "conversations.tickets.view_ticket_statistics",
+      "name": "View ticket metrics (resolved, median times) in Statistics",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Statistics",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:39400582740754"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Chat widget",
+    "actions": [
+     {
+      "id": "conversations.chat_widget.set_messenger_mode_offline",
+      "name": "Keep the chat widget in Messenger mode or hide it when agents are offline",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chat widget (https://conversations-app.brevo.com/settings/integrations/widget) > Customize > Messenger mode",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5132108932626",
+       "hc:4970135689746"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.create_targeted_chat_trigger",
+      "name": "Create a targeted chat / trigger (WHEN, IF, THEN conditions, enable) e.g. to hide the widget on pages or times",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Targeted chats & triggers (https://conversations-app.brevo.com/settings/actions) > New trigger > Save",
+      "plan_gated": "Sales Essentials package",
+      "sources": [
+       "hc:5132108932626",
+       "hc:4412594805650"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.toggle_targeted_chat_trigger",
+      "name": "Activate, deactivate or edit a targeted chat trigger",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Targeted chats & triggers",
+      "plan_gated": "Sales Essentials package",
+      "sources": [
+       "hc:5132108932626",
+       "hc:4412594805650"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.remove_widget_from_tracker",
+      "name": "Remove the chat widget installed via the Brevo tracker from all sites",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Integrations > Brevo tracker (https://conversations-app.brevo.com/settings/integrations/tracker) > Remove widget",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5132108932626"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.add_widget_to_tracker",
+      "name": "Add (reinstall) the chat widget through the Brevo tracker",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Integrations > Brevo tracker > Add the chat widget",
+      "plan_gated": "no",
+      "sources": [
+       "hc:5132108932626",
+       "hc:18528701257362",
+       "hc:6214223669138"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.install_chat_widget_code",
+      "name": "Run the chat widget install wizard and copy the code for manual, Shopify or Google Tag Manager installation",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chat widget (https://conversations-app.brevo.com/settings/integrations/widget) > Install the chat widget > Installation step > Copy",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7831106865810",
+       "hc:22309612161426",
+       "hc:4412015888530",
+       "hc:5132108932626",
+       "hc:6214223669138"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.set_support_languages",
+      "name": "Select support (and chat widget) languages",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Preferences",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4609646976274"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.customize_widget_appearance",
+      "name": "Customize chat widget color, header color, button style and position",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chat widget > Appearance",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4609646976274"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.customize_greeting_messages",
+      "name": "Edit chat widget greeting texts for Live chat and Messenger modes per language",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chat widget > Chat widget texts",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4609646976274"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.toggle_visitor_file_upload",
+      "name": "Allow or disallow visitors to upload files in the chat widget",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chat widget > Customize > File upload",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4905550916626"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.set_allowed_file_types",
+      "name": "Set allowed or restricted file types for files exchanged in conversations",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Preferences (https://conversations-app.brevo.com/settings/preferences#allowedFileTypes)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4905550916626"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.toggle_conversation_ratings",
+      "name": "Allow visitors to rate conversations",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chat widget > Customize > Allow visitors to rate conversations",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4905550916626"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.toggle_typing_insight",
+      "name": "Enable typing insight (see what visitors type)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chat widget > Customize > Typing insight",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4905550916626"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.toggle_mobile_button",
+      "name": "Show the chat widget on mobile devices",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chat widget > Customize > Mobile button",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4905550916626"
+      ]
+     },
+     {
+      "id": "conversations.chat_widget.toggle_visitor_sound",
+      "name": "Enable sound notifications on visitors' devices",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chat widget > Customize > Sound",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4905550916626"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Inbox settings",
+    "actions": [
+     {
+      "id": "conversations.inbox_settings.set_reply_email_forwarding",
+      "name": "Choose whether to email unread replies or full transcripts to visitors",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Preferences (https://conversations-app.brevo.com/settings/preferences) > Email forwarding",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360011213679"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "One-to-one messaging",
+    "actions": [
+     {
+      "id": "conversations.one_to_one.request_sms_number",
+      "name": "Request a dedicated phone number for one-to-one SMS (France, USA, Canada)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > SMS (https://conversations-app.brevo.com/settings/integrations/sms) > Get phone number > Submit",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:29257056512274"
+      ]
+     },
+     {
+      "id": "conversations.one_to_one.send_one_to_one_sms",
+      "name": "Send a one-to-one SMS from a contact, deal or company page or from Conversations",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "contact/deal/company details > SMS, or Conversations > Inbox > pen and sheet icon > Compose SMS > Send",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:29257056512274",
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "conversations.one_to_one.reply_to_sms",
+      "name": "View and reply to SMS conversations",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox > filter SMS",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:29257056512274"
+      ]
+     },
+     {
+      "id": "conversations.one_to_one.send_one_to_one_email",
+      "name": "Send a one-to-one email from a contact, deal or company page, a deal card or Conversations (from a connected mailbox)",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "contact/deal/company details > Email, CRM > Deals > Cards > Send an email, or Conversations > Inbox > pen and sheet icon > Compose an email",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019036199",
+       "hc:360021862279",
+       "hc:16862902322066"
+      ]
+     },
+     {
+      "id": "conversations.one_to_one.send_call_follow_up_email",
+      "name": "Compose (or AI-generate) and send a follow-up email from a call's details",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Conversations > Phone > Call history (https://app.brevo.com/phone/call-history) > Details > Compose follow-up email / Generate follow-up email",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:360019036199"
+      ]
+     },
+     {
+      "id": "conversations.one_to_one.forward_email",
+      "name": "Forward an email from a conversation",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "conversation > arrow icon next to message > Send",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019036199"
+      ]
+     },
+     {
+      "id": "conversations.one_to_one.delete_draft",
+      "name": "Delete an auto-saved draft email or SMS",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "composer > bin icon next to Send",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019036199",
+       "hc:29257056512274"
+      ]
+     },
+     {
+      "id": "conversations.one_to_one.view_one_to_one_history",
+      "name": "View one-to-one interactions (emails, SMS) in a contact, deal or company history",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "details page > History > 1-to-1 Interactions / Conversations tab",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360019036199",
+       "hc:29257056512274"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Agent status and profile",
+    "actions": [
+     {
+      "id": "conversations.agent.switch_agent_status",
+      "name": "Switch your status between Online, Offline and Invisible",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > profile picture > status, or Go online in a conversation",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4418705755410",
+       "hc:16862902322066"
+      ]
+     },
+     {
+      "id": "conversations.agent.set_availability_hours",
+      "name": "Set availability hours (days, time slots, status outside hours, start/end notifications)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Availability (https://conversations-app.brevo.com/settings/availability)",
+      "plan_gated": "Sales Essentials package",
+      "sources": [
+       "hc:4997417503762",
+       "hc:4418705755410"
+      ]
+     },
+     {
+      "id": "conversations.agent.set_advanced_availability",
+      "name": "Set auto-offline delay and receive new chats while invisible",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chat profile > Advanced settings (https://conversations-app.brevo.com/settings/account)",
+      "plan_gated": "Sales Essentials package",
+      "sources": [
+       "hc:4997417503762",
+       "hc:4418705755410"
+      ]
+     },
+     {
+      "id": "conversations.agent.set_chat_profile",
+      "name": "Set your chat profile (name, title per language, photo, show on welcome screen)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chat profile (https://conversations-app.brevo.com/settings/account)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4810883947410"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Notifications",
+    "actions": [
+     {
+      "id": "conversations.notifications.set_desktop_notifications",
+      "name": "Configure desktop notification sound, volume, repeat and pop-up display time for messages and availability hours",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Notifications (https://conversations-app.brevo.com/settings/notifications)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360000996120",
+       "hc:4608779872018"
+      ]
+     },
+     {
+      "id": "conversations.notifications.set_visitor_notifications",
+      "name": "Get notified (sound) for every website visitor",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Notifications > Visitors online",
+      "plan_gated": "Sales Essentials package",
+      "sources": [
+       "hc:360000996120",
+       "hc:4608779872018"
+      ]
+     },
+     {
+      "id": "conversations.notifications.set_email_notifications",
+      "name": "Enable notifications and sound for new emails",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Notifications > Email",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360000996120"
+      ]
+     },
+     {
+      "id": "conversations.notifications.set_offline_message_forwarding",
+      "name": "Forward offline/missed messages and transcripts to an email address",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Preferences (https://conversations-app.brevo.com/settings/preferences) > Email forwarding",
+      "plan_gated": "no",
+      "sources": [
+       "hc:360000996120",
+       "hc:4418705755410"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Visitors and statistics",
+    "actions": [
+     {
+      "id": "conversations.visitors_stats.view_visitors_online",
+      "name": "View visitors currently on your website",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox > Visitors online (https://conversations-app.brevo.com/visitors)",
+      "plan_gated": "Sales Essentials package",
+      "sources": [
+       "hc:4608779872018",
+       "hc:16862902322066",
+       "hc:4957221510546"
+      ]
+     },
+     {
+      "id": "conversations.visitors_stats.choose_visitor_columns",
+      "name": "Choose which visitor information columns to display",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Visitors online > gear icon next to Visitors in real time",
+      "plan_gated": "Sales Essentials package",
+      "sources": [
+       "hc:4608779872018"
+      ]
+     },
+     {
+      "id": "conversations.visitors_stats.ignore_visitor",
+      "name": "Ignore a specific visitor on their next connection",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Visitors online > eye icon",
+      "plan_gated": "Sales Essentials package",
+      "sources": [
+       "hc:4608779872018"
+      ]
+     },
+     {
+      "id": "conversations.visitors_stats.view_statistics",
+      "name": "View Conversations statistics filtered by period and channel (key figures, chart, per agent/group/conversation)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox > Statistics (https://conversations-app.brevo.com/reports/)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4851027925522",
+       "hc:16862902322066"
+      ]
+     },
+     {
+      "id": "conversations.visitors_stats.download_statistics_csv",
+      "name": "Download agent, group or conversation performance summary as CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Statistics > Download CSV",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4851027925522"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Channels",
+    "actions": [
+     {
+      "id": "conversations.channels.verify_brevo_tracker",
+      "name": "Verify the Brevo tracker is working on plugin-installed sites",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Automations > Brevo tracker (https://automation.sendinblue.com/parameters) > Plugins > Verify",
+      "plan_gated": "no",
+      "sources": [
+       "hc:18528701257362"
+      ]
+     },
+     {
+      "id": "conversations.channels.connect_facebook_page",
+      "name": "Connect a Facebook page to Conversations (Messenger)",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Facebook (https://conversations-app.brevo.com/settings/integrations/facebook) > Connect a page",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4416263556242",
+       "hc:6214223669138"
+      ]
+     },
+     {
+      "id": "conversations.channels.connect_instagram_account",
+      "name": "Connect an Instagram professional account to Conversations (Direct messages)",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Instagram (https://conversations-app.brevo.com/settings/integrations/instagram) > Connect an account",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4416263637906",
+       "hc:6214223669138"
+      ]
+     },
+     {
+      "id": "conversations.channels.reply_to_whatsapp_message",
+      "name": "Reply to a WhatsApp message within the 24-hour window",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox > WhatsApp conversation",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:4417376773266",
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "conversations.channels.create_whatsapp_template_from_conversations",
+      "name": "Create a WhatsApp template for Conversations (submitted to Meta for approval)",
+      "kind": "write",
+      "public_api": [
+       "createWhatsAppTemplate",
+       "sendWhatsAppTemplateApproval"
+      ],
+      "ui_hint": "Conversations > Inbox > WhatsApp conversation > Restart the conversation > Create a template",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4417376773266"
+      ]
+     },
+     {
+      "id": "conversations.channels.restart_whatsapp_conversation",
+      "name": "Restart a WhatsApp conversation after the 24-hour window with an approved template",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox > WhatsApp conversation > Restart the conversation > Send WhatsApp template",
+      "plan_gated": "unknown",
+      "sources": [
+       "hc:4417376773266"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Mailboxes",
+    "actions": [
+     {
+      "id": "conversations.mailboxes.connect_oauth_mailbox",
+      "name": "Connect a Google or Microsoft team mailbox and choose which emails to sync",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email (https://conversations-app.brevo.com/settings/integrations/email) > Connect a mailbox",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10668659564818",
+       "hc:360019036199"
+      ]
+     },
+     {
+      "id": "conversations.mailboxes.connect_forwarding_mailbox",
+      "name": "Connect another provider's mailbox through email forwarding and verify the setup",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email > Connect a mailbox > Other provider > Verify my setup",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10668659564818"
+      ]
+     },
+     {
+      "id": "conversations.mailboxes.resend_forwarding_verification",
+      "name": "Re-send the mailbox forwarding verification email",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email > Re-send verification email",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10668659564818"
+      ]
+     },
+     {
+      "id": "conversations.mailboxes.set_mailbox_custom_smtp",
+      "name": "Set up custom SMTP (host, port, credentials) to send from your own address",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email > mailbox Settings > Send emails with your own email address > Connect mailbox",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10668659564818"
+      ]
+     },
+     {
+      "id": "conversations.mailboxes.set_default_mailbox",
+      "name": "Set your default mailbox",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email or Chat profile > Default mailbox",
+      "plan_gated": "Sales Essentials package",
+      "sources": [
+       "hc:10668659564818"
+      ]
+     },
+     {
+      "id": "conversations.mailboxes.rename_mailbox",
+      "name": "Rename a mailbox",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email > Settings next to mailbox",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10668659564818"
+      ]
+     },
+     {
+      "id": "conversations.mailboxes.set_mailbox_language",
+      "name": "Change a mailbox's language",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email > mailbox Settings",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10668659564818"
+      ]
+     },
+     {
+      "id": "conversations.mailboxes.set_mailbox_sync_filter",
+      "name": "Change which emails are synchronized (all, Brevo contacts only, categories or Focused inbox)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email > mailbox Settings > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10668659564818"
+      ]
+     },
+     {
+      "id": "conversations.mailboxes.set_mailbox_sender_and_signature",
+      "name": "Edit sender name and email signature (or sync Gmail signature)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email > mailbox Settings",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10668659564818"
+      ]
+     },
+     {
+      "id": "conversations.mailboxes.set_mailbox_filters",
+      "name": "Apply auto-reply and mass mailing filters",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email > mailbox Settings",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10668659564818"
+      ]
+     },
+     {
+      "id": "conversations.mailboxes.disconnect_mailbox",
+      "name": "Disconnect a mailbox from Conversations",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email > mailbox Settings > Disconnect mailbox",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10668659564818"
+      ]
+     },
+     {
+      "id": "conversations.mailboxes.exclude_emails_domains",
+      "name": "Add or remove emails and domains excluded from sync",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Email > Add email or domain > Add",
+      "plan_gated": "no",
+      "sources": [
+       "hc:10668659564818"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Routing and groups",
+    "actions": [
+     {
+      "id": "conversations.routing.assign_conversation_to_agent",
+      "name": "Assign a visitor/conversation to one or more agents",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "conversation > silhouette icon next to visitor name",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4681647118482",
+       "hc:16862902322066"
+      ]
+     },
+     {
+      "id": "conversations.routing.assign_conversation_to_group",
+      "name": "Assign or reassign a visitor to a group (or back to All agents)",
+      "kind": "write",
+      "public_api": [
+       "setVisitorGroupAssignment"
+      ],
+      "ui_hint": "conversation > hash icon #",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4681647118482",
+       "hc:16862902322066"
+      ]
+     },
+     {
+      "id": "conversations.routing.enable_visitor_group_selection",
+      "name": "Let visitors pick a group in the chat widget (optional \"not sure\" option)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Groups (https://conversations-app.brevo.com/settings/groups) > Ask visitors to select a group",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4681647118482"
+      ]
+     },
+     {
+      "id": "conversations.routing.create_agent_group",
+      "name": "Create a group of agents (name per language, members, private, enable)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Groups > + New group > Enable group > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4708441798290"
+      ]
+     },
+     {
+      "id": "conversations.routing.edit_agent_group",
+      "name": "Edit a group of agents",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Groups > click group name",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4708441798290"
+      ]
+     },
+     {
+      "id": "conversations.routing.delete_agent_group",
+      "name": "Delete a group of agents",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Groups > group > Delete group",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4708441798290"
+      ]
+     },
+     {
+      "id": "conversations.routing.enable_assignment_rules",
+      "name": "Enable custom assignment rules for conversations or tickets",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Assignment Rules (https://conversations-app.brevo.com/settings/assignment-rulesets)",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:38011405576594",
+       "hc:39400582740754"
+      ]
+     },
+     {
+      "id": "conversations.routing.create_assignment_rule_set",
+      "name": "Create an assignment rule set with rules (conditions incl. AI topic/keywords, actions such as agent, group, AI chatbot, round-robin, least loaded)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Assignment Rules > Conversations/Tickets > Add rule set > Add rule",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:38011405576594"
+      ]
+     },
+     {
+      "id": "conversations.routing.reorder_assignment_rules",
+      "name": "Reorder rules or rule sets by drag and drop",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Assignment Rules",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:38011405576594"
+      ]
+     },
+     {
+      "id": "conversations.routing.toggle_assignment_rule_set",
+      "name": "Enable or disable a rule set",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Assignment Rules > Enable rule set",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:38011405576594"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "AI chatbot",
+    "actions": [
+     {
+      "id": "conversations.ai_chatbot.set_ai_chatbot_identity",
+      "name": "Set the AI chatbot name, title and avatar",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > AI chatbot > Identity (https://conversations-app.brevo.com/settings/ai-bot/identity)",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:32544615038354"
+      ]
+     },
+     {
+      "id": "conversations.ai_chatbot.set_ai_chatbot_channels",
+      "name": "Choose the channels where the AI chatbot is active (chat widget, Facebook, Instagram, WhatsApp)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > AI chatbot > Channels",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:32544615038354"
+      ]
+     },
+     {
+      "id": "conversations.ai_chatbot.set_ai_chatbot_behavior",
+      "name": "Configure AI chatbot role and scope, tone, length, company context and reply experience",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > AI chatbot > Behavior",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:32544615038354"
+      ]
+     },
+     {
+      "id": "conversations.ai_chatbot.add_ai_chatbot_source",
+      "name": "Add a URL, file or text knowledge source to the AI chatbot",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > AI chatbot > Sources",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:32544615038354"
+      ]
+     },
+     {
+      "id": "conversations.ai_chatbot.manage_ai_chatbot_source",
+      "name": "View or update an AI chatbot source",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > AI chatbot > Sources > three-dot icon > View / Update",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:32544615038354"
+      ]
+     },
+     {
+      "id": "conversations.ai_chatbot.delete_ai_chatbot_source",
+      "name": "Delete an AI chatbot source",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > AI chatbot > Sources > three-dot icon > Delete",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:32544615038354"
+      ]
+     },
+     {
+      "id": "conversations.ai_chatbot.set_ai_chatbot_handoff",
+      "name": "Configure AI chatbot handoff (transfer to humans, reply to unassigned, summary comment)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > AI chatbot > Handoff",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:32544615038354"
+      ]
+     },
+     {
+      "id": "conversations.ai_chatbot.preview_ai_chatbot",
+      "name": "Preview and test the AI chatbot",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > AI chatbot > Preview AI chatbot",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:32544615038354"
+      ]
+     },
+     {
+      "id": "conversations.ai_chatbot.activate_ai_chatbot",
+      "name": "Activate the AI chatbot",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > AI chatbot > Activate AI chatbot",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:32544615038354"
+      ]
+     },
+     {
+      "id": "conversations.ai_chatbot.hand_off_from_ai_chatbot",
+      "name": "Manually hand off an AI chatbot conversation to an agent",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "conversation > AI chatbot avatar > select agent",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:32544615038354"
+      ]
+     },
+     {
+      "id": "conversations.ai_chatbot.filter_ai_chatbot_conversations",
+      "name": "Filter conversations handled by the AI chatbot",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Inbox > filter AI chatbot",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:32544615038354"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Saved replies and templates",
+    "actions": [
+     {
+      "id": "conversations.saved_replies.create_saved_reply",
+      "name": "Create a saved reply",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Saved replies (https://conversations-app.brevo.com/settings/saved-replies) > Create saved reply",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414345584274"
+      ]
+     },
+     {
+      "id": "conversations.saved_replies.search_saved_replies",
+      "name": "Search or filter saved replies (created by me)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Saved replies > search",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414345584274"
+      ]
+     },
+     {
+      "id": "conversations.saved_replies.edit_saved_reply",
+      "name": "Edit or duplicate a saved reply",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Saved replies > three-dot icon > Edit / Duplicate",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414345584274"
+      ]
+     },
+     {
+      "id": "conversations.saved_replies.delete_saved_reply",
+      "name": "Delete a saved reply",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Saved replies > three-dot icon > Delete",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414345584274"
+      ]
+     },
+     {
+      "id": "conversations.saved_replies.insert_saved_reply",
+      "name": "Insert a saved reply or email template into a message (/ shortcut)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "conversation > / or /... in message field",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414345584274",
+       "hc:29257056512274",
+       "hc:360019036199"
+      ]
+     },
+     {
+      "id": "conversations.saved_replies.create_conversation_email_template",
+      "name": "Create a Simple-editor email template for use in Conversations",
+      "kind": "write",
+      "public_api": [
+       "createSmtpTemplate"
+      ],
+      "ui_hint": "Marketing > Templates (https://app.brevo.com/templates/listing) > Create Template > Email template > Simple editor > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414345584274"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Chatbot and contact form",
+    "actions": [
+     {
+      "id": "conversations.chatbot.create_chatbot_scenario",
+      "name": "Create a chatbot scenario (welcome message, visitor reply options, bot responses, finishing message)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chatbot scenarios (https://conversations-app.brevo.com/settings/scripts) > + New scenario > Save",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414431425170"
+      ]
+     },
+     {
+      "id": "conversations.chatbot.launch_chatbot_scenario",
+      "name": "Launch a chatbot scenario from a targeted chat trigger (THEN: Start a chatbot scenario)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Targeted chats & triggers (https://conversations-app.brevo.com/settings/actions)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414431425170",
+       "hc:4412594805650"
+      ]
+     },
+     {
+      "id": "conversations.chatbot.set_chatbot_avatar",
+      "name": "Customize the chatbot avatar (applies to contact form bot and scenarios)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Chatbot scenarios > Customize > Choose an image > Done",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414431425170"
+      ]
+     },
+     {
+      "id": "conversations.chatbot.set_contact_form_display",
+      "name": "Choose when the contact form bot displays (online: immediately, on delay, never; offline) and whether it is mandatory",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Contact form (https://conversations-app.brevo.com/settings/bot)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414350081682",
+       "hc:360011213679",
+       "hc:5132108932626"
+      ]
+     },
+     {
+      "id": "conversations.chatbot.customize_contact_form_fields",
+      "name": "Add, require, rename, reorder or delete contact form fields (or create a contact attribute)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Contact form > Add a field",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414350081682"
+      ]
+     },
+     {
+      "id": "conversations.chatbot.set_contact_form_consent",
+      "name": "Request visitor consent to terms and to marketing communications, and edit consent texts",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Contact form > Visitors consent",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414350081682"
+      ]
+     },
+     {
+      "id": "conversations.chatbot.customize_bot_phrases",
+      "name": "Customize or restore contact form bot phrases per language",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Inbox > Contact form > Bot phrases",
+      "plan_gated": "no",
+      "sources": [
+       "hc:4414350081682"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Co-browsing",
+    "actions": [
+     {
+      "id": "conversations.cobrowsing.start_cobrowse_session",
+      "name": "Start an Upscope screen-sharing / co-browsing session with a visitor",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "conversation right panel > Share screen & co-browse > Start a session",
+      "plan_gated": "no",
+      "sources": [
+       "hc:8867560186258",
+       "hc:16862902322066"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Meetings",
+  "capabilities": [
+   {
+    "capability": "Onboarding and booking page",
+    "actions": [
+     {
+      "id": "meetings.booking_page.complete_meetings_onboarding",
+      "name": "Set up the booking page via onboarding (first meeting type, calendar, availability)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings (https://app.brevo.com/meetings) > Get started with Brevo Meetings",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7073284620306"
+      ]
+     },
+     {
+      "id": "meetings.booking_page.customize_booking_page",
+      "name": "Customize the booking page (title, description, profile picture, logo, color, link)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > Page editor (https://app.brevo.com/meetings/customize_booking) > Save booking page",
+      "plan_gated": "no",
+      "sources": [
+       "hc:15255321602706"
+      ]
+     },
+     {
+      "id": "meetings.booking_page.copy_booking_link",
+      "name": "Copy the booking page or a meeting type link",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings (https://app.brevo.com/meetings/offer/all) > copy icon",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7333628001938",
+       "hc:7073284620306"
+      ]
+     },
+     {
+      "id": "meetings.booking_page.get_booking_embed_code",
+      "name": "Generate embed code for a booking page or meeting type (button pop-up or embedded page)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > Share > Website tab > Copy code",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7333628001938"
+      ]
+     },
+     {
+      "id": "meetings.booking_page.get_booking_email_signature",
+      "name": "Build and copy an email signature with a booking button",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > Share > Email signature tab > Copy signature",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7333628001938"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Meeting types",
+    "actions": [
+     {
+      "id": "meetings.meeting_types.list_meeting_types",
+      "name": "View meeting types",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings (https://app.brevo.com/meetings/offer/all)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7164834944402"
+      ]
+     },
+     {
+      "id": "meetings.meeting_types.create_meeting_type",
+      "name": "Create a meeting type with one host (location/tool, duration, availability, slots, reminders, link, redirect, recording, questions)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > Create meeting type > with 1 host > Save meeting type",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7164834944402",
+       "hc:7042367916050",
+       "hc:7848887055378"
+      ]
+     },
+     {
+      "id": "meetings.meeting_types.create_round_robin_meeting_type",
+      "name": "Create a meeting type with a rotating host (round robin)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > Create meeting type > with 1 rotating host",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:7164834944402"
+      ]
+     },
+     {
+      "id": "meetings.meeting_types.edit_meeting_type",
+      "name": "Edit a meeting type (including show/hide on booking page, charge, reminders, recording)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > click meeting type > Save meeting type",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7164834944402",
+       "hc:7188060551058",
+       "hc:7042367916050",
+       "hc:7848887055378"
+      ]
+     },
+     {
+      "id": "meetings.meeting_types.delete_meeting_type",
+      "name": "Delete a meeting type",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > More > Delete",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7164834944402"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Availability and calendars",
+    "actions": [
+     {
+      "id": "meetings.availability.set_default_availability",
+      "name": "Set default or per-meeting-type availability (timezone, days, time slots)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > Availability > Date availability (https://app.brevo.com/meetings/availability) > Save availabilities",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6979123694994",
+       "hc:7073284620306"
+      ]
+     },
+     {
+      "id": "meetings.availability.set_exceptional_availability",
+      "name": "Set exceptional availability on specific dates",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > Availability > calendar view > date > Save exceptional availability",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6979123694994"
+      ]
+     },
+     {
+      "id": "meetings.availability.add_unavailability",
+      "name": "Block off an unavailability in the Planned meetings calendar",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > Planned meetings > calendar view > date > Add unavailability",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6979123694994"
+      ]
+     },
+     {
+      "id": "meetings.availability.set_availability_date_range",
+      "name": "Set how far in advance meetings can be booked (date range)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > Availability > Date range tab > Save date range",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6979123694994"
+      ]
+     },
+     {
+      "id": "meetings.availability.connect_calendar",
+      "name": "Connect a Google or Outlook calendar (primary or additional)",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > Availability > Connected calendars > Connect calendar",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6979087992594",
+       "hc:7073284620306",
+       "hc:7848887055378"
+      ]
+     },
+     {
+      "id": "meetings.availability.disconnect_calendar",
+      "name": "Disconnect a calendar from Meetings",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > Availability > Connected calendars > Disconnect calendar",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6979087992594",
+       "hc:7848887055378"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Planned meetings",
+    "actions": [
+     {
+      "id": "meetings.planned_meetings.list_planned_meetings",
+      "name": "View upcoming, past and canceled meetings (list or calendar view)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Meetings > Planned Meetings (https://app.brevo.com/meetings/appointments)",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6997875366930"
+      ]
+     },
+     {
+      "id": "meetings.planned_meetings.join_meeting",
+      "name": "Join a video call meeting",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Planned meetings > Join meeting",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6997875366930",
+       "hc:7848887055378"
+      ]
+     },
+     {
+      "id": "meetings.planned_meetings.view_meeting_details",
+      "name": "Open a planned meeting's details (e.g. phone number to call)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Planned meetings > Details",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6997875366930"
+      ]
+     },
+     {
+      "id": "meetings.planned_meetings.add_meeting_participants",
+      "name": "Add participants to a planned video or in-person meeting",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Planned meetings > meeting > + Add participant > Confirm",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6997875366930"
+      ]
+     },
+     {
+      "id": "meetings.planned_meetings.cancel_meeting",
+      "name": "Cancel a planned meeting (participants are emailed)",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Planned meetings > Details > Cancel meeting",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6997875366930"
+      ]
+     },
+     {
+      "id": "meetings.planned_meetings.reschedule_meeting",
+      "name": "Reschedule a planned meeting (participants are emailed)",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Planned meetings > Details > Reschedule meeting > Confirm meeting",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6997875366930"
+      ]
+     },
+     {
+      "id": "meetings.planned_meetings.plan_meeting_with_contact",
+      "name": "Plan a meeting with a contact and send the invite",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > contact > More > Meeting > Send invite",
+      "plan_gated": "no",
+      "sources": [
+       "hc:6997875366930",
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "meetings.planned_meetings.record_planned_meeting",
+      "name": "Turn on recording for a specific upcoming Brevo video meeting",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Planned meetings > Upcoming > Details > Record the meeting",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7848887055378"
+      ]
+     },
+     {
+      "id": "meetings.planned_meetings.download_meeting_recordings",
+      "name": "Show and download meeting recordings",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Planned meetings > Past > Details > Show recordings",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7848887055378"
+      ]
+     },
+     {
+      "id": "meetings.planned_meetings.view_meeting_bookers",
+      "name": "Filter contacts who booked a meeting (and save as segment)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > Add filter > Meetings > Meeting booked",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7333628001938"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Settings",
+    "actions": [
+     {
+      "id": "meetings.meetings_settings.activate_stripe_for_meetings",
+      "name": "Activate Stripe as the payment method for meetings",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Meetings > Payments (https://app.brevo.com/meetings/payments) > Payment method > Activate Stripe",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7188060551058"
+      ]
+     },
+     {
+      "id": "meetings.meetings_settings.set_meeting_payment_settings",
+      "name": "Set meeting payment currency, tax and cancellation policy",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Settings > Meetings > Payments > Payment settings > Save payment settings",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7188060551058"
+      ]
+     },
+     {
+      "id": "meetings.meetings_settings.set_meeting_reminder_settings",
+      "name": "Choose email/SMS reminders and recipients (you, client)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Settings > Meetings (https://app.brevo.com/meetings/settings) > Meetings reminders > Save reminders settings",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7042367916050"
+      ]
+     },
+     {
+      "id": "meetings.meetings_settings.connect_zoom",
+      "name": "Connect Zoom as a video call tool",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Meetings > Video call tool (https://app.brevo.com/meetings/video) > Connect to Zoom",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7848887055378"
+      ]
+     },
+     {
+      "id": "meetings.meetings_settings.disconnect_zoom",
+      "name": "Disconnect Zoom",
+      "kind": "integration",
+      "public_api": [],
+      "ui_hint": "Settings > Meetings > Video call tool > Disconnect from Zoom",
+      "plan_gated": "no",
+      "sources": [
+       "hc:7848887055378"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Phone",
+  "capabilities": [
+   {
+    "capability": "Phone lines",
+    "actions": [
+     {
+      "id": "phone.phone_lines.get_phone_number",
+      "name": "Get a phone number during Phone onboarding or add a new line (country, digits, regulatory info for FR/DE/UK)",
+      "kind": "billing",
+      "public_api": [],
+      "ui_hint": "Conversations > Phone (https://app.brevo.com/phone) onboarding, or Phone > Phone lines (https://app.brevo.com/phone/lines) > Get a new line",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10564258512018",
+       "hc:13519062722578",
+       "hc:13730752586386"
+      ]
+     },
+     {
+      "id": "phone.phone_lines.submit_number_regulatory_info",
+      "name": "Provide business information and identity/address documents to activate a French, German or UK number",
+      "kind": "account_security",
+      "public_api": [],
+      "ui_hint": "Phone > Phone lines > Get a new line > country verification form",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:13730752586386",
+       "hc:13519062722578",
+       "hc:10564258512018"
+      ]
+     },
+     {
+      "id": "phone.phone_lines.list_phone_lines",
+      "name": "View phone lines",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Phone > Phone lines (https://app.brevo.com/phone/lines)",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:13519062722578",
+       "hc:10566359513106"
+      ]
+     },
+     {
+      "id": "phone.phone_lines.rename_phone_line",
+      "name": "Name a phone line",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Phone > Phone lines > line > Phone line name > Save settings",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10564258512018"
+      ]
+     },
+     {
+      "id": "phone.phone_lines.configure_phone_line",
+      "name": "Configure a phone line (language and voice, welcome greeting, voicemail, assigned user, call recording, working hours)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Phone > Phone lines > line settings > Save settings",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:13519062722578"
+      ]
+     },
+     {
+      "id": "phone.phone_lines.set_call_routing",
+      "name": "Set up call routing (forward to a number, to team members sequentially or simultaneously, or a phone menu)",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Phone > Phone lines > line > Set up call routing",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:16464852389906",
+       "hc:13519062722578"
+      ]
+     },
+     {
+      "id": "phone.phone_lines.port_number_in",
+      "name": "Submit a request to port an existing US, German or French landline number to Brevo",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Phone > Phone lines > Port your existing number > Submit porting request",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:13519062722578"
+      ]
+     },
+     {
+      "id": "phone.phone_lines.delete_phone_line",
+      "name": "Permanently delete a phone line",
+      "kind": "destructive",
+      "public_api": [],
+      "ui_hint": "Phone > Phone lines > line > Delete phone line > type \"delete permanently\"",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:13519062722578"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Calls",
+    "actions": [
+     {
+      "id": "phone.calls.select_audio_devices",
+      "name": "Select dialer input and output audio devices",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Conversations > Phone (https://app.brevo.com/phone/dashboard) > Open your phone > gear icon",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10564258512018",
+       "hc:10563818270098"
+      ]
+     },
+     {
+      "id": "phone.calls.make_outbound_call",
+      "name": "Make an outbound call from the dialer or a contact, deal or company page",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "Conversations > Phone > Open your phone, or details page > Call",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10563818270098",
+       "hc:10566818328722",
+       "hc:360021862279"
+      ]
+     },
+     {
+      "id": "phone.calls.answer_inbound_call",
+      "name": "Answer an inbound call in the browser dialer",
+      "kind": "sends_messages",
+      "public_api": [],
+      "ui_hint": "browser dialer notification > green button",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10563818270098"
+      ]
+     },
+     {
+      "id": "phone.calls.transfer_call",
+      "name": "Transfer an active call to a teammate",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "dialer > Transfer call",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10563818270098"
+      ]
+     },
+     {
+      "id": "phone.calls.toggle_call_recording",
+      "name": "Pause or resume recording during a call",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "dialer > Pause/resume recording",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10563818270098"
+      ]
+     },
+     {
+      "id": "phone.calls.add_contact_from_call",
+      "name": "Create a contact from a call (during or after it)",
+      "kind": "write",
+      "public_api": [
+       "createContact"
+      ],
+      "ui_hint": "dialer > Add contact > Save contact, or Call history > number > Save",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10563818270098"
+      ]
+     },
+     {
+      "id": "phone.calls.set_call_outcome",
+      "name": "Set an outcome and comment on a call in the contact timeline",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "CRM > Contacts > contact > Call card > Select an outcome",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10563818270098"
+      ]
+     },
+     {
+      "id": "phone.calls.manage_call_outcomes",
+      "name": "Add, edit or delete call outcome options",
+      "kind": "write",
+      "public_api": [],
+      "ui_hint": "Call card > Select an outcome > Manage outcomes",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10563818270098"
+      ]
+     },
+     {
+      "id": "phone.calls.download_phone_desktop_app",
+      "name": "Download the Phone desktop app (Mac or Windows)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Phone (https://app.brevo.com/phone/dashboard) > Desktop app",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10566359513106"
+      ]
+     }
+    ]
+   },
+   {
+    "capability": "Call history and reports",
+    "actions": [
+     {
+      "id": "phone.call_history.view_call_history",
+      "name": "View, search and filter call history (type, user, line, date)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Phone > Call history (https://app.brevo.com/phone/call-history)",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10566818328722"
+      ]
+     },
+     {
+      "id": "phone.call_history.listen_call_recording",
+      "name": "Listen to a voicemail or call recording, read its transcript and download it",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Call history > Listen",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10566818328722",
+       "hc:13519062722578"
+      ]
+     },
+     {
+      "id": "phone.call_history.export_call_history",
+      "name": "Export a month of call history as CSV",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Call history > Export call history > Continue",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10566818328722",
+       "hc:13519062722578"
+      ]
+     },
+     {
+      "id": "phone.call_history.view_call_reports",
+      "name": "View and filter team call reports",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Conversations > Phone > Call reports (https://app.brevo.com/phone/reports)",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10566818328722"
+      ]
+     },
+     {
+      "id": "phone.call_history.export_call_reports",
+      "name": "Export call reports as CSV (filtered or last 30 days)",
+      "kind": "read",
+      "public_api": [],
+      "ui_hint": "Call reports > export icon > Export call report",
+      "plan_gated": "Sales Advanced package",
+      "sources": [
+       "hc:10566818328722"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

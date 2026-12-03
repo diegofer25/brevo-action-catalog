@@ -1,0 +1,335 @@
+# Landing pages
+## Landing pages | Marketing > Landing pages (https://my.brevo.com/pages) | unknown | 360000049879
+List landing pages | r | | | | 360000049979,360000049160
+Create a landing page from scratch | w | | Landing pages > Create a landing page > from scratch
+Create a landing page from a template | w | | Landing pages > Create a landing page > template gallery
+Preview a landing page template | r | | Create a landing page > hover template > Preview
+Duplicate a landing page | w | | Create a landing page > Your Pages > Clone page > Clone page | | 360000049160,360000049879
+Preview a landing page | r | | Landing page editor > Preview | | 360000049979
+Publish a landing page | w | | Landing page editor > Launch > Publish Now | | 360000049979,360000218940
+Re-publish a landing page | w | | Landing page editor > Launch > Re-Publish | | 360000049979,360000048820,7978656575506
+View landing page URL | r | | Launch page (URL below preview) or Landing pages list | | 360000049979,360000048820,4796656936082
+Get landing page iframe embed code | r | | Launch page > Iframe embed | | 360000049979
+## Landing page settings | Landing page editor > Settings (bottom-left) | unknown | 360000049879
+Edit landing page general settings (name, brand colors, text, button and link styles) | w | | Settings > General | | 360000049879,360000462800
+Replace landing page brand logo | w | | Settings > Replace brand logo
+Set landing page favicon URL | w | | Settings > Favicon | | 360000049879,360000462800
+Add the Conversations chat widget to a landing page | w | | Settings > Chat widget > Add the chat widget to your page
+Edit landing page social share (OpenGraph) settings | w | | Settings > Social Share Settings (OpenGraph) > Done | | 360000048820,360000462800
+Add tracking scripts or custom code to landing page head/body tags | w | | Settings > Tracking > Head tag / After opening body / Before closing body > Done | | 360017431319,360000218940,7978656575506,360000462800
+## Landing page structure | Landing page editor | unknown | 360000048180
+Add a sub-page to a landing page | w | | Pages panel > + Create a new page / + Create a blank page | | 360000048180,360000050079,360017431319
+Edit sub-page settings | w | | Pages panel > gear icon | | 360000050079
+Duplicate a sub-page | w | | Pages panel > paper sheets icon | | 360000050079
+Replace sub-page layout | w | | Pages panel > arrow icon | | 360000050079
+Delete a sub-page | d | | Pages panel > bin icon > confirm | | 360000050079
+Add a section to a landing page | w | | Sections or Layout panel > Add a blank section / pre-made section
+Rename a section | w | | Click section > Name this section | | 360000048180,360000049060
+Reorder sections | w | | Layout panel > drag and drop
+Duplicate a section | w | | Layout panel > Duplicate icon / Section > Copy Section
+Swap a section | w | | Section > Swap Section
+Delete a section | d | | Section > Delete Section
+Add a row or column (classic editor) | w | | Layout panel > + Add row / + Add column / ADD ROW OR SECTION
+Add an element to a section | w | | + Elements > drag and drop | | 360000048180,360000049060,360000218940
+Move an element | w | | drag and drop in design
+Resize an element | w | | drag bottom-right corner
+Duplicate an element | w | | select element > Duplicate icon
+Delete an element | d | | select element > Delete icon
+Edit section, row or column settings (background, spacing, visibility, style) | w | | click section / Layout panel > settings panel | | 360000049060
+Edit element settings (text, image, logo, button, divider, icon, video, container, code) | w | | click element > settings panel | | 360000049060,360000218940
+## Landing page forms | Landing page editor > Form element | unknown | 360017431319
+Add a form to a landing page | w | | Sections > Filter pre-made sections > Forms, or Elements > Form | | 360017431319,4796656936082
+Select the contact list for form submissions | w | | Form > Manage Fields > folder and list drop-downs | | 360017431319,4796656936082
+Add, reorder or remove form fields | w | | Form > Manage Fields > Add a contact field / drag / bin icon
+Create a contact attribute from a landing page form | w | | Form > Manage Fields > Create a new field
+Configure form field settings (label, hidden, required, placeholder, default value, URL param) | w | | Form > Manage Fields > click field | | 360017431319,4796656936082
+Configure form redirect after submission | w | | Form > Redirect Options | | 360017431319,360000050079
+Configure form double opt-in | w | | Form > Double Opt-in | | 360017431319,360000050079
+Configure form subscription controls (update existing contacts, disable reCAPTCHA, hide URL parameters) | w | | Form > Form Subscription Controls | | 360017431319,4796656936082
+Edit form design and style | w | | Form > Design / Style
+## Landing page custom domains | Landing pages > open page > Launch | unknown | 360000050019
+Connect a custom domain or subdomain to a landing page | w | | Launch > Custom Domains field > Connect | | 360000050019,360000049979
+View DNS records for a landing page domain | r | | Launch > Custom Domains
+Check landing page domain DNS status | r | | Launch > Click to check your DNS status
+Verify a landing page custom domain | w | | Launch > Verify
+Unlink a custom domain from a landing page | d | | Launch > Unlink
+# Push & pop-ups
+## Push setup | Settings > Campaigns > Push (https://app.brevo.com/push-settings) | unknown | 4609653630354
+Add a website for web push and pop-ups | i | | Settings > Campaigns > Push > Website > + Add website > Continue
+Verify web push setup files and Brevo tracker installation | i | | Push > Website > Verify setup files / Verify Brevo tracker
+Configure web push icon and name | w | | Settings > Campaigns > Push > Web push icon and name > Save
+Configure web push subscription prompts | w | | Settings > Campaigns > Push > Subscription prompts (https://app.brevo.com/push-settings/subscription-prompts) > Configure > Save
+Set up push and in-app messaging for an Android or iOS app | i | | Settings > Campaigns > Push > Android application / iOS application > upload Firebase or Apple credentials | Professional | 4609653630354,26084951366802
+Deactivate push notifications and pop-ups | i | | Settings > Campaigns > Push > Advanced settings (https://app.brevo.com/push-settings/advanced-settings) > deactivate Brevo Tracker integration > Save
+Open the WonderPush dashboard to configure push | i | | Marketing > Campaigns > Create campaign > Push > Configure push notifications | | 26084951366802
+## Push pressure and tracking settings | Settings > Campaigns > Push > Pressure settings (https://app.brevo.com/push-settings/pressure-settings) | unknown | 28639885605010
+Configure push subscriber protection (frequency cap) | w | | | | 28639885605010,26084951366802
+Edit push pressure categories (name, cap, TTL) | w
+Configure push delivery speed | w
+Configure push UTM parameters | w | | Settings > Campaigns > Push > UTM parameters (https://app.brevo.com/push-settings/utm-parameters) | | 28639885605010,26084951366802
+## Push campaigns | Marketing > Campaigns (https://app.brevo.com/campaigns/listing) | unknown | 4639174252178
+Create a push campaign | w | | Marketing > Campaigns > Create campaign > Push > Create campaign | | 4639174252178,26084951366802
+Design push campaign content (title, message, image, link, JSON payload, UTM) | w | | Push campaign > Design
+Select push campaign recipients and platforms | w | | Push campaign > Recipients > Advanced settings > Save
+Set push campaign sending cadence | w | | Push campaign > Sending cadence > Save
+Send a push campaign now | s | | Send now or later > Send it now > Send now
+Schedule a push campaign | s | | Send now or later > Send later (optional timezone, periodic) > Send later
+Create and launch a notification or popup in the WonderPush dashboard | s | | dashboard.wonderpush.com > Notifications or Popups > Save > FIRE / activate | | 26084951366802
+List push campaigns with quick statistics | r | | Marketing > Campaigns > Push | | 4997371769618,14899635179026
+View push campaign detailed report | r | | Push campaign three-dot icon > Details | | 4997371769618
+Duplicate a push campaign | w | | Push campaign list > Duplicate | | 4997371769618,14899635179026
+Move a push campaign to a folder | w | | Push campaign list > Add to a folder | | 4997371769618,14899635179026
+Delete a push campaign | d | | Push campaign list > Delete | | 4997371769618,14899635179026
+## Pop-up and in-app campaigns | Marketing > Campaigns (https://app.brevo.com/campaigns/listing) > Create campaign > Pop-up | Professional | 36487953771538,4609653630354
+Create a pop-up or in-app messaging campaign | w | | Create campaign > Pop-up > name, tags, folder > Create pop-up
+Design a pop-up with the drag and drop editor | w | | Create design > Drag & drop editor > Save and exit
+Design a pop-up with the HTML/CSS editor | w | | Create design > HTML/CSS editor > Save and exit
+Reset a pop-up design | d | | three-dot icon next to Edit > Reset design
+Set pop-up audience | w | | Configure > Everyone / in lists / not in lists > Save
+Set pop-up platforms and pages | w | | Configure > platform and pages > Save
+Set pop-up trigger and display frequency | w | | Configure > when, visits, repetitions, delay > Save
+Activate or schedule a pop-up | w | | Activate now or later > Activate now / Schedule pop-up
+# SMS campaigns
+## SMS campaigns | Marketing > Campaigns > SMS (https://app.brevo.com/campaigns/listing/sms) | unknown | 16603051344146
+List SMS campaigns by status | r | getSmsCampaigns | Marketing > Campaigns > SMS (tabs e.g. In review, Rejected, Sent) | | 4439515713810,10638317370642
+Create an SMS campaign | w | createSmsCampaign | Marketing > Campaigns > Create campaign > SMS > Create campaign
+Edit SMS campaign message content | w | updateSmsCampaign | Message content > Create > Save | | 16603051344146,209447285
+Generate SMS content with Aura AI | w | | SMS editor > Aura AI assistant icon | | 16603051344146,25951005963666
+Insert contact attribute variables in an SMS | w | | SMS editor > { } > Contact variables, or {{contact.ATTRIBUTE}} | | 360017239679,16603051344146
+Insert data feed variables in an SMS | w | | SMS editor > { } Add variable > Data feeds | | 24079026844050
+Add an image to an SMS campaign (MMS) | w | | SMS editor > Message > Select an image | | 13746111441938,16603051344146
+Enable US compliance on an SMS campaign | w | | Options > Manage US compliance > Organization prefix, Unsubscribe instructions | | 8840663406738,13746111441938,16603051344146
+Configure SMS special characters and link shortening options | w | | Options > Special characters / Automatically shorten links | | 16603051344146,208718649,209447285
+Select SMS campaign Sender IDs | w | | Sender > Sender ID dropdown | | 16603051344146,28255350696466
+Select SMS campaign recipients | w | | Recipients > Send to (lists, segments), Don't send to unengaged contacts, Advanced options
+Send a test SMS | s | sendTestSms | Send a test > country code, phone number, Sender ID > Send test
+Send an SMS campaign now | s | sendSmsCampaignNow | Send now > Send now | | 16603051344146,208723909
+Schedule an SMS campaign | s | updateSmsCampaign | Send later > Date and Time > Send later | | 16603051344146,208723909
+Send an SMS campaign in batches | s | | Send now or Send later > Send in batches | Professional
+## SMS campaign reports | Marketing > Campaigns > SMS > report icon (or More action > Report) | unknown | 4439515713810
+View an SMS campaign report | r | getSmsCampaign
+View contacts behind an SMS report metric | r | | Report tab > View contacts
+Export an SMS report data item | r | | Report tab > Export icon
+Share an SMS campaign report by email | s | sendSmsReport | Report > Share icon > recipients, message > Share
+Download an SMS campaign report as PDF | r | | Report > Export report > Download PDF (delivered via Notifications)
+Export an SMS campaign report as CSV | r | | Report > Export report > Export CSV (delivered via Notifications)
+## SMS Sender IDs | Settings > Campaigns > SMS Sender ID (https://app.brevo.com/sms-compliance/listing) | unknown | 28255350696466
+List SMS Sender IDs and their status | r | | | | 28255350696466,40506012973202
+Request an SMS Sender ID registration | w | | SMS Sender ID > Request Sender ID > country > Continue > company, content, contact, opt-in proof > Submit | | 28255350696466,16603051344146,13746111441938
+Complete missing Sender ID information | w | | SMS Sender ID > Edit icon > Submit
+Resubmit an SMS Sender ID | w | | SMS Sender ID > Resubmission required badge > Resubmit Sender ID > Submit | | 40506012973202
+## SMS settings | | unknown | 209447465
+Enable email notifications for SMS campaign replies | w | | Settings > Campaigns > Default settings (https://my.brevo.com/advanced/config) > SMS Replies > Yes > Save
+# Forms
+## Unsubscribe forms | Marketing > Forms > Unsubscribe (https://app.brevo.com/forms/unsubscription) | unknown | 115001945670
+Create an SMS unsubscribe form | w | | Unsubscribe > Create unsubscribe form > Setup
+Customize an unsubscribe form (design, settings, messages) | w | | Unsubscribe form > Design (Attribute list: SMS) / Settings / Messages
+Preview an unsubscribe form and copy its share link | r | | Unsubscribe form > Share > eye icon / Quick share link
+# Transactional
+## Transactional SMS | Transactional > SMS | unknown | 4445508727698
+View transactional SMS statistics | r | getTransacAggregatedSmsReport,getTransacSmsReport | Transactional > SMS > Statistics (https://app-sms.sendinblue.com/statistics) | | 4445471869458
+List and filter transactional SMS logs | r | getSmsEvents | Transactional > SMS > Logs (https://app-sms.sendinblue.com/log) > period, event, tag filters | | 4445508727698,12355366391442
+Search transactional SMS logs | r | | Logs > search by message ID, name or sender
+Download transactional SMS logs as CSV | r | | Logs > Download icon
+View transactional SMS log details and history | r | | Logs > click a log
+Resend a transactional SMS | s | | Logs > click a log > Resend
+Delete a transactional SMS log | d | | Logs > click a log > Delete
+Set transactional SMS log retention period | w | | Settings > Automations > Transactional SMS > Retention rules
+Enable email notifications for transactional SMS replies | w | | Settings > Automations > Transactional SMS (https://app-sms.sendinblue.com/advanced) > Configuration > Transactional SMS Replies > Yes | | 209447465
+# WhatsApp
+## WhatsApp account | Settings > Campaigns > WhatsApp (https://app.brevo.com/whatsapp-campaign/whatsapp-settings) | unknown | 4417084910866
+Link a WhatsApp Business account to Brevo | i | | Settings > Campaigns > WhatsApp > Configure > Login with Facebook > embedded signup | | 4417084910866,4417368315538,5726755315090
+Connect a WhatsApp account to the Conversations inbox | i | | Settings > Inbox > WhatsApp (https://conversations-app.brevo.com/settings/integrations/whatsapp) > + Connect an account
+View WhatsApp phone number status, quality rating and messaging limit | r | getWhatsAppConfig | Settings > Campaigns > WhatsApp | | 7761132396434,4416154854546
+View WhatsApp phone number notifications | r | | Settings > Campaigns > WhatsApp > notification number | | 7761132396434
+Add a phone number to the WhatsApp Business Account | i | | Settings > Campaigns > WhatsApp tile > Configure > Add a phone number | | 5726755315090
+Set the default WhatsApp sender phone number | w | | Settings > Campaigns > WhatsApp > star icon next to phone number | | 5726755315090
+Disconnect a WhatsApp phone number | d | | Settings > Campaigns > WhatsApp > X (Disconnect phone number) | | 7761132396434
+Migrate a WhatsApp phone number from another Business Solution Provider | i | | Settings > WhatsApp > Configure > Log in With Facebook > Migrate phone number > migration form > Verify | | 7516552096786
+## WhatsApp templates | Marketing > Templates > WhatsApp (https://app.brevo.com/templates/listing/whatsapp) | unknown | 12941559878290
+List WhatsApp templates and their approval status | r | getWhatsAppTemplates | | | 16898068220306,12941559878290,21632424353682
+Create a WhatsApp template | w | createWhatsAppTemplate | Templates > WhatsApp > Create a template > name, type, language, WhatsApp Business account > Start
+Design WhatsApp template content (header, body, footer) | w | | Template editor > Text or Media header, Body, Footer
+Insert contact attribute variables in a WhatsApp template | w | | Template editor > Variable > Contact attribute > Value if empty > Save
+Insert transactional parameters in a WhatsApp template | w | | Template editor > Body > Variable > Attribute: params.NAME > Create > Save | | 15923206071826
+Add buttons to a WhatsApp template (marketing opt-out, custom reply, link, call) | w | | Template editor > Buttons | | 12941559878290,4455755772434
+Submit a WhatsApp template for approval | w | sendWhatsAppTemplateApproval | Template editor > Save > Submit for approval | | 12941559878290,16898068220306
+Edit a WhatsApp template | w | | Templates > WhatsApp > edit icon > Save > Submit for approval | | 16898068220306,21632424353682
+Duplicate a WhatsApp template | w | | Templates > WhatsApp > three-dot icon > Duplicate | | 16898068220306,12590283784594
+Delete a WhatsApp template | d | | Templates > WhatsApp > three-dot icon > Delete | | 16898068220306
+## WhatsApp campaigns | Marketing > Campaigns > WhatsApp (https://app.brevo.com/campaigns/listing/whatsapp) | unknown | 4416169133074
+List WhatsApp campaigns with quick statistics | r | getWhatsAppCampaigns | | | 4456442559762
+Create a WhatsApp campaign | w | createWhatsAppCampaign | Marketing > Campaigns > Create campaign > WhatsApp > name > Start
+Select the WhatsApp campaign sender number | w | | From > Edit > phone number > Save
+Select WhatsApp campaign recipients | w | | To > Edit > lists or segments, Exclude lists > Save
+Design WhatsApp campaign message from scratch or a saved template | w | | Message content > Start creating > Create from scratch / Saved templates
+Schedule a WhatsApp campaign | s | | Schedule > date and time > Save the date | | 4416169133074,4417377413010
+Download a WhatsApp campaign report | r | | WhatsApp campaign > More actions > Download Report > Notifications bell > download link | | 4456442559762
+# Wallet
+## Wallet credentials | Account drop-down > Settings > Marketing > Wallet credentials (https://app.brevo.com/wallet-settings) | unknown | 34186084458642
+List wallet credentials | r | | | | 34186084458642,34986587997330
+Add an Apple Wallet certificate | i | | Wallet credentials > Add credentials > Apple Wallet > name, file, password > Save credentials | | 34186084458642,34270248470674
+Extend an Apple Wallet certificate | i | | Wallet credentials > three-dot icon > Extend validity > upload PKCS#12 file > Extend validity
+Add Google Wallet credentials | i | | Wallet credentials > Add credentials > Google Wallet > name, Issuer ID, JSON key > Save credentials | | 34986587997330,34270248470674
+## Wallet passes | Marketing > Wallet (https://app.brevo.com/wallet/passes) | unknown | 34478335097490
+List wallet passes | r | | | | 34478335097490,35524052561554
+Create a wallet pass | w | | Wallet > Create pass > name, type (loyalty card, coupon, ticket) > Create pass | | 34478335097490,34270248470674
+Set wallet pass style (brand colors, logo) | w | | Wallet pass editor > Save & quit | | 35524052561554,34478335097490
+Add or reorder wallet pass fields | w | | Wallet pass editor > + Add field > Save / drag icon | | 35524052561554
+Add a barcode or QR code to a wallet pass | w | | Wallet pass editor > barcode section > Show barcode | | 35524052561554,34478335097490
+Insert personalization variables or if statements in a wallet pass | w | | Wallet pass editor > Insert variable { } > Contact attributes / Loyalty / Expression | | 35524052561554,38255225216786
+Customize the wallet pass enrollment page | w | | Wallet pass editor > Advanced > Enrollment page settings | | 35524052561554
+Customize wallet pass notification name and icon | w | | Wallet pass editor > Advanced > Notification settings | | 35524052561554
+Enable wallet pass sharing across devices | w | | Wallet pass editor > Advanced > Sharing > Enable pass sharing | | 35524052561554
+Add languages to a wallet pass | w | | Wallet pass editor > Content > Add languages > Activate multi-language > Save | Professional | 36492074995090,36491323877266
+Translate a wallet pass language version | w | | Content > language selector > edit manually or Generate translation (Aura) | | 36492074995090
+Remove a wallet pass translation or deactivate multi-language | d | | Content > language selector > Manage languages > deselect / toggle off > Save | | 36492074995090
+Get a wallet pass installation link for a contact | r | getWalletPassInstallUrl | Wallet > three-dot icon > Share pass > Contact > Share pass | | 34478335097490
+Insert a wallet pass installation link in an email | w | | Email editor > button, image or text link > Type: Brevo links > Wallet Pass | | 34478335097490
+## Wallet geofencing | | unknown | 36305430795282
+List store locations | r | | Settings > Marketing > Locations (https://app.brevo.com/wallet-settings/locations)
+Add a store location | w | | Settings > Marketing > Locations > Add a location > Continue
+Edit a store location | w | | Settings > Marketing > Locations
+Delete a store location | d | | Settings > Marketing > Locations
+Connect store locations to a wallet pass | w | | Marketing > Wallet > pass > Geofence tab > Connect locations > Connect [X] locations | | 36305430795282,35524052561554
+Customize the proximity message for a location | w | | Wallet pass > Geofence tab > edit icon > Save changes
+## Wallet campaigns | Marketing > Campaigns (https://app.brevo.com/campaigns/listing) > Create campaign > Wallet | unknown | 35543261891090
+Create a wallet campaign | w | | Create campaign > Wallet > name > Create campaign
+Edit wallet notification content | w | | Message content > Create > title, content > Save & exit
+Select wallet campaign recipients | w | | Recipients > Wallet Pass, Lists and segments > Save
+Send a wallet campaign now | s | | Send now > Send now
+Schedule a wallet campaign | s | | Send later > Date and Time > Send later
+# Automations
+## Automation workflows | Automations > Workflows (https://app.brevo.com/automation/automations) | unknown | 4424283046418,9722708011026
+Create an automation workflow | w | createWorkflow | Automations > Create an automation > editor > name, description, re-entry > Create automation
+Add a trigger or entry point to an automation | w | updateWorkflow | Triggers tab > drag trigger > Save (classic: Add an entry point > OK)
+Add a delay, condition or split rule to an automation | w | updateWorkflow | Rules tab > Time delay > Save (classic: + > Add a delay > OK)
+Test an automation workflow | s | | flask icon > test email address > DONE
+Activate an automation workflow | w | updateWorkflowStatus | Activate automation (optional re-entry) > Activate automation | | 4424283046418,9722708011026,33745344426898,35552990382226
+View automation statistics and logs | r | getWorkflowMetrics | Automation > Logs (https://automation.brevo.com/log/scenarios) or More actions > See all statistics | | 9722708011026
+## Messaging automation steps | Automation editor > Actions tab | unknown | 4424283046418
+Add a Send an SMS step to an automation | w | updateWorkflow | Actions > Messaging > Send an SMS > type, sender, content > Save | | 4424283046418,360017239679,24079026844050
+Restrict SMS sending days and hours in an automation step | w | | Send an SMS > Set up when to send the SMS
+Add a Send a WhatsApp message step to an automation | w | updateWorkflow | Actions > Messaging > Send a WhatsApp message > account > Select template > Use > Save | | 9722708011026,33745344426898
+Restrict WhatsApp sending days and hours in an automation step | w | | Send a WhatsApp message > sending time | | 9722708011026
+Trigger an automation when a WhatsApp reply is received | w | | Triggers > WhatsApp reply received > WhatsApp filters, Contact filters > Apply to step | | 33745344426898
+Trigger an automation when a loyalty tier association is updated | w | | Triggers > Loyalty > Tier association updated > Confirm trigger | | 35552990382226
+Add a Wallet step to an automation (notify, move to pass, or both) | w | | Actions > Wallet > Send a wallet notification / Move to a wallet pass / Move to a wallet pass and notify > Save | | 35552990382226,34478335097490
+# Analytics
+## Conversions | Analytics > Conversions (https://app.brevo.com/conversions/listing) | Starter | 35522505101586,35522507004306
+Configure conversion attribution model, currency and windows | w | | Account drop-down > Settings > Marketing > Conversions > Save settings
+Create a conversion metric | w | | Analytics > Conversions > Create metric > name, event, filters, Track revenue > Create metric
+List conversion metrics and global conversion statistics | r
+View a conversion metric report | r | | Conversions > metric name > date range
+# Contacts
+## WhatsApp and SMS contact data | CRM > Contacts (https://app.brevo.com/contact/list) | unknown | 5962095306770
+Create a contact with a WhatsApp number | w | createContact | Contacts > Create a contact > WHATSAPP field > Create a contact
+Add a WhatsApp number to an existing contact | w | updateContact | Contacts > contact > WHATSAPP field > Save changes
+Copy SMS numbers to the WhatsApp attribute for selected contacts | w | | Contacts > select contacts > More action > Copy SMS number to WhatsApp > confirm consent > Copy
+Filter contacts who soft or hard bounced on an SMS campaign | r | | Contacts > + Add a filter > SMS > SMS classed as soft/hard bounce > SMS Name | | 12355366391442
+View SMS bounce details in contact history | r | | Contact > History > Marketing tab > SMS campaign event > Show details | | 12355366391442
+# Account & settings
+## Profile and preferences | | unknown | 208676729
+Change the account email address | a | | Settings > Profile (https://account-app.brevo.com/account/profile/#profile_form) > Email address > Update my profile > verification code > confirmation link | | 208676729,31626937065618
+Change your password | a | | Settings > Profile > Password tab > Update my password > verification code
+Change the account owner | a | | Settings > Profile > change account email address to the new owner's | | 31626937065618
+Change the interface language | w | | Account dropdown > My profile (https://app.brevo.com/account/localization) > Language > Save the preferences | | 6961371487762
+Change time zone and date/time formats | w | | Settings > General (https://app.brevo.com/settings/advanced) > Save | | 6674821171730,6961371487762
+Customize the home page widgets | w | | Home (https://app.brevo.com/) > Customize page > Manage widgets > Confirm selection > Save page | | 26524401876754
+View the home page dashboard | r | | Home (https://app.brevo.com/) | | 26524401876754
+## Localization | Settings > Localization (https://app.brevo.com/localization) | unknown | 36491297522834,36491323877266
+Set the contact language attribute and default language | w | | Localization > Set up languages > Select attribute > Default language > Continue
+Add a communication language | w | | Localization > + Add Language > Language value > Add language > Save | Professional
+View, edit or delete configured languages | w
+## AI assistant and MCP | | unknown | 25951005963666
+Ask Aura (AI assistant) to answer a question or perform a task | w | | Aura icon in the top bar > chat window
+Create an MCP server API key | i | | Create an API key > Copy your key now > Create MCP server API key > I've saved my key | | 27978590646802
+## Support | | unknown | 360020434360
+Open a support ticket | w | | question mark icon > Support and Tickets > Contact your support team (https://help.brevo.com/hc/en-us/requests/new) > Submit
+View support phone numbers and support ID | r | | question mark icon > Support and Tickets (https://account-app.brevo.com/account/zendesk-support) | Professional
+## Users and permissions | Settings > Users (https://app.brevo.com/account/organization/invited/users) | unknown | 360001079439,360001096239
+List users, invitation status and roles | r | getInvitedUsersList | | | 360001096239,360001079439
+Invite users and assign permissions | a | inviteuser | Settings > Users > Add users > verification code > emails > permissions > Confirm permissions > Pay and send the invitation now | Standard | 360001079439,360001096239,360003465399
+Cancel a user invitation | a | putresendcancelinvitation | Settings > Users > user > Cancel the invitation > Yes, cancel
+Resend a user invitation | a | putresendcancelinvitation | Settings > Users > user > Resend invitation
+View a user's permissions | r | getUserPermission | Settings > Users > user email
+Edit a user's permissions | a | EditUserPermission | Settings > Users > user email > Save the changes > verification code > confirm
+Revoke an active user's access | a | putRevokeUserPermission | Settings > Users > user > Revoke access > Yes, revoke access
+Delete a rejected user | d | | Settings > Users > user > Delete the user > Yes, delete
+## User roles | Settings > Users > User roles (https://account-app.brevo.com/account/user/roles) | unknown | 16185997557266
+List user roles | r | getCustomRoles
+Create a user role | a | createCustomRole | User roles > + Create a user role > permissions > Continue > name > Create the user role
+Edit a user role | a | updateCustomRole | User roles > role name > Edit the user role name / permissions > Save the changes
+Delete a user role | d | deleteCustomRole | User roles > three dots > Delete the user role > Delete this user role
+Assign a user role to a user | a | | Settings > Users (https://app.brevo.com/user/member) > user > User role > Send invitation or confirm
+Remove a user role from a user | a | | Settings > Users > user > select new permissions > Save the changes > confirm
+## Security | Settings > Security | unknown | 360021203440
+Enable two-factor authentication | a | | Settings > Security (https://account-app.brevo.com/account/security/two-factor-authentication/) > Enable two-factor authentication > authenticator app or SMS > Confirm | | 360021203440,4409685261714
+Enforce two-factor authentication for all users | a | | Settings > Security > Two-factor authentication > Activate 2FA for all users > Save | Standard
+Add a 2FA recovery option (backup codes, fallback SMS number) | a
+Change the 2FA method | a | | Settings > Security > Edit next to the new verification method
+Disable two-factor authentication | a | | Settings > Security > Disable two-factor authentication > Disable > verification code
+Verify your identity for a sensitive action | a | | Verification code prompt > Verify | | 39362080737554,208676729,360001079439
+Activate SAML SSO | a | | Settings > Security > SAML (https://app.brevo.com/security/saml) (Admin: corporate.brevo.com/saml/configure) > Allow SAML Authentication | Professional | 26603296222226,4409354969746
+Configure the SAML identity provider settings | a | | SAML > Metadata address, Sign-on URL, Entity ID, Email fieldname, User ID, Certificate > Save the settings | Professional | 26603296222226,4409354969746
+Download Brevo's SAML certificate or metadata | a | | SAML > Generate and download Brevo's certificate > Download Brevo's certification / Metadata | Enterprise | 26603296222226
+Exempt users from SAML SSO | a | | SAML > Fallback Access Control > select user > Add > Save the settings | | 26603296222226
+Verify the SAML configuration | a | | SAML > Verify > Save the settings | | 26603296222226
+View authorized and unauthorized IP addresses | r | | Settings > Security > Authorized IPs (https://app.brevo.com/security/authorised_ips) | | 5740111683858,4409685261714
+Activate blocking of unknown IP addresses for API or SMTP keys | a | | Authorized IPs > Activate for API / Activate for SMTP > Activate blocking | | 5740111683858
+Deactivate blocking of unknown IP addresses for API or SMTP keys | a | | Authorized IPs > Deactivate for API / Deactivate for SMTP > Deactivate blocking | | 5740111683858
+Authorize IP addresses | a | | Authorized IPs > Authorize IP addresses (or from Unauthorized IP addresses list or email notification) | | 5740111683858
+Remove an authorized IP address | a | | Authorized IPs > bin icon > Delete IP address | | 5740111683858,4409685261714
+Export authorized IP addresses | r | | Authorized IPs > Export CSV | | 5740111683858
+Regenerate the SMTP master password | a | | SMTP & API keys (https://app.brevo.com/settings/keys/smtp) | | 4409685261714
+View account activity logs | r | getAccountActivity | Settings > Users > Activity logs (https://app.brevo.com/user/activity-logs) | | 33135225696914
+Filter account activity logs | r | getAccountActivity | Activity logs > Action type, Users, Date range | | 33135225696914
+Export account activity logs | r | | Activity logs > Export CSV | Enterprise | 33135225696914
+## Account closure | Settings > General (https://app.brevo.com/settings/advanced) | unknown | 208677629
+Permanently close the Brevo account | d | | Settings > General > Definitively close your account > type DELETE > Delete organization
+# Conversations
+## Individual mailbox | Settings > Individual email (https://conversations-app.brevo.com/individual-email/settings) | unknown | 33949194347154
+Connect an individual mailbox (Google, Microsoft or other provider) | i | | Individual email > Connect individual email > provider > Continue > sign in / forwarding
+Verify email forwarding for a mailbox | i | | Individual email > Verify forwarding setup / Re-send test email
+Configure custom SMTP for an individual mailbox | i | | Send emails with your own email address > SMTP host, port, username, password > Connect mailbox
+Set the default individual mailbox | w | | Individual email > Default individual email dropdown
+Edit individual mailbox settings (name, sender name, signature, auto-reply and mass mailing filters) | w | | Individual email > Settings next to mailbox
+Disconnect an individual mailbox | d | | Individual email > Settings > Disconnect mailbox > Disconnect mailbox
+Exclude emails or domains from mailbox sync | w | | Individual email > Add email or domain > Add
+View and reply to synced emails from a contact | r | | CRM > Contacts > contact > History > email card > View in Conversations
+# Billing & plans
+## Plan management | Account name > My plan (https://app.brevo.com/billing/account/plans/subscriptions) | unknown | 209296725
+View current plan, add-ons and usage | r | getAccount | Account name > My plan | | 209296725,8292912279954,26524401876754
+View remaining SMS and WhatsApp credits | r | getAccount | Usage and plan (top-right) | | 208717449,4416961286674
+Upgrade to a higher plan | b | | My plan > Upgrade plan tab > choose plan > Proceed to checkout
+Switch to annual billing | b | | My plan > Switch to annual billing | | 208589409
+Add or remove monthly emails from the plan | b | | My plan > Manage email credits > slider > Update your subscription | | 8292912279954
+Pause a monthly subscription | b | | My plan > Pause subscription > 1, 2 or 3 months > Pause my subscription | Starter | 8817303571602
+Resume a paused subscription | b | | My plan > Resume my plan | | 8817303571602
+Cancel a subscription (downgrade to Free) | b | | My plan (https://app.brevo.com/billing/my-plan) > Cancel subscription > No, cancel > reason > Yes, I want to cancel my subscription | | 208593449,17629099685394
+Downgrade to a lower paid plan | b | | Cancel subscription, then purchase a new plan (https://app.brevo.com/billing/account/plans/marketing) | | 17629099685394
+## Add-ons and credits | Account name > My plan (https://app.brevo.com/billing/account/plans/subscriptions) | unknown | 4409354969746
+Buy prepaid email credits | b | | My plan > prepaid email credits > Proceed to checkout | no
+Buy prepaid SMS or WhatsApp credits | b | | My plan > SMS & WhatsApp messages (https://app.brevo.com/billing/account/customize/message-credits) > type, destination > Proceed to checkout | | 4409354969746,4416961286674,16603051344146,208717449
+Buy additional push subscribers | b | | My plan > push subscribers > Update your subscription | Professional
+Buy additional marketing seats | b | | My plan > marketing seats > Update your subscription | Standard
+Add a Sales package or sales seats | b | | My plan > Sales package > Update your subscription | Starter
+Buy the Remove Brevo logo add-on | b | | My plan > Remove Brevo logo > Update your subscription | Starter
+Buy additional landing pages | b | | My plan > Additional landing pages > - / + | Professional
+Buy a dedicated IP | b | | My plan > Dedicated IPs > Proceed to checkout | Professional
+Buy Multi-language packages | b | | My plan > Multi-language package > - / + > Update your subscription | Professional
+## Payment methods | Account name > My plan > Payment methods tab | unknown | 14144483264402
+Add a payment method | b | | Payment methods > Add a new payment method > billing information > Confirm
+Set the default payment method | b | | Payment methods > select method > Set default | | 14144483264402,209296265
+Remove a payment method | b | | Payment methods > select method > Delete > Delete
+## Invoices | Account name > My plan > Invoices (https://app.brevo.com/billing/account/plans/billing-history) | unknown | 209298225
+List invoices (billing history) | r | | | | 209298225,19334031563666
+Download an invoice (PDF or e-invoice) | r | | Invoices > three-dot icon > Download PDF invoice / Download e-invoice | | 209298225,19334031563666
+Export the account statement as CSV | r | | Invoices > Export account statement > date range > Export CSV (download from Notifications)
+Add a purchase order number to an invoice | b | | Invoices > three-dot icon > Add PO number > Add PO number | | 19334031563666
+## Billing information | Account name > My plan > Billing information (https://app.brevo.com/billing/account/plans/billing-info) | unknown | 209408765
+Update billing details | b | | Billing information > name, company, address, country > Confirm billing information | | 209408765
+Add or change the tax number (VAT, GST, SST) | b | | Billing information > I have a VAT number > Confirm billing information | | 4408849201554,209408765,22936798525202
+Set the invoice recipient email and enable invoices by email | b | | Billing information > Billing notifications > Invoice recipient email, receive invoices by email > Confirm billing information | | 22855546530962,209408765
+Fill in French e-invoicing compliance details (SIREN, SIRET, e-invoicing address) | b | | Billing information > E-invoicing compliance > Confirm billing information | | 36617337057682,209408765
+Switch billing entity to Brevo India | b | | Billing information > Country: India > State > accept > GSTIN > Confirm billing information | | 40268912953106

@@ -1,0 +1,247 @@
+{
+ "meetings.meetings_settings.set_meeting_reminder_settings": [
+  "inferred.meetings.update_reminder_settings"
+ ],
+ "meetings.meetings_settings.connect_zoom": [
+  "inferred.meetings.start_zoom_connection"
+ ],
+ "meetings.meetings_settings.disconnect_zoom": [
+  "inferred.meetings.disconnect_zoom"
+ ],
+ "sms_campaigns.sms_campaigns.list_sms_campaigns_by_status": [
+  "sms_whatsapp_push.list_sms_campaigns"
+ ],
+ "sms_campaigns.sms_campaigns.create_an_sms_campaign": [
+  "sms_whatsapp_push.create_sms_campaign"
+ ],
+ "sms_campaigns.sms_campaigns.edit_sms_campaign_message_content": [
+  "sms_whatsapp_push.update_sms_campaign_content"
+ ],
+ "sms_campaigns.sms_campaigns.select_sms_campaign_recipients": [
+  "sms_whatsapp_push.update_sms_campaign_recipients"
+ ],
+ "sms_campaigns.sms_campaigns.duplicate_sms_campaign": [
+  "sms_whatsapp_push.duplicate_sms_campaign"
+ ],
+ "sms_campaigns.sms_campaigns.api_delete_sms_campaign": [
+  "sms_whatsapp_push.delete_sms_campaigns"
+ ],
+ "sms_campaigns.sms_campaign_reports.view_an_sms_campaign_report": [
+  "inferred.sms.get_campaign_report_stats",
+  "inferred.sms.get_campaign_report_details"
+ ],
+ "sms_campaigns.sms_campaign_reports.download_an_sms_campaign_report_as_pdf": [
+  "inferred.sms.download_campaign_report_pdf"
+ ],
+ "sms_campaigns.sms_campaign_reports.export_an_sms_campaign_report_as_csv": [
+  "inferred.sms.export_sms_campaign_report_csv"
+ ],
+ "sms_campaigns.sms_sender_ids.list_sms_sender_ids_and_their_status": [
+  "sms_whatsapp_push.list_sms_sender_ids"
+ ],
+ "email_templates.manage_templates.list_email_templates": [
+  "templates_content.list_templates"
+ ],
+ "email_templates.manage_templates.create_an_email_template": [
+  "templates_content.create_template"
+ ],
+ "email_templates.manage_templates.rename_a_template": [
+  "templates_content.update_template"
+ ],
+ "email_templates.manage_templates.set_the_template_sender": [
+  "templates_content.update_template"
+ ],
+ "email_templates.manage_templates.set_template_subject_and_preview_text": [
+  "templates_content.update_template"
+ ],
+ "email_templates.manage_templates.save_and_activate_a_template": [
+  "templates_content.activate_templates"
+ ],
+ "email_templates.manage_templates.edit_a_template": [
+  "templates_content.save_design",
+  "templates_content.save_template_html"
+ ],
+ "email_templates.manage_templates.activate_a_template": [
+  "templates_content.activate_templates"
+ ],
+ "email_templates.manage_templates.deactivate_a_template": [
+  "templates_content.deactivate_templates"
+ ],
+ "email_templates.manage_templates.duplicate_a_template": [
+  "templates_content.duplicate_templates"
+ ],
+ "email_templates.manage_templates.get_a_share_link_for_a_template": [
+  "templates_content.get_template_share_link"
+ ],
+ "email_templates.manage_templates.import_a_template_from_a_shared_url": [
+  "templates_content.import_shared_template"
+ ],
+ "email_templates.manage_templates.create_a_campaign_from_a_template": [
+  "email_campaigns.use_template"
+ ],
+ "email_templates.manage_templates.list_automation_messages": [
+  "automations.list_automation_messages"
+ ],
+ "email_templates.templates.add_a_tag_to_an_email_template": [
+  "templates_content.set_template_tags"
+ ],
+ "email_templates.manage_templates.api_post_preview_smtp_email_templates": [
+  "templates_content.preview_template"
+ ],
+ "email_templates.manage_templates.api_get_smtp_template": [
+  "templates_content.get_template"
+ ],
+ "email_templates.manage_templates.api_delete_smtp_template": [
+  "templates_content.delete_templates"
+ ],
+ "email_templates.manage_templates.api_send_test_template": [
+  "templates_content.send_test_template"
+ ],
+ "social_media.social_posts.connect_social_account": [
+  "inferred.social.connect_x_account"
+ ],
+ "social_media.social_posts.compose_and_publish_post": [
+  "inferred.social.publish_post"
+ ],
+ "social_media.social_posts.generate_post_caption_with_ai": [
+  "inferred.social.generate_captions"
+ ],
+ "integrations.app_store.browse_the_integrations_app_store": [
+  "commerce_analytics.list_store_plugins"
+ ],
+ "integrations.app_store.view_an_integration_s_app_store_page": [
+  "account_settings.get_app"
+ ],
+ "integrations.my_integrations.list_my_integrations": [
+  "account_settings.list_installed_integrations"
+ ],
+ "integrations.my_integrations.view_an_integration_s_sync_details": [
+  "inferred.app_store.get_installed_integration",
+  "inferred.app_store.list_integration_sync_errors"
+ ],
+ "integrations.my_integrations.sync_an_integration_now": [
+  "inferred.app_store.run_integration_sync"
+ ],
+ "integrations.my_integrations.download_an_integration_s_sync_error_report": [
+  "inferred.app_store.download_integration_error_file"
+ ],
+ "integrations.my_integrations.deactivate_an_integration": [
+  "inferred.app_store.deactivate_installed_integration"
+ ],
+ "integrations.my_integrations.reactivate_an_integration": [
+  "inferred.app_store.activate_installed_integration"
+ ],
+ "integrations.my_integrations.delete_an_integration": [
+  "inferred.app_store.delete_installed_integration"
+ ],
+ "integrations.webhooks.list_webhooks": [
+  "transactional_dev.list_outbound_webhooks",
+  "inferred.webhooks.list_inbound_webhooks"
+ ],
+ "integrations.webhooks.create_an_outbound_webhook": [
+  "transactional_dev.create_outbound_webhook"
+ ],
+ "integrations.webhooks.send_a_test_request_for_an_outbound_webhook_event": [
+  "transactional_dev.send_webhook_test"
+ ],
+ "integrations.webhooks.deactivate_an_outbound_webhook": [
+  "transactional_dev.set_outbound_webhook_status"
+ ],
+ "integrations.webhooks.reactivate_an_outbound_webhook": [
+  "transactional_dev.set_outbound_webhook_status"
+ ],
+ "integrations.webhooks.delete_an_outbound_webhook": [
+  "transactional_dev.delete_outbound_webhook"
+ ],
+ "integrations.webhooks.create_an_inbound_webhook": [
+  "inferred.webhooks.create_inbound_webhook"
+ ],
+ "integrations.webhooks.regenerate_an_inbound_webhook_s_authentication_token": [
+  "inferred.webhooks.update_inbound_webhook_token"
+ ],
+ "integrations.webhooks.view_inbound_webhook_logs": [
+  "inferred.webhooks.get_inbound_webhook_logs"
+ ],
+ "integrations.webhooks.deactivate_an_inbound_webhook": [
+  "inferred.webhooks.set_inbound_webhook_status"
+ ],
+ "integrations.webhooks.reactivate_an_inbound_webhook": [
+  "inferred.webhooks.set_inbound_webhook_status"
+ ],
+ "integrations.webhooks.delete_an_inbound_webhook": [
+  "inferred.webhooks.delete_inbound_webhook"
+ ],
+ "integrations.webhooks.api_get_webhook": [
+  "transactional_dev.get_outbound_webhook"
+ ],
+ "integrations.webhooks.api_update_webhook": [
+  "transactional_dev.update_outbound_webhook"
+ ],
+ "deliverability.domains.list_domains": [
+  "account_settings.list_domains"
+ ],
+ "deliverability.domains.add_domain": [
+  "account_settings.add_domain"
+ ],
+ "deliverability.domains.set_branded_subdomain": [
+  "inferred.domains.set_branded_subdomain"
+ ],
+ "deliverability.domains.associate_domain_with_ip_in_flow": [
+  "inferred.domains.assign_dedicated_ip_to_domain"
+ ],
+ "deliverability.domains.choose_dns_setup_method": [
+  "account_settings.set_domain_config_option"
+ ],
+ "deliverability.domains.authenticate_domain_automatically": [
+  "inferred.domains.start_cloudflare_setup"
+ ],
+ "deliverability.domains.view_dns_records": [
+  "account_settings.get_domain_config",
+  "account_settings.get_domain_dns_records"
+ ],
+ "deliverability.domains.delegate_dns_setup": [
+  "inferred.domains.share_domain_authentication"
+ ],
+ "deliverability.domains.verify_domain": [
+  "account_settings.verify_domain_records"
+ ],
+ "deliverability.domains.delete_domain": [
+  "account_settings.delete_domain"
+ ],
+ "deliverability.senders.list_senders": [
+  "account_settings.list_senders"
+ ],
+ "deliverability.senders.create_sender": [
+  "account_settings.create_sender"
+ ],
+ "deliverability.senders.verify_sender": [
+  "inferred.senders.verify_sender_with_code"
+ ],
+ "deliverability.senders.edit_sender": [
+  "account_settings.update_sender"
+ ],
+ "deliverability.senders.api_delete_sender": [
+  "account_settings.delete_sender"
+ ],
+ "deliverability.dedicated_ips.list_dedicated_ips": [
+  "account_settings.list_dedicated_ips",
+  "account_settings.list_active_dedicated_ips"
+ ],
+ "deliverability.dedicated_ips.associate_ip_subdomain": [
+  "inferred.dedicated_ips.associate_domain"
+ ],
+ "deliverability.dedicated_ips.start_auto_warmup": [
+  "inferred.dedicated_ips.enable_auto_warmup"
+ ],
+ "deliverability.dedicated_ips.stop_auto_warmup": [
+  "inferred.dedicated_ips.disable_auto_warmup"
+ ],
+ "deliverability.deliverability_center.view_deliverability_score": [
+  "account_settings.get_deliverability_score",
+  "account_settings.get_deliverability_score_history",
+  "inferred.deliverability.get_recommendations"
+ ],
+ "deliverability.deliverability_center.contact_deliverability_specialists": [
+  "inferred.account.submit_deliverability_support_request"
+ ]
+}

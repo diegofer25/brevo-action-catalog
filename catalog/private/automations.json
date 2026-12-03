@@ -1,0 +1,3797 @@
+[
+ {
+  "id": "automations.list_workflows",
+  "name": "List automations",
+  "kind": "read",
+  "description": "Lists the account's automation workflows (Automations page) with status (active/paused/inactive) and contact counters (started, holding, completed, stopped). Use it to find a workflow id or check a workflow's status.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "optional: return only this workflow (the editor uses it to refresh one row)",
+     "example": 1
+    },
+    "editor": {
+     "type": "string",
+     "description": "optional: 'new' together with workflow_id, as the editor sends it",
+     "example": "new"
+    },
+    "migrated_from_id": {
+     "type": "integer",
+     "description": "optional: 0 with workflow_id, as the editor sends it",
+     "example": 0
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/listing",
+   "query": {
+    "workflow_id": "{{workflow_id}}",
+    "editor": "{{editor}}",
+    "migrated_from_id": "{{migrated_from_id}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "workflows": "workflows",
+   "total": "total_fetched_workflows_count",
+   "first_id": "workflows.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "listWorkflows",
+  "evidence": {
+   "captures": [
+    "c124461",
+    "c131226"
+   ],
+   "ui_path": "Automations (listing, tabs All/Active/Paused/Deactivated are filtered client-side)",
+   "mark": "automations.list_workflows",
+   "replay": "run {} -> 200, listed new workflow 2 zz-agent-automations-tpl-2"
+  },
+  "notes": "No server-side paging or status filter: the status tabs filter the full list in the browser. workflows is null when the account has none. Each item: id, scenario_name, status (inactive/active/paused), active, paused, started_users, holding_users, completed_users, stopped_users, can_activate, premade_id, created_at/updated_at (ms).",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} (empty account -> workflows null, total 0); run {workflow_id:8} after activation",
+   "confirmed_by": "listing returned fixture 8 with status active / active true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_workflow",
+  "name": "Get an automation (triggers and steps)",
+  "kind": "read",
+  "description": "Loads one automation with its trigger(s) and the step graph (actions keyed by step id, linked by next/prev), as the editor does when it opens. Use it to read step ids before editing steps.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows workflows.N.id)",
+     "example": 1
+    }
+   },
+   "required": [
+    "workflow_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "name": "name",
+   "status": "status",
+   "triggers": "triggers",
+   "actions": "actions"
+  },
+  "status": "verified",
+  "public_equivalent": "getWorkflow",
+  "evidence": {
+   "captures": [
+    "c131207"
+   ],
+   "ui_path": "Automations > open an automation (editor)",
+   "mark": "automations.create_workflow_from_template",
+   "replay": "run {workflow_id:2} -> trigger filter list 41, delay 3 Hours, email subject set by the replays below"
+  },
+  "notes": "actions is an object keyed by step id; each step has type (add_delay, send_email, update_contact_attribute...), next, prev, internal_action_id and a payload under a key named like the type. triggers[].trigger_point_id is needed by automations.update_trigger.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read fixture workflow 8 (zz-verify-automations-tpl-1, from template 1) and fixture workflow 9 (zz-verify-automations-custom-1)",
+   "confirmed_by": "returned trigger 1 + steps 2 add_delay/3 send_email; used to confirm all step/trigger writes",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_workflow_audience",
+  "name": "Get the audience settings of an automation",
+  "kind": "read",
+  "description": "Returns the audience settings of an automation: multiple_entry (re-entry allowed), exit_conditions and reset_conditions (present only when set), as the Settings tab reads them.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 1
+    }
+   },
+   "required": [
+    "workflow_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}",
+   "query": {
+    "audience": "true"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "multiple_entry": "multiple_entry",
+   "status": "status",
+   "exit_conditions": "exit_conditions",
+   "reset_conditions": "reset_conditions"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131225"
+   ],
+   "ui_path": "Automations > editor (load)",
+   "mark": "automations.create_workflow_from_template",
+   "replay": "run {workflow_id:2} -> 200 multiple_entry false"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read workflow 8 after save_audience_settings",
+   "confirmed_by": "multiple_entry true, exit_conditions[1 x int] trigger_point_id 4 list 55",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_workflow_description",
+  "name": "Get the readable description of an automation",
+  "kind": "read",
+  "description": "Returns the triggers and steps of an automation with is_active / is_paused flags, the data the editor uses to draw node descriptions.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 1
+    }
+   },
+   "required": [
+    "workflow_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/description",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "is_active": "is_active",
+   "is_paused": "is_paused",
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131214"
+   ],
+   "ui_path": "Automations > editor (load)",
+   "mark": "automations.create_workflow_from_template",
+   "replay": "run {workflow_id:2} -> 200 status inactive"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read workflow 8 before/after pause",
+   "confirmed_by": "status inactive, later is_paused true status pause",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.create_workflow_from_template",
+  "name": "Create an automation from a template",
+  "kind": "write",
+  "description": "Creates a new (inactive) automation from one of Brevo's premade templates (Welcome message, Abandoned cart, Birthday...). Returns the new workflow id; triggers and steps must then be completed (automations.update_trigger, automations.update_step) before it can be activated.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_name": {
+     "type": "string",
+     "description": "name of the new automation",
+     "example": "zz-agent-automations-welcome-2"
+    },
+    "workflow_desc": {
+     "type": "string",
+     "description": "description shown in the listing",
+     "example": "Welcome new subscribers"
+    },
+    "premade_id": {
+     "type": "integer",
+     "description": "template id (automations.list_workflow_templates metadata.N.sub_categories.N.id; 1 = Welcome message)",
+     "example": 1
+    },
+    "premade_lang": {
+     "type": "string",
+     "description": "language of the template content (pt, en, fr, es, de, it)",
+     "example": "en"
+    },
+    "multiple_trigger": {
+     "type": "boolean",
+     "description": "template's multiple_trigger flag (false for most templates)",
+     "example": false
+    }
+   },
+   "required": [
+    "workflow_name",
+    "premade_id"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/create",
+   "body": {
+    "workflow_name": "{{workflow_name}}",
+    "workflow_desc": "{{workflow_desc}}",
+    "multiple_trigger": "{{multiple_trigger}}",
+    "premade_id": "{{premade_id}}",
+    "is_new_editor": true,
+    "premade_lang": "{{premade_lang}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "workflow_id": "scenario_id"
+  },
+  "status": "verified",
+  "public_equivalent": "createWorkflow",
+  "evidence": {
+   "captures": [
+    "c131154"
+   ],
+   "ui_path": "Automations > Create an automation > (template) > Create an automation",
+   "mark": "automations.create_workflow_from_template",
+   "replay": "run {workflow_name:zz-agent-automations-tpl-2, premade_id:1, premade_lang:en} -> scenario_id 2, shown by list_workflows"
+  },
+  "notes": "The template's email steps get a copy of an 'Automation Template' email template (template_id in get_workflow actions). The UI also fires POST workflow/sendEvent (analytics, returns status false); not needed.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "premade_id 1 lang en, name zz-verify-automations-tpl-1",
+   "confirmed_by": "scenario_id 8; list_workflows and get_workflow show it with delay + send_email steps",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.update_trigger",
+  "name": "Configure an automation trigger",
+  "kind": "write",
+  "description": "Sets the filter of an automation's entry trigger, e.g. which contact list the 'Contact added to list' trigger watches.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 1
+    },
+    "trigger_point_id": {
+     "type": "integer",
+     "description": "trigger id (automations.get_workflow triggers.N.trigger_point_id)",
+     "example": 1
+    },
+    "event_name": {
+     "type": "string",
+     "description": "trigger event (automations.get_workflow triggers.N.event_name, e.g. added_to_lists, removed_from_lists)",
+     "example": "added_to_lists"
+    },
+    "source": {
+     "type": "string",
+     "description": "trigger source (triggers.N.source, e.g. contacts)",
+     "example": "contacts"
+    },
+    "internal_action_id": {
+     "type": "integer",
+     "description": "triggers.N.internal_action_id (1 for list triggers)",
+     "example": 1
+    },
+    "filter_data": {
+     "type": "array",
+     "description": "for list triggers: [{id: list id, name: list name}] (lists_segments.list_lists)",
+     "example": [
+      {
+       "id": 41,
+       "name": "zz-agent-automations-list-1"
+      }
+     ]
+    }
+   },
+   "required": [
+    "workflow_id",
+    "trigger_point_id",
+    "event_name",
+    "source",
+    "internal_action_id",
+    "filter_data"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/update/trigger",
+   "body": {
+    "trigger_point_id": "{{trigger_point_id}}",
+    "workflow_id": "{{workflow_id}}",
+    "trigger_point_type": "start_workflow",
+    "internal_action_id": "{{internal_action_id}}",
+    "source": "{{source}}",
+    "event_name": "{{event_name}}",
+    "filter_data": "{{filter_data}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": "updateWorkflow",
+  "evidence": {
+   "captures": [
+    "c134822"
+   ],
+   "ui_path": "Automation editor > trigger node > select list > Next",
+   "mark": "automations.update_trigger",
+   "replay": "run on workflow 2 with list 41 -> status true; get_workflow shows filter_data list 41, is_complete true"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "set trigger 1 of workflow 8 to list 55 (fixture list)",
+   "confirmed_by": "get_workflow trigger filter_data [{id:55}], is_complete true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.update_delay_step",
+  "name": "Set the wait time of a delay step",
+  "kind": "write",
+  "description": "Changes how long a 'Time delay' step of an automation waits before the next step.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 1
+    },
+    "step_id": {
+     "type": "integer",
+     "description": "id of the add_delay step (automations.get_workflow actions key)",
+     "example": 2
+    },
+    "delay": {
+     "type": "string",
+     "description": "amount, as a string",
+     "example": "1"
+    },
+    "unit": {
+     "type": "string",
+     "description": "Minutes, Hours, Days, Weeks or Months",
+     "example": "Days"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "step_id",
+    "delay",
+    "unit"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step",
+   "body": {
+    "step_id": "{{step_id}}",
+    "step_name": "add_delay",
+    "step_type": "",
+    "add_delay": {
+     "wait_for": [
+      {
+       "delay": "{{delay}}",
+       "unit": "{{unit}}"
+      }
+     ]
+    },
+    "workflowId": "{{workflow_id}}",
+    "internal_action_id": 2,
+    "is_condition": true
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": "updateWorkflow",
+  "evidence": {
+   "captures": [
+    "c135433"
+   ],
+   "ui_path": "Automation editor > Time delay node > days > Next",
+   "mark": "automations.update_step",
+   "replay": "run {workflow_id:2,step_id:2,delay:'3',unit:'Hours'} -> get_workflow delay_in_seconds 10800"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "step 2 of workflow 8 -> 5 Hours",
+   "confirmed_by": "get_workflow delay_in_seconds 18000",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.update_send_email_step",
+  "name": "Configure a send-email step",
+  "kind": "write",
+  "description": "Sets the email a 'Send an email' step sends: template, subject, sender, preview text. The template's own subject/sender are updated separately by the UI (unified-templates PUT).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 1
+    },
+    "step_id": {
+     "type": "integer",
+     "description": "id of the send_email step (automations.get_workflow actions key)",
+     "example": 3
+    },
+    "template_id": {
+     "type": "integer",
+     "description": "email template id (actions.N.send_email.template_id, or templates_content.list_templates)",
+     "example": 36
+    },
+    "template_name": {
+     "type": "string",
+     "description": "template name",
+     "example": "Automation Template - Welcome mail"
+    },
+    "subject": {
+     "type": "string",
+     "description": "subject line (Brevo template language allowed)",
+     "example": "Welcome {{ contact.FIRSTNAME | default : '' }}"
+    },
+    "from_name": {
+     "type": "string",
+     "description": "sender name",
+     "example": "ACME"
+    },
+    "from_email": {
+     "type": "string",
+     "description": "sender id as a string (marketing-campaign senders, '1' = account default sender)",
+     "example": "1"
+    },
+    "preview_text": {
+     "type": "string",
+     "description": "preheader",
+     "example": ""
+    }
+   },
+   "required": [
+    "workflow_id",
+    "step_id",
+    "template_id",
+    "subject",
+    "from_name",
+    "from_email"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step",
+   "body": {
+    "step_id": "{{step_id}}",
+    "step_name": "send_email",
+    "step_type": "",
+    "send_email": {
+     "template_id": "{{template_id}}",
+     "type": "automation_template",
+     "subject": "{{subject}}",
+     "from_name": "{{from_name}}",
+     "from_email": "{{from_email}}",
+     "preview_text": "{{preview_text}}",
+     "update_form": "",
+     "utm_campaign": "",
+     "tags": null,
+     "unsub_id": "",
+     "custom_reply_address": "",
+     "event_data": "email_no_variables",
+     "template_name": "{{template_name}}"
+    },
+    "workflowId": "{{workflow_id}}",
+    "internal_action_id": 1,
+    "source": "messaging"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": "updateWorkflow",
+  "evidence": {
+   "captures": [
+    "c137079",
+    "c137129"
+   ],
+   "ui_path": "Automation editor > Send an email node > Confirm",
+   "mark": "automations.update_step_send_email",
+   "replay": "run on workflow 2 step 3 template 38 subject 'zz-agent welcome' -> get_workflow shows subject and sender"
+  },
+  "notes": "Nothing is sent: it only configures the step. The UI also PUTs unified-templates.brevo.com/email/templates/{id} with the same subject/sender (see templates_content actions).",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "step 3 of workflow 8: template 55, subject 'zz-verify-automations subject', sender 1, preview",
+   "confirmed_by": "get_workflow send_email subject/from_name/preview_text updated",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.rename_workflow",
+  "name": "Rename an automation",
+  "kind": "write",
+  "description": "Changes the name of an automation (editor title menu > Rename).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 2
+    },
+    "workflow_name": {
+     "type": "string",
+     "description": "new name",
+     "example": "zz-agent-automations-renamed"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "workflow_name"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/metadata",
+   "body": {
+    "workflowId": "{{workflow_id}}",
+    "workflow_name": "{{workflow_name}}",
+    "new_editor": true
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": "updateWorkflow",
+  "evidence": {
+   "captures": [
+    "c142318"
+   ],
+   "ui_path": "Automation editor > name dropdown > Rename",
+   "mark": "automations.rename_workflow",
+   "replay": "run {workflow_id:2, workflow_name:zz-agent-automations-tpl-2-renamed} -> status true; list_workflows shows the new scenario_name"
+  },
+  "notes": "workflowId is sent as a string by the UI; the template passes the input as given (integer worked).",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "rename 8 -> zz-verify-automations-tpl-1-renamed",
+   "confirmed_by": "get_workflow and list_workflow_names show new name",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.save_audience_settings",
+  "name": "Save entry and exit settings of an automation",
+  "kind": "write",
+  "description": "Saves the audience settings of an automation (Settings tab): whether contacts can re-enter after leaving, exit conditions (e.g. contact removed from a list) and restart conditions.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 2
+    },
+    "multiple_entry": {
+     "type": "boolean",
+     "description": "allow contacts to re-enter after they exit",
+     "example": true
+    },
+    "exit_conditions": {
+     "type": "array",
+     "description": "[] or items like {workflow_id:'<id as string>', trigger_point_type:'exit_workflow', source:'contacts', event_name:'removed_from_lists', filter_data:[{id:<list id>,name:'<list name>'}]}. Existing ones read back from automations.get_workflow triggers with trigger_point_type exit_workflow carry trigger_point_id.",
+     "example": [
+      {
+       "workflow_id": "2",
+       "trigger_point_type": "exit_workflow",
+       "source": "contacts",
+       "event_name": "removed_from_lists",
+       "filter_data": [
+        {
+         "id": 41,
+         "name": "zz-agent-automations-list-1"
+        }
+       ]
+      }
+     ]
+    },
+    "reset_conditions": {
+     "type": "array",
+     "description": "[] or restart conditions, same shape with trigger_point_type reset_workflow (assumed, not captured)",
+     "example": []
+    }
+   },
+   "required": [
+    "workflow_id",
+    "multiple_entry",
+    "exit_conditions",
+    "reset_conditions"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/audience-management",
+   "body": {
+    "workflow_id": "{{workflow_id}}",
+    "exit_conditions": "{{exit_conditions}}",
+    "reset_conditions": "{{reset_conditions}}",
+    "multiple_entry": "{{multiple_entry}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status",
+   "exit_trigger_point_ids": "exit_trigger_point_id"
+  },
+  "status": "verified",
+  "public_equivalent": "updateWorkflow",
+  "evidence": {
+   "captures": [
+    "c144345",
+    "c146160"
+   ],
+   "ui_path": "Automation editor > Settings > Audience entry and exit > Save conditions",
+   "mark": "automations.save_audience_settings",
+   "replay": "run on workflow 2 with multiple_entry true and one removed_from_lists exit condition -> exit_trigger_point_id [4]; get_workflow_audience shows multiple_entry true and exit_conditions[0].trigger_point_id 4"
+  },
+  "notes": "The whole set is replaced each time: send all exit/reset conditions you want to keep.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8 multiple_entry true + removed_from_lists exit on list 55",
+   "confirmed_by": "exit_trigger_point_id [1 x int]; get_workflow_audience shows it",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_channel_performance",
+  "name": "Get automation performance by channel",
+  "kind": "read",
+  "description": "Sent, delivered, opens, clicks, unsubscribes, bounces of one automation per channel (email, sms, whatsapp, push) over a period: the Overview of the automation report.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 2
+    },
+    "from": {
+     "type": "string",
+     "description": "period start, ISO 8601 UTC (the UI defaults to the last 30 days)",
+     "example": "2026-11-02T00:00:00.000Z"
+    },
+    "to": {
+     "type": "string",
+     "description": "period end, ISO 8601 UTC",
+     "example": "2026-12-02T23:59:59.000Z"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "from",
+    "to"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/reporting/channel-performance",
+   "query": {
+    "workflowId": "{{workflow_id}}",
+    "from": "{{from}}",
+    "to": "{{to}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "channels": "channels"
+  },
+  "status": "verified",
+  "public_equivalent": "getWorkflowMetrics",
+  "evidence": {
+   "captures": [
+    "c148837",
+    "c150053"
+   ],
+   "ui_path": "Automations > automation > Activity > See full report > Overview",
+   "mark": "automations.report_overview",
+   "replay": "run on workflow 2, last month -> 200 channels email/sms/whatsapp/push"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8, last 30 days",
+   "confirmed_by": "email channel row with template 55, counters 0 (plausible, test sends not counted)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_breakdown_by_step",
+  "name": "Get automation report by step",
+  "kind": "read",
+  "description": "Per-step figures of one automation (contacts entered/exited, exit rate, sends, opens, clicks...) over a period.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 2
+    },
+    "from": {
+     "type": "string",
+     "description": "period start, ISO 8601 UTC (the UI defaults to the last 30 days)",
+     "example": "2026-11-02T00:00:00.000Z"
+    },
+    "to": {
+     "type": "string",
+     "description": "period end, ISO 8601 UTC",
+     "example": "2026-12-02T23:59:59.000Z"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "from",
+    "to"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/reporting/breakdown-by-step",
+   "query": {
+    "workflowId": "{{workflow_id}}",
+    "from": "{{from}}",
+    "to": "{{to}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "steps": "steps"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c150061",
+    "c150625"
+   ],
+   "ui_path": "Automations > automation > Activity > See full report > Contacts",
+   "mark": "automations.report_contacts",
+   "replay": "run on workflow 2 -> 200 steps"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8, last 30 days",
+   "confirmed_by": "steps 2 and 3 with zero counters",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_breakdown_by_domain",
+  "name": "Get automation email report by recipient domain",
+  "kind": "read",
+  "description": "Email results of one automation grouped by recipient domain (example.com, ...), as the Opens/Clicks tabs show.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 2
+    },
+    "from": {
+     "type": "string",
+     "description": "period start, ISO 8601 UTC (the UI defaults to the last 30 days)",
+     "example": "2026-11-02T00:00:00.000Z"
+    },
+    "to": {
+     "type": "string",
+     "description": "period end, ISO 8601 UTC",
+     "example": "2026-12-02T23:59:59.000Z"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "from",
+    "to"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/reporting/breakdown-by-domain",
+   "query": {
+    "workflowId": "{{workflow_id}}",
+    "from": "{{from}}",
+    "to": "{{to}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "domains": "domains"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c150056",
+    "c150344"
+   ],
+   "ui_path": "Automations > automation > Activity > See full report > Opens",
+   "mark": "automations.report_opens",
+   "replay": "run on workflow 2 -> 200 domains []"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8, last 30 days",
+   "confirmed_by": "domains [] available true (no real sends)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_breakdown_by_device",
+  "name": "Get automation email clicks by device",
+  "kind": "read",
+  "description": "Email engagement of one automation grouped by device type over a period.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 2
+    },
+    "from": {
+     "type": "string",
+     "description": "period start, ISO 8601 UTC (the UI defaults to the last 30 days)",
+     "example": "2026-11-02T00:00:00.000Z"
+    },
+    "to": {
+     "type": "string",
+     "description": "period end, ISO 8601 UTC",
+     "example": "2026-12-02T23:59:59.000Z"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "from",
+    "to"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/reporting/breakdown-by-device",
+   "query": {
+    "workflowId": "{{workflow_id}}",
+    "from": "{{from}}",
+    "to": "{{to}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "devices": "devices"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c150342"
+   ],
+   "ui_path": "Automations > automation > Activity > See full report > Clicks",
+   "mark": "automations.report_clicks",
+   "replay": "run on workflow 2 -> 200 devices []"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8, last 30 days",
+   "confirmed_by": "devices [] available true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_breakdown_by_link",
+  "name": "Get automation clicks by link",
+  "kind": "read",
+  "description": "Clicks of one automation per link over a period, for a channel.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 2
+    },
+    "from": {
+     "type": "string",
+     "description": "period start, ISO 8601 UTC (the UI defaults to the last 30 days)",
+     "example": "2026-11-02T00:00:00.000Z"
+    },
+    "to": {
+     "type": "string",
+     "description": "period end, ISO 8601 UTC",
+     "example": "2026-12-02T23:59:59.000Z"
+    },
+    "channel": {
+     "type": "string",
+     "description": "email (UI default) or sms",
+     "example": "email"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "from",
+    "to"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/reporting/breakdown-by-link",
+   "query": {
+    "workflowId": "{{workflow_id}}",
+    "from": "{{from}}",
+    "to": "{{to}}",
+    "channel": "{{channel}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "links": "links"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c150343"
+   ],
+   "ui_path": "Automations > automation > Activity > See full report > Clicks",
+   "mark": "automations.report_clicks",
+   "replay": "run on workflow 2 channel email -> 200 links []"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8, channel email",
+   "confirmed_by": "links [] available true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_unsubscribes_report",
+  "name": "Get automation unsubscribes and spam complaints",
+  "kind": "read",
+  "description": "Unsubscribe and spam complaint counts and rates of one automation over a period.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 2
+    },
+    "from": {
+     "type": "string",
+     "description": "period start, ISO 8601 UTC (the UI defaults to the last 30 days)",
+     "example": "2026-11-02T00:00:00.000Z"
+    },
+    "to": {
+     "type": "string",
+     "description": "period end, ISO 8601 UTC",
+     "example": "2026-12-02T23:59:59.000Z"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "from",
+    "to"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/reporting/unsubscribes",
+   "query": {
+    "workflowId": "{{workflow_id}}",
+    "from": "{{from}}",
+    "to": "{{to}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "unsubscribes": "unsubscribes",
+   "unsubscribe_rate": "unsubscribe_rate"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c151199"
+   ],
+   "ui_path": "Automations > automation > Activity > See full report > Unsubscribed",
+   "mark": "automations.report_unsubscribed",
+   "replay": "run on workflow 2, last month -> 200 unsubscribes 0"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8, last 30 days",
+   "confirmed_by": "unsubscribes 0, spam_complaints 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.list_workflow_steps",
+  "name": "List the steps of automations (report filter)",
+  "kind": "read",
+  "description": "Lists the steps (id, readable name, type) and start/exit/reset points of one automation, used by the report step filter.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 2
+    }
+   },
+   "required": [
+    "workflow_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/getAllSteps",
+   "query": {
+    "workflow": "{{workflow_id}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "steps": "steps",
+   "workflows": "workflows"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c148830"
+   ],
+   "ui_path": "Automations > automation > Activity > See full report",
+   "mark": "automations.get_workflow_report",
+   "replay": "run {workflow_id:2} -> steps 2 (Time delay) and 3 (Send Email) with sid 2"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8",
+   "confirmed_by": "steps 2 Time delay -> 3 Send Email, sid 8",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_step_stats",
+  "name": "Get the contact counts of each automation step",
+  "kind": "read",
+  "description": "Number of contacts that went through each trigger and step of an automation in a period, plus email metrics for send-email steps: the Activity tab of the editor.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 2
+    },
+    "from_date": {
+     "type": "string",
+     "description": "ISO 8601 UTC start",
+     "example": "2026-12-02T03:00:00Z"
+    },
+    "to_date": {
+     "type": "string",
+     "description": "ISO 8601 UTC end",
+     "example": "2026-12-03T02:59:59Z"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "from_date",
+    "to_date"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/steps-stats",
+   "query": {
+    "from_date": "{{from_date}}",
+    "to_date": "{{to_date}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "is_stats_empty": "is_stats_empty",
+   "triggers": "triggers",
+   "actions": "actions"
+  },
+  "status": "verified",
+  "public_equivalent": "getWorkflowMetrics",
+  "evidence": {
+   "captures": [
+    "c148112"
+   ],
+   "ui_path": "Automation editor > Activity",
+   "mark": "automations.get_workflow_activity",
+   "replay": "run on workflow 2 -> 200 is_stats_empty true, trigger 1 contact_count 0"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8, 2 days window",
+   "confirmed_by": "is_stats_empty true, trigger 1 + actions 2,3 counts 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.set_workflow_status",
+  "name": "Activate, pause or resume an automation",
+  "kind": "write",
+  "description": "Changes the status of an automation: 'active' starts (or resumes) it so new contacts enter, 'pause' pauses it (contacts stay where they are). Use automations.get_activation_status first to check can_activate.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 2
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "active",
+      "pause",
+      "inactive"
+     ],
+     "description": "active = activate/resume, pause = pause; inactive = deactivate (seen in the app code, not captured)",
+     "example": "active"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "status"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/status",
+   "body": {
+    "status": "{{status}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": "updateWorkflowStatus",
+  "evidence": {
+   "captures": [
+    "c159089",
+    "c160103"
+   ],
+   "ui_path": "Automations > row Play/Pause button > confirm (Activate automation / Pause automation)",
+   "mark": "automations.activate_workflow_confirm / automations.pause_workflow",
+   "replay": "run {workflow_id:2,status:active} -> list_workflows active true; run {status:pause} -> get_workflow_description is_paused true, status pause"
+  },
+  "notes": "Activation does not send anything by itself, but once active every contact matching the trigger (e.g. added to the trigger list) enters and receives the steps' messages. Fails when the workflow is incomplete (can_activate false). The UI also fires POST workflow/sendEvent (analytics).",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8 (trigger = empty fixture list 55): active, then pause",
+   "confirmed_by": "list_workflows active true; get_workflow_description is_paused true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_activation_status",
+  "name": "Check whether an automation can be activated",
+  "kind": "read",
+  "description": "Returns whether an automation can be activated and which triggers/actions/conditions are incomplete, as the Activate dialog checks before activation.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 2
+    }
+   },
+   "required": [
+    "workflow_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/activatestatus",
+   "query": {
+    "with_name": "true"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "can_activate": "can_activate",
+   "status": "status",
+   "incomplete_triggers": "triggers",
+   "incomplete_actions": "actions"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c158606"
+   ],
+   "ui_path": "Automations > row Play button (Activate automation? dialog)",
+   "mark": "automations.activate_workflow",
+   "replay": "run {workflow_id:2} -> can_activate true, status pause"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8 after configuration",
+   "confirmed_by": "can_activate true, no incomplete triggers/actions",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.duplicate_workflow",
+  "name": "Duplicate an automation",
+  "kind": "write",
+  "description": "Copies an automation (triggers, steps, settings) into a new inactive automation named '[COPY]<original name>'. Returns the new id.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation to copy (automations.list_workflows)",
+     "example": 2
+    }
+   },
+   "required": [
+    "workflow_id"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/cloneScenario",
+   "body": {
+    "id": "{{workflow_id}}",
+    "new_editor": true
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "workflow_id": "workflow_id",
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c160835"
+   ],
+   "ui_path": "Automations > row menu > Duplicate",
+   "mark": "automations.duplicate_workflow",
+   "replay": "run {workflow_id:2} -> workflow_id 6 named [COPY]zz-agent-automations-tpl-2-renamed in list_workflows"
+  },
+  "notes": "The copy's name is the original prefixed with '[COPY]'; rename it with automations.rename_workflow.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "clone workflow 8",
+   "confirmed_by": "workflow_id 10 '[COPY]zz-verify-automations-tpl-1-renamed' in list_workflow_names",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.list_active_contacts",
+  "name": "List contacts currently in automations",
+  "kind": "read",
+  "description": "Lists the contacts currently inside automations (Automation logs > Contacts in scenario), with the step they are waiting on; filter by automation, step and date range.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "page size (UI 10)",
+     "example": 10
+    },
+    "offset": {
+     "type": "integer",
+     "description": "rows to skip",
+     "example": 0
+    },
+    "from_date": {
+     "type": "string",
+     "description": "ISO 8601 UTC start",
+     "example": "2026-11-25T00:00:00.000Z"
+    },
+    "to_date": {
+     "type": "string",
+     "description": "ISO 8601 UTC end",
+     "example": "2026-12-02T23:59:59.000Z"
+    },
+    "workflow_id": {
+     "type": "integer",
+     "description": "optional automation filter (query name assumed from the inferred endpoint, not captured)",
+     "example": 1
+    }
+   },
+   "required": [
+    "limit",
+    "offset",
+    "from_date",
+    "to_date"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/log/activecontacts",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}",
+    "from_date": "{{from_date}}",
+    "to_date": "{{to_date}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "count": "active_contact_count",
+   "contacts": "active_contact_list",
+   "scenarios": "scenarios"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c163722"
+   ],
+   "ui_path": "Automations > row menu > Access logs > Contacts in scenario",
+   "mark": "automations.list_active_contacts",
+   "replay": "run last 8 days -> 200 active_contact_count 0"
+  },
+  "notes": "active_contact_list is null when empty. workflow_id filter not exposed in the template because it was not captured (the account had no contacts in automations).",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "limit 10, 25-11 to 03-12",
+   "confirmed_by": "active_contact_count 0, scenarios include fixture 8",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.list_scenario_logs",
+  "name": "List automation logs (events per contact)",
+  "kind": "read",
+  "description": "Lists the automation log (Automation logs > Scenario logs): which contact did what in which automation step, within a date range, paginated. Also returns all scenarios and steps for the filters.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ch_start": {
+     "type": "integer",
+     "description": "offset for paging (0 first page; next pages use the returned ch_start)",
+     "example": 0
+    },
+    "count": {
+     "type": "integer",
+     "description": "page size (UI 10)",
+     "example": 10
+    },
+    "fromDate": {
+     "type": "string",
+     "description": "start date DD-MM-YYYY",
+     "example": "25-11-2026"
+    },
+    "toDate": {
+     "type": "string",
+     "description": "end date DD-MM-YYYY",
+     "example": "02-12-2026"
+    }
+   },
+   "required": [
+    "ch_start",
+    "count",
+    "fromDate",
+    "toDate"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://automation.brevo.com/default/getEventData",
+   "body": {
+    "ch_start": "{{ch_start}}",
+    "count": "{{count}}",
+    "fromDate": "{{fromDate}}",
+    "toDate": "{{toDate}}",
+    "editor": "old"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "count": "event_logs_count",
+   "logs": "event_logs_list",
+   "scenarios": "scenarios"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c162976"
+   ],
+   "ui_path": "Automations > row menu > Access logs > Scenario logs",
+   "mark": "automations.list_workflow_logs",
+   "replay": "run {ch_start:0,count:10,fromDate:25-11-2026,toDate:03-12-2026} -> 200 event_logs_count 0, scenarios include new workflow 4"
+  },
+  "notes": "Served by the legacy automation.brevo.com (Sails) backend from an iframe; origin header is https://app.brevo.com. editor 'old' is sent literally by the UI even for new-editor workflows.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ch_start 0 count 10, 25-11-2026..03-12-2026",
+   "confirmed_by": "event_logs_count 3 incl. '[Testar] E-mail ... foi enviado' for fixture contact on workflow 8",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.list_all_steps",
+  "name": "List every automation with its steps",
+  "kind": "read",
+  "description": "Returns all automations (id, name) and all their steps, start, exit and reset points: the data behind the automation/step filters of the logs pages.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://automation.brevo.com/scenarios/getAllSteps",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "scenarios": "scenarios",
+   "steps": "steps"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c162974",
+    "c163758"
+   ],
+   "ui_path": "Automations > Logs (filters)",
+   "mark": "automations.list_workflow_logs",
+   "replay": "run {} -> 200 scenarios incl. workflow 4 created minutes before"
+  },
+  "notes": "Legacy automation.brevo.com host. For one automation use automations.list_workflow_steps.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} before (null) and after creating fixtures",
+   "confirmed_by": "scenarios 8 and 9 with their steps",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.list_event_log_categories",
+  "name": "List event log categories",
+  "kind": "read",
+  "description": "Lists the event categories of the Event logs page (custom events, tracking, commerce, marketing, conversations, deals) with their sources.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://events-management-http.brevo.com/categories",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "categories": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c164198"
+   ],
+   "ui_path": "Automations > Logs > Show event logs (Event logs page)",
+   "mark": "automations.list_event_logs",
+   "replay": "run {} -> 200 categories all/custom_events/tracking/commerce/marketing/conversations/deals"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "categories all/custom_events/tracking/...",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.list_category_events",
+  "name": "List event names of an event-log category",
+  "kind": "read",
+  "description": "Lists the sources and event names seen in one event category in a date range (filters of the Event logs page).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string",
+     "description": "category_key from automations.list_event_log_categories (custom_events, tracking, commerce, marketing, conversations, deals)",
+     "example": "custom_events"
+    },
+    "start_date": {
+     "type": "string",
+     "description": "YYYY-MM-DD",
+     "example": "2026-10-04"
+    },
+    "end_date": {
+     "type": "string",
+     "description": "YYYY-MM-DD",
+     "example": "2026-12-02"
+    }
+   },
+   "required": [
+    "category",
+    "start_date",
+    "end_date"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://events-management-http.brevo.com/category/{category}",
+   "query": {
+    "start_date": "{{start_date}}",
+    "end_date": "{{end_date}}",
+    "include_filters": "true"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "sources": "data.sources"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c164200"
+   ],
+   "ui_path": "Event logs > Custom events tab",
+   "mark": "automations.list_event_logs",
+   "replay": "run {category:custom_events,...} -> custom source with zz_verify_api_event, zz_verify_api_batch"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "category custom_events, 2026-10-04..2026-12-03",
+   "confirmed_by": "custom source with zz_verify_api_batch / zz_verify_api_event",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.search_event_logs",
+  "name": "Search the event log",
+  "kind": "read",
+  "description": "Searches contact events (custom events, website tracking, commerce, marketing...) by source and date range, paginated: the Event logs page used to debug automation triggers.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sources": {
+     "type": "array",
+     "description": "[{name, family_key}] from automations.list_category_events data.sources",
+     "example": [
+      {
+       "name": "custom",
+       "family_key": "unified"
+      }
+     ]
+    },
+    "from_date": {
+     "type": "string",
+     "description": "ISO 8601",
+     "example": "2026-10-04T03:00:00.000Z"
+    },
+    "to_date": {
+     "type": "string",
+     "description": "ISO 8601",
+     "example": "2026-12-03T02:59:59.999Z"
+    },
+    "page_num": {
+     "type": "integer",
+     "description": "1-based page",
+     "example": 1
+    },
+    "page_size": {
+     "type": "integer",
+     "description": "rows per page (UI 50)",
+     "example": 50
+    }
+   },
+   "required": [
+    "sources",
+    "from_date",
+    "to_date",
+    "page_num",
+    "page_size"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://events-management-http.brevo.com/event-logs/search",
+   "body": {
+    "sources": "{{sources}}",
+    "from_date": "{{from_date}}",
+    "to_date": "{{to_date}}",
+    "page_num": "{{page_num}}",
+    "page_size": "{{page_size}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "events": "events",
+   "pagination": "pagination"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c164202"
+   ],
+   "ui_path": "Automations > Logs > Show event logs",
+   "mark": "automations.list_event_logs",
+   "replay": "run custom source, page_size 5 -> zz_verify_api_batch events"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "source custom/unified, page_size 5",
+   "confirmed_by": "events of type zz_verify_api_batch returned",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.create_custom_workflow",
+  "name": "Create a blank automation",
+  "kind": "write",
+  "description": "Creates an empty, inactive automation (Create an automation > Create from scratch). Add its entry trigger with automations.add_trigger and steps with automations.add_step.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_name": {
+     "type": "string",
+     "description": "name (the UI sends 'Automação' and the server appends ' #<id>')",
+     "example": "zz-agent-automations-custom-2"
+    },
+    "workflow_desc": {
+     "type": "string",
+     "description": "description",
+     "example": ""
+    }
+   },
+   "required": [
+    "workflow_name"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/createcustom",
+   "body": {
+    "workflow_name": "{{workflow_name}}",
+    "workflow_desc": "{{workflow_desc}}",
+    "multiple_trigger": false,
+    "is_default": true
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "workflow_id": "workflow_id"
+  },
+  "status": "verified",
+  "public_equivalent": "createWorkflow",
+  "evidence": {
+   "captures": [
+    "c165899"
+   ],
+   "ui_path": "Automations > Create an automation > Create from scratch",
+   "mark": "automations.create_custom_workflow",
+   "replay": "run {workflow_name:zz-agent-automations-custom-2} -> workflow_id 5; get_workflow shows it"
+  },
+  "notes": "With is_default true the server appends ' #<id>' to the name: replay 'zz-agent-automations-custom-2' became 'zz-agent-automations-custom-2 #5'. Rename afterwards with automations.rename_workflow if needed.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "name zz-verify-automations-custom-1",
+   "confirmed_by": "workflow_id 9 named 'zz-verify-automations-custom-1 #9' in list_workflows",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.add_trigger",
+  "name": "Add an entry trigger to an automation",
+  "kind": "write",
+  "description": "Adds an entry trigger (start point) of a given type to an automation, e.g. 'Contact added to list'. Then set its filter with automations.update_trigger using the returned start_point_id as trigger_point_id.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 4
+    },
+    "trigger_name": {
+     "type": "string",
+     "description": "trigger event name (automations.get_trigger_and_action_types trigger_categories.*.N.action_type / key, e.g. added_to_lists, removed_from_lists, contact_in_segment)",
+     "example": "added_to_lists"
+    },
+    "internal_action_id": {
+     "type": "integer",
+     "description": "internal_action_id of that trigger in automations.get_trigger_and_action_types (1 for list triggers)",
+     "example": 1
+    },
+    "source": {
+     "type": "string",
+     "description": "trigger source (contacts, forms, email, website...)",
+     "example": "contacts"
+    },
+    "multiple_entry": {
+     "type": "boolean",
+     "description": "allow re-entry",
+     "example": false
+    }
+   },
+   "required": [
+    "workflow_id",
+    "trigger_name",
+    "internal_action_id",
+    "source"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/trigger",
+   "query": {
+    "platform": "web"
+   },
+   "body": {
+    "trigger_name": "{{trigger_name}}",
+    "multiple_entry": "{{multiple_entry}}",
+    "internal_action_id": "{{internal_action_id}}",
+    "source": "{{source}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "trigger_point_id": "start_point_id"
+  },
+  "status": "verified",
+  "public_equivalent": "updateWorkflow",
+  "evidence": {
+   "captures": [
+    "c166831"
+   ],
+   "ui_path": "Automation editor (blank) > Triggers > Contact added to list",
+   "mark": "automations.add_trigger",
+   "replay": "run on workflow 5 added_to_lists -> start_point_id 1, then update_trigger list 41 -> get_workflow trigger complete"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 9 added_to_lists / contacts / 1",
+   "confirmed_by": "start_point_id 1; get_workflow trigger 1 added_to_lists",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.add_step",
+  "name": "Add a step to an automation",
+  "kind": "write",
+  "description": "Inserts a new, unconfigured step (action, delay or condition) into an automation between two steps. Configure it afterwards (e.g. automations.update_contact_attribute_step, automations.update_delay_step, automations.update_send_email_step).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 4
+    },
+    "type": {
+     "type": "string",
+     "description": "step type (automations.get_trigger_and_action_types action_categories.*.N.action_type: update_contact_attribute, add_delay, send_email, add_to_list...)",
+     "example": "update_contact_attribute"
+    },
+    "internal_action_id": {
+     "type": "integer",
+     "description": "internal_action_id of that type (8 update_contact_attribute, 2 add_delay, 1 send_email)",
+     "example": 8
+    },
+    "source": {
+     "type": "string",
+     "description": "source of that type (contacts, messaging, '' for delay)",
+     "example": "contacts"
+    },
+    "is_condition": {
+     "type": "boolean",
+     "description": "true for delays/conditions (as in the type's data)",
+     "example": false
+    },
+    "next": {
+     "type": "integer",
+     "description": "id of the step that will follow (0 = end)",
+     "example": 0
+    },
+    "prev": {
+     "type": "integer",
+     "description": "id of the step before (null right after the trigger)",
+     "example": null
+    }
+   },
+   "required": [
+    "workflow_id",
+    "type",
+    "internal_action_id",
+    "source",
+    "is_condition",
+    "next"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step",
+   "query": {
+    "platform": "web"
+   },
+   "body": {
+    "next": "{{next}}",
+    "prev": "{{prev}}",
+    "type": "{{type}}",
+    "internal_action_id": "{{internal_action_id}}",
+    "is_condition": "{{is_condition}}",
+    "source": "{{source}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "step_id": "step_id"
+  },
+  "status": "verified",
+  "public_equivalent": "updateWorkflow",
+  "evidence": {
+   "captures": [
+    "c170537"
+   ],
+   "ui_path": "Automation editor > Actions > Update contact attribute",
+   "mark": "automations.add_step",
+   "replay": "run on workflow 5 type update_contact_attribute, prev null, next 0 -> step_id 2"
+  },
+  "notes": "prev null was sent for the first step after the trigger; when omitted the key is dropped (check replay).",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 9 update_contact_attribute, prev null next 0",
+   "confirmed_by": "step_id 2 in get_workflow",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.update_contact_attribute_step",
+  "name": "Configure an update-contact-attribute step",
+  "kind": "write",
+  "description": "Sets which contact attribute an 'Update contact attribute' step changes and to which value.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 4
+    },
+    "step_id": {
+     "type": "integer",
+     "description": "step id (automations.add_step step_id or get_workflow actions key)",
+     "example": 2
+    },
+    "name": {
+     "type": "string",
+     "description": "attribute name (automations.list_contact_attributes field)",
+     "example": "NOME"
+    },
+    "type": {
+     "type": "string",
+     "description": "attribute data type (text, number, date, boolean, category)",
+     "example": "text"
+    },
+    "value": {
+     "description": "new value",
+     "example": "zz-agent-automations-name"
+    }
+   },
+   "required": [
+    "workflow_id",
+    "step_id",
+    "name",
+    "type",
+    "value"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step",
+   "body": {
+    "step_id": "{{step_id}}",
+    "step_name": "update_contact_attribute",
+    "step_type": "",
+    "update_contact_attribute": {
+     "attribute_action": "update_attribute_value",
+     "type": "{{type}}",
+     "name": "{{name}}",
+     "value": "{{value}}"
+    },
+    "workflowId": "{{workflow_id}}",
+    "internal_action_id": 8,
+    "is_condition": false,
+    "source": "contacts"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": "updateWorkflow",
+  "evidence": {
+   "captures": [
+    "c170931"
+   ],
+   "ui_path": "Automation editor > Update contact attribute node > attribute + New value > Save",
+   "mark": "automations.add_step",
+   "replay": "run workflow 5 step 2 SOBRENOME='zz-agent-replay' -> get_workflow shows update_contact_attribute name SOBRENOME value zz-agent-replay"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 9 step 2 SOBRENOME=zz-verify-automations-val",
+   "confirmed_by": "get_workflow step 2 payload shows name/value",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.duplicate_step",
+  "name": "Duplicate an automation step",
+  "kind": "write",
+  "description": "Copies a step (with its configuration) and inserts the copy right after it.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 4
+    },
+    "step_id": {
+     "type": "integer",
+     "description": "step to copy (automations.get_workflow actions key)",
+     "example": 2
+    }
+   },
+   "required": [
+    "workflow_id",
+    "step_id"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/duplicatestep",
+   "body": {
+    "workflow_id": "{{workflow_id}}",
+    "step_id": "{{step_id}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "step_id": "step_id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c171128"
+   ],
+   "ui_path": "Automation editor > step menu > Duplicate",
+   "mark": "automations.add_step",
+   "replay": "run workflow 5 step 2 -> step_id 3; get_workflow step 2 next 3"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 9 step 2",
+   "confirmed_by": "step_id 3; get_workflow step 2 next 3, step 3 same payload",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.pause_step",
+  "name": "Deactivate or reactivate an automation step",
+  "kind": "write",
+  "description": "Deactivates a step (contacts skip it) or reactivates it.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 4
+    },
+    "step_id": {
+     "type": "integer",
+     "description": "step id",
+     "example": 3
+    },
+    "is_step_paused": {
+     "type": "boolean",
+     "description": "true = deactivate, false = reactivate",
+     "example": true
+    }
+   },
+   "required": [
+    "workflow_id",
+    "step_id",
+    "is_step_paused"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step/pause",
+   "body": {
+    "step_id": "{{step_id}}",
+    "is_step_paused": "{{is_step_paused}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c171385"
+   ],
+   "ui_path": "Automation editor > step menu > Deactivate > Deactivate step",
+   "mark": "automations.add_step",
+   "replay": "run workflow 5 step 3 is_step_paused true -> status true"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 9 step 3 is_step_paused true",
+   "confirmed_by": "get_workflow step 3 is_step_paused true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.delete_step",
+  "name": "Delete an automation step",
+  "kind": "destructive",
+  "description": "Removes a step from an automation; the previous and next steps are linked together.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 4
+    },
+    "step_id": {
+     "type": "integer",
+     "description": "step id",
+     "example": 3
+    }
+   },
+   "required": [
+    "workflow_id",
+    "step_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/step",
+   "body": {
+    "step_id": "{{step_id}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c171500"
+   ],
+   "ui_path": "Automation editor > step menu > Delete",
+   "mark": "automations.add_step",
+   "replay": "run workflow 5 step 3 --yes -> get_workflow shows only step 2 with next 0"
+  },
+  "notes": "DELETE with a JSON body. The app code also has workflow/undoDeletedData (undo), not captured.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 9 step 3 --yes",
+   "confirmed_by": "get_workflow only step 2 with next 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.duplicate_trigger",
+  "name": "Duplicate an automation trigger",
+  "kind": "write",
+  "description": "Adds a copy of an entry trigger (same type and filter) to the automation, so contacts can enter through either.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 4
+    },
+    "trigger_point_id": {
+     "type": "integer",
+     "description": "trigger to copy (get_workflow triggers.N.trigger_point_id)",
+     "example": 1
+    }
+   },
+   "required": [
+    "workflow_id",
+    "trigger_point_id"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/duplicatetrigger",
+   "body": {
+    "workflow_id": "{{workflow_id}}",
+    "trigger_point_id": "{{trigger_point_id}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "trigger_point_id": "trigger_point_id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c171710"
+   ],
+   "ui_path": "Automation editor > trigger menu > Duplicate",
+   "mark": "automations.add_step",
+   "replay": "run workflow 5 trigger 1 -> trigger_point_id 4; get_workflow lists triggers 1 and 4"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 9 trigger 1",
+   "confirmed_by": "trigger_point_id 4; get_workflow lists triggers 1 and 4",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.delete_trigger",
+  "name": "Delete an automation trigger",
+  "kind": "destructive",
+  "description": "Removes an entry trigger from an automation.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 4
+    },
+    "trigger_point_id": {
+     "type": "integer",
+     "description": "trigger id (get_workflow triggers.N.trigger_point_id)",
+     "example": 4
+    }
+   },
+   "required": [
+    "workflow_id",
+    "trigger_point_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/trigger",
+   "body": {
+    "trigger_point_id": "{{trigger_point_id}}",
+    "workflow_id": "{{workflow_id}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c171870"
+   ],
+   "ui_path": "Automation editor > trigger menu > Delete",
+   "mark": "automations.add_step",
+   "replay": "run workflow 5 trigger 4 --yes -> status true; trigger 4 gone from get_workflow (a wrong id answers 400 'Workflow trigger doesn't exist here')"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 9 trigger 4 --yes",
+   "confirmed_by": "get_workflow triggers [1 x int]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.search_test_contacts",
+  "name": "Search contacts for an automation test",
+  "kind": "read",
+  "description": "Finds contacts by email/name to use as the recipient of an automation test (Test > Contact for test).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "searchBy": {
+     "type": "string",
+     "description": "text to match (start of email)",
+     "example": "owner"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "max results (UI 5)",
+     "example": 5
+    },
+    "offset": {
+     "type": "integer",
+     "description": "rows to skip",
+     "example": 0
+    },
+    "language": {
+     "type": "string",
+     "description": "UI language",
+     "example": "en"
+    }
+   },
+   "required": [
+    "searchBy",
+    "limit",
+    "offset"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/testautomation/contact/listing",
+   "query": {
+    "searchBy": "{{searchBy}}",
+    "limit": "{{limit}}",
+    "offset": "{{offset}}",
+    "language": "{{language}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "contacts": "data",
+   "first_contact_id": "data.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c173438"
+   ],
+   "ui_path": "Automation editor > Test > Contact for test (type to search)",
+   "mark": "automations.test_workflow",
+   "replay": "run {searchBy:owner,limit:5,offset:0} -> contact 1 (owner address)"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "searchBy zz-verify-automations",
+   "confirmed_by": "fixture contact 51 found; after cleanup returns null",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.test_workflow_messages",
+  "name": "Test the messages of an automation",
+  "kind": "sends_messages",
+  "description": "Sends the messages of the given steps of an automation (emails, SMS, push, WhatsApp, wallet) to one test contact right away, without running the other steps. Use it to check the content before activation.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id",
+     "example": 1
+    },
+    "contact_id": {
+     "type": "integer",
+     "description": "recipient contact id (automations.search_test_contacts data.N.id); use only your own test address",
+     "example": 1
+    },
+    "action_steps": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "ids of the message steps to test (automations.get_workflow actions with type send_email, send_sms...)",
+     "example": [
+      3
+     ]
+    }
+   },
+   "required": [
+    "workflow_id",
+    "contact_id",
+    "action_steps"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/testautomation",
+   "body": {
+    "contact_id": "{{contact_id}}",
+    "action_steps": "{{action_steps}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "failed_steps": "failed_steps"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c173766"
+   ],
+   "ui_path": "Automation editor > Test > Contact for test > Test messages",
+   "mark": "automations.test_workflow",
+   "replay": "run {workflow_id:2,contact_id:1,action_steps:[3]} --yes -> failed_steps [] (test email sent to the account owner only)"
+  },
+  "notes": "Really sends: the captured run emailed the account owner (contact 1). The dialog says nothing if the automation has no message step. failed_steps lists steps that could not be sent.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8 step 3 to own fixture contact 51 (zz-verify-automations-1@example.com) --yes",
+   "confirmed_by": "failed_steps []; transactional_dev.search_email_logs shows the email to the fixture (status error: example.com undeliverable, as expected); list_scenario_logs shows '[Testar] E-mail ... enviado'",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.list_workflow_names",
+  "name": "List automation names for filters",
+  "kind": "read",
+  "description": "Lists every automation with id, name and status only (the automation filter of the Messages page).",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/listing/filter",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "workflows": "workflows",
+   "total": "total_workflows_count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c174232"
+   ],
+   "ui_path": "Automations > Messages (Automation filter)",
+   "mark": "automations.list_messages",
+   "replay": "run {} -> 200, workflows 1,2,4,5 with names/status"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} at several points",
+   "confirmed_by": "listed fixtures 8,9,10 then [] after cleanup",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.list_automation_messages",
+  "name": "List messages used in automations",
+  "kind": "read",
+  "description": "Lists the email/SMS/WhatsApp message templates used by automation steps (Automations > Messages), with search, automation and status filters, sorting and paging.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "searchBy": {
+     "type": "string",
+     "description": "text to match in message names (empty for all)",
+     "example": "Welcome"
+    },
+    "workflow_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "only messages of these automations (automations.list_workflow_names); [] for all",
+     "example": []
+    },
+    "status": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "automation statuses to keep, e.g. [\"active\",\"pause\",\"inactive\"]; [] for all",
+     "example": []
+    },
+    "sortBy": {
+     "type": "integer",
+     "description": "-1 newest first, 1 oldest first",
+     "example": -1
+    },
+    "offset": {
+     "type": "integer",
+     "description": "rows to skip",
+     "example": 0
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size (UI 15)",
+     "example": 15
+    }
+   },
+   "required": [
+    "searchBy",
+    "workflow_ids",
+    "status",
+    "sortBy",
+    "offset",
+    "limit"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/listing/messages",
+   "body": {
+    "status": "{{status}}",
+    "searchBy": "{{searchBy}}",
+    "sortBy": "{{sortBy}}",
+    "workflow_ids": "{{workflow_ids}}",
+    "offset": "{{offset}}",
+    "limit": "{{limit}}",
+    "includeWorkflowDetails": true
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "messages": "messages",
+   "total": "total_messages_count",
+   "first_template_id": "messages.0.template_id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c174250",
+    "c174520"
+   ],
+   "ui_path": "Automations > Messages (search box, Automation and Automation status filters)",
+   "mark": "automations.list_messages",
+   "replay": "run {searchBy:Welcome,workflow_ids:[2],...} -> only template 38 (used by workflow 2)"
+  },
+  "notes": "The editor also calls this with {count_only:true} to get just total_messages_count.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow_ids [1 x int], searchBy ''",
+   "confirmed_by": "template 55 Automation Template - Welcome mail",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_messages_workflow_usage",
+  "name": "Get which automations use given messages",
+  "kind": "read",
+  "description": "For a set of message template ids, returns the automations and steps that use each one and when it was last edited.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "template ids (automations.list_automation_messages messages.N.template_id)",
+     "example": [
+      38
+     ]
+    }
+   },
+   "required": [
+    "template_ids"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/listing/messages/lazy",
+   "body": {
+    "template_ids": "{{template_ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "messages": "messages",
+   "total": "total_messages_count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131273",
+    "c174263"
+   ],
+   "ui_path": "Automations > Messages (row details) / editor email step",
+   "mark": "automations.list_messages",
+   "replay": "run {template_ids:[38]} -> workflow 2 step 3"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "template_ids [1 x int]",
+   "confirmed_by": "last_updated_message workflow 8 step 3",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_automation_meta",
+  "name": "Get automation feature flags and privileges",
+  "kind": "read",
+  "description": "Returns the user privileges on automations (activate, settings, crud), plan flags (is_premium, is_ent_or_agency), and feature toggles of the automation app.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/metaInfo",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "privileges": "privileges",
+   "is_premium": "is_premium"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c124422"
+   ],
+   "ui_path": "Automations (any page load)",
+   "mark": "automations.list_workflows",
+   "replay": "run {} -> privileges activate/settings/crud, is_premium false"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "privileges activate/settings/crud, is_premium false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_automation_contact_usage",
+  "name": "Get automation contact usage",
+  "kind": "read",
+  "description": "Number of contacts counted in automations versus the plan limit (ma_contacts_count / ma_limit).",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/sidebar/contactCount",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "count": "ma_contacts_count",
+   "limit": "ma_limit"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c124466"
+   ],
+   "ui_path": "Automations (sidebar)",
+   "mark": "automations.list_workflows",
+   "replay": "run {} -> ma_contacts_count 0, ma_limit 0"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "ma_contacts_count 0, ma_limit 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_deferred_emails",
+  "name": "Get the automation sending backlog",
+  "kind": "read",
+  "description": "Automation email processing status: deferred email count, rate limit and current delay.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/sidebar/deferredCount",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "processingStatus",
+   "deferred": "deferredEmailCount",
+   "rate_limit": "rateLimit"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c124420",
+    "c148110"
+   ],
+   "ui_path": "Automations (sidebar processing indicator)",
+   "mark": "automations.list_workflows",
+   "replay": "run {} -> processingStatus Excellent, rateLimit 4000"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "processingStatus Excellent, rateLimit 4000",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_processing_details",
+  "name": "Get automation engine processing details",
+  "kind": "read",
+  "description": "Pending actions, events and triggers in the automation engine and their rate limits (processing health indicator).",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://automation-engine-http-public.brevo.com/processing-details",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "processingStatus",
+   "pending_actions": "pendingActionsCount"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c124417"
+   ],
+   "ui_path": "Automations (sidebar processing indicator)",
+   "mark": "automations.list_workflows",
+   "replay": "run {} -> processingStatus excellent"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "processingStatus excellent, pendingActionsCount 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.list_workflow_templates",
+  "name": "List automation templates",
+  "kind": "read",
+  "description": "Lists the premade automation templates (Welcome message, Abandoned cart, Birthday...) by category with their triggers and steps; the id is the premade_id for automations.create_workflow_from_template.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "channel": {
+     "type": "string",
+     "description": "email (UI default)",
+     "example": "email"
+    }
+   },
+   "required": [
+    "channel"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/categories",
+   "query": {
+    "channel": "{{channel}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "categories": "metadata",
+   "first_template_id": "metadata.0.sub_categories.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c127329"
+   ],
+   "ui_path": "Automations > Create an automation (template gallery)",
+   "mark": "automations.open_create",
+   "replay": "run {channel:email} -> categories with templates"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "channel email",
+   "confirmed_by": "categories with templates (most_popular...)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_trigger_and_action_types",
+  "name": "List automation trigger, action and condition types",
+  "kind": "read",
+  "description": "Returns every trigger, action and rule type the editor offers, grouped by category, with action_type, internal_action_id and source needed by add_trigger/add_step, plus sales restrictions.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/getCategoryData",
+   "query": {
+    "with_category": "true"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "triggers": "trigger_categories",
+   "actions": "action_categories",
+   "conditions": "condition_categories"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c127328"
+   ],
+   "ui_path": "Automation editor (Triggers / Actions / Rules panels)",
+   "mark": "automations.open_create",
+   "replay": "run {} -> trigger_categories/action_categories"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "trigger/action/condition categories with internal_action_ids",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_action_form",
+  "name": "Get the form definition of an action type",
+  "kind": "read",
+  "description": "Returns the input fields (presentation and required fields) of an action type, as the editor uses to draw the step panel.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "internal_action_id": {
+     "type": "integer",
+     "description": "internal_action_id from automations.get_trigger_and_action_types (2 delay, 8 update attribute)",
+     "example": 8
+    }
+   },
+   "required": [
+    "internal_action_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/actiondata/{internal_action_id}/0",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "form": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131240",
+    "c170539"
+   ],
+   "ui_path": "Automation editor > click an action",
+   "mark": "automations.list_workflows",
+   "replay": "run {internal_action_id:8} -> update_contact_attribute form"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "internal_action_id 8",
+   "confirmed_by": "update_contact_attribute form definition",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_trigger_form",
+  "name": "Get the form definition of a trigger type",
+  "kind": "read",
+  "description": "Returns the input fields of a trigger type (e.g. list picker for Contact added to list).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "internal_action_id": {
+     "type": "integer",
+     "description": "trigger internal_action_id (1 list triggers)",
+     "example": 1
+    }
+   },
+   "required": [
+    "internal_action_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/triggerdata/{internal_action_id}/0",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "form": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131251"
+   ],
+   "ui_path": "Automation editor > click a trigger",
+   "mark": "automations.list_workflows",
+   "replay": "run {internal_action_id:1} -> list_addition form"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "internal_action_id 1",
+   "confirmed_by": "list_addition form definition",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.list_contact_attributes",
+  "name": "List contact attributes for automation steps",
+  "kind": "read",
+  "description": "Lists contact attributes with data type (and category values) as offered by the Update contact attribute step.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/settings/get-attributes",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "first_attribute": "0.field"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c170543"
+   ],
+   "ui_path": "Automation editor > Update contact attribute",
+   "mark": "automations.list_workflows",
+   "replay": "run {} -> attribute list (first _PIXEL_TRACKING_CONSENT)"
+  },
+  "notes": "The body comes back as a JSON array (bin/brevo may show it as a string); each item has field, dataType, is_system_generated and catAttrib for category attributes.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "array of attributes (NOME, SOBRENOME, EMAIL...)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_goto_mapping",
+  "name": "Count automations linked to an automation",
+  "kind": "read",
+  "description": "Number of other automations that redirect contacts into this one (Start another automation / go-to steps); checked before deletion.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 2
+    }
+   },
+   "required": [
+    "workflow_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/goto-mapping",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "linked": "workflow_linked_count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131245"
+   ],
+   "ui_path": "Automation editor (load)",
+   "mark": "automations.list_workflows",
+   "replay": "run {workflow_id:2} -> workflow_linked_count 0"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "workflow 8",
+   "confirmed_by": "workflow_linked_count 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.list_unified_events",
+  "name": "List events usable as automation triggers",
+  "kind": "read",
+  "description": "Lists the event names per source (contacts, Conversations, WhatsApp, deals, website, custom...) available for triggers and exit conditions.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/events/unified",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "sources": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c143363"
+   ],
+   "ui_path": "Automation editor > Settings (exit/restart conditions)",
+   "mark": "automations.open_settings",
+   "replay": "run {} -> sources with events"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "sources with events (Conversations...)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.check_tracker_installed",
+  "name": "Check whether website tracking is installed",
+  "kind": "read",
+  "description": "Tells whether the Brevo tracker is installed (needed for website-visit and custom-event triggers).",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/tracker-check",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "installed": "status"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c131193"
+   ],
+   "ui_path": "Automation editor (load)",
+   "mark": "automations.list_workflows",
+   "replay": "run {} -> status false"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "status false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_automation_ui_options",
+  "name": "Get automation editor option flags",
+  "kind": "read",
+  "description": "Feature flags of the automation listing (feature toggle enabled, new editor workflow created).",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/option-info",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "is_feature_toggle_enabled": "is_feature_toggle_enabled",
+   "new_editor_workflow_created": "new_editor_workflow_created"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c124482"
+   ],
+   "ui_path": "Automations listing",
+   "mark": "automations.list_workflows",
+   "replay": "run {} -> is_feature_toggle_enabled true"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "is_feature_toggle_enabled true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_banner_details",
+  "name": "Get automation page banner details",
+  "kind": "read",
+  "description": "Whether marketing email is enabled and the company profile complete (banners shown on Automations).",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/bannerDetails",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "marketing_email_status": "marketing_email_status",
+   "is_profile_complete": "is_profile_complete"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c124429"
+   ],
+   "ui_path": "Automations listing",
+   "mark": "automations.list_workflows",
+   "replay": "run {} -> marketing_email_status enabled"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {}",
+   "confirmed_by": "marketing_email_status enabled",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.delete_workflow",
+  "name": "Delete an automation",
+  "kind": "destructive",
+  "description": "Deletes an automation (Automations > row menu > Delete). Contacts inside it stop.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "workflow_id": {
+     "type": "integer",
+     "description": "automation id (automations.list_workflows)",
+     "example": 6
+    }
+   },
+   "required": [
+    "workflow_id"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/{workflow_id}/status",
+   "body": {
+    "status": "delete"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c176586"
+   ],
+   "ui_path": "Automations > row menu > Delete > Delete automation",
+   "mark": "automations.delete_workflow",
+   "replay": "run {workflow_id:6} --yes (the replayed duplicate) -> status true; list_workflow_names no longer lists 6"
+  },
+  "notes": "Same endpoint as automations.set_workflow_status with status 'delete'. The dialog first checks automations.get_goto_mapping (automations that redirect into this one). Not reversible from the UI.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "--yes on own fixtures 10 (duplicate), 8 and 9",
+   "confirmed_by": "list_workflow_names no longer lists them (final total 0)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.assign_workflow_tags",
+  "name": "Assign tags to an automation",
+  "kind": "write",
+  "description": "Attaches tags to an automation to organise and filter the list.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "tag-engine payload (not captured)"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://tag-engine.brevo.com/tags-entity",
+   "body": "{{body}}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c175394",
+    "c175406"
+   ],
+   "ui_path": "Automations > row menu > Assign a tag (upgrade dialog)",
+   "mark": "automations.assign_tag"
+  },
+  "notes": "plan-gated: the UI opens an 'unlock tags' upgrade dialog on the Free plan (help center: Professional plan). Only reads were seen: POST tags-entity {entity_ids:[\"5\",...],entity_type:\"workflows\",service:\"automation\"} returns the tags of each workflow ([] here), and GET tag-engine.brevo.com/v2/tags?limit=10&offset=0 lists tags. The write payload is a guess.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (payload guessed, plan-gated)",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.list_ai_sessions",
+  "name": "List AI automation assistant sessions",
+  "kind": "read",
+  "description": "Lists the conversations with the AI automation builder (Generate automation with AI): thread id, summary, workflow status and the workflow id once generated.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "organizationId": {
+     "type": "integer",
+     "description": "organization mysql_id (account.get_header_info organization.mysql_id)",
+     "example": 10000001
+    }
+   },
+   "required": [
+    "organizationId"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/ai/sessions",
+   "query": {
+    "organizationId": "{{organizationId}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "sessions": "sessions",
+   "first_thread_id": "sessions.0.threadId"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c176916",
+    "c177291"
+   ],
+   "ui_path": "Automations > Generate automation with AI (side panel)",
+   "mark": "automations.ai",
+   "replay": "run {organizationId:10000001} -> session summary zz-agent-automations-ai-1, workflowStatus created, workflowId 7"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "organizationId 10000001 (account.get_header_info)",
+   "confirmed_by": "one existing session with threadId (read only)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.ai_chat",
+  "name": "Ask the AI automation builder",
+  "kind": "write",
+  "description": "Sends a message to the AI automation builder. The first message (threadId '') describes the automation and gets back a plan; sending the conversation again with a final user message 'Generate' and state.action 'generate' builds the automation in the account.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "threadId": {
+     "type": "string",
+     "description": "'' to start a new conversation, then the threadId from the RUN_STARTED event or automations.list_ai_sessions",
+     "example": ""
+    },
+    "messages": {
+     "type": "array",
+     "description": "the whole conversation so far: [{id: uuid, role: 'user'|'assistant', content: text}]",
+     "example": [
+      {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "role": "user",
+       "content": "Create an automation named zz-agent-automations-ai-2: when a contact is added to list 41, wait 1 day"
+      }
+     ]
+    },
+    "organizationId": {
+     "type": "integer",
+     "description": "organization mysql_id (account.get_header_info)",
+     "example": 10000001
+    },
+    "targetLanguage": {
+     "type": "string",
+     "description": "language of generated content",
+     "example": "English"
+    },
+    "action": {
+     "type": "string",
+     "description": "omit to chat/plan; 'generate' to build the planned automation",
+     "example": "generate"
+    }
+   },
+   "required": [
+    "threadId",
+    "messages",
+    "organizationId"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/ai/chat",
+   "body": {
+    "threadId": "{{threadId}}",
+    "messages": "{{messages}}",
+    "state": {
+     "targetLanguage": "{{targetLanguage}}",
+     "applyBrandVoice": true,
+     "organizationId": "{{organizationId}}",
+     "action": "{{action}}"
+    }
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c177383",
+    "c177892"
+   ],
+   "ui_path": "Automations > Generate automation with AI > prompt > Generate",
+   "mark": "automations.ai",
+   "replay": "Not replayed (LLM cost). The UI run created workflow 7 'zz-agent-automations-ai-1 #7' (confirmed by list_workflow_names)."
+  },
+  "notes": "The response is a server-sent event stream (text/event-stream: RUN_STARTED, REASONING_*, TOOL_CALL_*, STATE_DELTA, TEXT_MESSAGE_*, RUN_FINISHED), not JSON, so no outputs are declared. Each run costs LLM usage (about 0.13 USD reported in ai/state for the plan step). Not replayed to avoid that cost. The generated workflow id shows up in automations.list_ai_sessions (workflowId) and automations.list_workflows.",
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "each run consumes paid LLM usage (~0.13 USD per catalog notes) and creates an AI session that no catalog action can delete, so it could not be cleaned up; left untested deliberately",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ },
+ {
+  "id": "automations.get_ai_state",
+  "name": "Get the state of an AI automation session",
+  "kind": "read",
+  "description": "Returns the state of an AI builder conversation: plan key details, workflow brief, status (ready_for_review / confirmed), generated workflow, and the LLM cost of the session.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "threadId": {
+     "type": "string",
+     "description": "thread id (automations.list_ai_sessions sessions.N.threadId)",
+     "example": "ec13f9e3-91cf-43f9-b847-71f86a9cb24a"
+    },
+    "organizationId": {
+     "type": "integer",
+     "description": "organization mysql_id",
+     "example": 10000001
+    }
+   },
+   "required": [
+    "threadId",
+    "organizationId"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://workflow-apis.brevo.com/v1/workflow/ai/state",
+   "body": {
+    "threadId": "{{threadId}}",
+    "state": {
+     "organizationId": "{{organizationId}}"
+    }
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "thread_exists": "threadExists",
+   "state": "state"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c177895",
+    "c178095"
+   ],
+   "ui_path": "Automations > Generate automation with AI (panel refresh)",
+   "mark": "automations.ai",
+   "replay": "run with the captured threadId -> workflow_status created, workflow_id 7"
+  },
+  "area": "Automations",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "threadId from list_ai_sessions (read only)",
+   "confirmed_by": "threadExists true, state with cost/workflow info",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:11:42+00:00",
+   "file": "verification/automations.jsonl"
+  }
+ }
+]

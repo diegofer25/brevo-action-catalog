@@ -1,0 +1,177 @@
+automations.workflows.list_automations_with_their_quick_statistics	List automations with their quick statistics	Automations > Workflows (https://app.brevo.com/automation/automations)	listWorkflows
+automations.workflows.filter_automations_list_by_conversion_metric_to_see_attributed_revenue	Filter the automations list by a conversion metric to see attributed revenue	Automations > Workflows > Select a conversion	
+automations.workflows.view_automation_contact_usage_against_plan_limit	View automation contact usage against the plan limit	Automations > Workflows > Usage and plan	
+automations.workflows.create_automation_from_scratch_with_new_editor	Create an automation from scratch with the new editor	Automations > Workflows > Create an automation > Create from scratch	createWorkflow
+automations.workflows.create_object_based_automation_for_custom_object	Create an object-based automation for a custom object	Automations > Workflows > Create an automation > Create from scratch > select the custom object > Continue	
+automations.workflows.create_automation_with_aura	Create an automation with Aura	Automations > Workflows > Create an automation > Aura	
+automations.workflows.create_automation_from_pre_built_automation	Create an automation from a pre-built automation	Automations > Workflows > Create an automation > select a pre-built automation > Email template language > Create automation	
+automations.workflows.rename_automation	Rename an automation	Automation editor > top bar > click the automation name	updateWorkflow
+automations.workflows.view_automation_s_details_and_status	View an automation's details and status	Automation editor > top bar > down arrow next to the title > See automation details	getWorkflow
+automations.workflows.delete_automation	Delete an automation	Automation editor > top bar > down arrow next to the title > Delete	
+automations.workflows.undo_or_redo_change_in_automation_editor	Undo or redo a change in the automation editor	Automation editor > Undo / Redo icons	
+automations.workflows.activate_automation	Activate an automation	Automation editor > top bar > Activate automation > Activate automation || automation editor > Activate automation || Automation editor > Activate automation > Allow contact re-entry after exit > Activate automation || Activate automation (optional re-entry) > Activate automation	updateWorkflowStatus
+automations.workflows.pause_automation	Pause an automation	Automation editor > top bar > status menu > Pause	updateWorkflowStatus
+automations.workflows.deactivate_automation	Deactivate an automation	Automation editor > top bar > status menu > Deactivate	updateWorkflowStatus
+automations.workflows.move_step_on_canvas	Move a step on the canvas	Automation editor > drag and drop the step	updateWorkflow
+automations.workflows.deactivate_or_reactivate_action_step	Deactivate or reactivate an action step	Automation editor > step > three dots icon > Deactivate	
+automations.workflows.duplicate_step	Duplicate a step	Automation editor > step > three dots icon > Duplicate	updateWorkflow
+automations.workflows.delete_step	Delete a step	Automation editor > step > three dots icon > Delete	updateWorkflow
+automations.workflows.create_automation_from_scratch	Create an automation from scratch with a trigger and a Send an email step	Automations (https://app.brevo.com/automation/automations) > + Create an automation > Create from scratch	createWorkflow
+automations.workflows.add_wait_and_condition_steps	Add a Wait step and a condition (e.g. did not open) followed by a reminder email	Automations > workflow editor	updateWorkflow
+automations.workflows.edit_time_delay_step	Adjust the duration of a Time delay (wait) step	automation editor > Time delay step	
+automations.workflows.edit_automation_email_design	Edit the email template of a Send an email step (Use this design in automation)	automation editor > Send an email > Edit	
+automations.workflows.configure_send_email_step	Configure a Send an email step (subject, preview text, sender, sending time, reply-to, tags, attachment, forms)	automation editor > Send an email step > Save	
+automations.workflows.preview_automation_email_event	Preview an automation email with sample or real event data	automation > Send an email step > Preview > Preview event	
+automations.workflows.create_an_automation	Create an automation	Automations > Workflows > Create an automation || Automations > Create an automation > editor > name, description, re-entry > Create automation	createWorkflow
+automations.workflows.view_automation_statistics	View automation statistics	Automations > Workflows (https://app.brevo.com/automation/automations) || Automation > Logs (https://automation.brevo.com/log/scenarios) or More actions > See all statistics	getWorkflowMetrics
+automations.workflows.add_contact_filters_to_an_automation_trigger	Add contact filters to an automation trigger	Trigger > Contact filters > Add filter > Add filters > Save	
+automations.workflows.add_a_notify_by_email_step_to_an_automation	Add a Notify by email step to an automation	Automation editor > Actions > Messaging - Notify by email > From, recipients, subject, content > Save	
+automations.workflows.set_an_automation_email_to_send_at_best_time	Set an automation email to send at best time	Send an email action > Additional settings > Edit settings > Email sending time > At best time > Save options	
+automations.automation_workflows.add_a_trigger_or_entry_point_to_an_automation	Add a trigger or entry point to an automation	Triggers tab > drag trigger > Save (classic: Add an entry point > OK)	updateWorkflow
+automations.automation_workflows.add_a_delay_condition_or_split_rule_to_an_automation	Add a delay, condition or split rule to an automation	Rules tab > Time delay > Save (classic: + > Add a delay > OK)	updateWorkflow
+automations.automation_workflows.test_an_automation_workflow	Test an automation workflow	flask icon > test email address > DONE	
+automations.workflows.create_a_detailed_abandoned_cart_workflow_from_a_template	Create a Detailed Abandoned Cart workflow from a template	+ CREATE A NEW WORKFLOW > Detailed Abandoned Cart > Send an email step: select template > DONE	createWorkflow
+automations.workflows.create_a_product_purchase_workflow_from_a_template	Create a Product Purchase workflow from a template	+ CREATE A NEW WORKFLOW > Product Purchase > Custom Event (Track Event) > template > event data which triggered the workflow > FINISH > DONE	createWorkflow
+automations.workflows.create_a_custom_workflow	Create a custom workflow	+ CREATE A NEW WORKFLOW > Custom Workflow	createWorkflow
+automations.workflows.add_an_entry_point_to_a_workflow	Add an entry point to a workflow	canvas > + > entry point (e.g. custom event) > OK	
+automations.workflows.add_a_delay_step_to_a_workflow	Add a delay step to a workflow	canvas > + > Conditions > Add a delay > OK	
+automations.workflows.add_a_send_email_step_to_a_workflow	Add a Send email step to a workflow	canvas > + > Send email > select active template > OK	
+automations.workflows.add_a_call_a_webhook_step_to_an_automation	Add a Call a webhook step to an automation	new editor: Call a webhook step > URL, authentication (None, Basic, Token), Add object (headers), Additional settings > Save; classic editor: + > Call a webhook > URL, send contact properties > OK	
+automations.workflows.save_and_activate_a_workflow	Save and activate a workflow	DONE (classic) or Activate	updateWorkflowStatus
+automations.workflows.api_get_automation_catalog	List automation trigger and step types	(no help-center article; public API only: GET /automation/catalog)	getAutomationCatalog
+automations.workflows.api_get_automation_step_schema	Get the fields of a trigger or step type	(no help-center article; public API only: GET /automation/catalog/{type}/schema)	getAutomationStepSchema
+automations.workflows.api_validate_workflow	Validate an automation workflow	(no help-center article; public API only: POST /automation/workflows/validate)	validateWorkflow
+automations.entry_and_exit_settings.allow_or_prevent_contact_re_entry_after_exit_with_optional_wait_time	Allow or prevent contact re-entry after exit (with optional wait time)	Automation editor > Settings tab > Contact re-entry after exit; also offered in the Activate automation dialog	createWorkflow,updateWorkflow
+automations.entry_and_exit_settings.add_exit_condition	Add an exit condition	Automation editor > Settings tab > Exit conditions > Add exit condition > Save conditions || Add new conditions > Exit the workflow > Website Activity > Another event happens > Custom Event (e.g. cart_deleted, order_completed)	
+automations.entry_and_exit_settings.add_restart_condition	Add a restart condition	Automation editor > Settings tab > Restart conditions	
+automations.entry_and_exit_settings.edit_or_delete_exit_or_restart_condition	Edit or delete an exit or restart condition	Automation editor > exit and restart conditions	
+automations.triggers.add_trigger_contact_added_to_list	Add trigger: Contact added to list	Automation editor > Triggers tab > Contacts - Contact added to list	createWorkflow,updateWorkflow
+automations.triggers.add_trigger_contact_removed_from_list	Add trigger: Contact removed from list	Automation editor > Triggers tab > Contacts - Contact removed from list	createWorkflow,updateWorkflow
+automations.triggers.add_trigger_contact_matches_custom_filters	Add trigger: Contact matches custom filters	Automation editor > Triggers tab > Contacts - Contact matches custom filter	
+automations.triggers.add_trigger_contact_is_in_segment	Add trigger: Contact is in a segment	Automation editor > Triggers tab > Contacts - Contact is in a segment	createWorkflow,updateWorkflow
+automations.triggers.add_trigger_anniversary	Add trigger: Anniversary	Automation editor > Triggers tab > Contacts - Anniversary	createWorkflow,updateWorkflow
+automations.triggers.add_trigger_contact_added_manually	Add trigger: Contact added manually	Automation editor > Triggers tab > Contacts - Contact added manually	createWorkflow,updateWorkflow
+automations.triggers.add_trigger_form_submitted	Add trigger: Form submitted	Automation editor > Triggers tab > Forms - Form submitted || Automation editor > Triggers > Forms - Form submitted > select form > Save	
+automations.triggers.add_trigger_email_opened	Add trigger: Email opened	Automation editor > Triggers tab > Email - Email opened	
+automations.triggers.add_trigger_link_clicked_in_email	Add trigger: Link clicked in an email	Automation editor > Triggers tab > Email - Link clicked in an email	
+automations.triggers.add_trigger_unsubscribed_from_email_list	Add trigger: Unsubscribed from email list	Automation editor > Triggers tab > Email - Unsubscribed from emails	
+automations.triggers.add_trigger_cart_updated	Add trigger: Cart updated	Automation editor > Triggers tab > Ecommerce - Cart updated	createWorkflow,updateWorkflow
+automations.triggers.add_trigger_cart_deleted	Add trigger: Cart deleted	Automation editor > Triggers tab > Ecommerce - Cart deleted	
+automations.triggers.add_trigger_order_created	Add trigger: Order created	Automation editor > Triggers tab > Ecommerce - Order created	createWorkflow,updateWorkflow
+automations.triggers.configure_price_drop_trigger_minimum_price_drop_audience_product_filters	Configure the Price drop trigger (minimum price drop, audience, product filters)	Automations > Workflows > Create an automation > Price drop alert > Step 1/3 || price drop automation > Step 1/3 > Next	
+automations.triggers.configure_product_is_back_in_stock_trigger_product_filters_contact_filters_restock_minimum	Configure the Product is back in stock trigger (product filters, contact filters, restock minimum)	Automations > Workflows > Create an automation > Product is back in stock > Step 1/3	
+automations.triggers.add_trigger_sales_email_clicked	Add trigger: Sales email clicked	Automation editor > Triggers tab > Conversations	
+automations.triggers.add_trigger_sales_email_opened	Add trigger: Sales email opened	Automation editor > Triggers tab > Conversations	
+automations.triggers.add_trigger_conversation_started	Add trigger: Conversation started	Automation editor > Triggers tab > Conversations	
+automations.triggers.add_trigger_conversation_ended	Add trigger: Conversation ended	Automation editor > Triggers tab > Conversations	
+automations.triggers.add_trigger_message_received	Add trigger: Message received	Automation editor > Triggers tab > Conversations - Message received	
+automations.triggers.add_trigger_deal_created	Add trigger: Deal created	Automation editor > Triggers tab > Deals - Deal created	
+automations.triggers.add_trigger_deal_stage_updated	Add trigger: Deal stage updated	Automation editor > Triggers tab > Deals - Deal stage updated	
+automations.triggers.add_trigger_task_completed	Add trigger: Task completed	Automation editor > Triggers tab > Deals - Task completed	
+automations.triggers.add_trigger_meeting_booked	Add trigger: Meeting booked	Automation editor > Triggers tab > Meetings - Meeting booked	
+automations.triggers.add_trigger_meeting_started	Add trigger: Meeting started	Automation editor > Triggers tab > Meetings	
+automations.triggers.add_trigger_meeting_canceled	Add trigger: Meeting canceled	Automation editor > Triggers tab > Meetings	
+automations.triggers.add_trigger_call_finished	Add trigger: Call finished	Automation editor > Triggers tab > Phone - Call finished	
+automations.triggers.add_loyalty_trigger_balance_minimum_or_maximum_reached_balance_updated_or_expired_voucher_created_redeemed_expired_or_revoked_membership_created_anniversary_or_revoked_tier_association_updated	Add a Loyalty trigger (balance minimum or maximum reached, balance updated or expired, voucher created, redeemed, expired or revoked, membership created, anniversary or revoked, tier association updated)	Automation editor > Triggers tab > Loyalty	
+automations.triggers.add_trigger_payment_request_created	Add trigger: Payment request created	Automation editor > Triggers tab > Payment	
+automations.triggers.add_trigger_payment_request_reminder_sent	Add trigger: Payment request reminder sent	Automation editor > Triggers tab > Payment	
+automations.triggers.add_trigger_payment_done	Add trigger: Payment done	Automation editor > Triggers tab > Payment	
+automations.triggers.add_push_notifications_trigger_session_started_push_notification_clicked_subscribed_to_or_unsubscribed_from_push_notifications	Add a Push notifications trigger (session started, push notification clicked, subscribed to or unsubscribed from push notifications)	Automation editor > Triggers tab > Push notifications	
+automations.triggers.add_wallet_trigger_pass_installed_or_downloaded_optin_updated_status_changed_enrolled_pass_status_changed_anonymized_redeem_failed_or_success_counter_value_changed	Add a Wallet trigger (pass installed or downloaded, optin updated, status changed, enrolled, pass status changed, anonymized, redeem failed or success, counter value changed)	Automation editor > Triggers tab > Wallet	
+automations.triggers.add_web_push_trigger_subscriber_added_deactivated_or_refreshed_webpush_delivered_clicked_or_closed	Add a Web Push trigger (subscriber added, deactivated or refreshed, webpush delivered, clicked or closed)	Automation editor > Triggers tab > Web Push	
+automations.triggers.add_trigger_webpage_visited	Add trigger: Webpage visited	Automation editor > Triggers tab > Website - Webpage visited	createWorkflow,updateWorkflow
+automations.triggers.add_trigger_whatsapp_reply_received	Add trigger: WhatsApp reply received	Automation editor > Triggers tab > WhatsApp - WhatsApp reply received	
+automations.triggers.add_trigger_custom_event	Add trigger: Custom event	Automation editor > Triggers tab > Custom - Custom event	createWorkflow,updateWorkflow
+automations.triggers.add_custom_object_record_trigger_record_created_record_updated_based_on_date_attribute_custom_event	Add a custom object record trigger (record created, record updated, based on a date attribute, custom event)	Object-based automation editor > Triggers tab	
+automations.triggers.refine_trigger_with_event_filters_or_contact_filters	Refine a trigger with event filters or contact filters	Trigger panel > event filters / Contact filters > Add filter > Add filters	
+automations.action_steps.add_action_add_contact_to_list	Add action: Add contact to a list	Automation editor > Actions tab > Contacts - Add contact to a list	createWorkflow,updateWorkflow
+automations.action_steps.add_action_remove_contact_from_list	Add action: Remove contact from a list	Automation editor > Actions tab > Contacts - Remove contact from a list	createWorkflow,updateWorkflow
+automations.action_steps.add_action_update_contact_attribute	Add action: Update contact attribute	Automation editor > Actions tab > Contacts - Update contact attribute	createWorkflow,updateWorkflow
+automations.action_steps.add_action_blocklist_contact	Add action: Blocklist contact	Automation editor > Actions tab > Contacts - Blocklist contact (Transactional emails, Marketing campaigns, or All emails and senders)	createWorkflow,updateWorkflow
+automations.action_steps.add_action_assign_user_to_contact	Add action: Assign a user to a contact	Automation editor > Actions tab > Contacts - Assign a user to the contact	
+automations.action_steps.add_action_delete_contact	Add action: Delete a contact	Automation editor > Actions tab > Contacts - Delete a contact	createWorkflow,updateWorkflow
+automations.action_steps.add_action_update_company_attribute	Add action: Update company attribute	Automation editor > Actions tab > Contacts	
+automations.action_steps.add_action_send_email	Add action: Send an email	Automation editor > Actions tab > Messaging - Send an email > select or create a message > configure settings > Save	createWorkflow,updateWorkflow
+automations.action_steps.restrict_automation_email_to_selected_consent_groups	Restrict an automation email to selected consent groups	Send an email step > Recipient filtering for promotional messages	
+automations.action_steps.apply_frequency_cap_to_automation_email	Apply the frequency cap to an automation email	Send an email step > Additional settings > Edit > Frequency cap	
+automations.action_steps.insert_custom_object_attribute_variables_in_automation_email	Insert custom object attribute variables in an automation email	Object-based automation > Send email step > Create new message > Drag and drop editor > Add variable > Object attributes	
+automations.action_steps.preview_automation_email_with_event_data	Preview an automation email with event data	Automations > Workflows > open automation > Send an email step > Preview > Preview event	
+automations.action_steps.add_action_send_sms	Add action: Send an SMS	Automation editor > Actions tab > Messaging - Send an SMS	createWorkflow,updateWorkflow
+automations.action_steps.add_action_send_push_notification	Add action: Send a push notification	Automation editor > Actions tab > Messaging - Send a push notification	
+automations.action_steps.add_action_send_one_to_one_email_from_mailbox	Add action: Send a one-to-one email from a mailbox	Automation editor > Actions tab > Messaging - Send a one-to-one email from a mailbox	
+automations.action_steps.add_action_send_whatsapp_message	Add action: Send a WhatsApp message	Automation editor > Actions tab > Messaging - Send a WhatsApp message > WhatsApp Business account > Select template > Save	
+automations.action_steps.add_action_notify_by_email	Add action: Notify by email	Automation editor > Actions tab > Messaging - Notify by email	
+automations.action_steps.add_action_call_webhook	Add action: Call a webhook	Automation editor > Actions tab > Webhooks - Call a webhook	createWorkflow,updateWorkflow
+automations.action_steps.add_action_create_task	Add action: Create a task	Automation editor > Actions tab > Deals - Create a task	
+automations.action_steps.add_action_update_deal_attribute	Add action: Update deal attribute	Automation editor > Actions tab > Deals	
+automations.action_steps.add_action_duplicate_deal	Add action: Duplicate a deal	Automation editor > Actions tab > Deals	
+automations.action_steps.add_action_create_deal	Add action: Create a deal	Automation editor > Actions tab > Deals - Create a deal	
+automations.action_steps.add_action_start_another_automation	Add action: Start another automation	Automation editor > Actions tab > Automations - Start another automation	createWorkflow,updateWorkflow
+automations.action_steps.add_action_redirect_contact_to_another_step	Add action: Redirect contact to another step	Automation editor > Actions tab > Automations - Redirect contact to another step	createWorkflow,updateWorkflow
+automations.action_steps.add_action_send_wallet_notification	Add action: Send a wallet notification	Automation editor > Actions tab > Wallet	
+automations.action_steps.add_action_move_to_wallet_campaign	Add action: Move to a wallet campaign	Automation editor > Actions tab > Wallet	
+automations.action_steps.add_action_move_to_wallet_campaign_and_notify	Add action: Move to a wallet campaign and notify	Automation editor > Actions tab > Wallet	
+automations.rules.add_rule_time_delay	Add rule: Time delay	Automation editor > Rules tab > Time delay	createWorkflow,updateWorkflow
+automations.rules.add_rule_wait_until_event_happens	Add rule: Wait until an event happens	Automation editor > Rules tab > Wait until an event happens > Event > filters > Wait time > Save	
+automations.rules.add_rule_conditional_split	Add rule: Conditional split	Automation editor > Rules tab > Conditional split > Split conditions > Add > Save conditions > Save	
+automations.rules.add_more_than_two_branches_to_conditional_or_percentage_split	Add more than two branches to a conditional or percentage split	Conditional split or Percentage split step > add branch (up to 10)	
+automations.rules.delete_conditional_split	Delete a conditional split	Automation editor > Conditional split step > three dots icon > Delete	
+automations.rules.add_rule_percentage_split	Add rule: Percentage split	Automation editor > Rules tab > Percentage split	createWorkflow,updateWorkflow
+automations.rules.pause_or_resume_branch_of_percentage_split	Pause or resume a branch of a percentage split	Percentage split step > branch	
+automations.rules.view_performance_report_of_percentage_split	View the performance report of a percentage split	Percentage split step > report	
+automations.rules.delete_percentage_split_or_one_of_its_branches	Delete a percentage split or one of its branches	Automation editor > Percentage split step > Delete (choose which path to keep)	
+automations.rules.add_rule_best_channel	Add rule: Best channel	Automation editor > Rules tab > Best channel	
+automations.rules.view_performance_of_each_channel_of_best_channel_rule	View the performance of each channel of a Best channel rule	Best channel step	
+automations.messages.list_search_filter_and_sort_automation_messages	List, search, filter, and sort automation messages	Automations > Messages (https://app.brevo.com/automation/messages)	
+automations.messages.edit_automation_message_synced_across_steps_that_use_it	Edit an automation message (synced across the steps that use it)	Automations > Messages (https://app.brevo.com/automation/messages) > message > Edit	
+automations.messages.copy_share_link_to_automation_message	Copy a share link to an automation message	Automations > Messages (https://app.brevo.com/automation/messages) > message > Share	
+automations.messages.create_email_template_for_automations	Create an email template for automations	Automations > Email templates (https://app.brevo.com/templates/listing/email) > Create template > Email template > Save and activate	createSmtpTemplate
+automations.manual_enrollment_and_removal.manually_add_contacts_to_active_automation	Manually add contacts to an active automation	CRM > Contacts > select contacts (up to 500) > More actions > Add to automation; or contact details > three dots icon > Add to automation	
+automations.manual_enrollment_and_removal.remove_contact_from_automation_from_their_details_page	Remove a contact from an automation from their details page	CRM > Contacts > contact details > Active automations section	
+automations.manual_enrollment_and_removal.remove_contacts_from_automation_from_contacts_in_workflows_page	Remove contacts from an automation from the Contacts in workflows page	Automations > Logs > Contacts in workflows (https://automation.brevo.com/log/activecontacts) > select up to 30 contacts > Remove selected contacts from automations > OK	
+automations.testing.test_messages_of_automation_with_test_contact	Test the messages of an automation with a test contact	Automation editor > top bar > Test > Test messages || Automation editor > Test > Contact to test > Test messages	
+automations.testing.test_classic_editor_workflow_with_email_address	Test a classic-editor workflow with an email address	Classic editor > Test your workflow icon > enter the email address > optionally Skip 'Wait For' steps > DONE	
+automations.statistics_and_reports.view_activity_overview_of_automation_contacts_per_stage_and_per_step_message_statistics_date_range	View the Activity overview of an automation (contacts per stage and per step, message statistics, date range)	Automations > Workflows > open the automation > Activity tab; classic: three dots icon > See all statistics > View more statistics	getWorkflowMetrics
+automations.statistics_and_reports.open_email_report_of_send_email_step	Open the email report of a Send an email step	Automation > Activity tab > Send an email step > Access email report	
+automations.statistics_and_reports.view_domain_breakdowns_and_clicks_heatmap_in_automation_email_report	View domain breakdowns and the clicks heatmap in an automation email report	Automation email report > Deliverability / Opens / Clicks tabs	
+automations.statistics_and_reports.download_sms_report_of_send_sms_step	Download the SMS report of a Send an SMS step	Automation > Activity tab > Send an SMS step > Download SMS report; then Notifications (https://app.brevo.com/notifications) > Download the file	
+automations.statistics_and_reports.view_full_report_of_automation_filter_by_date_range_and_channels	View the full report of an automation (filter by date range and channels)	Automations > Workflows > three dots icon > View report	getWorkflowMetrics
+automations.statistics_and_reports.retry_failed_email_step_for_affected_contacts	Retry a failed email step for the affected contacts	Automations > Workflows > three dots icon > View report > Retry tab > step > Retry these contacts / Retry all replayable	
+automations.logs.view_and_filter_workflow_logs	View and filter workflow logs	Automations > Logs > Workflow logs (https://automation.brevo.com/log/scenarios)	
+automations.logs.download_workflow_logs_as_csv	Download workflow logs as CSV	Automations > Logs > Workflow logs > Download csv	
+automations.logs.view_contacts_currently_in_workflows	View contacts currently in workflows	Automations > Logs > Contacts in workflows (https://automation.brevo.com/log/activecontacts)	
+automations.logs.download_contacts_in_workflows_as_csv	Download the contacts in workflows as CSV	Automations > Logs > Contacts in workflows > Download csv	
+automations.logs.view_and_filter_event_logs	View and filter event logs	Automations > Logs > Event logs (https://app.brevo.com/automation/logs/events) > Custom Events / Tracking / Commerce / Marketing tabs || Automations > Logs > Event logs (https://app.brevo.com/event-logs)	
+automations.logs.view_details_of_event_log_and_copy_its_json_payload	View the details of an event log and copy its JSON payload	Automations > Logs > Event logs > expand icon > Copy JSON	
+automations.logs.export_event_logs_as_csv	Export event logs as CSV	Automations > Logs > Event logs > Export as CSV; file delivered in the notification center	
+automations.event_logs.filter_event_logs_by_event_type	Filter event logs by event type	Event logs > All events dropdown > select events (e.g. Track Events) > search (e.g. sf_ events)	
+automations.event_logs.view_an_event_s_details	View an event's details	Event logs > click log > Show all event details	
+automations.sharing.complete_incomplete_steps_of_shared_imported_or_migrated_automation	Complete the incomplete steps of a shared, imported, or migrated automation	Automation editor > steps marked with a warning sign	
+automations.sharing.copy_share_link_of_classic_editor_workflow	Copy the share link of a classic-editor workflow	Automations > Workflows > three dots icon > Share > Copy link	
+automations.sharing.import_shared_workflow_into_account	Import a shared workflow into the account	Open the share link > Import a copy of this workflow	
+automations.classic_editor.create_custom_automation_with_classic_editor	Create a custom automation with the classic editor	Automations > Workflows > + Create an automation > Use the classic editor > name, description, multiple entries option > Create automation	
+automations.classic_editor.add_entry_point_contact_clicks_external_link_classic_editor_only	Add entry point: A contact clicks an external link (classic editor only)	Classic editor > Add an entry point > Website activity > A contact clicks an external link	
+automations.classic_editor.add_action_record_conversion_classic_editor_only	Add action: Record a conversion (classic editor only)	Classic editor > + > Record a conversion	
+automations.classic_editor.create_legacy_conversion_tracked_via_automation_workflow	Create a legacy conversion tracked via an automation workflow	Settings > Campaigns (https://my.brevo.com/users/settings) > Conversions > Configure > Create a conversion	
+automations.classic_editor.view_legacy_conversion_statistics	View legacy conversion statistics	Campaigns > Statistics > Conversions (https://app.brevo.com/conversions/statistics)	
+automations.crm_steps.add_assign_user_step	Add an "Assign a user to the contact" step (single user or round-robin) to an automation	Automations > workflow > Perform a CRM action > Assign a user to the contact	
+automations.crm_steps.create_delete_contacts_automation	Create and activate an automation that permanently deletes contacts matching filters	Automations > Workflows (https://app.brevo.com/automation/automations) > Create an automation > new editor > Contacts - Delete a contact	
+automations.segment_entry.add_segment_entry_point	Start an automation when a contact matches a segment	Automations > entry point: A contact is in a segment at a given time	
+automations.segment_entry.add_segment_condition	Add an If/Else (conditional split) step on segment membership	Automations > If/Else conditions > Contact details > A contact is added to a segment	
+automations.ecommerce_automations.create_price_drop_automation	Create a Price drop alert automation from the pre-built template (choose template language)	Automations > Workflows (https://app.brevo.com/automation/automations) > Create an automation > Pre-built: Price drop alert	
+automations.ecommerce_automations.create_back_in_stock_automation	Create a Product is back in stock automation from the pre-built template	Automations > Workflows > Create an automation > Pre-built: Product is back in stock	
+automations.ecommerce_automations.configure_back_in_stock_trigger	Refine the back-in-stock trigger (product and contact filters, restock minimum)	back-in-stock automation > Step 1/3 > Next	
+automations.ecommerce_automations.create_back_in_stock_companion_automation	Create a Back-in-stock subscription confirmation or While you wait: cross-sell automation	Automations > Create an automation > Pre-built	
+automations.messaging_automation_steps.add_a_send_an_sms_step_to_an_automation	Add a Send an SMS step to an automation	Actions > Messaging > Send an SMS > type, sender, content > Save	updateWorkflow
+automations.messaging_automation_steps.restrict_sms_sending_days_and_hours_in_an_automation_step	Restrict SMS sending days and hours in an automation step	Send an SMS > Set up when to send the SMS	
+automations.messaging_automation_steps.add_a_send_a_whatsapp_message_step_to_an_automation	Add a Send a WhatsApp message step to an automation	Actions > Messaging > Send a WhatsApp message > account > Select template > Use > Save	updateWorkflow
+automations.messaging_automation_steps.restrict_whatsapp_sending_days_and_hours_in_an_automation_step	Restrict WhatsApp sending days and hours in an automation step	Send a WhatsApp message > sending time	
+automations.messaging_automation_steps.trigger_an_automation_when_a_whatsapp_reply_is_received	Trigger an automation when a WhatsApp reply is received	Triggers > WhatsApp reply received > WhatsApp filters, Contact filters > Apply to step	
+automations.messaging_automation_steps.trigger_an_automation_when_a_loyalty_tier_association_is_updated	Trigger an automation when a loyalty tier association is updated	Triggers > Loyalty > Tier association updated > Confirm trigger	
+automations.messaging_automation_steps.add_a_wallet_step_to_an_automation_notify_move_to_pass_or_both	Add a Wallet step to an automation (notify, move to pass, or both)	Actions > Wallet > Send a wallet notification / Move to a wallet pass / Move to a wallet pass and notify > Save	
+automations.brevo_tracker.enable_visitor_identification_and_tracking	Enable visitor identification and tracking	Brevo tracker > Enable Identify and track visitors > select first-party or third-party cookies	
+automations.brevo_tracker.get_the_brevo_tracker_code	Get the Brevo tracker code	Brevo tracker > JS Tracker or Google Tag Manager option > copy code	
+automations.brevo_tracker.verify_the_brevo_tracker_installation	Verify the Brevo tracker installation	Brevo tracker > (Plugins) > Verify	
+automations.events.api_get_events	Get events	(no help-center article; public API only: GET /events)	getEvents
+automations.events.api_create_event	Create an event	(no help-center article; public API only: POST /events)	createEvent
+automations.events.api_create_batch_events	Create events in batch	(no help-center article; public API only: POST /events/batch)	createBatchEvents

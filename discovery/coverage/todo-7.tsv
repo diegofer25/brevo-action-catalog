@@ -1,0 +1,177 @@
+enterprise_admin.sub_organizations.view_admin_consumption_overview	View Admin consumption overview	Admin homepage > Overview	getTheDetailsOfRequestedMasterAccount
+enterprise_admin.sub_organizations.create_a_sub_organization	Create a sub-organization	Admin homepage > Add sub-organization > General settings > Continue (classic: dashboard > Add an account > Add)	createANewSubAccountUnderAMasterAccount
+enterprise_admin.sub_organizations.delete_a_sub_organization	Delete a sub-organization	Manage sub-organization > General settings (https://corporate.brevo.com/sub-account/general-settings) > Delete sub-organization > type DELETE	deleteASubAccount
+enterprise_admin.sub_organizations.access_a_sub_organization_from_the_admin_account	Access a sub-organization from the Admin account	Admin account homepage (corporate.brevo.com)	generateSsoTokenToAccessSubAccount
+enterprise_admin.sub_organizations.configure_sms_credit_threshold_notification_for_a_sub_organization	Configure SMS credit threshold notification for a sub-organization	Manage sub-organization > Notifications > Save	
+enterprise_admin.groups.list_sub_organization_groups	List sub-organization groups	https://corporate.brevo.com/groups	getSubAccountGroups
+enterprise_admin.groups.create_a_group	Create a group	https://corporate.brevo.com/groups > + Create a group > Add	createANewGroupOfSubAccounts
+enterprise_admin.groups.edit_a_group	Edit a group	https://corporate.brevo.com/groups > pen and sheet icon	updateAGroupOfSubAccounts
+enterprise_admin.groups.delete_a_group	Delete a group	https://corporate.brevo.com/groups > cross icon	deleteAGroup
+enterprise_admin.groups.assign_an_admin_user_to_a_group	Assign an admin user to a group	https://corporate.brevo.com/groups	
+enterprise_admin.credits_and_limits.allocate_monthly_credits_to_a_sub_account	Allocate monthly credits to a sub-account	Classic Admin dashboard > Update plan > Apply	updateSubAccountPlan
+enterprise_admin.credits_and_limits.set_consumption_limitations_for_a_sub_organization	Set consumption limitations for a sub-organization	Manage sub-organization > Consumption limitations > Apply	updateSubAccountPlan
+enterprise_admin.credits_and_limits.estimate_sms_and_whatsapp_credits	Estimate SMS and WhatsApp credits	Consumption limitations > Estimate credits	
+enterprise_admin.apps.enable_or_disable_apps_for_a_sub_organization	Enable or disable apps for a sub-organization	Admin homepage > gear icon next to Apps activated (classic: dashboard > Manage my apps > Done)	enableDisableSubAccountApplicationS
+enterprise_admin.users.list_admin_account_users	List Admin account users	https://corporate.brevo.com/organization/invited/users	getCorporateInvitedUsersList
+enterprise_admin.users.invite_an_admin_user	Invite an admin user	Users > Add a user > Admin user > groups > permissions > Send invitation	inviteAdminUser
+enterprise_admin.users.invite_a_sub_organization_user	Invite a sub-organization user	Users > Add a user > Sub-organization user > All access or Custom access > Confirm permissions > select sub-organizations > Send invitation	
+enterprise_admin.users.resend_a_pending_invitation	Resend a pending invitation	Users > Invite again	resendCancelAdminUserInvitation
+enterprise_admin.users.cancel_a_pending_invitation	Cancel a pending invitation	https://corporate.brevo.com/organization/invited/users	resendCancelAdminUserInvitation
+enterprise_admin.users.edit_an_admin_user_s_permissions	Edit an admin user's permissions	Users > Admin users tab > Edit > Personalized access > Confirm	changeAdminUserPermissions
+enterprise_admin.users.revoke_an_admin_user_s_access	Revoke an admin user's access	Users > Admin users tab > backward arrow	revokeAnAdminUser
+enterprise_admin.users.edit_a_sub_organization_user_s_permissions	Edit a sub-organization user's permissions	Users > Sub-organizations users tab > Edit permissions	
+enterprise_admin.users.revoke_a_user_s_access_to_a_sub_organization	Revoke a user's access to a sub-organization	Users > Sub-organizations users tab > Revoke access	
+enterprise_admin.users.view_a_user_s_permissions	View a user's permissions	https://corporate.brevo.com/organization/invited/users	getCorporateUserPermission
+enterprise_admin.api_keys.generate_an_admin_account_api_key	Generate an Admin account API key	https://corporate.brevo.com/manage/api > Generate new API key > Generate (classic: profile > API > Create a new API key)	
+enterprise_admin.api_keys.delete_an_admin_account_api_key	Delete an Admin account API key	https://corporate.brevo.com/manage/api > select key > Delete API key > confirm	
+enterprise_admin.dedicated_ips_and_domains.view_dedicated_ips_and_their_assignments	View dedicated IPs and their assignments	https://corporate.brevo.com/ip/assignment (classic: IP management tab)	listOfAllIPs
+enterprise_admin.dedicated_ips_and_domains.assign_dedicated_ips_to_a_sub_organization	Assign dedicated IPs to a sub-organization	IPs assignment > Assign (or homepage gear next to IPs assigned > Confirm)	associateAnIpToSubAccounts
+enterprise_admin.dedicated_ips_and_domains.remove_a_dedicated_ip_from_a_sub_organization	Remove a dedicated IP from a sub-organization	https://corporate.brevo.com/ip/assignment	dissociateAnIpToSubAccounts
+enterprise_admin.dedicated_ips_and_domains.add_a_domain_from_the_admin_account	Add a domain from the Admin account	IPs management > Domains (https://corporate.brevo.com/ip/domains) > Add a domain > Associate	
+enterprise_admin.dedicated_ips_and_domains.authenticate_a_domain_from_the_admin_account	Authenticate a domain from the Admin account	https://corporate.brevo.com/ip/domains > Authenticate	
+enterprise_admin.dedicated_ips_and_domains.associate_a_subdomain_with_a_dedicated_ip	Associate a subdomain with a dedicated IP	https://corporate.brevo.com/ip/configuration > Associate a domain (classic: Settings > Senders, Domains, IPs > Dedicated IPs https://app.brevo.com/senders/ip/list)	
+enterprise_admin.dedicated_ips_and_domains.configure_a_dedicated_ip	Configure a dedicated IP	IPs configuration > Edit configuration > simple or advanced	
+enterprise_admin.dedicated_ips_and_domains.verify_dedicated_ip_dns_records	Verify dedicated IP DNS records	IPs configuration > Verify and associate	
+enterprise_admin.dedicated_ips_and_domains.assign_dedicated_ips_to_a_sender	Assign dedicated IPs to a sender	Settings > Senders, Domains, IPs > Senders (https://app.brevo.com/senders/list) > Manage the pool of IPs > Save	updateSender
+enterprise_admin.authorized_ips.view_authorized_ips	View authorized IPs	Security > Authorized IPs (https://corporate.brevo.com/manage/authorised-ips)	
+enterprise_admin.authorized_ips.authorize_ip_addresses	Authorize IP addresses	Authorized IPs > paste list or upload .csv/.txt (up to 1,000)	
+enterprise_admin.authorized_ips.enforce_ip_authorization_for_api_keys	Enforce IP authorization for API keys	Security > Authorized IPs (https://corporate.brevo.com/manage/authorised-ips)	
+enterprise_admin.authorized_ips.enforce_ip_authorization_for_smtp_keys	Enforce IP authorization for SMTP keys	Security > Authorized IPs (https://corporate.brevo.com/manage/authorised-ips)	
+enterprise_admin.authorized_ips.share_authorized_ips_with_sub_organizations	Share authorized IPs with sub-organizations	Authorized IPs > Share IP addresses > Start sharing	
+enterprise_admin.authorized_ips.stop_sharing_authorized_ips	Stop sharing authorized IPs	Security > Authorized IPs (https://corporate.brevo.com/manage/authorised-ips)	
+enterprise_admin.authorized_ips.export_authorized_ips_as_csv	Export authorized IPs as CSV	Security > Authorized IPs (https://corporate.brevo.com/manage/authorised-ips)	
+enterprise_admin.saml_sso.activate_saml_authentication	Activate SAML authentication	SAML > Allow SAML Authentication	
+enterprise_admin.saml_sso.configure_saml_sso_settings	Configure SAML SSO settings	SAML > Metadata address, Sign-on URL, Entity ID, Email fieldname, User ID, Certificate > Save the settings	
+enterprise_admin.saml_sso.verify_saml_configuration	Verify SAML configuration	SAML > Verify	
+enterprise_admin.saml_sso.generate_and_download_brevo_s_saml_certificate_and_metadata	Generate and download Brevo's SAML certificate and metadata	Admin: Security > SAML (https://corporate.brevo.com/saml/configure); account: Settings > Security > SAML (https://app.brevo.com/security/saml)	
+enterprise_admin.saml_sso.force_sub_organization_users_to_log_in_with_the_master_idp	Force sub-organization users to log in with the master IDP	Admin: Security > SAML (https://corporate.brevo.com/saml/configure); account: Settings > Security > SAML (https://app.brevo.com/security/saml)	
+enterprise_admin.saml_sso.add_a_user_to_saml_exempted_users	Add a user to SAML exempted users	SAML > Fallback Access Control > Add > Save the settings	
+enterprise_admin.saml_sso.remove_a_user_from_saml_exempted_users	Remove a user from SAML exempted users	SAML > Fallback Access Control > bin icon	
+enterprise_admin.billing.add_a_payment_method	Add a payment method	https://corporate.brevo.com/billing/payment-methods	
+enterprise_admin.billing.update_billing_information	Update billing information	https://corporate.brevo.com/billing/billing-information	
+enterprise_admin.billing.add_a_tax_number	Add a tax number	https://corporate.brevo.com/billing/billing-information	
+enterprise_admin.billing.set_invoice_email_recipient	Set invoice email recipient	https://corporate.brevo.com/billing/billing-information	
+enterprise_admin.billing.view_billing_history_and_download_invoices	View billing history and download invoices	https://corporate.brevo.com/billing/invoices	
+enterprise_admin.billing.add_a_po_number_to_a_pending_invoice	Add a PO number to a pending invoice	https://corporate.brevo.com/billing/invoices	
+enterprise_admin.billing.view_plan_and_overage_limits	View plan and overage limits	https://corporate.brevo.com/billing/my-plan	
+enterprise_admin.billing.update_an_overage_limit	Update an overage limit	https://corporate.brevo.com/billing/my-plan > pen icon	
+enterprise_admin.sharing_across_sub_organizations.share_an_automation_with_sub_organizations	Share an automation with sub-organizations	Automations > Workflows (https://app.brevo.com/automation/automations) > three-dot > Share > Share automation || Automations > Workflows > three dots icon > Share	
+enterprise_admin.sharing_across_sub_organizations.complete_incomplete_steps_of_a_received_shared_automation	Complete incomplete steps of a received shared automation		
+enterprise_admin.sharing_across_sub_organizations.activate_a_received_shared_automation	Activate a received shared automation		updateWorkflowStatus
+enterprise_admin.sharing_across_sub_organizations.share_an_email_template_with_sub_organizations	Share an email template with sub-organizations	Marketing > Templates > Email (https://app.brevo.com/templates/listing) > three-dot > Share > Share template	
+enterprise_admin.sharing_across_sub_organizations.review_a_shared_template_update	Review a shared template update	Templates > View updates	
+enterprise_admin.sharing_across_sub_organizations.accept_a_shared_template_update_as_a_detached_local_version	Accept a shared template update as a detached local version		
+enterprise_admin.sharing_across_sub_organizations.accept_a_shared_template_update_and_overwrite	Accept a shared template update and overwrite		
+enterprise_admin.sharing_across_sub_organizations.share_a_saved_section_with_sub_organizations	Share a saved section with sub-organizations	Email editor > Content > Saved > three-dot > Share > Share section	
+enterprise_admin.sharing_across_sub_organizations.review_and_apply_a_saved_section_update	Review and apply a saved section update	Saved section > Review changes > Next > Update	
+enterprise_admin.master_account_api.api_delete_sub_account_from_group	Delete sub-account from group	(no help-center article; public API only: PUT /corporate/group/unlink/{groupId}/subAccounts)	deleteSubAccountFromGroup
+enterprise_admin.master_account_api.api_get_a_group_details	GET a group details	(no help-center article; public API only: GET /corporate/group/{id})	getAGroupDetails
+enterprise_admin.master_account_api.api_generate_sso_token_to_access_admin_account	Generate SSO token to access admin account	(no help-center article; public API only: POST /corporate/ssoToken)	generateSsoTokenToAccessAdminAccount
+enterprise_admin.master_account_api.api_create_an_api_key_for_a_sub_account	Create an API key for a sub-account	(no help-center article; public API only: POST /corporate/subAccount/key)	createAnApiKeyForASubAccount
+enterprise_admin.master_account_api.api_update_sub_accounts_plan	Update sub-accounts plan	(no help-center article; public API only: PUT /corporate/subAccounts/plan)	updateSubAccountsPlan
+account_settings.users_and_permissions.list_users_invitation_status_and_roles	List users, invitation status and roles	Settings > Users (https://app.brevo.com/account/organization/invited/users)	getInvitedUsersList
+account_settings.users_and_permissions.invite_users_and_assign_permissions	Invite users and assign permissions	Settings > Users > Add users > verification code > emails > permissions > Confirm permissions > Pay and send the invitation now	inviteuser
+account_settings.users_and_permissions.cancel_a_user_invitation	Cancel a user invitation	Settings > Users > user > Cancel the invitation > Yes, cancel	putresendcancelinvitation
+account_settings.users_and_permissions.resend_a_user_invitation	Resend a user invitation	Settings > Users > user > Resend invitation	putresendcancelinvitation
+account_settings.users_and_permissions.view_a_user_s_permissions	View a user's permissions	Settings > Users > user email	getUserPermission
+account_settings.users_and_permissions.edit_a_user_s_permissions	Edit a user's permissions	Settings > Users > user email > Save the changes > verification code > confirm	EditUserPermission
+account_settings.users_and_permissions.revoke_an_active_user_s_access	Revoke an active user's access	Settings > Users > user > Revoke access > Yes, revoke access	putRevokeUserPermission
+account_settings.users_and_permissions.delete_a_rejected_user	Delete a rejected user	Settings > Users > user > Delete the user > Yes, delete	
+users_keys_security.users_and_permissions.request_app_access_from_admin	Request access to an app from the account administrator	INFERRED from route names /request-permission/:appname and /request-permission/conversations (purpose not observed)	
+account_settings.user_roles.list_user_roles	List user roles	Settings > Users > User roles (https://account-app.brevo.com/account/user/roles)	getCustomRoles
+account_settings.user_roles.create_a_user_role	Create a user role	User roles > + Create a user role > permissions > Continue > name > Create the user role	createCustomRole
+account_settings.user_roles.edit_a_user_role	Edit a user role	User roles > role name > Edit the user role name / permissions > Save the changes	updateCustomRole
+account_settings.user_roles.delete_a_user_role	Delete a user role	User roles > three dots > Delete the user role > Delete this user role	deleteCustomRole
+account_settings.user_roles.assign_a_user_role_to_a_user	Assign a user role to a user	Settings > Users (https://app.brevo.com/user/member) > user > User role > Send invitation or confirm	
+account_settings.user_roles.remove_a_user_role_from_a_user	Remove a user role from a user	Settings > Users > user > select new permissions > Save the changes > confirm	
+users_keys_security.user_roles.api_get_custom_role	Get a custom role	(no help-center article; public API only: GET /organization/roles/{roleId})	getCustomRole
+account_settings.security.enable_two_factor_authentication	Enable two-factor authentication	Settings > Security (https://account-app.brevo.com/account/security/two-factor-authentication/) > Enable two-factor authentication > authenticator app or SMS > Confirm	
+account_settings.security.enforce_two_factor_authentication_for_all_users	Enforce two-factor authentication for all users	Settings > Security > Two-factor authentication > Activate 2FA for all users > Save	
+account_settings.security.add_a_2fa_recovery_option_backup_codes_fallback_sms_number	Add a 2FA recovery option (backup codes, fallback SMS number)	Settings > Security	
+account_settings.security.change_the_2fa_method	Change the 2FA method	Settings > Security > Edit next to the new verification method	
+account_settings.security.disable_two_factor_authentication	Disable two-factor authentication	Settings > Security > Disable two-factor authentication > Disable > verification code	
+account_settings.security.verify_your_identity_for_a_sensitive_action	Verify your identity for a sensitive action	Verification code prompt > Verify	
+account_settings.security.activate_saml_sso	Activate SAML SSO	Settings > Security > SAML (https://app.brevo.com/security/saml) (Admin: corporate.brevo.com/saml/configure) > Allow SAML Authentication	
+account_settings.security.configure_the_saml_identity_provider_settings	Configure the SAML identity provider settings	SAML > Metadata address, Sign-on URL, Entity ID, Email fieldname, User ID, Certificate > Save the settings	
+account_settings.security.download_brevo_s_saml_certificate_or_metadata	Download Brevo's SAML certificate or metadata	SAML > Generate and download Brevo's certificate > Download Brevo's certification / Metadata	
+account_settings.security.exempt_users_from_saml_sso	Exempt users from SAML SSO	SAML > Fallback Access Control > select user > Add > Save the settings	
+account_settings.security.verify_the_saml_configuration	Verify the SAML configuration	SAML > Verify > Save the settings	
+account_settings.security.view_authorized_and_unauthorized_ip_addresses	View authorized and unauthorized IP addresses	Settings > Security > Authorized IPs (https://app.brevo.com/security/authorised_ips)	
+account_settings.security.activate_blocking_of_unknown_ip_addresses_for_api_or_smtp_keys	Activate blocking of unknown IP addresses for API or SMTP keys	Authorized IPs > Activate for API / Activate for SMTP > Activate blocking	
+account_settings.security.deactivate_blocking_of_unknown_ip_addresses_for_api_or_smtp_keys	Deactivate blocking of unknown IP addresses for API or SMTP keys	Authorized IPs > Deactivate for API / Deactivate for SMTP > Deactivate blocking	
+account_settings.security.authorize_ip_addresses	Authorize IP addresses	Authorized IPs > Authorize IP addresses (or from Unauthorized IP addresses list or email notification)	
+account_settings.security.remove_an_authorized_ip_address	Remove an authorized IP address	Authorized IPs > bin icon > Delete IP address	
+account_settings.security.export_authorized_ip_addresses	Export authorized IP addresses	Authorized IPs > Export CSV	
+account_settings.security.regenerate_the_smtp_master_password	Regenerate the SMTP master password	SMTP & API keys (https://app.brevo.com/settings/keys/smtp)	
+account_settings.security.view_account_activity_logs	View account activity logs	Settings > Users > Activity logs (https://app.brevo.com/user/activity-logs)	getAccountActivity
+account_settings.security.filter_account_activity_logs	Filter account activity logs	Activity logs > Action type, Users, Date range	getAccountActivity
+account_settings.security.export_account_activity_logs	Export account activity logs	Activity logs > Export CSV	
+account_settings.api_keys.create_an_api_key	Create an API key	Settings > SMTP & API > API Keys & MCP > Generate API key > verification code > Verify > Key name, Expiry (7 days to 1 year or none), Access Restricted (per-resource None/Read/Read-write/All) or Full > copy key > I've saved my key || Settings > SMTP & API > API Keys & MCP (https://app.brevo.com/settings/keys/api) > Generate a new API key	
+account_settings.api_keys.list_api_keys	List API keys	API Keys & MCP page (name + last digits, MCP label, permissions, status, expires on, last used on)	
+account_settings.api_keys.edit_an_api_key	Edit an API key	API Keys & MCP > three-dots > Edit API key > verification code > Verify > change name, expiry, access/permissions > Save changes	
+account_settings.api_keys.deactivate_an_api_key	Deactivate an API key	API Keys & MCP > three-dots > Deactivate API key	
+account_settings.api_keys.reactivate_an_api_key	Reactivate an API key	API Keys & MCP > three-dots > Activate API key	
+account_settings.api_keys.delete_an_api_key	Delete an API key	API Keys & MCP > three-dots > Delete API key	
+account_settings.smtp_keys.view_smtp_login_and_smtp_keys	View SMTP login and SMTP keys	SMTP & API > SMTP tab (Login field, last digits of each key)	
+account_settings.smtp_keys.generate_an_smtp_key	Generate an SMTP key	SMTP tab > Generate a new SMTP key > verification code > Verify > name, variant (Standard 64 chars or Short 15 chars), expiry > Generate > OK	
+account_settings.smtp_keys.deactivate_an_smtp_key	Deactivate an SMTP key	SMTP tab > select key > Deactivate SMTP key > Deactivate	
+account_settings.smtp_keys.reactivate_an_smtp_key	Reactivate an SMTP key	SMTP tab > select key > Activate SMTP key > Activate	
+account_settings.smtp_keys.delete_an_smtp_key	Delete an SMTP key	SMTP tab > select key > Delete SMTP key > Delete	
+account_settings.authorized_ips.authorize_a_new_ip_address_for_api_and_smtp_calls	Authorize a new IP address for API and SMTP calls	"Verify a new IP" security email or Authorized IPs page	
+account_settings.authorized_ips.deny_an_unrecognized_ip_address	Deny an unrecognized IP address	"Verify a new IP" security email > deny	
+account_settings.partner_user_access.invite_a_partner_user_to_manage_the_account	Invite a partner user to manage the account	Settings > Users > Partner user tab > Add a user	
+account_settings.partner_user_access.edit_a_partner_user_s_permissions	Edit a partner user's permissions	Partner user tab > partner email > Access to all features or Custom access > Confirm permissions	
+account_settings.partner_user_access.enable_account_access_for_the_partner_s_team_members	Enable account access for the partner's team members	Settings > Clients & Users (https://app.brevo.com/user/client) > Partner user tab > Access for partner user's team members > Enable access > Enable access	
+account_settings.partner_user_access.disable_account_access_for_the_partner_s_team_members	Disable account access for the partner's team members	Settings > Clients & Users > Partner user tab > Access for partner user's team members	
+users_keys_security.sign_in_and_sign_up.log_in	Log in with email and password	https://login.brevo.com/ (Next.js page; its JS calls account-app.brevo.com /account/api/, see recon/app-surface/auth-notes.md). OBSERVED page; flow not exercised	
+users_keys_security.sign_in_and_sign_up.reset_forgotten_password	Reset a forgotten password	https://login.brevo.com/forgot-password. OBSERVED page; nothing submitted	
+users_keys_security.sign_in_and_sign_up.verify_new_device_at_login	Verify a new device at login	app route /2fa/login/new-device (micro-frontend login-device-verification.brevo.com, hosts.md App. A). OBSERVED route; screen not seen	
+users_keys_security.sign_in_and_sign_up.confirm_or_block_suspicious_login	Confirm or block a suspicious login attempt from Brevo's security email	link in the 'authorize a login attempt' email (not an app screen)	
+users_keys_security.sign_in_and_sign_up.sign_up	Sign up for a Brevo account	https://onboarding.brevo.com/account/register (also route /account/register/discover). OBSERVED page; nothing submitted	
+loyalty.programs.create_loyalty_program	Create a loyalty program	Commerce > Loyalty (https://app.brevo.com/loyalty) > Create a loyalty program	createNewLP
+loyalty.programs.list_loyalty_programs	View the list of loyalty programs	Commerce > Loyalty (https://app.brevo.com/loyalty)	getLPList
+loyalty.programs.configure_membership	Configure membership (ID generation: automatic, custom or code pool upload; join and leave conditions; birthday and anniversary events)	Commerce > Loyalty > program > Membership tab	
+loyalty.programs.publish_loyalty_program	Publish a loyalty program	Commerce > Loyalty > program > Publish program	publishLoyaltyProgram
+loyalty.programs.update_loyalty_program	Apply changes to a published loyalty program	Commerce > Loyalty > program > Update Program	updateLoyaltyProgram
+loyalty.loyalty_programs.api_get_loyalty_program_info	Get loyalty program Info	(no help-center article; public API only: GET /loyalty/config/programs/{pid})	getLoyaltyProgramInfo
+loyalty.loyalty_programs.api_delete_loyalty_program	Delete Loyalty Program	(no help-center article; public API only: DELETE /loyalty/config/programs/{pid})	deleteLoyaltyProgram
+loyalty.loyalty_programs.api_partially_update_loyalty_program	Partially update loyalty program	(no help-center article; public API only: PATCH /loyalty/config/programs/{pid})	partiallyUpdateLoyaltyProgram
+loyalty.loyalty_programs.api_get_parameter_subscription_info	Get Subscription Data	(no help-center article; public API only: GET /loyalty/config/programs/{pid}/account-info)	getParameterSubscriptionInfo
+loyalty.loyalty_programs.api_delete_contact_subscription	Delete subscription	(no help-center article; public API only: DELETE /loyalty/config/programs/{pid}/contact/{cid})	deleteContactSubscription
+loyalty.loyalty_programs.api_subscribe_member_to_a_subscription	Create subscription member	(no help-center article; public API only: POST /loyalty/config/programs/{pid}/subscription-members)	subscribeMemberToASubscription
+loyalty.loyalty_programs.api_delete_contact_members	Delete subscription member	(no help-center article; public API only: DELETE /loyalty/config/programs/{pid}/subscription-members)	deleteContactMembers
+loyalty.loyalty_programs.api_subscribe_to_loyalty_program	Create subscription	(no help-center article; public API only: POST /loyalty/config/programs/{pid}/subscriptions)	subscribeToLoyaltyProgram
+loyalty.balances.create_balance	Create a points or cash balance (info, limits and capping, expiration and rounding)	Commerce > Loyalty > program > Balances tab > Create balance > Save balance	createBalanceDefinition,createBalanceLimit
+loyalty.balances.add_balance_earn_rule	Add a balance earn rule (When condition, Then credit amount and options)	Balances tab > Balance rules > Add new rule > Save Rule	
+loyalty.balances.add_balance_redeem_rule	Add a redeem rule to a cash balance	Balances tab > Redeem rules > Add new rules	
+loyalty.balances.set_balance_merge_strategy	Set what happens to balances when contacts are merged	Balances tab > Contact merging > Save contact merging	
+loyalty.balances.api_get_active_balances_api	Get Active Balances API	(no help-center article; public API only: GET /loyalty/balance/programs/{pid}/active-balance)	getActiveBalancesApi
+loyalty.balances.api_get_balance_definition_list	Get balance definition list	(no help-center article; public API only: GET /loyalty/balance/programs/{pid}/balance-definitions)	getBalanceDefinitionList
+loyalty.balances.api_get_balance_definition	Get balance definition	(no help-center article; public API only: GET /loyalty/balance/programs/{pid}/balance-definitions/{bdid})	getBalanceDefinition
+loyalty.balances.api_update_balance_definition	Update balance definition	(no help-center article; public API only: PUT /loyalty/balance/programs/{pid}/balance-definitions/{bdid})	updateBalanceDefinition
+loyalty.balances.api_delete_balance_definition	Delete balance definition	(no help-center article; public API only: DELETE /loyalty/balance/programs/{pid}/balance-definitions/{bdid})	deleteBalanceDefinition
+loyalty.balances.api_get_balance_limit	Get balance limits	(no help-center article; public API only: GET /loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits/{blid})	getBalanceLimit
+loyalty.balances.api_update_balance_limit	Updates balance limit	(no help-center article; public API only: PUT /loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits/{blid})	updateBalanceLimit
+loyalty.balances.api_delete_balance_limit	Delete balance limit	(no help-center article; public API only: DELETE /loyalty/balance/programs/{pid}/balance-definitions/{bdid}/limits/{blid})	deleteBalanceLimit
+loyalty.balances.api_get_contact_balances	Get balance list	(no help-center article; public API only: GET /loyalty/balance/programs/{pid}/contact-balances)	getContactBalances
+loyalty.balances.api_create_balance_order	Create balance order	(no help-center article; public API only: POST /loyalty/balance/programs/{pid}/create-order)	createBalanceOrder
+loyalty.balances.api_get_subscription_balances	Get subscription balances	(no help-center article; public API only: GET /loyalty/balance/programs/{pid}/subscriptions/{cid}/balances)	getSubscriptionBalances
+loyalty.balances.api_create_subscription_balances	Create subscription balances	(no help-center article; public API only: POST /loyalty/balance/programs/{pid}/subscriptions/{cid}/balances)	createSubscriptionBalances
+loyalty.balances.api_get_transaction_history_api	Get Transaction History API	(no help-center article; public API only: GET /loyalty/balance/programs/{pid}/transaction-history)	getTransactionHistoryApi
+loyalty.balances.api_begin_transaction	Create new transaction	(no help-center article; public API only: POST /loyalty/balance/programs/{pid}/transactions)	beginTransaction
+loyalty.balances.api_cancel_transaction	Cancel transaction	(no help-center article; public API only: POST /loyalty/balance/programs/{pid}/transactions/{tid}/cancel)	cancelTransaction
+loyalty.balances.api_complete_transaction	Complete transaction	(no help-center article; public API only: POST /loyalty/balance/programs/{pid}/transactions/{tid}/complete)	completeTransaction
+loyalty.tiers.create_tier_group	Create a tier group with tiers, thresholds, rewards, upgrade timing and merge strategy	Commerce > Loyalty > program > Tiers tab > Create tiers group > Finish setup	createTierGroup,createTierForTierGroup
+loyalty.tiers.api_add_subscription_to_tier	Assign a tier	(no help-center article; public API only: POST /loyalty/tier/programs/{pid}/contacts/{cid}/tiers/{tid})	addSubscriptionToTier
+loyalty.tiers.api_get_list_of_tier_groups	List tier groups	(no help-center article; public API only: GET /loyalty/tier/programs/{pid}/tier-groups)	getListOfTierGroups
+loyalty.tiers.api_get_tier_group	Get tier group	(no help-center article; public API only: GET /loyalty/tier/programs/{pid}/tier-groups/{gid})	getTierGroup
+loyalty.tiers.api_update_tier_group	Update tier group	(no help-center article; public API only: PUT /loyalty/tier/programs/{pid}/tier-groups/{gid})	updateTierGroup
+loyalty.tiers.api_delete_tier_group	Delete tier group	(no help-center article; public API only: DELETE /loyalty/tier/programs/{pid}/tier-groups/{gid})	deleteTierGroup
+loyalty.tiers.api_get_loyalty_program_tier	List tiers	(no help-center article; public API only: GET /loyalty/tier/programs/{pid}/tiers)	getLoyaltyProgramTier
+loyalty.tiers.api_update_tier	Update tier	(no help-center article; public API only: PUT /loyalty/tier/programs/{pid}/tiers/{tid})	updateTier
+loyalty.tiers.api_delete_tier	Delete tier	(no help-center article; public API only: DELETE /loyalty/tier/programs/{pid}/tiers/{tid})	deleteTier
+loyalty.rewards.create_reward	Create a reward (attribution trigger, type, redeem rules, code generation, merge strategy)	Commerce > Loyalty > program > Rewards tab > Create reward	createReward
+loyalty.rewards.api_get_code_count	Get code count	(no help-center article; public API only: GET /loyalty/offer/programs/{pid}/code-pools/{cpid}/codes-count)	getCodeCount
+loyalty.rewards.api_get_reward_page_api	Get Reward Page API	(no help-center article; public API only: GET /loyalty/offer/programs/{pid}/offers)	getRewardPageApi
+loyalty.rewards.api_create_voucher	Create a voucher	(no help-center article; public API only: POST /loyalty/offer/programs/{pid}/rewards/attribute)	createVoucher
+loyalty.rewards.api_redeem_voucher	Create redeem voucher request	(no help-center article; public API only: POST /loyalty/offer/programs/{pid}/rewards/redeem)	redeemVoucher

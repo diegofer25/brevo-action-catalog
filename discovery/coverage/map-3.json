@@ -1,0 +1,86 @@
+{
+ "conversations.visitors_stats.view_statistics": [
+  "conversations.get_chat_stats"
+ ],
+ "conversations.channels.create_whatsapp_template_from_conversations": [
+  "sms_whatsapp_push.create_whatsapp_template"
+ ],
+ "conversations.routing.create_agent_group": [
+  "conversations.create_agent_group"
+ ],
+ "conversations.saved_replies.create_saved_reply": [
+  "conversations.create_saved_reply"
+ ],
+ "conversations.saved_replies.search_saved_replies": [
+  "conversations.list_saved_replies"
+ ],
+ "conversations.saved_replies.create_conversation_email_template": [
+  "templates_content.create_template"
+ ],
+ "email_design_editor.start_a_design.preview_a_pre_built_template": [
+  "templates_content.get_gallery_template_html"
+ ],
+ "email_design_editor.start_a_design.start_a_design_from_scratch_with_the_drag_drop_editor": [
+  "templates_content.create_template"
+ ],
+ "email_design_editor.editor_shell.save_an_email_design": [
+  "templates_content.save_design"
+ ],
+ "email_design_editor.editor_shell.save_a_design_as_a_template": [
+  "templates_content.save_design_as_template"
+ ],
+ "email_design_editor.fonts.add_google_fonts": [
+  "templates_content.set_google_fonts"
+ ],
+ "email_design_editor.fonts.add_a_custom_font": [
+  "templates_content.add_custom_font"
+ ],
+ "email_design_editor.fonts.remove_a_google_font": [
+  "templates_content.set_google_fonts"
+ ],
+ "email_design_editor.fonts.delete_a_custom_font": [
+  "templates_content.delete_web_font"
+ ],
+ "email_design_editor.brand_library.set_up_brand_assets_automatically": [
+  "mcp.branding_fetch_brand_from_website",
+  "inferred.templates.fetch_brand_from_website"
+ ],
+ "email_design_editor.brand_library.set_up_brand_assets_manually": [
+  "templates_content.save_brand"
+ ],
+ "email_design_editor.brand_library.edit_brand_assets": [
+  "templates_content.save_brand",
+  "mcp.branding_update_brand"
+ ],
+ "email_design_editor.content_library.upload_images_to_the_content_library": [
+  "templates_content.upload_media_file"
+ ],
+ "email_design_editor.content_library.browse_my_files": [
+  "templates_content.list_media_files"
+ ],
+ "email_design_editor.content_library.search_stock_and_gif_images": [
+  "templates_content.search_stock_images",
+  "inferred.templates.search_giphy_gifs"
+ ],
+ "email_design_editor.content_library.create_an_image": [
+  "templates_content.generate_media_image_ai"
+ ],
+ "email_design_editor.content_library.rename_an_image": [
+  "templates_content.rename_media_file"
+ ],
+ "email_design_editor.content_library.move_images_to_a_folder": [
+  "templates_content.move_media_file"
+ ],
+ "email_design_editor.content_library.delete_images": [
+  "templates_content.delete_media_file"
+ ],
+ "email_design_editor.content_library.create_an_image_folder": [
+  "templates_content.create_media_folder"
+ ],
+ "email_design_editor.content_library.rename_an_image_folder": [
+  "templates_content.rename_media_folder"
+ ],
+ "email_design_editor.content_library.delete_an_image_folder_with_its_images": [
+  "templates_content.delete_media_folder"
+ ]
+}

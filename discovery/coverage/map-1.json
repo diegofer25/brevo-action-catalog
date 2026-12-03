@@ -1,0 +1,463 @@
+{
+ "contacts.contact_directory.list_contacts": [
+  "contacts.list_contacts"
+ ],
+ "contacts.contact_directory.search_contacts_by_keyword": [
+  "contacts.search_contacts"
+ ],
+ "contacts.contact_directory.filter_contacts_with_segment_conditions": [
+  "contacts.filter_contacts"
+ ],
+ "contacts.contact_directory.load_list_or_segment_on_contacts_page": [
+  "lists_segments.list_list_contacts"
+ ],
+ "contacts.contact_directory.save_contact_filter_as_segment": [
+  "lists_segments.create_segment"
+ ],
+ "contacts.contact_directory.view_contact_details_page": [
+  "contacts.get_contact"
+ ],
+ "contacts.contact_directory.view_contact_s_subscription_status_per_channel": [
+  "contacts.get_contact"
+ ],
+ "contacts.contact_directory.create_contact": [
+  "contacts.create_contact"
+ ],
+ "contacts.contact_directory.create_transaction_for_contact_manually": [
+  "inferred.contacts.create_contact_transaction"
+ ],
+ "contacts.contact_directory.customize_and_reorder_attribute_columns_on_contacts_page": [
+  "contacts.configure_listing_columns",
+  "inferred.contacts.update_contact_column_preferences",
+  "inferred.contacts.create_contact_column_preferences"
+ ],
+ "contacts.contact_directory.edit_definition_of_unengaged_contacts_segment": [
+  "contacts.update_unengaged_definition",
+  "lists_segments.update_unengaged_definition"
+ ],
+ "contacts.contact_listing.view_contacts": [
+  "contacts.list_contacts",
+  "contacts.count_contacts",
+  "inferred.contacts.get_contact_count_per_channel"
+ ],
+ "contacts.contact_listing.search_contacts": [
+  "contacts.search_contacts"
+ ],
+ "contacts.contact_listing.load_list_or_segment": [
+  "lists_segments.list_list_contacts"
+ ],
+ "contacts.contact_listing.filter_contacts": [
+  "contacts.filter_contacts"
+ ],
+ "contacts.contact_import.import_contacts_from_file_or_by_copy_paste": [
+  "contacts.upload_import_file",
+  "contacts.start_paste_import",
+  "contacts.import_contacts"
+ ],
+ "contacts.contact_import.erase_existing_contact_attribute_data_by_importing_empty_fields": [
+  "contacts.upload_import_file",
+  "contacts.import_contacts"
+ ],
+ "contacts.contact_import.import_list_of_blocklisted_contacts": [
+  "contacts.upload_import_file",
+  "contacts.import_contacts"
+ ],
+ "contacts.import_updates.reimport_contacts_to_update": [
+  "contacts.upload_import_file",
+  "contacts.start_paste_import",
+  "contacts.import_contacts"
+ ],
+ "contacts.import_updates.import_blocklisted_contacts": [
+  "contacts.upload_import_file",
+  "contacts.import_contacts"
+ ],
+ "contacts.contacts_and_lists.import_contacts_from_a_csv_file": [
+  "contacts.upload_import_file",
+  "contacts.import_contacts"
+ ],
+ "contacts.subscription_status_and_blocklist.blocklist_contact_from_email_sms_or_whatsapp_campaigns_or_push_notifications": [
+  "contacts.blocklist_contact"
+ ],
+ "contacts.subscription_status_and_blocklist.resubscribe_blocklisted_contact_to_email_sms_or_whatsapp_campaigns_or_push_notifications": [
+  "contacts.unblocklist_contact"
+ ],
+ "contacts.subscription_status_and_blocklist.block_transactional_emails_to_contact_all_or_selected_senders": [
+  "contacts.block_transactional_emails"
+ ],
+ "contacts.subscription_status_and_blocklist.approve_transactional_emails_to_blocked_contact_all_or_selected_senders": [
+  "contacts.unblock_transactional_emails"
+ ],
+ "contacts.subscription_status_and_blocklist.block_or_approve_transactional_sms_to_contact": [
+  "inferred.sms.block_transactional_sms",
+  "inferred.sms.unblock_transactional_sms"
+ ],
+ "contacts.subscription_status_and_blocklist.blocklist_multiple_contacts_from_email_campaigns": [
+  "contacts.bulk_blocklist_contacts"
+ ],
+ "contacts.subscription_status_and_blocklist.view_contacts_blocklisted_from_email_sms_or_whatsapp_campaigns": [
+  "contacts.list_blocklisted_contacts"
+ ],
+ "contacts.lists_and_folders.list_sort_and_search_contact_lists": [
+  "lists_segments.list_lists"
+ ],
+ "contacts.lists_and_folders.create_folder": [
+  "lists_segments.create_folder"
+ ],
+ "contacts.lists_and_folders.rename_folder": [
+  "lists_segments.rename_folder"
+ ],
+ "contacts.lists_and_folders.delete_folder_and_its_lists": [
+  "lists_segments.delete_folder"
+ ],
+ "contacts.lists_and_folders.create_list": [
+  "lists_segments.create_list"
+ ],
+ "contacts.lists_and_folders.duplicate_list": [
+  "lists_segments.duplicate_list"
+ ],
+ "contacts.lists_and_folders.rename_list": [
+  "lists_segments.rename_list"
+ ],
+ "contacts.lists_and_folders.move_list_to_another_folder": [
+  "lists_segments.move_list"
+ ],
+ "contacts.lists_and_folders.delete_list": [
+  "lists_segments.delete_list"
+ ],
+ "contacts.lists_and_folders.configure_list_s_custom_campaign_settings_from_name_from_email_reply_to_header_footer_description": [
+  "lists_segments.update_list_settings"
+ ],
+ "contacts.lists_and_folders.remove_list_s_contacts_from_all_other_lists": [
+  "lists_segments.remove_list_contacts_from_other_lists"
+ ],
+ "contacts.lists_and_folders.remove_from_list_contacts_that_exist_in_other_lists": [
+  "lists_segments.remove_contacts_in_other_lists_from_list"
+ ],
+ "contacts.lists_and_folders.add_existing_contacts_to_one_or_several_lists": [
+  "lists_segments.add_contacts_to_lists",
+  "contacts.bulk_add_contacts_to_lists"
+ ],
+ "contacts.lists_and_folders.move_contacts_from_one_list_to_another": [
+  "lists_segments.move_contacts_to_list"
+ ],
+ "contacts.lists_and_folders.remove_contacts_from_one_list_or_from_all_lists": [
+  "lists_segments.remove_contacts_from_list",
+  "lists_segments.remove_contacts_from_all_lists"
+ ],
+ "contacts.lists_and_folders.create_new_list_from_segment_of_contacts": [
+  "lists_segments.create_list",
+  "lists_segments.add_contacts_to_lists"
+ ],
+ "contacts.lists_and_folders.split_segment_into_lists": [
+  "lists_segments.split_segment_into_lists",
+  "inferred.lists_segments.split_segment_into_lists_legacy"
+ ],
+ "contacts.lists_and_folders.set_up_test_list_for_test_emails": [
+  "email_campaigns.add_test_emails",
+  "email_campaigns.remove_test_emails"
+ ],
+ "contacts.lists.delete_duplicate_contacts": [
+  "lists_segments.remove_contacts_in_other_lists_from_list"
+ ],
+ "contacts.consent_groups.activate_consent_groups_feature": [
+  "contacts.activate_consent_groups",
+  "inferred.contacts.update_consent_groups_settings"
+ ],
+ "contacts.consent_groups.list_consent_groups": [
+  "forms_pages.list_consent_groups"
+ ],
+ "contacts.consent_groups.create_consent_group": [
+  "inferred.contacts.create_consent_group"
+ ],
+ "contacts.consent_groups.add_contacts_to_consent_group": [
+  "contacts.add_contacts_to_consent_group"
+ ],
+ "contacts.consent_groups.edit_consent_group": [
+  "inferred.contacts.update_consent_group"
+ ],
+ "contacts.consent_groups.delete_consent_group": [
+  "inferred.contacts.delete_consent_group"
+ ],
+ "contacts.contact_attributes.view_contact_attributes_and_their_category_value_ids": [
+  "contacts.list_contact_attributes"
+ ],
+ "contacts.contact_attributes.create_custom_contact_attribute": [
+  "contacts.create_attribute"
+ ],
+ "contacts.contact_attributes.edit_categories_of_category_or_multiple_choice_contact_attribute": [
+  "contacts.update_attribute"
+ ],
+ "contacts.contact_attributes.delete_custom_contact_attribute": [
+  "contacts.delete_attribute"
+ ],
+ "contacts.contact_attributes.create_transactional_attribute": [
+  "contacts.create_transactional_attribute"
+ ],
+ "contacts.contact_attributes.delete_transactional_attribute": [
+  "contacts.delete_transactional_attribute"
+ ],
+ "contacts.contact_attributes.list_calculated_values": [
+  "inferred.contacts.list_calculated_values",
+  "inferred.contacts.list_settings_calculated_values"
+ ],
+ "contacts.contact_attributes.create_calculated_value_with_ai_or_from_template": [
+  "inferred.contacts.create_calculated_value",
+  "inferred.contacts.create_calculated_value_from_template"
+ ],
+ "contacts.contact_attributes.delete_calculated_value": [
+  "inferred.contacts.delete_calculated_value"
+ ],
+ "contacts.contact_attributes.view_available_contact_scores": [
+  "contacts.get_scores_settings"
+ ],
+ "contacts.contact_attributes.choose_scores_shown_on_contact_details_pages": [
+  "inferred.scores.update_score_settings"
+ ],
+ "contacts.contact_attributes.change_calculation_window_of_score": [
+  "contacts.update_score_period",
+  "inferred.scores.update_score_settings"
+ ],
+ "contacts.custom_objects.list_custom_objects_with_their_record_counts": [
+  "inferred.objects.list_object_types",
+  "inferred.objects.count_object_records"
+ ],
+ "contacts.custom_objects.create_custom_object_names_primary_attribute_associations": [
+  "inferred.objects.create_object_type"
+ ],
+ "contacts.custom_objects.create_attribute_for_custom_object": [
+  "inferred.objects.create_object_attribute"
+ ],
+ "contacts.custom_objects.rename_custom_object_attribute": [
+  "inferred.objects.update_object_attribute"
+ ],
+ "contacts.custom_objects.delete_custom_object_attribute": [
+  "inferred.objects.delete_object_attribute"
+ ],
+ "contacts.custom_objects.create_association_between_custom_object_and_contacts_or_another_object": [
+  "inferred.objects.create_object_association"
+ ],
+ "contacts.custom_objects.list_records_of_custom_object": [
+  "inferred.objects.list_object_records"
+ ],
+ "contacts.custom_objects.customize_columns_of_custom_object_s_records_page": [
+  "inferred.objects.set_attribute_visibility"
+ ],
+ "contacts.custom_objects.create_custom_object_record": [
+  "inferred.objects.upsert_object_records"
+ ],
+ "contacts.custom_objects.edit_custom_object_record": [
+  "inferred.objects.upsert_object_records"
+ ],
+ "contacts.custom_objects.associate_contacts_with_custom_object_record": [
+  "inferred.objects.associate_records"
+ ],
+ "contacts.custom_objects.edit_or_remove_association_of_custom_object_record": [
+  "inferred.objects.associate_records",
+  "inferred.objects.remove_record_association"
+ ],
+ "contacts.custom_objects.delete_custom_object_records": [
+  "inferred.objects.batch_delete_object_records"
+ ],
+ "contacts.bulk_actions.add_contacts_to_list": [
+  "contacts.bulk_add_contacts_to_lists"
+ ],
+ "contacts.bulk_actions.blocklist_contacts": [
+  "contacts.bulk_blocklist_contacts"
+ ],
+ "contacts.bulk_actions.edit_attribute_for_contacts": [
+  "contacts.bulk_update_attribute"
+ ],
+ "contacts.bulk_actions.assign_contact_owner": [
+  "contacts.assign_contact_owner"
+ ],
+ "contacts.bulk_actions.copy_sms_to_whatsapp": [
+  "contacts.copy_sms_to_whatsapp",
+  "inferred.contacts.bulk_copy_sms_to_whatsapp"
+ ],
+ "contacts.bulk_actions.export_contacts": [
+  "contacts.export_contacts"
+ ],
+ "contacts.bulk_actions.save_export_preferences": [
+  "contacts.save_export_preferences",
+  "inferred.contacts.create_contact_export_preferences",
+  "inferred.contacts.update_contact_export_preferences"
+ ],
+ "contacts.bulk_actions.delete_contacts": [
+  "contacts.bulk_delete_contacts"
+ ],
+ "contacts.filters_and_bulk_edits.add_selected_contacts_to_a_new_list": [
+  "lists_segments.create_list",
+  "contacts.bulk_add_contacts_to_lists"
+ ],
+ "contacts.contact_details.view_contact_details": [
+  "contacts.get_contact",
+  "contacts.get_contact_header"
+ ],
+ "contacts.contact_details.update_contact_attributes": [
+  "contacts.update_contact"
+ ],
+ "contacts.contact_details.generate_contact_summary": [
+  "inferred.crm.regenerate_ai_summary"
+ ],
+ "contacts.contact_details.view_contact_history": [
+  "contacts.list_contact_activities"
+ ],
+ "contacts.contact_details.manage_contact_lists": [
+  "contacts.update_contact_lists"
+ ],
+ "contacts.contact_details.update_contact_subscriptions": [
+  "contacts.blocklist_contact",
+  "contacts.unblocklist_contact"
+ ],
+ "contacts.contact_details.edit_contact_transactional_senders": [
+  "contacts.block_transactional_emails",
+  "contacts.unblock_transactional_emails"
+ ],
+ "contacts.contact_details.manage_contact_associations": [
+  "inferred.crm.link_unlink_contact_companies"
+ ],
+ "contacts.contact_details.remove_contact_from_automation": [
+  "inferred.automations.remove_contact_from_workflow"
+ ],
+ "contacts.contact_details.delete_contact": [
+  "contacts.delete_contact"
+ ],
+ "contacts.contact_settings.configure_pixel_tracking_consent": [
+  "contacts.set_pixel_tracking_consent"
+ ],
+ "contacts.contact_settings.customize_unengaged_criteria": [
+  "contacts.update_unengaged_definition",
+  "lists_segments.update_unengaged_definition"
+ ],
+ "contacts.contact_settings.activate_geolocation": [
+  "contacts.set_last_location_sync"
+ ],
+ "contacts.contact_settings.deactivate_geolocation": [
+  "contacts.set_last_location_sync"
+ ],
+ "contacts.segments.create_segment": [
+  "lists_segments.create_segment"
+ ],
+ "contacts.segments.generate_segment_with_aura": [
+  "inferred.segments.generate_segment_conditions_with_ai"
+ ],
+ "contacts.segments.list_segments": [
+  "lists_segments.list_segments"
+ ],
+ "contacts.segments.edit_segment": [
+  "lists_segments.update_segment"
+ ],
+ "contacts.segments.duplicate_segment": [
+  "lists_segments.duplicate_segment"
+ ],
+ "contacts.segments.rename_segment": [
+  "lists_segments.rename_segment"
+ ],
+ "contacts.segments.move_segment": [
+  "lists_segments.move_segment"
+ ],
+ "contacts.segments.delete_segment": [
+  "lists_segments.delete_segment"
+ ],
+ "contacts.segments.split_segment_into_lists": [
+  "lists_segments.split_segment_into_lists",
+  "inferred.lists_segments.split_segment_into_lists_legacy"
+ ],
+ "contacts.segments.view_archived_filters": [
+  "inferred.lists_segments.list_saved_filters"
+ ],
+ "contacts.segment_folders.create_segment_folder": [
+  "lists_segments.create_segment_folder"
+ ],
+ "contacts.segment_folders.rename_segment_folder": [
+  "lists_segments.rename_segment_folder"
+ ],
+ "contacts.segment_folders.delete_segment_folder": [
+  "lists_segments.delete_segment_folder"
+ ],
+ "contacts.views.create_view": [
+  "inferred.contacts.create_view"
+ ],
+ "contacts.views.save_view": [
+  "inferred.contacts.update_view",
+  "inferred.contacts.create_view"
+ ],
+ "contacts.views.toggle_view_tab": [
+  "inferred.contacts.show_view_tab",
+  "inferred.contacts.hide_view_tab"
+ ],
+ "contacts.views.rename_view": [
+  "inferred.contacts.update_view"
+ ],
+ "contacts.views.delete_view": [
+  "inferred.contacts.delete_view"
+ ],
+ "contacts.whatsapp_and_sms_contact_data.create_a_contact_with_a_whatsapp_number": [
+  "contacts.create_contact"
+ ],
+ "contacts.whatsapp_and_sms_contact_data.add_a_whatsapp_number_to_an_existing_contact": [
+  "contacts.update_contact"
+ ],
+ "contacts.contacts_and_lists.view_the_contacts_of_a_list": [
+  "lists_segments.list_list_contacts"
+ ],
+ "contacts.contacts_and_lists.filter_contacts_by_an_attribute_value": [
+  "contacts.filter_contacts"
+ ],
+ "contacts.contacts_and_lists.view_a_contact_s_details_and_event_history": [
+  "contacts.get_contact",
+  "contacts.list_contact_activities"
+ ],
+ "contacts.contacts_api.api_get_folders": [
+  "lists_segments.list_folders"
+ ],
+ "sales_crm.companies.list_companies": [
+  "crm.list_companies"
+ ],
+ "sales_crm.companies.filter_companies_by_attributes": [
+  "crm.list_companies",
+  "inferred.crm.search_companies"
+ ],
+ "sales_crm.companies.view_company_details_page": [
+  "crm.get_company",
+  "crm.get_company_record"
+ ],
+ "sales_crm.companies.create_company": [
+  "crm.create_company"
+ ],
+ "sales_crm.companies.merge_duplicate_companies": [
+  "inferred.crm.merge_companies"
+ ],
+ "sales_crm.companies.import_companies_from_file_create_or_update": [
+  "inferred.crm.upload_import_file",
+  "inferred.crm.confirm_import"
+ ],
+ "sales_crm.companies.view_company_import_report": [
+  "inferred.crm.get_import_report"
+ ],
+ "sales_crm.companies.download_company_import_error_report": [
+  "inferred.crm.download_import_error_file"
+ ],
+ "sales_crm.companies.erase_existing_company_attribute_data_by_importing_empty_fields": [
+  "inferred.crm.upload_import_file",
+  "inferred.crm.confirm_import"
+ ],
+ "sales_crm.companies.api_delete_a_company": [
+  "crm.delete_company"
+ ],
+ "sales_crm.deals.list_deals_in_cards_view_or_list_view": [
+  "crm.list_deals"
+ ],
+ "sales_crm.deals.sort_deals": [
+  "crm.list_deals"
+ ],
+ "sales_crm.deals.filter_deals_by_attributes_or_activities": [
+  "crm.list_deals"
+ ],
+ "sales_crm.deals.view_deal_details_page": [
+  "crm.get_deal"
+ ],
+ "sales_crm.deals.create_deal": [
+  "crm.create_deal"
+ ]
+}

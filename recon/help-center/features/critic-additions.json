@@ -1,0 +1,208 @@
+[
+ {
+  "area": "Users, keys & security",
+  "capabilities": [
+   {
+    "capability": "Sign-in and sign-up",
+    "actions": [
+     {"id": "users_keys_security.sign_in_and_sign_up.log_in", "name": "Log in with email and password", "kind": "account_security", "public_api": [], "ui_hint": "https://login.brevo.com/ (Next.js page; its JS calls account-app.brevo.com /account/api/, see recon/app-surface/auth-notes.md). OBSERVED page; flow not exercised", "plan_gated": "no", "sources": ["url:https://login.brevo.com/"]},
+     {"id": "users_keys_security.sign_in_and_sign_up.reset_forgotten_password", "name": "Reset a forgotten password", "kind": "account_security", "public_api": [], "ui_hint": "https://login.brevo.com/forgot-password. OBSERVED page; nothing submitted", "plan_gated": "no", "sources": ["url:https://login.brevo.com/forgot-password", "str:/forgot-password"]},
+     {"id": "users_keys_security.sign_in_and_sign_up.verify_new_device_at_login", "name": "Verify a new device at login", "kind": "account_security", "public_api": [], "ui_hint": "app route /2fa/login/new-device (micro-frontend login-device-verification.brevo.com, hosts.md App. A). OBSERVED route; screen not seen", "plan_gated": "no", "sources": ["str:/2fa/login/new-device"]},
+     {"id": "users_keys_security.sign_in_and_sign_up.confirm_or_block_suspicious_login", "name": "Confirm or block a suspicious login attempt from Brevo's security email", "kind": "account_security", "public_api": [], "ui_hint": "link in the 'authorize a login attempt' email (not an app screen)", "plan_gated": "no", "sources": ["hc:5639632389906"]},
+     {"id": "users_keys_security.sign_in_and_sign_up.sign_up", "name": "Sign up for a Brevo account", "kind": "account_security", "public_api": [], "ui_hint": "https://onboarding.brevo.com/account/register (also route /account/register/discover). OBSERVED page; nothing submitted", "plan_gated": "no", "sources": ["url:https://onboarding.brevo.com/account/register", "str:/account/register/discover"]}
+    ]
+   },
+   {
+    "capability": "Users and permissions",
+    "actions": [
+     {"id": "users_keys_security.users_and_permissions.request_app_access_from_admin", "name": "Request access to an app from the account administrator", "kind": "account_security", "public_api": [], "ui_hint": "INFERRED from route names /request-permission/:appname and /request-permission/conversations (purpose not observed)", "plan_gated": "unknown", "sources": ["str:/request-permission/:appname", "str:/request-permission/conversations"]}
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Account & settings",
+  "capabilities": [
+   {
+    "capability": "Notifications",
+    "actions": [
+     {"id": "account_settings.notifications.mark_notifications_read", "name": "Mark in-app notifications as read", "kind": "write", "public_api": [], "ui_hint": "INFERRED from endpoint strings marketing-notification.brevo.com /marketing/notification-list and /marketing/update-notification (header bell, guess)", "plan_gated": "unknown", "sources": ["str:https://marketing-notification.brevo.com/marketing/update-notification", "str:https://marketing-notification.brevo.com/marketing/notification-list?number=5&page=1"]},
+     {"id": "account_settings.notifications.dismiss_announcement_banner", "name": "Dismiss an in-app announcement banner", "kind": "write", "public_api": [], "ui_hint": "INFERRED from endpoint strings notifications-banner-api.brevo.com /banner-info and /banner-info/closed-date", "plan_gated": "unknown", "sources": ["str:https://notifications-banner-api.brevo.com/banner-info/closed-date"]}
+    ]
+   },
+   {
+    "capability": "AI assistant and MCP",
+    "actions": [
+     {"id": "account_settings.ai_assistant_and_mcp.configure_aura_settings", "name": "Configure Aura (AI assistant) settings", "kind": "write", "public_api": [], "ui_hint": "app route /aura-settings (in the SPA route table and the home-page bundle; linked from 2 help-center articles per app-links.tsv). Screen content not observed", "plan_gated": "unknown", "sources": ["str:/aura-settings"]},
+     {"id": "account_settings.ai_assistant_and_mcp.manage_knowledge_base", "name": "Manage the shared knowledge base used by Brevo AI features", "kind": "write", "public_api": [], "ui_hint": "INFERRED: app route /knowledge (micro-frontend fe-knowledge-base.brevo.com, backend unified-knowledge-base.brevo.com); may be the same sources as AI chatbot and Missions knowledge sources", "plan_gated": "unknown", "sources": ["str:/knowledge", "str:https://unified-knowledge-base.brevo.com"]}
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Contacts",
+  "capabilities": [
+   {
+    "capability": "Contact attributes",
+    "actions": [
+     {"id": "contacts.contact_attributes.edit_transactional_attribute", "name": "Edit a transactional attribute", "kind": "write", "public_api": ["updateAttribute"], "ui_hint": "Settings > Contacts > Contact attributes > Transactional Attributes tab > edit (article heading 'Edit a transactional attribute')", "plan_gated": "no", "sources": ["hc:10635646979218"]}
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Email campaigns",
+  "capabilities": [
+   {
+    "capability": "Resend and manage",
+    "actions": [
+     {"id": "email_campaigns.resend_and_manage.suspend_or_cancel_scheduled_campaign", "name": "Suspend or cancel a scheduled email campaign", "kind": "write", "public_api": ["updateCampaignStatus"], "ui_hint": "UI path not documented (guess: campaign listing > three-dot); API status values 'suspended' and 'cancel'. The help center says Resume applies to campaigns 'manually suspended'", "plan_gated": "unknown", "sources": ["hc:4411394977810", "oas:updateCampaignStatus"]},
+     {"id": "email_campaigns.resend_and_manage.unarchive_campaign", "name": "Unarchive (restore) an archived email campaign", "kind": "write", "public_api": ["updateCampaignStatus"], "ui_hint": "UI path not documented; API status value 'darchive' on PUT /emailCampaigns/{campaignId}/status", "plan_gated": "unknown", "sources": ["oas:updateCampaignStatus"]}
+    ]
+   },
+   {
+    "capability": "Campaign report",
+    "actions": [
+     {"id": "email_campaigns.campaign_report.view_geography_and_device_report", "name": "View the geography and device report of an email campaign", "kind": "read", "public_api": [], "ui_hint": "pricing matrix 'Geography & device reports' (Standard and up); report tab name not observed", "plan_gated": "Standard", "sources": ["url:https://www.brevo.com/pricing/see-all-features/"]}
+    ]
+   }
+  ]
+ },
+ {
+  "area": "SMS campaigns",
+  "capabilities": [
+   {
+    "capability": "SMS campaigns",
+    "actions": [
+     {"id": "sms_campaigns.sms_campaigns.duplicate_sms_campaign", "name": "Duplicate an SMS campaign", "kind": "write", "public_api": ["updateSmsCampaignStatus"], "ui_hint": "UI path not documented; API status value 'replicate' on PUT /smsCampaigns/{campaignId}/status", "plan_gated": "unknown", "sources": ["oas:updateSmsCampaignStatus"]}
+    ]
+   },
+   {
+    "capability": "RCS messages",
+    "actions": [
+     {"id": "sms_campaigns.rcs_messages.design_rcs_message", "name": "Design an RCS message in an SMS campaign", "kind": "write", "public_api": [], "ui_hint": "INFERRED from app route /sms-campaign/rcs/design (sms-campaign.brevo.com micro-frontend); no help-center article found", "plan_gated": "unknown", "sources": ["str:/sms-campaign/rcs/design"]}
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Sales CRM",
+  "capabilities": [
+   {
+    "capability": "Deal reports",
+    "actions": [
+     {"id": "sales_crm.deal_reports.view_deal_forecast", "name": "View the deal forecast (win probability per stage)", "kind": "read", "public_api": [], "ui_hint": "listed as 'Forecasting' in the pricing matrix (all three sales packages) and in the pricing-plans article, which links article 360019089760 (not in the crawl). Screen not observed; INFERRED location CRM > Deals > Reports", "plan_gated": "no", "sources": ["hc:208589409", "url:https://www.brevo.com/pricing/see-all-features/"]}
+    ]
+   },
+   {
+    "capability": "Outreach sequences",
+    "actions": [
+     {"id": "sales_crm.outreach_sequences.create_outreach_sequence", "name": "Create an outreach sequence (1:1 emails and manual tasks)", "kind": "write", "public_api": [], "ui_hint": "pricing matrix 'Outreach sequences' (Sales Advanced); no help-center how-to found. INFERRED backend: outbound-campaign-api.brevo.com (config key OUTBOUND_API_URL)", "plan_gated": "Sales Advanced", "sources": ["url:https://www.brevo.com/pricing/see-all-features/", "hc:208589409"]},
+     {"id": "sales_crm.outreach_sequences.enroll_contacts_in_sequence", "name": "Enroll contacts in an outreach sequence", "kind": "sends_messages", "public_api": [], "ui_hint": "INFERRED from the pricing description (automated personalised 1:1 emails); screen not observed", "plan_gated": "Sales Advanced", "sources": ["url:https://www.brevo.com/pricing/see-all-features/"]}
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Analytics",
+  "capabilities": [
+   {
+    "capability": "Dashboards and explorations",
+    "actions": [
+     {"id": "analytics.dashboards_and_explorations.create_custom_dashboard", "name": "Create a custom dashboard", "kind": "write", "public_api": [], "ui_hint": "pricing matrix 'Dashboard builder' (Professional); the map had edit and delete only. https://app.brevo.com/analytics", "plan_gated": "Professional", "sources": ["url:https://www.brevo.com/pricing/see-all-features/"]}
+    ]
+   },
+   {
+    "capability": "Marketing dashboard",
+    "actions": [
+     {"id": "analytics.marketing_dashboard.view_marketing_dashboard", "name": "View the marketing dashboard", "kind": "read", "public_api": [], "ui_hint": "app route /marketing-dashboard (micro-frontend dashboard.brevo.com, backend marketing-dashboard.brevo.com); linked from the home page bundle. Content not observed", "plan_gated": "unknown", "sources": ["str:/marketing-dashboard", "str:https://marketing-dashboard.brevo.com"]}
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Conversations",
+  "capabilities": [
+   {
+    "capability": "Chat widget",
+    "actions": [
+     {"id": "conversations.chat_widget.remove_powered_by_brevo", "name": "Remove the 'Powered by Brevo' mention from the chat widget", "kind": "write", "public_api": [], "ui_hint": "pricing matrix 'Remove Brevo branding on chat' (Sales Essentials and up); setting location not observed", "plan_gated": "Sales Essentials", "sources": ["url:https://www.brevo.com/pricing/see-all-features/"]}
+    ]
+   },
+   {
+    "capability": "Mobile apps",
+    "actions": [
+     {"id": "conversations.mobile_apps.reply_from_conversations_mobile_app", "name": "Reply to conversations from the Conversations mobile app", "kind": "sends_messages", "public_api": [], "ui_hint": "iOS/Android Conversations app (not the web app); notification and email-forwarding settings stay in Settings > Preferences", "plan_gated": "unknown", "sources": ["hc:5744139225106", "url:https://www.brevo.com/pricing/see-all-features/"]}
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Phone",
+  "capabilities": [
+   {
+    "capability": "Calls",
+    "actions": [
+     {"id": "phone.calls.call_from_phone_mobile_app", "name": "Make and receive calls from the Phone mobile app", "kind": "sends_messages", "public_api": [], "ui_hint": "Brevo Phone mobile app (not the web app)", "plan_gated": "Sales Advanced", "sources": ["hc:10566359513106", "url:https://www.brevo.com/pricing/see-all-features/"]},
+     {"id": "phone.calls.draft_follow_up_email_from_call", "name": "Draft a follow-up email from a call transcript with Aura", "kind": "write", "public_api": [], "ui_hint": "pricing matrix 'AI follow-up emails' (Sales Advanced); screen not observed", "plan_gated": "Sales Advanced", "sources": ["url:https://www.brevo.com/pricing/see-all-features/"]}
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Ecommerce",
+  "capabilities": [
+   {
+    "capability": "eCommerce settings",
+    "actions": [
+     {"id": "ecommerce.ecommerce_settings.activate_ecommerce_app", "name": "Activate the eCommerce app", "kind": "write", "public_api": ["activateTheECommerceApp"], "ui_hint": "INFERRED UI entry: app route /ecommerce?entrypoint=connect_banner; API POST /ecommerce/activate. No observed way to deactivate", "plan_gated": "unknown", "sources": ["oas:activateTheECommerceApp", "str:/ecommerce?entrypoint=connect_banner"]}
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Loyalty",
+  "capabilities": [
+   {
+    "capability": "Referral programs",
+    "actions": [
+     {"id": "loyalty.referral_programs.list_referral_programs", "name": "List referral programs", "kind": "read", "public_api": [], "ui_hint": "INFERRED from app route /referral/listing (fe-referral.brevo.com), feature flag brevo_loyalty_referral, backend referral-api.brevo.com", "plan_gated": "unknown", "sources": ["str:/referral/listing", "str:brevo_loyalty_referral"]},
+     {"id": "loyalty.referral_programs.create_referral_program", "name": "Create a referral program", "kind": "write", "public_api": [], "ui_hint": "INFERRED from app route /referral/create/*", "plan_gated": "unknown", "sources": ["str:/referral/create/*", "str:brevo_loyalty_referral"]}
+    ]
+   },
+   {
+    "capability": "Challenges",
+    "actions": [
+     {"id": "loyalty.challenges.list_challenges", "name": "List challenges", "kind": "read", "public_api": [], "ui_hint": "INFERRED from app route /challenge (fe-challenge.brevo.com, scope challengeMerchant), feature flag brevo_marketing_challenges, backend challenge-management-api.brevo.com. Area placement is a guess", "plan_gated": "unknown", "sources": ["str:/challenge", "str:brevo_marketing_challenges"]},
+     {"id": "loyalty.challenges.create_challenge", "name": "Create a challenge", "kind": "write", "public_api": [], "ui_hint": "INFERRED from app route /challenge/create", "plan_gated": "unknown", "sources": ["str:/challenge/create"]}
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Social media",
+  "capabilities": [
+   {
+    "capability": "Social posts",
+    "actions": [
+     {"id": "social_media.social_posts.view_social_dashboard", "name": "View the social media dashboard", "kind": "read", "public_api": [], "ui_hint": "INFERRED from app route /social (micro-frontend social-tool.brevo.com) and feature flag brevo_social_dashboard; not on the public nav or pricing pages", "plan_gated": "unknown", "sources": ["str:/social", "str:brevo_social_dashboard"]},
+     {"id": "social_media.social_posts.connect_social_account", "name": "Connect a social media account", "kind": "integration", "public_api": [], "ui_hint": "INFERRED from route /social/social-account and flag brevo_social_account_setup", "plan_gated": "unknown", "sources": ["str:/social/social-account", "str:brevo_social_account_setup"]},
+     {"id": "social_media.social_posts.compose_and_publish_post", "name": "Compose and publish or schedule a social media post", "kind": "sends_messages", "public_api": [], "ui_hint": "INFERRED from route /social/compose-post and flag brevo_social_compose_post (publishing is a guess)", "plan_gated": "unknown", "sources": ["str:/social/compose-post", "str:brevo_social_compose_post"]},
+     {"id": "social_media.social_posts.generate_post_caption_with_ai", "name": "Generate a social post caption with AI", "kind": "write", "public_api": [], "ui_hint": "INFERRED from route /social/ai-caption and flag brevo_social_ai_assistant", "plan_gated": "unknown", "sources": ["str:/social/ai-caption", "str:brevo_social_ai_assistant"]},
+     {"id": "social_media.social_posts.view_post_analytics", "name": "View social post analytics", "kind": "read", "public_api": [], "ui_hint": "INFERRED from route /social/post-analytics and flag brevo_social_post_analytics", "plan_gated": "unknown", "sources": ["str:/social/post-analytics", "str:brevo_social_post_analytics"]}
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Billing & plans",
+  "capabilities": [
+   {
+    "capability": "Invoices",
+    "actions": [
+     {"id": "billing_plans.invoices.view_credit_notes", "name": "View credit notes", "kind": "read", "public_api": [], "ui_hint": "app routes /billing/credit-notes and /billing/account/plans/credit-notes; the account-statement CSV also lists credit notes", "plan_gated": "unknown", "sources": ["hc:209298225", "str:/billing/account/plans/credit-notes"]}
+    ]
+   }
+  ]
+ }
+]

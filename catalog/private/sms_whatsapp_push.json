@@ -1,0 +1,3635 @@
+[
+ {
+  "id": "sms_whatsapp_push.list_sms_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "Page number, starting at 1",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Page size (UI uses 25)",
+     "example": 25
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/campaigns",
+   "query": {
+    "pageNumber": "{{page}}",
+    "pagingLimit": "{{limit}}"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "campaigns": "campaigns",
+   "total": "totalRecords",
+   "first_id": "campaigns.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getSmsCampaigns",
+  "evidence": {
+   "captures": [
+    "c073807"
+   ],
+   "ui_path": "Marketing > Campaigns > SMS tab",
+   "mark": "(page load)",
+   "replay": "list_sms_campaigns {page:1,limit:25} -> 200 with campaigns 26 and 23 (both zz-agent drafts)"
+  },
+  "notes": "campaigns is null (not []) when there are none.",
+  "name": "List SMS campaigns",
+  "kind": "read",
+  "description": "Lists SMS marketing campaigns (drafts, scheduled, sent) with status and basic delivery counts, newest first. Use to find a campaign id.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Listed page 1/25 before (campaigns null, total 0), after creating fixtures (ids 47, 44 returned) and after delete (null again)",
+   "confirmed_by": "Returned my fixture campaigns 44/47 by name",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.create_sms_campaign",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Campaign name",
+     "example": "zz-agent-sms_whatsapp_push-sms3"
+    },
+    "folder_path": {
+     "type": "string",
+     "description": "Campaign folder path, \"\" for none",
+     "example": ""
+    },
+    "tag_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Campaign tag ids, [] for none",
+     "example": []
+    }
+   },
+   "required": [
+    "name",
+    "folder_path",
+    "tag_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "POST",
+   "url": "https://unified-campaign-creation.brevo.com/marketing-sms/create",
+   "body": {
+    "campaign_name": "{{name}}",
+    "folderPath": "{{folder_path}}",
+    "tagIds": "{{tag_ids}}"
+   },
+   "bodyType": "json",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "campaign_id": "campaign_id"
+  },
+  "status": "verified",
+  "public_equivalent": "createSmsCampaign",
+  "evidence": {
+   "captures": [
+    "c077448"
+   ],
+   "ui_path": "Marketing > Campaigns > Create campaign > SMS > Create a campaign",
+   "mark": "sms_whatsapp_push.create_sms_campaign",
+   "replay": "create_sms_campaign {name:zz-agent-sms_whatsapp_push-sms2} -> campaign_id 26; get_sms_campaign 26 shows it as draft"
+  },
+  "notes": "The UI sends folderPath \"\" and tagIds [] when none are chosen; pass them explicitly. After creation the UI opens /sms-campaign/campaign-setup/<id>.",
+  "name": "Create an SMS campaign draft",
+  "kind": "write",
+  "description": "Creates an empty SMS campaign draft with a name; content and recipients are set afterwards with update_sms_campaign_content and update_sms_campaign_recipients.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Created draft zz-verify-sms_whatsapp_push-sms1 (folder_path \"\", tag_ids [])",
+   "confirmed_by": "get_sms_campaign 44: same name, status draft; deleted afterwards",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_sms_campaign",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id, from sms_whatsapp_push.list_sms_campaigns campaigns[].id or create_sms_campaign campaign_id",
+     "example": 26
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://unified-campaign-creation.brevo.com/marketing-sms/get-campaign/{campaign_id}",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "name": "campaign_name",
+   "status": "status",
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": "getSmsCampaign",
+  "evidence": {
+   "captures": [
+    "c077482"
+   ],
+   "ui_path": "Marketing > Campaigns > SMS > open a campaign",
+   "mark": "sms_whatsapp_push.create_sms_campaign",
+   "replay": "get_sms_campaign {campaign_id:26} -> 200, name/status/message as set"
+  },
+  "name": "Get an SMS campaign",
+  "kind": "read",
+  "description": "Returns one SMS campaign with its message, sender, recipients (lists, segments, exclusions), schedule and status. Used by the campaign editor.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read fixture campaign 44 after each write; 404 after deletion",
+   "confirmed_by": "Name/message/list_message matched the writes",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.update_sms_campaign_content",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id, from sms_whatsapp_push.list_sms_campaigns campaigns[].id or create_sms_campaign campaign_id",
+     "example": 26
+    },
+    "message": {
+     "type": "string",
+     "description": "SMS text; may contain {{contact.FIRSTNAME}} style personalisation",
+     "example": "Hello from zz-agent"
+    },
+    "media_url": {
+     "type": "string",
+     "description": "MMS image URL, \"\" for plain SMS",
+     "example": ""
+    },
+    "unicode_sms": {
+     "type": "boolean",
+     "description": "Allow unicode characters (shorter segments)",
+     "example": false
+    },
+    "activate_short_url": {
+     "type": "boolean",
+     "description": "Shorten links in the message",
+     "example": false
+    },
+    "compliance_toggle": {
+     "type": "boolean",
+     "description": "true appends the STOP opt-out footer (\"<org>: STOP <keyword>\") to the SMS; false for none. Sent inside the body object compliance:{compliance_toggle,org,stop_keyword}, the same shape get_sms_campaign returns under compliance",
+     "example": false
+    },
+    "compliance_org": {
+     "type": "string",
+     "description": "Organisation name shown in the opt-out footer; \"\" when compliance_toggle is false",
+     "example": ""
+    },
+    "compliance_stop_keyword": {
+     "type": "string",
+     "description": "Opt-out keyword shown in the footer (e.g. STOP); \"\" when compliance_toggle is false",
+     "example": ""
+    }
+   },
+   "required": [
+    "campaign_id",
+    "message",
+    "media_url",
+    "unicode_sms",
+    "compliance_toggle",
+    "compliance_org",
+    "compliance_stop_keyword",
+    "activate_short_url"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/marketing-sms/update-campaign",
+   "body": {
+    "campaign_id": "{{campaign_id}}",
+    "message": "{{message}}",
+    "editor_content": "{{message}}",
+    "media_url": "{{media_url}}",
+    "media_file": "",
+    "media_file_size": "",
+    "encryption": false,
+    "unicode_sms": "{{unicode_sms}}",
+    "compliance": {
+     "compliance_toggle": "{{compliance_toggle}}",
+     "org": "{{compliance_org}}",
+     "stop_keyword": "{{compliance_stop_keyword}}"
+    },
+    "activate_short_url": "{{activate_short_url}}",
+    "v2_template": true,
+    "links": {}
+   },
+   "bodyType": "json",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "updateSmsCampaign",
+  "evidence": {
+   "captures": [
+    "c080441"
+   ],
+   "ui_path": "SMS campaign > Message content > Create > Save",
+   "mark": "sms_whatsapp_push.update_sms_campaign_content",
+   "replay": "Repair 2026-12-02: create_sms_campaign zz-agent-sms_whatsapp_push-fix1 -> id 49; update_sms_campaign_content {campaign_id:49, compliance_toggle:false} -> 204 and {compliance_toggle:true, compliance_org:'zz-agent org', compliance_stop_keyword:'STOP'} -> 204; get_sms_campaign 49 showed the new message and compliance object each time; campaign deleted after."
+  },
+  "notes": "204 No Content on success. The server rejects compliance as a boolean (HTTP 400 'cannot unmarshal bool ... compliance'): it must be the object {compliance_toggle, org, stop_keyword}, built from the three compliance_* inputs. Pass every input (the UI always sends them); media_file, media_file_size, encryption, v2_template and links stay literal. campaign_id comes from create_sms_campaign or list_sms_campaigns; the campaign must be a draft.",
+  "name": "Edit SMS campaign message",
+  "kind": "write",
+  "description": "Sets the text (and optional MMS media) of an SMS campaign draft, with unicode, STOP opt-out footer and link shortening options. Overwrites the whole message block, so pass every input.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "Created fixture SMS campaign zz-verify-sms_whatsapp_push-a2 (id 51). Ran update with compliance_toggle=false, message 'zz-verify hello one' -> 204; then compliance_toggle=true, org 'zz-verify org', stop_keyword 'STOP', message 'zz-verify hello two' -> 204.",
+   "confirmed_by": "get_sms_campaign 51 after each update showed the new message and compliance object {false,'',''} then {true,'zz-verify org','STOP'}; status stayed draft",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:04:06.170286+00:00",
+   "file": "verification/sms_whatsapp_push.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.update_sms_campaign_recipients",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id, from sms_whatsapp_push.list_sms_campaigns campaigns[].id or create_sms_campaign campaign_id",
+     "example": 26
+    },
+    "list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact list ids to send to, from contacts.list_lists ([] for none)",
+     "example": [
+      35
+     ]
+    },
+    "exclude_list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact list ids to exclude ([] for none)",
+     "example": []
+    },
+    "segment_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Segment ids to include ([] for none), from the segments area",
+     "example": []
+    },
+    "exclude_segment_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Segment ids to exclude ([] for none)",
+     "example": []
+    },
+    "skip_unengaged": {
+     "type": "boolean",
+     "description": "Skip contacts that never engaged (UI toggle); the UI sends false by default",
+     "example": false
+    },
+    "filter_fe_query": {
+     "type": "object",
+     "description": "Advanced filter object the UI builds; {} when none",
+     "example": {}
+    }
+   },
+   "required": [
+    "campaign_id",
+    "list_ids",
+    "exclude_list_ids",
+    "segment_ids",
+    "exclude_segment_ids",
+    "skip_unengaged",
+    "filter_fe_query"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/marketing-sms/update-campaign",
+   "body": {
+    "list_message": "{{list_ids}}",
+    "campaign_id": "{{campaign_id}}",
+    "apply_unengage_filter": "{{skip_unengaged}}",
+    "exclude_list": "{{exclude_list_ids}}",
+    "filter_fe_query": "{{filter_fe_query}}",
+    "excluded_segment": "{{exclude_segment_ids}}",
+    "included_segment": "{{segment_ids}}"
+   },
+   "bodyType": "json",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "recipient_count": "recipient_count",
+   "is_review_required": "is_review_required"
+  },
+  "status": "verified",
+  "public_equivalent": "updateSmsCampaign",
+  "evidence": {
+   "captures": [
+    "c096337"
+   ],
+   "ui_path": "SMS campaign > Recipients > Send to > pick list > collapse the section",
+   "mark": "sms_whatsapp_push.update_sms_campaign_recipients",
+   "replay": "update_sms_campaign_recipients {campaign_id:26,list_ids:[35]} -> 200 {recipient_count:1}; get_sms_campaign 26 shows list_message [35], recipient_count 1"
+  },
+  "notes": "Same endpoint as update_sms_campaign_content, with a different field subset (the server merges). The UI only saves when the recipient count is > 0 (count_sms_recipients first). Pass every array, [] when empty.",
+  "name": "Set SMS campaign recipients",
+  "kind": "write",
+  "description": "Sets which lists and segments an SMS campaign goes to (and which to exclude). Returns the resulting recipient count.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Set list_ids [1 x int] (my fixture list with one contact having a fictional +1 202 555-0123 SMS number) on fixture 44",
+   "confirmed_by": "get_sms_campaign 44: list_message [1 x int], recipient_count 1",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.count_sms_recipients",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id, from sms_whatsapp_push.list_sms_campaigns campaigns[].id or create_sms_campaign campaign_id",
+     "example": 26
+    },
+    "list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact list ids to send to, from contacts.list_lists ([] for none)",
+     "example": [
+      35
+     ]
+    },
+    "exclude_list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact list ids to exclude ([] for none)",
+     "example": []
+    },
+    "segment_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Segment ids to include ([] for none), from the segments area",
+     "example": []
+    },
+    "exclude_segment_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Segment ids to exclude ([] for none)",
+     "example": []
+    },
+    "skip_unengaged": {
+     "type": "boolean",
+     "description": "Skip contacts that never engaged (UI toggle); the UI sends false by default",
+     "example": false
+    },
+    "filter_fe_query": {
+     "type": "object",
+     "description": "Advanced filter object the UI builds; {} when none",
+     "example": {}
+    }
+   },
+   "required": [
+    "campaign_id",
+    "list_ids",
+    "exclude_list_ids",
+    "segment_ids",
+    "exclude_segment_ids",
+    "skip_unengaged",
+    "filter_fe_query"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "POST",
+   "url": "https://unified-campaign-creation.brevo.com/marketing-sms/recipient-count",
+   "body": {
+    "campaign_id": "{{campaign_id}}",
+    "list_message": "{{list_ids}}",
+    "exclude_list": "{{exclude_list_ids}}",
+    "excluded_segment": "{{exclude_segment_ids}}",
+    "included_segment": "{{segment_ids}}",
+    "apply_unengage_filter": "{{skip_unengaged}}",
+    "filter_fe_query": "{{filter_fe_query}}"
+   },
+   "bodyType": "json",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "count": "count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c096332",
+    "c094022"
+   ],
+   "ui_path": "SMS campaign > Recipients > Send to",
+   "mark": "sms_whatsapp_push.update_sms_campaign_recipients",
+   "replay": "count_sms_recipients {campaign_id:26,list_ids:[35]} -> {count:1} (list 35 holds one contact with an SMS number)"
+  },
+  "notes": "Counts lag a few seconds behind contact creation (a new contact in the list counted 0 right after creation, 1 later).",
+  "name": "Count SMS campaign recipients",
+  "kind": "read",
+  "description": "Counts how many contacts with a mobile number a given list/segment selection reaches, before saving it on the campaign.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Counted fixture 44 with list_ids [1 x int]",
+   "confirmed_by": "count 1 = the one fixture contact with an SMS number",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_sms_recipient_breakdown",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id, from sms_whatsapp_push.list_sms_campaigns campaigns[].id or create_sms_campaign campaign_id",
+     "example": 26
+    },
+    "list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact list ids to send to, from contacts.list_lists ([] for none)",
+     "example": [
+      35
+     ]
+    },
+    "exclude_list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact list ids to exclude ([] for none)",
+     "example": []
+    },
+    "segment_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Segment ids to include ([] for none), from the segments area",
+     "example": []
+    },
+    "exclude_segment_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Segment ids to exclude ([] for none)",
+     "example": []
+    },
+    "skip_unengaged": {
+     "type": "boolean",
+     "description": "Skip contacts that never engaged (UI toggle); the UI sends false by default",
+     "example": false
+    },
+    "message": {
+     "type": "string",
+     "description": "SMS text to estimate",
+     "example": "Hi"
+    },
+    "unicode": {
+     "type": "boolean",
+     "description": "Unicode message",
+     "example": false
+    }
+   },
+   "required": [
+    "campaign_id",
+    "list_ids",
+    "exclude_list_ids",
+    "segment_ids",
+    "exclude_segment_ids",
+    "skip_unengaged",
+    "message",
+    "unicode"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "POST",
+   "url": "https://unified-campaign-creation.brevo.com/marketing-sms/recipient-breakdown",
+   "body": {
+    "campaign_id": "{{campaign_id}}",
+    "list_message": "{{list_ids}}",
+    "exclude_list": "{{exclude_list_ids}}",
+    "included_segment": "{{segment_ids}}",
+    "excluded_segment": "{{exclude_segment_ids}}",
+    "apply_unengage_filter": "{{skip_unengaged}}",
+    "filter_fe_query": {},
+    "message": {
+     "content": "{{message}}",
+     "prefix": "",
+     "stop_keyword": "",
+     "unicode": "{{unicode}}",
+     "mms": false,
+     "short_link": false,
+     "links": {}
+    }
+   },
+   "bodyType": "json",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "total": "total",
+   "invalid_numbers": "invalid_numbers",
+   "missing_numbers": "missing_numbers",
+   "countries": "countries"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c096333"
+   ],
+   "ui_path": "SMS campaign > Recipients",
+   "mark": "sms_whatsapp_push.update_sms_campaign_recipients",
+   "replay": "get_sms_recipient_breakdown {campaign_id:26,list_ids:[35],message:'Hi'} -> total 1, countries [US]"
+  },
+  "notes": "Right after contact creation it returned total 0; a few minutes later total 1 with countries [{code:US,...}].",
+  "name": "Get SMS recipient and credit breakdown",
+  "kind": "read",
+  "description": "For a recipient selection and message, returns valid/invalid/missing numbers per country (the review step before sending, used to estimate credits).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Breakdown for fixture 44, list [1 x int], message \"Hi\"",
+   "confirmed_by": "total 1, countries [US, 1 recipient, 1 credit], matches fixture contact",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_sms_compliance_status",
+  "name": "Get SMS sending setup status",
+  "area": "SMS, WhatsApp and push",
+  "description": "Says whether SMS sending is enabled for the account and whether it has at least one registered sender ID. The SMS screens show a 'Set up SMS' banner when no sender is registered.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "client_id": {
+     "type": "integer",
+     "description": "Account (organization) numeric id: organization.mysql_id from account.get_header_info.",
+     "example": 10000001
+    }
+   },
+   "required": [
+    "client_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://compliance-centre.brevo.com/sms/client/{client_id}/status",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "enabled": "isEnabled",
+   "has_registered_sender": "has_registered_sender"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c073812",
+    "c077483"
+   ],
+   "ui_path": "Marketing > Campaigns > SMS (page load)",
+   "mark": "(page load)",
+   "replay": "bin/brevo run with client_id 10000001 -> 200 {isEnabled:on, has_registered_sender:false}, matches the Set up SMS banner"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "client_id 10000001 (organization.mysql_id from account.get_header_info)",
+   "confirmed_by": "isEnabled on, has_registered_sender false, consistent with get_sender_id_status / list_verified_sender_ids",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_sender_id_status",
+  "name": "Get SMS sender ID summary",
+  "area": "SMS, WhatsApp and push",
+  "description": "Says whether the account has any SMS sender IDs and whether any of them has a status update to review.",
+  "kind": "read",
+  "visibility": "private",
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://compliance-centre.brevo.com/sms/sender-id-status",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "has_sender_ids": "hasSenderIds",
+   "has_updates": "hasUpdates"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c073845"
+   ],
+   "ui_path": "Marketing > Campaigns > SMS (page load)",
+   "mark": "(page load)",
+   "replay": "-> 200 {hasSenderIds:false}, consistent with the empty sender list"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "hasSenderIds false, hasUpdates false (plausible: no approved sender)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.list_verified_sender_ids",
+  "name": "List approved SMS sender IDs",
+  "area": "SMS, WhatsApp and push",
+  "description": "Returns the approved (verified) SMS sender IDs that can be picked as the sender of an SMS campaign, paginated.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "description": "UI uses 15.",
+     "example": 15
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://compliance-centre.brevo.com/sms/verified-sender-ids",
+   "query": {
+    "page_number": "{{page}}",
+    "paging_limit": "{{limit}}"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c077488"
+   ],
+   "ui_path": "SMS campaign > Sender > Sender ID dropdown",
+   "mark": "sms_whatsapp_push.create_sms_campaign",
+   "replay": "{page:1,limit:15} -> 200 {} (no approved sender, as the UI dropdown shows)"
+  },
+  "notes": "Returns {} when there are none (this account has no registered sender, so the campaign Sender dropdown is empty and 'Send now or later' stays disabled).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1, limit 15",
+   "confirmed_by": "200 {} as notes describe (no approved sender), consistent with compliance status",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_sms_account_details",
+  "name": "Get SMS marketing account flags",
+  "area": "SMS, WhatsApp and push",
+  "description": "Says whether the SMS sender profile is complete and whether marketing SMS is disabled for the account.",
+  "kind": "read",
+  "visibility": "private",
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/account-details",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "is_profile_complete": "is_profile_complete",
+   "marketing_sms_disabled": "marketing_sms_disabled"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c073805"
+   ],
+   "ui_path": "Marketing > Campaigns > SMS (page load)",
+   "mark": "(page load)",
+   "replay": "-> 200 {is_profile_complete:true, marketing_sms_disabled:false}"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "is_profile_complete true, marketing_sms_disabled false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_sms_creation_flow",
+  "name": "Get SMS campaign creation flow settings",
+  "area": "SMS, WhatsApp and push",
+  "description": "Returns whether the unified SMS creation flow is on and the account's phone number used as default test recipient.",
+  "kind": "read",
+  "visibility": "private",
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://unified-campaign-creation.brevo.com/marketing-sms/flow/status",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "unified_flow": "unified_sms_creation_flow_enabled",
+   "phone_number": "phone_number"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c076757"
+   ],
+   "ui_path": "Marketing > Campaigns > Create campaign > SMS",
+   "mark": "sms_whatsapp_push.create_sms_campaign",
+   "replay": "-> 200 unified flow true and the owner's phone"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "unified flow true and an account phone number returned",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_sms_campaign_config",
+  "name": "Get SMS campaign client config",
+  "area": "SMS, WhatsApp and push",
+  "description": "Returns organization name, timezone, time format, whether the SMS campaigns app is activated and whether marketing SMS link shortening is enabled.",
+  "kind": "read",
+  "visibility": "private",
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://campaign-common-api.brevo.com/client/config",
+   "query": {
+    "app_to_activate": "sms-campaigns"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "app_activated": "app_activated",
+   "link_shortening": "marketing_sms_link_shortening_enabled"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c076760"
+   ],
+   "ui_path": "Marketing > Campaigns > Create campaign > SMS",
+   "mark": "sms_whatsapp_push.create_sms_campaign",
+   "replay": "-> 200 app_activated sms-campaigns true"
+  },
+  "notes": "Opening this activates the sms-campaigns app for the account if it was not yet (app_to_activate).",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "app_activated sms-campaigns true, link_shortening false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_sms_link_subdomain",
+  "name": "Get SMS short-link subdomain",
+  "area": "SMS, WhatsApp and push",
+  "description": "Returns the account's short-link subdomain used when 'Automatically shorten links' is on in an SMS.",
+  "kind": "read",
+  "visibility": "private",
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://unified-campaign-creation.brevo.com/marketing-sms/sub-domain",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "subdomain": "subdomain"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c077494"
+   ],
+   "ui_path": "SMS campaign setup (page load)",
+   "mark": "sms_whatsapp_push.create_sms_campaign",
+   "replay": "-> 200 subdomain string"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "subdomain string returned",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.list_blocked_shortener_domains",
+  "name": "List third-party link shortener domains",
+  "area": "SMS, WhatsApp and push",
+  "description": "Returns the list of known third-party URL shortener domains (bit.ly, ...) the SMS editor checks links against.",
+  "kind": "read",
+  "visibility": "private",
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://unified-campaign-creation.brevo.com/marketing-sms/shortener-domains",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "domains": "domains"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c079391"
+   ],
+   "ui_path": "SMS campaign > Message content > Create (editor load)",
+   "mark": "sms_whatsapp_push.open_sms_editor",
+   "replay": "-> 200 domains map (bit.ly etc.)"
+  },
+  "notes": "Large response (~20 KB): use --out.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with --out",
+   "confirmed_by": "domains map with known shorteners (1drv.ms, 0.gp ...)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.rename_sms_campaign",
+  "name": "Rename an SMS campaign",
+  "area": "SMS, WhatsApp and push",
+  "description": "Changes the name of an SMS campaign.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id.",
+     "example": 26
+    },
+    "name": {
+     "type": "string",
+     "description": "New name (max 128 chars).",
+     "example": "zz-agent-sms_whatsapp_push-sms2-renamed"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/marketing-sms/update-campaign",
+   "body": {
+    "campaign_id": "{{campaign_id}}",
+    "campaign_name": "{{name}}"
+   },
+   "bodyType": "json",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "updateSmsCampaign",
+  "evidence": {
+   "captures": [
+    "c101568"
+   ],
+   "ui_path": "SMS campaign > pencil next to the name > Submit",
+   "mark": "sms_whatsapp_push.rename_sms_campaign",
+   "replay": "rename_sms_campaign {campaign_id:26,name:...-sms2-renamed} -> 204; get_sms_campaign 26 shows the new name"
+  },
+  "notes": "204 No Content.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "Renamed fixture 44 to zz-verify-sms_whatsapp_push-sms1-renamed",
+   "confirmed_by": "get_sms_campaign 44 shows the new name",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.duplicate_sms_campaign",
+  "area": "SMS, WhatsApp and push",
+  "description": "Copies an SMS campaign into a new draft named '<name>_copy' (message and settings are copied; the recipient lists are NOT: list_message comes back empty). Returns the new campaign id.",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id, from sms_whatsapp_push.list_sms_campaigns campaigns[].id or create_sms_campaign campaign_id",
+     "example": 26
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "POST",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/duplicate",
+   "body": {
+    "id": "{{campaign_id}}"
+   },
+   "bodyType": "json",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "new_campaign_id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": "updateSmsCampaignStatus",
+  "evidence": {
+   "captures": [
+    "c105643"
+   ],
+   "ui_path": "Marketing > Campaigns > SMS > row ... > Duplicate",
+   "mark": "sms_whatsapp_push.duplicate_sms_campaign",
+   "replay": "duplicate_sms_campaign {campaign_id:26} -> 201 {id:32}; get_sms_campaign 32 is 'zz-agent-sms_whatsapp_push-sms2-renamed_copy' with the same message and list"
+  },
+  "notes": "201 Created. Public equivalent is PUT /smsCampaigns/{id}/status with status 'replicate'.",
+  "name": "Duplicate an SMS campaign",
+  "kind": "write",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "Duplicated fixture 44 -> new id 47",
+   "confirmed_by": "get_sms_campaign 47: name ..._copy, same message, draft; deleted afterwards",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.delete_sms_campaigns",
+  "name": "Delete SMS campaigns",
+  "kind": "destructive",
+  "description": "Permanently deletes one or more SMS campaigns (drafts or sent). Cannot be undone.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "SMS campaign ids to delete, from sms_whatsapp_push.list_sms_campaigns campaigns[].id or create_sms_campaign campaign_id",
+     "example": [
+      31
+     ]
+    }
+   },
+   "required": [
+    "campaign_ids"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/campaigns",
+   "body": {
+    "ids": "{{campaign_ids}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "result": "result"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteSmsCampaign",
+  "evidence": {
+   "captures": [
+    "c125560"
+   ],
+   "ui_path": "Campaigns > SMS > row menu > Delete > Delete campaign",
+   "mark": "sms_whatsapp_push.delete_sms_campaigns",
+   "replay": "delete_sms_campaigns {campaign_ids:[31]} --yes -> 200 {result:OK}; list_sms_campaigns no longer shows 31 (only 26, 23)"
+  },
+  "notes": "Takes an array, so it also serves the bulk delete of the listing checkboxes. The public deleteSmsCampaign deletes one id at a time.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "delete_sms_campaigns {campaign_ids:[1 x int]} --yes on own fixture -> 200 {result:OK}",
+   "confirmed_by": "get_sms_campaign 51 -> 404 'Campaign Data not found'",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:04:06.170457+00:00",
+   "file": "verification/sms_whatsapp_push.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_transactional_sms_setup_status",
+  "name": "Get transactional SMS setup status",
+  "kind": "read",
+  "description": "Tells whether the account has ever sent a transactional SMS (has_sent_sms). The app uses it to decide between the setup wizard and the real-time/statistics/logs views.",
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/realtime/wizard/status",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "has_sent_sms": "has_sent_sms"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c134853",
+    "c135802"
+   ],
+   "ui_path": "Transactional > SMS > Real time",
+   "mark": "sms_whatsapp_push.transactional_sms_realtime",
+   "replay": "bin/brevo run -> 200 {has_sent_sms:false}, matches the wizard shown in the UI"
+  },
+  "notes": "Returned {has_sent_sms:false} on this account.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "has_sent_sms false (account never sent transactional SMS)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_transactional_sms_realtime_activity",
+  "name": "Get transactional SMS real-time activity",
+  "kind": "read",
+  "description": "Latest transactional SMS events (sent, delivered, failed...) as a live feed; the wizard step \"Verification\" polls it to detect the first SMS.",
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/realtime/activity",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "events": "events"
+  },
+  "status": "verified",
+  "public_equivalent": "getSmsEvents",
+  "evidence": {
+   "captures": [
+    "c138435"
+   ],
+   "ui_path": "Transactional > SMS > Real time > setup wizard step 2 (Verification)",
+   "mark": "(wizard step)",
+   "replay": "bin/brevo run -> 200 {generated_at, events:[]} (no SMS sent, consistent with the UI 'Waiting for log')"
+  },
+  "notes": "Returned {generated_at,events:[]}. The Transactional > SMS screens show a setup wizard instead of data until the account has sent at least one transactional SMS (get_transactional_sms_setup_status has_sent_sms).",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "events [] consistent with has_sent_sms false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.search_transactional_sms_logs",
+  "name": "Search transactional SMS logs",
+  "kind": "read",
+  "description": "Lists transactional SMS events in a date range, optionally searched by sender or recipient number and filtered by event type or tag. Paginated.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "startDate": {
+     "type": "string",
+     "description": "Range start, ISO 8601 UTC timestamp (the UI sends local midnight in UTC)",
+     "example": "2026-11-25T03:00:00.000Z"
+    },
+    "endDate": {
+     "type": "string",
+     "description": "Range end, ISO 8601 UTC timestamp",
+     "example": "2026-12-03T00:00:00.000Z"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Rows per page (UI uses 20)",
+     "example": 20
+    },
+    "page": {
+     "type": "integer",
+     "description": "1-based page number",
+     "example": 1
+    },
+    "searchText": {
+     "type": "string",
+     "description": "Optional text to search; omit to list all logs in the range",
+     "example": "15550001111"
+    },
+    "searchField": {
+     "type": "string",
+     "description": "Optional field searchText applies to; the UI's 'Sender (From)' option sends 'sender'",
+     "example": "sender"
+    }
+   },
+   "required": [
+    "startDate",
+    "endDate",
+    "limit",
+    "page"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/logs",
+   "body": {
+    "startDate": "{{startDate}}",
+    "endDate": "{{endDate}}",
+    "limit": "{{limit}}",
+    "page": "{{page}}",
+    "searchText": "{{searchText}}",
+    "searchField": "{{searchField}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "logs": "data",
+   "total": "totalCount"
+  },
+  "status": "verified",
+  "public_equivalent": "getSmsEvents",
+  "evidence": {
+   "captures": [
+    "c136251",
+    "c137393"
+   ],
+   "ui_path": "Transactional > SMS > Logs (date range, Sender (From) search)",
+   "mark": "sms_whatsapp_push.search_sms_logs",
+   "replay": "bin/brevo run {startDate:2026-11-01,endDate:2026-12-03,limit:10,page:1} -> 201 {data:[],totalCount:0}, same as the UI '0 logs'"
+  },
+  "notes": "Without searchText: 201 {data:[],totalCount:0}. With searchText on this account (no SMS ever sent) the server answered 500 {\"error\":\"failed to create sms database\"}: search only works once the account has transactional SMS data. The app code also sends events[] and tags[] filters (Mais filtros).",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "startDate 2026-11-01T03:00Z, endDate 2026-12-03T00:00Z, limit 20, page 1 (no searchText)",
+   "confirmed_by": "Response {data:[],totalCount:0,page:1,limit:20}; plausible for an account with no transactional SMS sent. Search with searchText not exercised (notes say it 500s without SMS data).",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:04:06.170466+00:00",
+   "file": "verification/sms_whatsapp_push.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.list_transactional_sms_tags",
+  "name": "List transactional SMS tags",
+  "kind": "read",
+  "description": "Lists the tags used on transactional SMS (for the logs and statistics tag filter).",
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/tags",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "tags": "tags",
+   "total": "metaData.totalCount"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c136240"
+   ],
+   "ui_path": "Transactional > SMS > Logs",
+   "mark": "sms_whatsapp_push.transactional_sms_logs",
+   "replay": "bin/brevo run -> 200 {tags:null,totalCount:0}"
+  },
+  "notes": "tags is null when there are none.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "tags null, total 0 (as notes describe)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_transactional_sms_statistics",
+  "name": "Get transactional SMS statistics",
+  "kind": "read",
+  "description": "Aggregated transactional SMS counts (sent, delivered, failed, replies...) for a date range.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "startDate": {
+     "type": "string",
+     "description": "Range start, ISO 8601 UTC timestamp (the UI sends local midnight in UTC)",
+     "example": "2026-11-25T03:00:00.000Z"
+    },
+    "endDate": {
+     "type": "string",
+     "description": "Range end, ISO 8601 UTC timestamp",
+     "example": "2026-12-03T00:00:00.000Z"
+    }
+   },
+   "required": [
+    "startDate",
+    "endDate"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/statistics",
+   "body": {
+    "startDate": "{{startDate}}",
+    "endDate": "{{endDate}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": "getTransacAggregatedSmsReport",
+  "evidence": {
+   "captures": [],
+   "ui_path": "Transactional > SMS > Statistics (hidden behind the setup wizard)",
+   "replay": "bin/brevo run {startDate:2026-11-01...,endDate:2026-12-03...} -> 200, one aggregatedData row per day (sent, delivered, accepted, blocked, hardBounces, softBounces, unsub, replied, rejected) all 0. Not observed in UI traffic (wizard gate); template from the app code."
+  },
+  "notes": "The response body is a JSON STRING (content-type not json): parse data again to read aggregatedData[]. The Transactional > SMS screens show a setup wizard until the account has sent one transactional SMS, so this call was executed directly, not captured.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "output": {},
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "startDate 2026-11-25T03:00Z, endDate 2026-12-03T00:00Z",
+   "confirmed_by": "aggregatedData has one row per day 2026-11-25..2026-12-03 plus totals, all zero; consistent with no SMS sent",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:04:06.170473+00:00",
+   "file": "verification/sms_whatsapp_push.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_transactional_sms_realtime_totals",
+  "name": "Get transactional SMS real-time totals",
+  "kind": "read",
+  "description": "Running totals of transactional SMS events for the real-time dashboard.",
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/realtime/totals",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Transactional > SMS > Real time (hidden behind the setup wizard)",
+   "replay": "bin/brevo run -> 200 {window_seconds:1800,sent:0,delivered:0,accepted:0,bounces:0,rejected:0,skip:0}. Not observed in UI traffic (wizard gate); template from the app code."
+  },
+  "notes": "Totals over the last 30 minutes (window_seconds 1800). Executed directly, not captured: the UI shows the setup wizard until one transactional SMS is sent.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "output": {
+   "sent": "sent",
+   "delivered": "delivered",
+   "window_seconds": "window_seconds"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "window_seconds 1800, sent 0, delivered 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.list_transactional_sms_blocked_contacts",
+  "name": "List blocked transactional SMS numbers",
+  "kind": "read",
+  "description": "Phone numbers blocked from receiving transactional SMS, searchable and paginated.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "Rows per page",
+     "example": 20
+    },
+    "skip": {
+     "type": "integer",
+     "description": "Rows to skip (offset)",
+     "example": 0
+    },
+    "search": {
+     "type": "string",
+     "description": "Optional phone number search; omit to list all",
+     "example": "15550001111"
+    }
+   },
+   "required": [
+    "limit",
+    "skip"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend-sms.brevo.com/api/sms/blocked-contacts",
+   "query": {
+    "limit": "{{limit}}",
+    "skip": "{{skip}}",
+    "search": "{{search}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "(not reached in the UI)",
+   "replay": "bin/brevo run {limit:20,skip:0} -> 200 {data:null,totalCount:0}. Template from the app code."
+  },
+  "notes": "data is null when empty. Executed directly, never observed in UI traffic.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "output": {
+   "contacts": "data",
+   "total": "totalCount"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "limit 20, skip 0, no search",
+   "confirmed_by": "Response {data:null,totalCount:0}; matches notes (null when empty)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:04:06.170478+00:00",
+   "file": "verification/sms_whatsapp_push.attempt2.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.list_sms_sender_ids",
+  "name": "List SMS sender ID requests",
+  "kind": "read",
+  "description": "Lists the SMS sender ID registration requests of the account (drafts, pending, approved, rejected) with country and content type. Settings > SMS sender ID.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "Page number from 1",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Page size (UI: 20)",
+     "example": 20
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://compliance-centre.brevo.com/sms/sender-ids",
+   "query": {
+    "page_number": "{{page}}",
+    "paging_limit": "{{limit}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "senders": "senders",
+   "total": "totalRecords",
+   "first_sender_id": "senders.0.sender_id",
+   "first_id": "senders.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c143221",
+    "c148172"
+   ],
+   "ui_path": "Campaigns > SMS > Set up SMS (SMS sender ID listing, /sms-compliance/listing)",
+   "mark": "sms_whatsapp_push.sms_setup",
+   "replay": "list_sms_sender_ids {page:1,limit:20} -> 200 senders ZZAGENT3 (replay-created) and ZZAGENT2 (UI-created), both draft"
+  },
+  "notes": "Returns {} (no senders key) when there are none. Each item: id (internal, used by delete), sender_id, country, formData, status (draft, ...).",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1, limit 20, before and after creating my draft",
+   "confirmed_by": "Listed ZZAGENT3/ZZAGENT2 (Brazil) and then my ZZVERIFYA (France, draft)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.list_sms_registration_countries",
+  "name": "List SMS sender registration countries",
+  "kind": "read",
+  "description": "Countries for which a sender ID can be requested (mostUsed and allCountries with code and name).",
+  "request": {
+   "method": "GET",
+   "url": "https://compliance-centre.brevo.com/sms/country-list",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "countries": "countries.allCountries"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c143222",
+    "c144056"
+   ],
+   "ui_path": "SMS sender ID > Request sender ID (country picker)",
+   "mark": "sms_whatsapp_push.request_sender_id",
+   "replay": "bin/brevo run -> 200, extracted allCountries [{code:AL,name:Albania},...]"
+  },
+  "notes": "The body is pretty-printed JSON text; bin/brevo parses it.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "allCountries list with code/name (Albania, Algeria, ...)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_sms_sender_registration_form",
+  "name": "Get the SMS sender ID form for a country",
+  "kind": "read",
+  "description": "Returns the registration form schema a country requires to approve a sender ID (fields, validation rules, required documents) and the review SLA in days.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "country": {
+     "type": "string",
+     "description": "Country name exactly as list_sms_registration_countries allCountries[].name returns it (the UI sends the English name, not the code)",
+     "example": "Brazil"
+    }
+   },
+   "required": [
+    "country"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://compliance-centre.brevo.com/sms/country/{country}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "code": "code",
+   "sla_days": "sla",
+   "form": "formSchema"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c144820"
+   ],
+   "ui_path": "SMS sender ID > Request sender ID > pick Brazil > Continue",
+   "mark": "sms_whatsapp_push.get_country_registration_form",
+   "replay": "get_sms_sender_registration_form {country:France} -> 200 code FR with formSchema (new input; UI used Brazil)"
+  },
+  "notes": "JSON string body. Brazil: sla 20, needs a Letter of Authorization PDF.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "country France",
+   "confirmed_by": "code FR, formSchema with senderId, companyName, sampleSms fields",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.save_sms_sender_id_draft",
+  "name": "Save an SMS sender ID request as draft",
+  "kind": "write",
+  "description": "Creates a sender ID registration request for a country and saves it as a draft (isSubmit false): nothing is sent for carrier review. Same call with isSubmit true submits it.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "country": {
+     "type": "string",
+     "description": "Country name exactly as list_sms_registration_countries allCountries[].name returns it (the UI sends the English name, not the code)",
+     "example": "Brazil"
+    },
+    "form_data": {
+     "type": "object",
+     "description": "Answers to the country form (field names from get_sms_sender_registration_form formSchema). Brazil: senderId (5-11 alphanumerics), companyLocation [\"Local\"|\"International\"], contentType [\"Promotional\",\"Transactional\"], promotionalSampleMessage, transactionalSampleMessage, domain; the Letter of Authorization PDF is uploaded separately.",
+     "example": {
+      "companyLocation": [
+       "Local"
+      ],
+      "contentType": [
+       "Promotional",
+       "Transactional"
+      ],
+      "senderId": "ZZAGENT3",
+      "promotionalSampleMessage": "zz-agent test sample"
+     }
+    }
+   },
+   "required": [
+    "country",
+    "form_data"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://compliance-centre.brevo.com/sms/senders",
+   "body": {
+    "country": "{{country}}",
+    "formData": "{{form_data}}",
+    "isSubmit": false
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c145778"
+   ],
+   "ui_path": "SMS sender ID > Request sender ID > Brazil > fill > Save for later > Save for later",
+   "mark": "sms_whatsapp_push.save_sender_registration_draft",
+   "replay": "save_sms_sender_id_draft {country:Brazil, form_data:{senderId:ZZAGENT3,...}} -> 202; list_sms_sender_ids then shows ZZAGENT3 status draft"
+  },
+  "notes": "202 {message:\"sender ID request accepted for processing\"}; the draft then appears in list_sms_sender_ids with status draft. Submitting (isSubmit true, the \"Send\" button) was observed, not executed: it files a real carrier registration reviewed by Brevo and needs a signed Letter of Authorization.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 202,
+   "test": "Saved draft for France: senderId ZZVERIFYA, companyName zz-verify-sms_whatsapp_push, sampleSms (isSubmit false, nothing submitted)",
+   "confirmed_by": "list_sms_sender_ids shows ZZVERIFYA France draft; get_sms_sender_id_request returns the answers",
+   "error": "",
+   "diagnosis": "Fixture NOT cleaned up: the only delete action (delete_sms_sender_ids) is inferred and was not run. Draft ZZVERIFYA (France, id 6b10beea6a954b8f2acb8764) remains.",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.update_sms_sender_id_draft",
+  "name": "Edit an SMS sender ID draft",
+  "kind": "write",
+  "description": "Updates a saved sender ID request (form answers, and the sender ID itself) and keeps it as draft.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_id": {
+     "type": "string",
+     "description": "Sender ID value the request should carry after the edit (the UI puts the edited value here)",
+     "example": "ZZAGENT4"
+    },
+    "country": {
+     "type": "string",
+     "description": "Country name exactly as list_sms_registration_countries allCountries[].name returns it (the UI sends the English name, not the code)",
+     "example": "Brazil"
+    },
+    "form_data": {
+     "type": "object",
+     "description": "Answers to the country form (field names from get_sms_sender_registration_form formSchema). Brazil: senderId (5-11 alphanumerics), companyLocation [\"Local\"|\"International\"], contentType [\"Promotional\",\"Transactional\"], promotionalSampleMessage, transactionalSampleMessage, domain; the Letter of Authorization PDF is uploaded separately.",
+     "example": {
+      "companyLocation": [
+       "Local"
+      ],
+      "contentType": [
+       "Promotional",
+       "Transactional"
+      ],
+      "senderId": "ZZAGENT3",
+      "promotionalSampleMessage": "zz-agent test sample"
+     }
+    }
+   },
+   "required": [
+    "sender_id",
+    "country",
+    "form_data"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://compliance-centre.brevo.com/sms/senders",
+   "query": {
+    "sender": "{{sender_id}}",
+    "country": "{{country}}"
+   },
+   "body": {
+    "country": "{{country}}",
+    "formData": "{{form_data}}",
+    "isSubmit": false
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c148151",
+    "c148172"
+   ],
+   "ui_path": "SMS sender ID > click the draft name > edit > Save for later",
+   "mark": "sms_whatsapp_push.update_sender_registration",
+   "replay": "update_sms_sender_id_draft {sender_id:ZZAGENT3,country:Brazil,form_data:{...,promotionalSampleMessage:\"zz-agent replay EDITED\"}} -> 202; get_sms_sender_id_request ZZAGENT3 shows the edited message"
+  },
+  "notes": "Observed: editing draft ZZAGENT1 to ZZAGENT2 sent ?sender=ZZAGENT2 while formData.senderId still said ZZAGENT1, and the draft became ZZAGENT2: the server seems to locate the draft by account+country and take the name from the query. 202 {message}.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 202,
+   "test": "Edited ZZVERIFYA (France) sampleSms to \"zz-verify sample EDITED\", same sender_id",
+   "confirmed_by": "get_sms_sender_id_request shows the edited text; Brazil zz-agent drafts unchanged",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_sms_sender_id_request",
+  "name": "Get an SMS sender ID request",
+  "kind": "read",
+  "description": "Returns one sender ID request with its answers, the form schema and the review SLA (the \"Review your request\" dialog).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_id": {
+     "type": "string",
+     "description": "Sender ID value, from list_sms_sender_ids senders[].sender_id",
+     "example": "ZZAGENT2"
+    },
+    "country": {
+     "type": "string",
+     "description": "Country name exactly as list_sms_registration_countries allCountries[].name returns it (the UI sends the English name, not the code)",
+     "example": "Brazil"
+    }
+   },
+   "required": [
+    "sender_id",
+    "country"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://compliance-centre.brevo.com/sms/senders",
+   "query": {
+    "senderId": "{{sender_id}}",
+    "country": "{{country}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "sender_id": "sender_id",
+   "form_data": "formData"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c146408"
+   ],
+   "ui_path": "SMS sender ID > row > View sender ID details",
+   "mark": "sms_whatsapp_push.get_sender_registration",
+   "replay": "get_sms_sender_id_request {sender_id:ZZAGENT3,country:Brazil} -> 200 with the edited formData"
+  },
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "sender_id ZZVERIFYA, country France, after save and after edit",
+   "confirmed_by": "formData matched what was saved/edited",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.delete_sms_sender_ids",
+  "name": "Delete SMS sender ID requests",
+  "kind": "destructive",
+  "description": "Deletes sender ID requests (drafts or registrations) by their internal ids.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Internal ids from list_sms_sender_ids senders[].id (24-char hex, not the sender name)",
+     "example": [
+      "6b10b38c7f7f6b637975b3b0"
+     ]
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://compliance-centre.brevo.com/sms/sender-ids",
+   "body": {
+    "ids": "{{ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "(no delete control seen in the listing)",
+   "replay": "delete_sms_sender_ids {ids:[two draft ids]} --yes -> 404 \"404 page not found\" (router-level); DELETE /sms/senders?senderId&country and /sms/sender-ids/{id} also 404"
+  },
+  "notes": "From the app code (bulk delete deleteBulkSenders), but the server answers 404 for this route and the listing shows no delete control on this account: sender ID requests cannot be deleted for now. Kept as inferred.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.list_whatsapp_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "List WhatsApp campaigns",
+  "description": "Returns the paginated WhatsApp campaign list shown on the Campaigns > WhatsApp listing page, with search, status, folder and tag filters.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "page number, starts at 1"
+    },
+    "per_page_records": {
+     "type": "integer",
+     "description": "campaigns per page"
+    },
+    "campaign_name_regex": {
+     "type": "string",
+     "description": "search text matched against the campaign name"
+    },
+    "campaign_status": {
+     "type": "string",
+     "description": "status filter (draft, scheduled, sent...)"
+    },
+    "folderPath": {
+     "type": "string",
+     "description": "folder path filter"
+    },
+    "tag_ids": {
+     "type": "string",
+     "description": "comma-separated tag ids"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/campaign-list",
+   "query": {
+    "page": "{{page}}",
+    "per_page_records": "{{per_page_records}}",
+    "campaign_name_regex": "{{campaign_name_regex}}",
+    "campaign_status": "{{campaign_status}}",
+    "folderPath": "{{folderPath}}",
+    "tag_ids": "{{tag_ids}}"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": "getWhatsAppCampaigns",
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://unified-campaign-listing.brevo.com",
+    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+    "snippet": "r=e=>({url:`/campaign-list?${(0,o.eA)(e,i.go.WHATSAPP)}`}) ... reducerPath:\"whatsappAPI\",baseQuery:(0,s.Ay)(\"WHATSAPP_CAMPAIGN_API_URL\")"
+   },
+   "replay": "bin/brevo run {page:1,per_page_records:10} -> 204 No Content (no WhatsApp campaigns)"
+  },
+  "notes": "Read works even though the UI is plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Executed directly (not reachable in the UI); template from the app code. 204 with empty body when there are none.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "page 1, per_page_records 10",
+   "confirmed_by": "204 empty as notes describe (no WhatsApp campaigns, plan-gated)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.delete_whatsapp_campaigns",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete WhatsApp campaigns",
+  "description": "Deletes one or several WhatsApp campaigns from the Campaigns > WhatsApp listing.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_ids": {
+     "type": "string",
+     "description": "campaign id, or several ids separated by commas"
+    }
+   },
+   "required": [
+    "campaign_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/campaign",
+   "query": {
+    "campaign_ids": "{{campaign_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "deleteWhatsAppCampaign",
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://unified-campaign-listing.brevo.com",
+    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+    "snippet": "c=e=>({url:`/campaign?campaign_ids=${e}`,method:\"DELETE\"}) ... deleteWhatsappCampaign:e.mutation({query:c,invalidatesTags:f})"
+   }
+  },
+  "notes": "plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Ids travel in the query string; no body.",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.suspend_whatsapp_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Suspend a WhatsApp campaign",
+  "description": "Suspends a scheduled or running WhatsApp campaign from the campaign listing.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "WhatsApp campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/update-status",
+   "body": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://unified-campaign-listing.brevo.com",
+    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+    "snippet": "m=e=>({url:\"/update-status\",method:\"PUT\",body:{campaign_id:e}}) ... suspendCampaigns:e.mutation({query:m,invalidatesTags:f})"
+   }
+  },
+  "notes": "plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Only campaign_id is sent; the endpoint name suggests it toggles the status, the UI uses it for 'Suspend'.",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.resume_whatsapp_campaign",
+  "area": "SMS, WhatsApp and push",
+  "name": "Resume (re-queue) a WhatsApp campaign",
+  "description": "Puts a suspended WhatsApp campaign back in the sending queue so that it goes out to its recipients.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "WhatsApp campaign id"
+    }
+   },
+   "required": [
+    "campaign_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/requeue",
+   "body": {
+    "campaign_id": "{{campaign_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://unified-campaign-listing.brevo.com",
+    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+    "snippet": "u=e=>({url:\"/requeue\",method:\"POST\",body:{campaign_id:e?.id}}) ... resumeCampaigns:e.mutation({query:u,invalidatesTags:f})"
+   }
+  },
+  "notes": "plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Body shape as in the listing bundle.",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.list_whatsapp_business_accounts",
+  "area": "SMS, WhatsApp and push",
+  "name": "List connected WhatsApp Business accounts",
+  "description": "Returns the WhatsApp Business Account (WABA) ids and phone numbers connected to the Brevo account; an empty result (204) means WhatsApp is not set up.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/waba-ids"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://unified-campaign-listing.brevo.com",
+    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+    "snippet": "p=()=>({url:\"/waba-ids\"}) ... getWabaIds:e.query({query:p})"
+   },
+   "replay": "bin/brevo run -> 204 No Content (no WhatsApp Business account connected)"
+  },
+  "notes": "Read works even though the UI is plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Executed directly (not reachable in the UI); template from the app code. ",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "Read with no inputs",
+   "confirmed_by": "204 empty: no WABA connected, consistent with plan gate",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_whatsapp_upsell_eligibility",
+  "area": "SMS, WhatsApp and push",
+  "name": "Check eligibility for the WhatsApp promotion banner",
+  "description": "Tells the campaign listing whether to show the 'try WhatsApp campaigns' nudge to this account.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/nudge-eligibility"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://unified-campaign-listing.brevo.com",
+    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+    "snippet": "y=()=>({url:\"/nudge-eligibility\",silentError:!0}) ... getWhatsappNudgeEligibility:e.query({query:y})"
+   },
+   "replay": "bin/brevo run -> 200 {show:false,reason:\"not_v4_plan\"}"
+  },
+  "notes": "Read works even though the UI is plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Executed directly (not reachable in the UI); template from the app code. ",
+  "output": {
+   "show": "show",
+   "reason": "reason"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "show false, reason not_v4_plan",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_whatsapp_config",
+  "area": "SMS, WhatsApp and push",
+  "name": "Get WhatsApp account configuration",
+  "description": "Returns the WhatsApp configuration of the account (business account status, sending limits) used by the WhatsApp campaign listing.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/config"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://unified-campaign-listing.brevo.com",
+    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+    "snippet": "v=()=>({url:\"/config\"}) ... getWhatsappConfig:e.query({query:v})"
+   },
+   "replay": "bin/brevo run -> 200, a JSON string with organization_name, plans_max_emails_limit, timezone, date_format, is_chargebee_user..."
+  },
+  "notes": "Read works even though the UI is plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Executed directly (not reachable in the UI); template from the app code. Body is JSON text, not parsed by content-type.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "organization_name ACME, plans_max_emails_limit, etc.",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.enable_whatsapp_marketing_messages_lite",
+  "area": "SMS, WhatsApp and push",
+  "name": "Enable Marketing Messages Lite for a WhatsApp business",
+  "description": "Turns on Meta's Marketing Messages Lite API (MM Lite) for the given Meta business id, from a banner on the WhatsApp campaign listing.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "business_id": {
+     "type": "string",
+     "description": "Meta business id of the WhatsApp Business account"
+    }
+   },
+   "required": [
+    "business_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/enable-mmlite",
+   "query": {
+    "business_id": "{{business_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://unified-campaign-listing.brevo.com",
+    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+    "snippet": "b=e=>({url:`/enable-mmlite?business_id=${encodeURIComponent(e)}`,method:\"POST\"}) ... enableMmlite:e.mutation({query:b"
+   }
+  },
+  "notes": "plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). No body. Probably limited to accounts whose WABA is eligible for MM Lite.",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.connect_whatsapp_business_account",
+  "area": "SMS, WhatsApp and push",
+  "name": "Connect a WhatsApp Business account with a Facebook token",
+  "description": "Finishes the Facebook embedded sign-up: sends the Facebook access token (and optionally the chosen WABA and phone number ids) so that Brevo links the WhatsApp Business account.",
+  "kind": "integration",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "access_token": {
+     "type": "string",
+     "description": "Facebook Login access token from the embedded sign-up"
+    },
+    "source": {
+     "type": "string",
+     "description": "where the sign-up was started"
+    },
+    "phone_no_id": {
+     "type": "string",
+     "description": "Meta phone number id (optional)"
+    },
+    "waba_id": {
+     "type": "string",
+     "description": "WhatsApp Business Account id (optional)"
+    }
+   },
+   "required": [
+    "access_token",
+    "source"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/AccessToken",
+   "body": {
+    "access_token": "{{access_token}}",
+    "source": "{{source}}",
+    "phone_no_id": "{{phone_no_id}}",
+    "waba_id": "{{waba_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://whatsapp-campaign.brevo.com",
+    "file": "discovery/bundles/raw/c75c7ef22cb33e36.js",
+    "snippet": "n=`${i.A.WHATSAPP_CAMPAIGN_API_URL}/AccessToken`,r=e.wabaID||e.phoneID?{access_token:e?.fbToken,source:e.source,phone_no_id:e.phoneID,waba_id:e.wabaID}:{access_token:e?.fbToken,source:e.source}"
+   }
+  },
+  "notes": "observed, not executed: connects/changes a third-party (Meta WhatsApp Business) integration. plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). access_token is the short-lived token returned by Facebook Login in the browser; it cannot be produced without going through that dialog.",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.disconnect_whatsapp_phone_number",
+  "area": "SMS, WhatsApp and push",
+  "name": "Disconnect a WhatsApp phone number",
+  "description": "Deregisters a WhatsApp phone number / business account from Brevo (the 'Delete account' modal of WhatsApp settings), with the reason chosen by the user.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "waba_id": {
+     "type": "string",
+     "description": "WhatsApp Business Account id"
+    },
+    "phone_number": {
+     "type": "string",
+     "description": "phone number to disconnect"
+    },
+    "reason": {
+     "type": "string",
+     "description": "reason given for disconnecting"
+    },
+    "phone_number_id": {
+     "type": "string",
+     "description": "Meta phone number id"
+    }
+   },
+   "required": [
+    "waba_id",
+    "phone_number",
+    "reason",
+    "phone_number_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/deregister",
+   "query": {
+    "waba_id": "{{waba_id}}",
+    "phone_number": "{{phone_number}}",
+    "reason": "{{reason}}",
+    "phone_number_id": "{{phone_number_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://whatsapp-campaign.brevo.com",
+    "file": "discovery/bundles/raw/c75c7ef22cb33e36.js",
+    "snippet": "s=`${i.A.WHATSAPP_CAMPAIGN_API_URL}/deregister?waba_id=${e}&phone_number=${t}&reason=${r}&phone_number_id=${n}`,o=await a.z.del(s)"
+   }
+  },
+  "notes": "observed, not executed: connects/changes a third-party (Meta WhatsApp Business) integration. plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). All four values are sent in the query string. Response carries success or error_code.",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.start_whatsapp_phone_verification",
+  "area": "SMS, WhatsApp and push",
+  "name": "Start WhatsApp phone number verification",
+  "description": "Validates a phone number for a WhatsApp Business account and triggers the verification code (by SMS or voice call) during WhatsApp onboarding.",
+  "kind": "sends_messages",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "waba_id": {
+     "type": "string",
+     "description": "WhatsApp Business Account id"
+    },
+    "phone_no": {
+     "type": "string",
+     "description": "phone number without country code"
+    },
+    "country_code": {
+     "type": "string",
+     "description": "calling code of the country"
+    },
+    "security_channel": {
+     "type": "string",
+     "description": "how the code is delivered: SMS or voice"
+    }
+   },
+   "required": [
+    "waba_id",
+    "phone_no",
+    "country_code",
+    "security_channel"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/bsp-validate",
+   "body": {
+    "waba_id": "{{waba_id}}",
+    "phone_no": "{{phone_no}}",
+    "country_code": "{{country_code}}",
+    "security_channel": "{{security_channel}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://whatsapp-campaign.brevo.com",
+    "file": "discovery/bundles/raw/c75c7ef22cb33e36.js",
+    "snippet": "t=`${i.A.WHATSAPP_CAMPAIGN_API_URL}/bsp-validate`,r={waba_id:e.wabaId,phone_no:e.phoneNo,country_code:e.callingCode,security_channel:e.medium}"
+   }
+  },
+  "notes": "observed, not executed: connects/changes a third-party (Meta WhatsApp Business) integration. plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Response carries success or error_code. Makes Meta send a code to the phone. Kind is sends_messages: Meta sends a verification code to the phone number by SMS or voice call.",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.verify_whatsapp_phone_code",
+  "area": "SMS, WhatsApp and push",
+  "name": "Verify a WhatsApp phone number with its code",
+  "description": "Submits the one-time code received on the phone to finish registering the WhatsApp number.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "waba_id": {
+     "type": "string",
+     "description": "WhatsApp Business Account id"
+    },
+    "phone_no": {
+     "type": "string",
+     "description": "phone number being verified"
+    },
+    "otp": {
+     "type": "string",
+     "description": "code received by SMS or voice call"
+    }
+   },
+   "required": [
+    "waba_id",
+    "phone_no",
+    "otp"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/verify-otp",
+   "body": {
+    "waba_id": "{{waba_id}}",
+    "phone_no": "{{phone_no}}",
+    "otp": "{{otp}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://whatsapp-campaign.brevo.com",
+    "file": "discovery/bundles/raw/c75c7ef22cb33e36.js",
+    "snippet": "r=`${i.A.WHATSAPP_CAMPAIGN_API_URL}/verify-otp`,s={waba_id:e.wabaId,phone_no:e.phoneNo,otp:e.otp},o=await a.z.post(r,s)"
+   }
+  },
+  "notes": "observed, not executed: connects/changes a third-party (Meta WhatsApp Business) integration. plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Response carries success or error_code.",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.create_whatsapp_template",
+  "area": "SMS, WhatsApp and push",
+  "name": "Create a WhatsApp template",
+  "description": "Creates an empty WhatsApp message template (name, language, category) from the 'Create template' screen; the editor then opens on the returned template_id.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "template name"
+    },
+    "language": {
+     "type": "string",
+     "description": "template language code"
+    },
+    "category": {
+     "type": "string",
+     "description": "template category (marketing, utility...)"
+    },
+    "source": {
+     "type": "string",
+     "description": "screen the creation started from"
+    },
+    "waba_id": {
+     "type": "string",
+     "description": "WhatsApp Business Account id when several are connected"
+    }
+   },
+   "required": [
+    "name",
+    "language",
+    "category"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/template",
+   "body": {
+    "name": "{{name}}",
+    "language": "{{language}}",
+    "category": "{{category}}",
+    "source": "{{source}}",
+    "waba_id": "{{waba_id}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "createWhatsAppTemplate",
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://whatsapp-campaign.brevo.com",
+    "file": "discovery/bundles/raw/bf1d3175c2a77821.js",
+    "snippet": "l=`${C.A.WHATSAPP_CAMPAIGN_API_URL}/template`,n={name:e?.name,language:e?.language,category:e?.category,source:e?.source};e.wabaId&&(n.waba_id=e.wabaId)"
+   }
+  },
+  "notes": "plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). Returns template_id; a 400 carries an error_code (for example a duplicate name).",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.list_whatsapp_templates",
+  "area": "SMS, WhatsApp and push",
+  "name": "List WhatsApp templates",
+  "description": "Returns the paginated list of WhatsApp message templates shown on the Templates > WhatsApp page, with search, status and folder filters.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "page number, starts at 1"
+    },
+    "records_per_page": {
+     "type": "integer",
+     "description": "templates per page"
+    },
+    "searchTerm": {
+     "type": "string",
+     "description": "search text"
+    },
+    "status": {
+     "type": "string",
+     "description": "template status filter, e.g. approved"
+    },
+    "folder_path": {
+     "type": "string",
+     "description": "folder path filter"
+    },
+    "sort_by": {
+     "type": "string",
+     "description": "sort field, e.g. id"
+    },
+    "sort": {
+     "type": "string",
+     "description": "asc or desc"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/template-list",
+   "query": {
+    "page": "{{page}}",
+    "records_per_page": "{{records_per_page}}",
+    "searchTerm": "{{searchTerm}}",
+    "status": "{{status}}",
+    "folder_path": "{{folder_path}}",
+    "sort_by": "{{sort_by}}",
+    "sort": "{{sort}}"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": "getWhatsAppTemplates",
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://unified-marketing.brevo.com",
+    "file": "discovery/bundles/raw/e723f45c737123b3.js",
+    "snippet": "c={page:e.page,records_per_page:e.limit,searchTerm:e.searchTerm,status:e.status,folder_path:e.folderPath} ... `${r.Ay.WHATSAPP_CAMPAIGN_API_URL}/template-list?${d}`"
+   },
+   "replay": "bin/brevo run {page:1,records_per_page:10} -> 200 {templates:null,total_records:0,total_pages:0}"
+  },
+  "notes": "Read works even though the UI is plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Executed directly (not reachable in the UI); template from the app code. ",
+  "output": {
+   "templates": "templates",
+   "total": "total_records"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1, records_per_page 10",
+   "confirmed_by": "templates null, total 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.delete_whatsapp_templates",
+  "area": "SMS, WhatsApp and push",
+  "name": "Delete WhatsApp templates",
+  "description": "Deletes one or several WhatsApp message templates from the Templates > WhatsApp page.",
+  "kind": "destructive",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_ids": {
+     "type": "string",
+     "description": "template id, or several ids separated by commas"
+    }
+   },
+   "required": [
+    "template_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/template",
+   "query": {
+    "template_ids": "{{template_ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://unified-marketing.brevo.com",
+    "file": "discovery/bundles/raw/e723f45c737123b3.js",
+    "snippet": "i=`${r.Ay.WHATSAPP_CAMPAIGN_API_URL}/template?template_ids=${e}`;return await l.zG.del(i)"
+   }
+  },
+  "notes": "plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). A 400 answer carries errors[0].error_code (for example when a template is used by a campaign).",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.duplicate_whatsapp_template",
+  "area": "SMS, WhatsApp and push",
+  "name": "Duplicate a WhatsApp template",
+  "description": "Creates a copy of a WhatsApp message template from the Templates > WhatsApp page and returns the new template_id.",
+  "kind": "write",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "integer",
+     "description": "id of the template to copy"
+    }
+   },
+   "required": [
+    "template_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/template/replicate/{template_id}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "WhatsApp (locked: Upgrade to Professional)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://unified-marketing.brevo.com",
+    "file": "discovery/bundles/raw/e723f45c737123b3.js",
+    "snippet": "a=`${r.Ay.WHATSAPP_CAMPAIGN_API_URL}/template/replicate/${e.template_id}`,g=await l.zG.post(a);g.status===s.dz.OK&&g?.data?.template_id"
+   }
+  },
+  "notes": "plan-gated: Professional (every WhatsApp route, e.g. Templates > WhatsApp, redirects to /whatsapp-campaign/activate-pro-plan with \"Upgrade to Professional\"). Base URL = config key WHATSAPP_CAMPAIGN_API_URL (https://whatsapp-api.brevo.com/whatsapp-campaign/api), sent with cookies (credentials: include). No body.",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_whatsapp_client_info",
+  "name": "Get WhatsApp account info",
+  "kind": "read",
+  "description": "Account profile as the WhatsApp app sees it: activated applications, WhatsApp feature toggles, free message allowance, time zone, privileges and whether WhatsApp is disabled.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://whatsapp-api.brevo.com/whatsapp-campaign/api/client/info",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "activated_applications": "activated_applications",
+   "whatsapp_disabled": "whatsapp_disabled",
+   "free_messages": "free_messages"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c154629",
+    "c154659"
+   ],
+   "ui_path": "Templates > WhatsApp (redirects to the Professional upsell page)",
+   "mark": "sms_whatsapp_push.whatsapp_templates"
+  },
+  "notes": "The response also carries an auth_token (masked in the capture) and the owner email/phone: do not log it. Loaded by every WhatsApp screen.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "activated_applications list incl. whatsapp/sms-campaigns, whatsapp_disabled false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.list_push_applications",
+  "name": "List push applications",
+  "kind": "read",
+  "description": "Lists the web/mobile push applications of the account (Brevo push, powered by WonderPush) with their SDK keys, site settings, frequency caps and UTM parameters. Use it to get the application id and current settings.",
+  "request": {
+   "method": "GET",
+   "url": "https://push-api.brevo.com/v1/applications",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "applications": "data",
+   "first_id": "data.0.id",
+   "count": "count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c161132",
+    "c161197",
+    "c162540"
+   ],
+   "ui_path": "Settings > Push notifications and pop-ups (/push-settings)",
+   "mark": "sms_whatsapp_push.push_settings",
+   "replay": "bin/brevo run -> 200 count 1, data[0].id 01example0appid0 with the settings changed by the replays above"
+  },
+  "notes": "Before any application exists it answers 400 {\"error\":{\"code\":\"10002\",\"message\":\"Validation error: No staff or application\"}}; the settings page then calls create_push_application by itself.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "One application 01example0appid0 named ACME with capping/webSdkInitOptions",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.create_push_application",
+  "name": "Create the push application",
+  "kind": "write",
+  "description": "Creates the account's push application (named after the organization) with default frequency caps and a VAPID key. The push settings page does this automatically on first visit.",
+  "request": {
+   "method": "POST",
+   "url": "https://push-api.brevo.com/brevo/createApplicationFromPushSettings",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "application_id": "id",
+   "web_key": "webKey",
+   "vapid_public_key": "vapidPublicKey"
+  },
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c161192"
+   ],
+   "ui_path": "Settings > Push notifications and pop-ups (first visit)",
+   "mark": "sms_whatsapp_push.push_settings"
+  },
+  "notes": "201, no body sent. Side effect of merely opening /push-settings when list_push_applications returns 400. Not replayed: one application per account already exists now (a second call was not attempted to avoid a duplicate).",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: the account already has its single push application and there is no delete action; running it would create a duplicate on a shared object.",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.update_push_web_settings",
+  "name": "Update push website name and subscription prompts",
+  "kind": "write",
+  "description": "Saves the web push SDK options: the site name shown on notifications (Icon and name) and which subscription prompts are on (bell, native prompt, HTML dialog, inline link).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "application_id": {
+     "type": "string",
+     "description": "Push application id, from sms_whatsapp_push.list_push_applications data[].id",
+     "example": "01example0appid0"
+    },
+    "web_sdk_init_options": {
+     "type": "object",
+     "description": "Partial webSdkInitOptions to merge (see notes). Keys: applicationName (name shown on notifications), websiteName, resubscribe, subscriptionNative {triggers:{delay ms}}, subscriptionBell {} (on) / null (off), subscriptionDialog, subscriptionInline. Current values: list_push_applications data[].webSdkInitOptions.",
+     "example": {
+      "applicationName": "zz-agent-site",
+      "subscriptionBell": null
+     }
+    }
+   },
+   "required": [
+    "application_id",
+    "web_sdk_init_options"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://push-api.brevo.com/v1/applications/{application_id}",
+   "body": {
+    "webSdkInitOptions": "{{web_sdk_init_options}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "success": "success",
+   "name_shown": "application.webSdkInitOptions.applicationName"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c162432",
+    "c166793"
+   ],
+   "ui_path": "Push settings > Icon and name > Save; Push settings > Subscription prompts > toggle Subscription bell > Save",
+   "mark": "sms_whatsapp_push.update_push_site_name",
+   "replay": "update_push_web_settings {applicationName:ACME,...} -> 200 name_shown ACME; then {subscriptionBell:null} -> 200 and list_push_applications shows webSdkInitOptions without subscriptionBell (the UI had turned it on)"
+  },
+  "notes": "The icon is uploaded separately (upload endpoint in the app code). The server applies a JSON merge patch (RFC 7386) at every depth: keys you send replace, keys you omit stay, and null deletes a key (e.g. {\"subscriptionBell\":null} turns the bell off, {\"utm_source\":null} removes a UTM). Response includes clientSecret: do not log it.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "Planned: change applicationName on push application 01example0appid0, confirm with list_push_applications, restore original value. Not run: the call was blocked by the permission classifier because it modifies the account's shared push application (not a fixture I created; no zz-verify push app can be created).",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Needs a user decision to allow reversible edits of the account-level push settings.",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.set_push_frequency_caps",
+  "name": "Set push frequency caps",
+  "kind": "write",
+  "description": "Sets subscriber protection: the max number of push notifications per device overall and per category (marketing, news, transactional, discount, announcement, sponsored) per time window, and how long each category stays valid (TTL).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "application_id": {
+     "type": "string",
+     "description": "Push application id, from sms_whatsapp_push.list_push_applications data[].id",
+     "example": "01example0appid0"
+    },
+    "limits": {
+     "type": "array",
+     "description": "Caps: {amount, duration (ms window), category}; the entry without category is the global cap. Send the full list (from list_push_applications capping.limits).",
+     "example": [
+      {
+       "amount": 1,
+       "duration": 604800000,
+       "category": "marketing"
+      },
+      {
+       "amount": 2,
+       "duration": 3600000,
+       "category": "news"
+      },
+      {
+       "amount": 2,
+       "duration": 3600000,
+       "category": "transactional"
+      },
+      {
+       "amount": 1,
+       "duration": 86400000,
+       "category": "discount"
+      },
+      {
+       "amount": 1,
+       "duration": 604800000,
+       "category": "announcement"
+      },
+      {
+       "amount": 3,
+       "duration": 86400000,
+       "category": "sponsored"
+      },
+      {
+       "amount": 10,
+       "duration": 86400000
+      }
+     ]
+    },
+    "category_expiration_times": {
+     "type": "object",
+     "description": "TTL per category in ms",
+     "example": {
+      "marketing": 259200000,
+      "news": 7200000,
+      "transactional": 259200000,
+      "discount": 259200000,
+      "announcement": 2419200000,
+      "sponsored": 259200000
+     }
+    },
+    "category_labels": {
+     "type": "object",
+     "description": "Custom display names per category ({} for defaults; \"Edit name\" in the UI)",
+     "example": {}
+    }
+   },
+   "required": [
+    "application_id",
+    "limits",
+    "category_expiration_times",
+    "category_labels"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://push-api.brevo.com/v1/applications/{application_id}",
+   "body": {
+    "capping": {
+     "limits": "{{limits}}",
+     "categoryExpirationTimes": "{{category_expiration_times}}"
+    },
+    "categoryLabels": "{{category_labels}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "success": "success",
+   "limits": "application.capping.limits"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c163920"
+   ],
+   "ui_path": "Push settings > Pressure settings > max pushes per day 10 -> 11 > Save",
+   "mark": "sms_whatsapp_push.update_push_capping",
+   "replay": "set_push_frequency_caps with the global cap back to 10/day -> 200; list_push_applications capping.limits last entry {amount:10,duration:86400000}"
+  },
+  "notes": "limits is an array, so it is replaced whole: always send every entry. The server applies a JSON merge patch (RFC 7386) at every depth: keys you send replace, keys you omit stay, and null deletes a key (e.g. {\"subscriptionBell\":null} turns the bell off, {\"utm_source\":null} removes a UTM). Response includes clientSecret: do not log it.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "Planned: change global cap on push application 01example0appid0, confirm with list_push_applications, restore original value. Not run: the call was blocked by the permission classifier because it modifies the account's shared push application (not a fixture I created; no zz-verify push app can be created).",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Needs a user decision to allow reversible edits of the account-level push settings.",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.set_push_utm_parameters",
+  "name": "Set push UTM parameters",
+  "kind": "write",
+  "description": "Sets the Google Analytics UTM key/value pairs appended to every link opened from a push notification.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "application_id": {
+     "type": "string",
+     "description": "Push application id, from sms_whatsapp_push.list_push_applications data[].id",
+     "example": "01example0appid0"
+    },
+    "url_parameters": {
+     "type": "object",
+     "description": "Map of UTM key -> value to merge; set a key to null to remove it ({} changes nothing)",
+     "example": {
+      "utm_source": "brevo_push"
+     }
+    }
+   },
+   "required": [
+    "application_id",
+    "url_parameters"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://push-api.brevo.com/v1/applications/{application_id}",
+   "body": {
+    "urlParameters": "{{url_parameters}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "success": "success",
+   "url_parameters": "application.urlParameters"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c164864"
+   ],
+   "ui_path": "Push settings > UTM parameters > Add utm_source=zz-agent > Save",
+   "mark": "sms_whatsapp_push.set_push_utm",
+   "replay": "set_push_utm_parameters {utm_source:zz-agent-replay,utm_medium:push} -> 200 echoed; then {utm_source:null,utm_medium:null}-style cleanup"
+  },
+  "notes": "The server applies a JSON merge patch (RFC 7386) at every depth: keys you send replace, keys you omit stay, and null deletes a key (e.g. {\"subscriptionBell\":null} turns the bell off, {\"utm_source\":null} removes a UTM). Response includes clientSecret: do not log it. Observed: removing with null leaves the key stored with a null value (urlParameters {utm_source:null}).",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "Planned: change utm_source on push application 01example0appid0, confirm with list_push_applications, restore original value. Not run: the call was blocked by the permission classifier because it modifies the account's shared push application (not a fixture I created; no zz-verify push app can be created).",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Needs a user decision to allow reversible edits of the account-level push settings.",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.set_push_tracking_and_contact_sync",
+  "name": "Set push tracker integration and contact sync",
+  "kind": "write",
+  "description": "Advanced push settings: whether web push integrates with the Brevo tracker, and whether every push subscriber is automatically created as a Brevo contact.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "application_id": {
+     "type": "string",
+     "description": "Push application id, from sms_whatsapp_push.list_push_applications data[].id",
+     "example": "01example0appid0"
+    },
+    "exclude_from_brevo_tracker": {
+     "type": "boolean",
+     "description": "Raw field: false when the tracker integration switch is ON",
+     "example": false
+    },
+    "contact_sync": {
+     "type": "boolean",
+     "description": "Create a Brevo contact for each push subscriber",
+     "example": true
+    }
+   },
+   "required": [
+    "application_id",
+    "exclude_from_brevo_tracker",
+    "contact_sync"
+   ]
+  },
+  "request": {
+   "method": "PATCH",
+   "url": "https://push-api.brevo.com/v1/applications/{application_id}",
+   "body": {
+    "excludeFromBrevoTracker": "{{exclude_from_brevo_tracker}}",
+    "brevoContactSync": {
+     "enabled": "{{contact_sync}}"
+    }
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "success": "success",
+   "contact_sync": "application.brevoContactSync.enabled",
+   "exclude_from_brevo_tracker": "application.excludeFromBrevoTracker"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c171188"
+   ],
+   "ui_path": "Push settings > Advanced settings > Contact synchronisation off > Save",
+   "mark": "sms_whatsapp_push.set_push_contact_sync",
+   "replay": "bin/brevo run {exclude_from_brevo_tracker:false,contact_sync:true} -> 200, extracted contact_sync true (restores the UI change)"
+  },
+  "notes": "Same merge-patch endpoint as the other push settings. Response includes clientSecret: do not log it.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "Planned: change contact sync on push application 01example0appid0, confirm with list_push_applications, restore original value. Not run: the call was blocked by the permission classifier because it modifies the account's shared push application (not a fixture I created; no zz-verify push app can be created).",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Needs a user decision to allow reversible edits of the account-level push settings.",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.list_push_campaigns",
+  "name": "List push notification campaigns",
+  "kind": "read",
+  "description": "Lists web/mobile push notification campaigns (Campaigns > Push), searchable and filterable by status, with all-time stats.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pageNumber": {
+     "type": "integer",
+     "description": "Page from 1",
+     "example": 1
+    },
+    "pagingLimit": {
+     "type": "integer",
+     "description": "Page size",
+     "example": 10
+    },
+    "searchText": {
+     "type": "string",
+     "description": "Name search; omit for all",
+     "example": "zz-agent"
+    },
+    "status": {
+     "type": "string",
+     "description": "Campaign status filter (as the UI sends it); omit for all",
+     "example": "draft"
+    },
+    "folderPath": {
+     "type": "string",
+     "description": "Folder path; omit"
+    },
+    "tagIds": {
+     "type": "string",
+     "description": "Tag ids; omit"
+    },
+    "brevoPushIds": {
+     "type": "string",
+     "description": "Specific campaign ids; omit"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-api.brevo.com/v1/campaigns",
+   "query": {
+    "pageNumber": "{{pageNumber}}",
+    "searchText": "{{searchText}}",
+    "status": "{{status}}",
+    "pagingLimit": "{{pagingLimit}}",
+    "folderPath": "{{folderPath}}",
+    "tagIds": "{{tagIds}}",
+    "brevoPushIds": "{{brevoPushIds}}",
+    "channels": "alert",
+    "campaignBuilders": "brevoUnifiedCampaignCreation,wonderPushDashboard",
+    "expand": "notifications,stats.allTime.total",
+    "sort": "-searchMetadata.timelineDate:_now"
+   }
+  },
+  "output": {
+   "campaigns": "data",
+   "count": "count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Campaigns > Push (not opened: no push campaign creation in scope)",
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://unified-campaign-listing.brevo.com",
+    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
+    "snippet": "url:`/campaigns?${(0,o.eA)(e.query,i.go.PUSH)}&channels=alert&campaignBuilders=brevoUnifiedCampaignCreation,wonderPushDashboard&expand=notifications,stats.allTime.total&sort=...`"
+   },
+   "replay": "bin/brevo run {pageNumber:1,pagingLimit:10} -> 200 {count:0,data:[],pagination:{next:null}} (push app exists, no campaigns). Template from the app code; not observed in UI traffic."
+  },
+  "notes": "channels, campaignBuilders, expand and sort are fixed values the app always sends. Creating/sending push campaigns was not explored (out of scope: sending).",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "pageNumber 1, pagingLimit 10",
+   "confirmed_by": "count 0, data [] (push app exists, no campaigns)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.get_web_push_client_config",
+  "name": "Get web push onboarding status",
+  "kind": "read",
+  "description": "Web push account status: plan send limit, whether a website is onboarded, whether the Brevo tracker is installed, website domain.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://push-campaign-api.brevo.com/api/client/config"
+  },
+  "output": {
+   "web_push_onboarded": "web_push_onboarded",
+   "is_tracker_installed": "is_tracker_installed",
+   "website": "website",
+   "plan": "plan_info.type"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "source": {
+    "source": "js-bundle",
+    "bundle": "https://push-campaign.brevo.com",
+    "file": "discovery/bundles/raw/30623949cde66c51.js",
+    "snippet": "async function s(e){const t=`${o.Bc}/client/config`;try{let n=await a.z.get(t);const o=n.data.custom_url_parsing||n.data.ma_redirection_cookie"
+   },
+   "replay": "bin/brevo run -> 200 {plan_info.type:FREE, free_plan.send_limit 300, web_push_onboarded:false, is_tracker_installed:false, website:null}. Template from the app code."
+  },
+  "notes": "Executed directly; never observed in UI traffic in this run.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "Read with no inputs",
+   "confirmed_by": "plan FREE, web_push_onboarded false, website null",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.tag_sms_campaign",
+  "name": "Assign tags to an SMS campaign",
+  "kind": "write",
+  "description": "Adds organisation tags to an SMS campaign so the listing can be filtered by tag.",
+  "request": {
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/marketing-sms/update-campaign",
+   "body": {
+    "campaign_id": "{{campaign_id}}",
+    "tagIds": "{{tag_ids}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id from list_sms_campaigns",
+     "example": 26
+    },
+    "tag_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Tag ids",
+     "example": [
+      1
+     ]
+    }
+   },
+   "required": [
+    "campaign_id",
+    "tag_ids"
+   ]
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Campaigns > SMS > row menu > Assign tag",
+   "mark": "sms_whatsapp_push.tag_sms_campaign"
+  },
+  "notes": "plan-gated: paid plan (the UI opens 'Stay organised using tags' with an Upgrade button; plan not named). No request was made. Template is a guess based on create_sms_campaign accepting tagIds; unverified.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ },
+ {
+  "id": "sms_whatsapp_push.move_sms_campaign_to_folder",
+  "name": "Move an SMS campaign to a folder",
+  "kind": "write",
+  "description": "Files an SMS campaign into a campaign folder.",
+  "request": {
+   "method": "PATCH",
+   "url": "https://unified-campaign-creation.brevo.com/marketing-sms/update-campaign",
+   "body": {
+    "campaign_id": "{{campaign_id}}",
+    "folderPath": "{{folder_path}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaign_id": {
+     "type": "integer",
+     "description": "SMS campaign id",
+     "example": 26
+    },
+    "folder_path": {
+     "type": "string",
+     "description": "Folder path",
+     "example": "zz-agent-folder"
+    }
+   },
+   "required": [
+    "campaign_id",
+    "folder_path"
+   ]
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Campaigns > SMS > row menu > Add to folder",
+   "mark": "sms_whatsapp_push.move_sms_campaign_to_folder"
+  },
+  "notes": "plan-gated: paid plan ('Stay organised with folders ... Upgrade your plan'; plan not named). No request was made. Template is a guess based on create_sms_campaign accepting folderPath; unverified.",
+  "area": "SMS, WhatsApp and push",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "Not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:00:46+00:00",
+   "file": "verification/sms_whatsapp_push.jsonl"
+  }
+ }
+]

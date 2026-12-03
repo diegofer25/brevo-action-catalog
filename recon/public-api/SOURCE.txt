@@ -1,0 +1,90 @@
+Brevo public API v3 - provenance of the downloaded spec
+Phase: public recon (unauthenticated, plain GET only). Fetch date: 2026-12-02 (UTC).
+User-Agent sent: "Mozilla/5.0 (compatible; api-research)". Paths below are relative to recon/public-api/.
+Everything under raw/ is saved byte-for-byte as served (only file names were chosen locally).
+
+== PRIMARY SPEC (input of tools/recon/oas_inventory.py -> operations.jsonl) ==
+URL             https://api.brevo.com/v3/swagger_definition_v3.yml
+Saved as        raw/swagger_definition_v3.yml
+Fetched         2026-12-02T19:11:58Z (response Date header), HTTP 200, content-type text/yaml; charset=UTF-8
+Size            1337746 bytes, 31687 lines
+sha256          44db48aa6baf521405a2e845b97c8ef475747c8490abe5d67e9ada73efbf5e58
+Last-Modified   Wed, 02 Dec 2026 09:07:57 GMT
+ETag            W/"146992-1a23602b5c8"  (hex size 1337746 + hex mtime 2026-12-02T09:07:57Z: agrees with the two lines above)
+Spec version    openapi: 3.0.1 | info.title: Brevo API | info.version: 3.0.0
+servers         https://api.brevo.com/v3
+Content         217 paths, 306 operations (GET 123, POST 98, DELETE 39, PUT 37, PATCH 9), 72 component schemas,
+                securitySchemes: api-key, partner-key
+Why primary     OBSERVED: it is the file the docs themselves name as "OpenAPI Specification"
+                (https://developers.brevo.com/docs/api-clients), it is the most recently modified candidate, and by
+                method+path it is a strict superset of the docs-site specs below (306 vs 290 operations, 0 missing).
+                INFERRED: Last-Modified is the file's mtime on the API host, so it may mark a deploy, not a content change.
+
+== SECONDARY: per-API specs rendered by the docs site (cross-check + operationId backfill) ==
+Index pages     https://developers.brevo.com/openapi.json  -> raw/developers.brevo.com_openapi.json.index.html
+                https://developers.brevo.com/openapi.yaml  -> raw/developers.brevo.com_openapi.yaml.index.html
+                (both are HTML pages titled "Available APIs" that link 14 files; they are not specs themselves)
+Spec files      https://developers.brevo.com/openapi/<name>.json -> raw/openapi/<name>.json, fetched 2026-12-02T19:13Z
+                names: accounts-and-settings, automation, contact-management, conversations, ecommerce, email-api,
+                events, loyalty, marketing-campaigns, object-management, sales-crm, transactional-sms,
+                transactional-whatsapp, wallet  (the .yaml index links the same 14 names as .yaml; not downloaded)
+Spec version    each file: openapi 3.1.0, info.version 1.0.0, servers https://api.brevo.com/v3,
+                securitySchemes api-key (header) + oauth2 (http bearer); no Last-Modified header, ETag only
+Content         290 operations in total, every one has an operationId of the form "<tag>_<id>"
+Relation        For the 208 operations that carry an operationId in both sources, docs id == "<tag>_" + primary id
+                (0 exceptions). 84 primary operations have no operationId: 82 are backfilled from these files,
+                2 stay null (DELETE and PATCH /crm/attributes/{id}).
+
+== CANDIDATES CHECKED AND NOT USED ==
+https://api.brevo.com/v3/swagger_definition.yml   HTTP 401, body {"code":"unauthorized","message":"Key not found"}
+                                                  -> not served without a key; body not kept
+developers.brevo.com                              OBSERVED Fern-hosted (robots.txt "Fern-managed routes", response
+                                                  header x-fern-renderer), not ReadMe; its OAS is the set above
+GitHub org getbrevo                               13 public repos, none is a spec repo. SDK repos are Fern-generated
+                                                  and ship no OpenAPI file (only .fern/metadata.json). brevo-node
+                                                  sdkVersion 6.2.0: reference.md lists 292 methods.
+
+== OTHER RAW FILES (evidence for the recon summary) ==
+raw/oauth-authorization-server.json      https://oauth.brevo.com/realms/partner/.well-known/oauth-authorization-server
+raw/github_org_getbrevo_repos_p1.json    https://api.github.com/orgs/getbrevo/repos?per_page=100&page=1&sort=pushed
+raw/github_tree_brevo-node.json          https://api.github.com/repos/getbrevo/brevo-node/git/trees/main?recursive=1
+raw/github_tree_brevo-python.json        https://api.github.com/repos/getbrevo/brevo-python/git/trees/main?recursive=1
+raw/sdk-brevo-node/fern_metadata.json    https://raw.githubusercontent.com/getbrevo/brevo-node/main/.fern/metadata.json
+raw/sdk-brevo-node/reference.md          https://raw.githubusercontent.com/getbrevo/brevo-node/main/reference.md
+raw/sdk-brevo-node/changelog.md          https://raw.githubusercontent.com/getbrevo/brevo-node/main/changelog.md
+raw/sdk-brevo-node/AGENTS.md             https://raw.githubusercontent.com/getbrevo/brevo-node/main/AGENTS.md
+raw/sdk-brevo-node/src_api_resources_<r>_client_Client.ts
+                                         https://raw.githubusercontent.com/getbrevo/brevo-node/main/src/api/resources/<r>/client/Client.ts
+                                         (<r> = companies, oAuth)
+raw/docs/developers.brevo.com_index.html https://developers.brevo.com/  (redirects to /docs/getting-started)
+raw/docs/developers.brevo.com_llms.txt   https://developers.brevo.com/llms.txt
+raw/docs/developers.brevo.com_robots.txt https://developers.brevo.com/robots.txt
+raw/docs/docs_<slug>.md                  https://developers.brevo.com/docs/<slug>.md   (Markdown variant of /docs/<slug>)
+raw/docs/reference_quickstart-reference.md  https://developers.brevo.com/reference/quickstart-reference.md
+raw/docs/changelog_llms.txt              https://developers.brevo.com/changelog/llms.txt
+raw/docs/changelog_<Y>-<M>-<D>.md        https://developers.brevo.com/changelog/<Y>/<M>/<D>.md
+
+== sha256 OF THE SPEC FILES ==
+44db48aa6baf521405a2e845b97c8ef475747c8490abe5d67e9ada73efbf5e58  raw/swagger_definition_v3.yml
+e9f90329fafc6955a003f8e36987ab5142eb0cdd3fe4d512fa88257642faf736  raw/openapi/accounts-and-settings.json
+3b4e57b2b580c5d053a791b195502f8e722efb6a35481e8035635bcc8d9e73fe  raw/openapi/automation.json
+0eaa2982dfd916da628f9613f1e0da5c8da3be471174692cfec57c97d9444019  raw/openapi/contact-management.json
+d27a79b2d2fe4d96299ad5668bc4ba9382822f5e29389d22f8c3e83cc4dbf8e6  raw/openapi/conversations.json
+ed04adbe29ede55b167a6c195bb531583c9df2c3007312752492c3166b50306a  raw/openapi/ecommerce.json
+d56adf661e413abc2436312fce0e83ee4219635bec4066c562ea6c9f5f77d43c  raw/openapi/email-api.json
+0a6ac40968202ebbbc5f8a2bda237589bdeac14ce615fa5352a0efceac3d7431  raw/openapi/events.json
+ac2f23da5f5af216baa4d38b91486a69b394f38633226f6bc179db572546e757  raw/openapi/loyalty.json
+831e401c0b74cbec0cae71d494813ba3ed969a34aa988eab3620d43eb1eb6303  raw/openapi/marketing-campaigns.json
+99ebd17d2b1866c1351ceaccba1641227067c286a75aab7dbe9a8fa25a6f6e39  raw/openapi/object-management.json
+4b1ce21af8e0ad0c0dcf8d29257144004abc3249425c11fce816f1cc8fffb6c4  raw/openapi/sales-crm.json
+3ccf39ced5647cfa361087db27e326af84b595d41407fda9f690c75f4564be68  raw/openapi/transactional-sms.json
+622d85f58629ef44510af95231b7f66e1bddd2d7c498854cfeb8a8472772801c  raw/openapi/transactional-whatsapp.json
+ca2f043e0a76cd697366aabc1f9fc9fde29680502639194540537e3691fdfff1  raw/openapi/wallet.json
+625de083e320dcbb332965873eb50dc9248f013ed425f4a78967196d8151a1b3  raw/oauth-authorization-server.json
+
+== NOTES ==
+- raw/ is git-ignored by the project (.gitignore "**/raw/"): re-download from the URLs above and compare sha256 to reproduce.
+- Untrusted-content note: llms.txt, every docs .md page and the SDK's AGENTS.md open with text addressed to AI agents
+  (append ".md" to page URLs; connect to an MCP server at https://developers.brevo.com/_mcp/server). It was read as data.
+  No MCP server was contacted. The .md page variants were fetched by plain GET because llms.txt lists them as links.
+- Regenerate the inventory: uv run --with pyyaml python -I tools/recon/oas_inventory.py

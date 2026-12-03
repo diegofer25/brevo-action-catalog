@@ -1,0 +1,366 @@
+{
+ "account_settings.profile_and_preferences.change_your_password": [
+  "inferred.profile.update_password"
+ ],
+ "account_settings.profile_and_preferences.change_the_interface_language": [
+  "account_settings.update_localization",
+  "inferred.account.change_legacy_interface_language"
+ ],
+ "account_settings.profile_and_preferences.change_time_zone_and_date_time_formats": [
+  "account_settings.update_general_settings",
+  "account_settings.update_localization"
+ ],
+ "account_settings.profile_and_preferences.customize_the_home_page_widgets": [
+  "commerce_analytics.add_home_widget",
+  "commerce_analytics.remove_home_widget"
+ ],
+ "account_settings.profile_and_preferences.view_the_home_page_dashboard": [
+  "commerce_analytics.list_home_widgets",
+  "commerce_analytics.get_home_dashboard_info",
+  "commerce_analytics.get_home_contacts_summary"
+ ],
+ "account_settings.ai_assistant_and_mcp.configure_aura_settings": [
+  "inferred.account.configure_ai_agents"
+ ],
+ "forms.form_fields.add_pixel_tracking_checkbox": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.sign_up_forms.list_sign_up_forms_with_submission_counts": [
+  "forms_pages.list_forms"
+ ],
+ "forms.sign_up_forms.create_a_full_page_or_embedded_sign_up_form": [
+  "forms_pages.create_subscription_form"
+ ],
+ "forms.sign_up_forms.edit_an_existing_sign_up_form": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.sign_up_forms.add_title_text_image_or_divider_blocks_to_a_form": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.sign_up_forms.add_an_attribute_field_to_a_form": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.sign_up_forms.add_a_single_choice_multiple_choice_or_checkbox_field_to_a_form": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.sign_up_forms.add_a_multi_list_subscription_block_to_a_form": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.sign_up_forms.add_a_consent_groups_block_to_a_form": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.sign_up_forms.add_opt_in_field_and_gdpr_statement_blocks_to_a_form": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.sign_up_forms.add_a_captcha_block_to_a_form": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.sign_up_forms.customize_form_design": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.sign_up_forms.select_the_lists_subscribers_are_added_to": [
+  "forms_pages.set_form_lists"
+ ],
+ "forms.sign_up_forms.set_double_confirmation_for_a_form": [
+  "forms_pages.update_form_settings"
+ ],
+ "forms.sign_up_forms.configure_confirmation_pages_and_final_confirmation_email": [
+  "forms_pages.update_form_settings"
+ ],
+ "forms.sign_up_forms.set_simple_confirmation_for_a_form": [
+  "forms_pages.update_form_settings"
+ ],
+ "forms.sign_up_forms.set_no_confirmation_for_a_form": [
+  "forms_pages.update_form_settings"
+ ],
+ "forms.sign_up_forms.block_sign_ups_from_free_or_disposable_email_addresses": [
+  "forms_pages.update_form_settings"
+ ],
+ "forms.sign_up_forms.hide_a_form_after_submission": [
+  "forms_pages.update_form_settings"
+ ],
+ "forms.sign_up_forms.configure_form_success_and_error_messages": [
+  "forms_pages.update_form_messages"
+ ],
+ "forms.sign_up_forms.copy_a_sign_up_form_url": [
+  "forms_pages.get_form_share_code"
+ ],
+ "forms.sign_up_forms.download_a_sign_up_form_qr_code": [
+  "forms_pages.get_form_qr_code"
+ ],
+ "forms.sign_up_forms.copy_a_sign_up_form_embed_code": [
+  "forms_pages.get_form_share_code"
+ ],
+ "forms.sign_up_forms.view_form_submission_event_logs": [
+  "automations.search_event_logs"
+ ],
+ "forms.sign_up_forms.view_double_opt_in_emails_in_transactional_logs": [
+  "transactional_dev.search_email_logs"
+ ],
+ "forms.pop_up_forms.add_a_website_for_pop_up_forms": [
+  "inferred.forms.add_tracked_website"
+ ],
+ "forms.pop_up_forms.verify_the_brevo_tracker_for_pop_ups": [
+  "forms_pages.get_popup_tracker_status"
+ ],
+ "forms.pop_up_forms.create_a_pop_up_sign_up_form": [
+  "forms_pages.create_popup_form"
+ ],
+ "forms.pop_up_forms.design_a_pop_up_form": [
+  "inferred.forms.save_popup_form_design"
+ ],
+ "forms.pop_up_forms.design_the_pop_up_sign_up_confirmation": [
+  "inferred.forms.save_popup_form_design"
+ ],
+ "forms.pop_up_forms.customize_the_pop_up_window_and_background_overlay": [
+  "inferred.forms.save_popup_form_design"
+ ],
+ "forms.pop_up_forms.configure_who_sees_a_pop_up": [
+  "inferred.forms.update_popup_form_settings"
+ ],
+ "forms.pop_up_forms.configure_when_a_pop_up_appears": [
+  "inferred.forms.update_popup_form_settings"
+ ],
+ "forms.pop_up_forms.configure_where_a_pop_up_appears": [
+  "inferred.forms.update_popup_form_settings"
+ ],
+ "forms.pop_up_forms.activate_a_pop_up_form": [
+  "inferred.forms.update_popup_form_settings"
+ ],
+ "forms.unsubscribe_forms.list_unsubscribe_forms": [
+  "forms_pages.list_forms"
+ ],
+ "forms.unsubscribe_forms.create_an_unsubscribe_form": [
+  "forms_pages.create_unsubscribe_form"
+ ],
+ "forms.unsubscribe_forms.design_an_unsubscribe_form": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.unsubscribe_forms.manage_unsubscribe_form_confirmation_settings": [
+  "forms_pages.update_form_settings"
+ ],
+ "forms.unsubscribe_forms.customize_unsubscribe_form_state_messages": [
+  "forms_pages.update_form_messages"
+ ],
+ "forms.unsubscribe_forms.copy_an_unsubscribe_form_url_or_embed_code": [
+  "forms_pages.get_form_share_code"
+ ],
+ "forms.unsubscribe_forms.customize_an_unsubscribe_form_design_settings_messages": [
+  "forms_pages.update_form_design",
+  "forms_pages.update_form_settings",
+  "forms_pages.update_form_messages"
+ ],
+ "forms.unsubscribe_forms.preview_an_unsubscribe_form_and_copy_its_share_link": [
+  "forms_pages.get_form_share_code"
+ ],
+ "forms.profile_update_forms.list_profile_update_forms": [
+  "forms_pages.list_forms"
+ ],
+ "forms.profile_update_forms.create_a_profile_update_form": [
+  "forms_pages.create_profile_update_form"
+ ],
+ "forms.profile_update_forms.design_a_profile_update_form": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.profile_update_forms.set_the_email_field_to_read_only": [
+  "forms_pages.update_form_design"
+ ],
+ "forms.profile_update_forms.manage_profile_update_form_confirmation_settings": [
+  "forms_pages.update_form_settings"
+ ],
+ "forms.profile_update_forms.block_temporary_emails_on_a_profile_update_form": [
+  "forms_pages.update_form_settings"
+ ],
+ "forms.profile_update_forms.hide_a_profile_update_form_after_submission": [
+  "forms_pages.update_form_settings"
+ ],
+ "forms.profile_update_forms.configure_profile_update_form_messages": [
+  "forms_pages.update_form_messages"
+ ],
+ "transactional.blocked_contacts_and_unsubscriptions.view_contacts_blocked_or_unsubscribed_from_transactional_emails": [
+  "transactional_dev.list_blocked_contacts"
+ ],
+ "transactional.blocked_contacts_and_unsubscriptions.view_contacts_blocked_from_transactional_sms": [
+  "sms_whatsapp_push.list_transactional_sms_blocked_contacts"
+ ],
+ "transactional.blocked_contacts_and_unsubscriptions.filter_transactional_email_logs_by_unsubscribed_event": [
+  "transactional_dev.search_email_logs",
+  "transactional_dev.get_email_log_filter_options"
+ ],
+ "transactional.blocked_contacts_and_unsubscriptions.filter_transactional_sms_logs_by_unsubscribed_event": [
+  "sms_whatsapp_push.search_transactional_sms_logs"
+ ],
+ "transactional.transactional_sms.view_transactional_sms_statistics": [
+  "sms_whatsapp_push.get_transactional_sms_statistics"
+ ],
+ "transactional.transactional_sms.list_and_filter_transactional_sms_logs": [
+  "sms_whatsapp_push.search_transactional_sms_logs",
+  "sms_whatsapp_push.list_transactional_sms_tags"
+ ],
+ "transactional.transactional_sms.search_transactional_sms_logs": [
+  "sms_whatsapp_push.search_transactional_sms_logs"
+ ],
+ "transactional.transactional_sms.download_transactional_sms_logs_as_csv": [
+  "inferred.transactional_sms.export_logs_csv"
+ ],
+ "transactional.transactional_sms.view_transactional_sms_log_details_and_history": [
+  "inferred.transactional_sms.get_message_event_history"
+ ],
+ "transactional.transactional_sms.resend_a_transactional_sms": [
+  "inferred.transactional_sms.resend_sms"
+ ],
+ "transactional.transactional_sms.delete_a_transactional_sms_log": [
+  "inferred.transactional_sms.delete_log"
+ ],
+ "transactional.transactional_sms.set_transactional_sms_log_retention_period": [
+  "inferred.transactional_sms.create_log_retention",
+  "inferred.transactional_sms.update_log_retention"
+ ],
+ "transactional.real_time_and_statistics.view_real_time_transactional_activity": [
+  "transactional_dev.get_realtime_activity",
+  "transactional_dev.get_realtime_totals",
+  "transactional_dev.get_realtime_stats_by_minute"
+ ],
+ "transactional.real_time_and_statistics.view_transactional_email_statistics": [
+  "transactional_dev.get_email_statistics"
+ ],
+ "transactional.real_time_and_statistics.filter_transactional_statistics_by_period_sender_and_tag": [
+  "transactional_dev.get_email_statistics",
+  "transactional_dev.list_email_tags"
+ ],
+ "transactional.logs.view_transactional_logs": [
+  "transactional_dev.search_email_logs"
+ ],
+ "transactional.logs.filter_transactional_logs": [
+  "transactional_dev.search_email_logs",
+  "transactional_dev.get_email_log_filter_options"
+ ],
+ "transactional.logs.export_transactional_logs_as_csv": [
+  "transactional_dev.export_email_logs_csv"
+ ],
+ "transactional.logs.view_a_transactional_log_s_details_and_email_preview": [
+  "transactional_dev.get_email_log_details",
+  "transactional_dev.get_email_preview",
+  "transactional_dev.get_email_event_history"
+ ],
+ "transactional.logs.resend_a_transactional_email": [
+  "transactional_dev.resend_email"
+ ],
+ "transactional.logs.delete_a_transactional_log": [
+  "transactional_dev.delete_email_log"
+ ],
+ "transactional.transactional_settings.block_a_domain_from_receiving_transactional_emails": [
+  "transactional_dev.block_domain"
+ ],
+ "transactional.transactional_settings.view_blocked_domains": [
+  "transactional_dev.list_blocked_domains"
+ ],
+ "transactional.transactional_settings.unblock_a_transactional_contact": [
+  "transactional_dev.unblock_contact"
+ ],
+ "transactional.transactional_settings.configure_transactional_log_and_preview_retention_rules": [
+  "inferred.transactional.save_log_retention_settings"
+ ],
+ "transactional.transactional_settings.use_a_dedicated_ip_for_transactional_emails": [
+  "inferred.dedicated_ips.toggle_transactional"
+ ],
+ "commerce.product_demand.view_product_demand_report_for_back_in_stock_alerts": [
+  "inferred.ecommerce.get_back_in_stock_summary",
+  "inferred.ecommerce.list_back_in_stock_products"
+ ],
+ "commerce.ecommerce_dashboard.view_ecommerce_dashboard": [
+  "commerce_analytics.get_ecommerce_dashboard",
+  "inferred.ecommerce.get_dashboard_live_feed"
+ ],
+ "commerce.ecommerce_dashboard.export_ecommerce_dashboard": [
+  "inferred.ecommerce.export_dashboard"
+ ],
+ "commerce.ecommerce_dashboard.view_revenue_dashboard": [
+  "inferred.ecommerce.get_revenue_primary_breakdown",
+  "inferred.ecommerce.get_revenue_secondary_breakdown"
+ ],
+ "commerce.ecommerce_dashboard.view_product_performance": [
+  "commerce_analytics.list_products_performance"
+ ],
+ "commerce.ecommerce_dashboard.view_retention_dashboard": [
+  "inferred.ecommerce.get_retention_breakdown",
+  "inferred.ecommerce.list_retention_cohorts"
+ ],
+ "commerce.ecommerce_dashboard.view_synced_products_categories_and_orders": [
+  "commerce_analytics.list_orders",
+  "inferred.ecommerce.list_categories",
+  "inferred.ecommerce.list_products_debug"
+ ],
+ "commerce.coupons.list_coupon_collections": [
+  "commerce_analytics.list_coupon_collections",
+  "inferred.ecommerce.list_coupon_collections"
+ ],
+ "commerce.coupons.create_coupon_collection": [
+  "commerce_analytics.create_coupon_collection",
+  "inferred.ecommerce.upload_coupons_csv"
+ ],
+ "commerce.coupons.upload_more_coupons": [
+  "inferred.ecommerce.upload_coupons_csv"
+ ],
+ "meetings.booking_page.complete_meetings_onboarding": [
+  "meetings.update_onboarding_step"
+ ],
+ "meetings.booking_page.customize_booking_page": [
+  "meetings.update_booking_page_settings"
+ ],
+ "meetings.meeting_types.list_meeting_types": [
+  "meetings.list_meeting_types"
+ ],
+ "meetings.meeting_types.create_meeting_type": [
+  "meetings.create_meeting_type"
+ ],
+ "meetings.meeting_types.edit_meeting_type": [
+  "meetings.update_meeting_type"
+ ],
+ "meetings.meeting_types.delete_meeting_type": [
+  "meetings.delete_meeting_type"
+ ],
+ "meetings.availability.set_default_availability": [
+  "meetings.update_default_availability",
+  "inferred.meetings.update_meeting_type_availability"
+ ],
+ "meetings.availability.set_exceptional_availability": [
+  "inferred.meetings.update_date_specific_availability"
+ ],
+ "meetings.availability.add_unavailability": [
+  "inferred.meetings.create_unavailability"
+ ],
+ "meetings.availability.set_availability_date_range": [
+  "meetings.update_booking_window"
+ ],
+ "meetings.availability.connect_calendar": [
+  "inferred.meetings.start_google_calendar_connection",
+  "inferred.meetings.start_microsoft_calendar_connection"
+ ],
+ "meetings.availability.disconnect_calendar": [
+  "inferred.meetings.disconnect_google_calendar",
+  "inferred.meetings.disconnect_microsoft_calendar"
+ ],
+ "meetings.planned_meetings.list_planned_meetings": [
+  "meetings.list_meetings",
+  "meetings.list_calendar_events"
+ ],
+ "meetings.planned_meetings.add_meeting_participants": [
+  "inferred.meetings.add_meeting_guests"
+ ],
+ "meetings.planned_meetings.cancel_meeting": [
+  "meetings.cancel_meeting"
+ ],
+ "meetings.planned_meetings.reschedule_meeting": [
+  "inferred.meetings.reschedule_meeting"
+ ],
+ "meetings.planned_meetings.record_planned_meeting": [
+  "inferred.meetings.set_meeting_recording"
+ ],
+ "meetings.planned_meetings.download_meeting_recordings": [
+  "inferred.meetings.get_meeting_recordings"
+ ],
+ "meetings.meetings_settings.activate_stripe_for_meetings": [
+  "inferred.meetings.start_stripe_connection"
+ ]
+}

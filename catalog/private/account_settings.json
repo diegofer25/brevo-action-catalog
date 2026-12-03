@@ -1,0 +1,3999 @@
+[
+ {
+  "id": "account_settings.list_senders",
+  "name": "List senders",
+  "kind": "read",
+  "description": "Lists the email senders (from name + from email) of the account with their verification and DMARC status. Use to pick a sender for campaigns or to check whether an address is verified.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "page size (UI uses 10)",
+     "example": 10
+    },
+    "page": {
+     "type": "integer",
+     "description": "1-based page",
+     "example": 1
+    }
+   },
+   "required": [
+    "limit",
+    "page"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://sdm-backend.brevo.com/api/sender/list",
+   "query": {
+    "limit": "{{limit}}",
+    "page": "{{page}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "senders": "senders",
+   "count": "count",
+   "first_sender_id": "senders.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getSenders",
+  "evidence": {
+   "captures": [
+    "c183715"
+   ],
+   "ui_path": "Settings > Senders, domains, IPs > Senders",
+   "mark": "account_settings.list_senders",
+   "replay": "bin/brevo run with new domain zz-agent-r3x9.example.com: add_domain -> id 6b10c239...; set_domain_config_option cname -> success; get_domain_dns_records/get_domain_config returned that domain records; verify_domain_records -> booleans; list_domains showed it; delete_domain --yes -> {status:ok}; list_domains then count 0"
+  },
+  "notes": "Each sender has id (24-hex, used by sender update/delete), sender_id (numeric), from_name, from_email, verified, senderDomain, ips, dmarc_compliance. limit and page are mandatory (400 validation_failed without them).",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted (values omitted)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_domains",
+  "name": "List sending domains",
+  "kind": "read",
+  "description": "Lists the sending domains added to the account with their authentication/verification state and which DNS records are valid.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "example": 10
+    },
+    "page": {
+     "type": "integer",
+     "example": 1
+    }
+   },
+   "required": [
+    "limit",
+    "page"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://sdm-backend.brevo.com/api/domain/list",
+   "query": {
+    "limit": "{{limit}}",
+    "page": "{{page}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "domains": "domains",
+   "count": "count",
+   "first_domain_id": "domains.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getDomains",
+  "evidence": {
+   "captures": [
+    "c184369",
+    "c186391"
+   ],
+   "ui_path": "Settings > Senders, domains, IPs > Domains",
+   "mark": "account_settings.list_domains",
+   "replay": "bin/brevo run with new domain zz-agent-r3x9.example.com: add_domain -> id 6b10c239...; set_domain_config_option cname -> success; get_domain_dns_records/get_domain_config returned that domain records; verify_domain_records -> booleans; list_domains showed it; delete_domain --yes -> {status:ok}; list_domains then count 0"
+  },
+  "notes": "domains[].id is the 24-hex id used by delete/config-option/validate-record; records{} holds a boolean per DNS record (dkim, dmarc, spf, dkim_cname1/2, dns=brevo-code...). limit and page are mandatory (400 validation_failed without them).",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {domains: [], count: int}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.add_domain",
+  "name": "Add a sending domain",
+  "kind": "write",
+  "description": "Adds a sending domain to the account (step 1 of the domain authentication wizard). Brevo detects the DNS provider. Follow with set_domain_config_option and get_domain_dns_records to get the records to publish.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "domain name to add",
+     "example": "zz-agent-account_settings-x1.example.com"
+    },
+    "provider": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "DNS provider name from list_dns_providers; null lets Brevo detect it",
+     "example": null
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://sdm-backend.brevo.com/api/domain/add",
+   "body": {
+    "name": "{{name}}",
+    "utm_source": "",
+    "provider": "{{provider}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "domain_id": "id",
+   "domain_name": "domain_name",
+   "provider": "provider"
+  },
+  "status": "verified",
+  "public_equivalent": "createDomain",
+  "evidence": {
+   "captures": [
+    "c184687"
+   ],
+   "ui_path": "Settings > Senders, domains, IPs > Domains > Set up your domain > Continue",
+   "mark": "account_settings.add_domain",
+   "replay": "bin/brevo run with new domain zz-agent-r3x9.example.com: add_domain -> id 6b10c239...; set_domain_config_option cname -> success; get_domain_dns_records/get_domain_config returned that domain records; verify_domain_records -> booleans; list_domains showed it; delete_domain --yes -> {status:ok}; list_domains then count 0"
+  },
+  "notes": "Returns {id (24-hex), domain_name, authenticated:false, verified:false, creator, provider}. Remove with account_settings.delete_domain. Domain names cannot contain underscores (400 INVALID_DOMAIN_FORMAT).",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "add_domain domain zz-verify-account-settings-1.example.com (id 6b10c887fc8fe6392c040dcd; hyphens because domain names reject underscores), provider null -> 200, Brevo detected provider Cloudflare",
+   "confirmed_by": "list_domains showed the domain (count 1); deleted afterwards",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.set_domain_config_option",
+  "name": "Choose how a domain is authenticated",
+  "kind": "write",
+  "description": "Sets the authentication method of a newly added domain (step 3 of the wizard): individual DNS records (cname) or Brevo-managed NS delegation.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "24-hex id from add_domain or list_domains domains[].id"
+    },
+    "config_option": {
+     "type": "string",
+     "description": "'cname' = individual DNS records (seen); the Brevo-managed NS option sends another value (not captured)",
+     "example": "cname"
+    }
+   },
+   "required": [
+    "domain_id",
+    "config_option"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://sdm-backend.brevo.com/api/domain/{domain_id}/config-option",
+   "body": {
+    "config_option": "{{config_option}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "success": "success",
+   "state": "domain.state"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c185770"
+   ],
+   "ui_path": "Domains > Set up your domain > How do you want to set up > Individual DNS records + Manual > Continue",
+   "mark": "account_settings.get_domain_dns_records",
+   "replay": "bin/brevo run with new domain zz-agent-r3x9.example.com: add_domain -> id 6b10c239...; set_domain_config_option cname -> success; get_domain_dns_records/get_domain_config returned that domain records; verify_domain_records -> booleans; list_domains showed it; delete_domain --yes -> {status:ok}; list_domains then count 0"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "set config_option=cname on domain zz-verify-account-settings-1.example.com (id 6b10c887fc8fe6392c040dcd; hyphens because domain names reject underscores) -> success:true, state created",
+   "confirmed_by": "list_domains: config_option cname, setup_step 4 (was 1 right after add; cname was already the default value so the option change itself is not distinguishable)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_domain_dns_records",
+  "name": "Get the DNS records to publish for a domain",
+  "kind": "read",
+  "description": "Returns the DNS records (brevo-code TXT, DMARC TXT, DKIM CNAMEs) to add at the DNS provider, formatted for that provider.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "provider": {
+     "type": "string",
+     "description": "DNS provider name (add_domain output provider, or 'Other')",
+     "example": "Other"
+    },
+    "domain": {
+     "type": "string",
+     "description": "domain name",
+     "example": "zz-agent-account_settings-x1.example.com"
+    },
+    "config_option": {
+     "type": "string",
+     "example": "cname"
+    }
+   },
+   "required": [
+    "provider",
+    "domain"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://sdm-backend.brevo.com/api/domain/get-dns-config/{provider}",
+   "query": {
+    "domain": "{{domain}}",
+    "config_option": "{{config_option}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "configurations": "configurations"
+  },
+  "status": "verified",
+  "public_equivalent": "getDomainConfiguration",
+  "evidence": {
+   "captures": [
+    "c185778",
+    "c186634"
+   ],
+   "ui_path": "Domains > wizard step 4 Records / Domains > More options > View configuration",
+   "mark": "account_settings.get_domain_dns_records",
+   "replay": "bin/brevo run with new domain zz-agent-r3x9.example.com: add_domain -> id 6b10c239...; set_domain_config_option cname -> success; get_domain_dns_records/get_domain_config returned that domain records; verify_domain_records -> booleans; list_domains showed it; delete_domain --yes -> {status:ok}; list_domains then count 0"
+  },
+  "notes": "configurations[] = {name, prefix, type, value}.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "provider Cloudflare, domain of fixture, config_option cname",
+   "confirmed_by": "returned brevo_code TXT, _dmarc TXT, brevo1/2._domainkey CNAMEs for the fixture domain",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_domain_config",
+  "name": "Get a domain's full DNS configuration",
+  "kind": "read",
+  "description": "Returns every DNS record Brevo expects for a domain (DKIM, DKIM CNAMEs, brevo-code, SPF, NS, A, MX, brand records) with prefix, value and record type.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string",
+     "description": "domain name from list_domains domain_name",
+     "example": "zz-agent-account_settings-x1.example.com"
+    }
+   },
+   "required": [
+    "domain"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://sdm-backend.brevo.com/api/domain/config/{domain}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "spf": "spf.value",
+   "dkim_cname1": "dkim_cname1.value"
+  },
+  "status": "verified",
+  "public_equivalent": "getDomainConfiguration",
+  "evidence": {
+   "captures": [
+    "c186641"
+   ],
+   "ui_path": "Domains > More options > View configuration",
+   "mark": "account_settings.get_domain",
+   "replay": "bin/brevo run with new domain zz-agent-r3x9.example.com: add_domain -> id 6b10c239...; set_domain_config_option cname -> success; get_domain_dns_records/get_domain_config returned that domain records; verify_domain_records -> booleans; list_domains showed it; delete_domain --yes -> {status:ok}; list_domains then count 0"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "domain = fixture domain",
+   "confirmed_by": "returned spf, dkim, dkim_cname1 records matching the fixture domain",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.verify_domain_records",
+  "name": "Check a domain's DNS records",
+  "kind": "read",
+  "description": "Asks Brevo to look up the domain's DNS now and reports which records are in place (Verify records button). Use after publishing DNS records.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "24-hex id from list_domains domains[].id"
+    }
+   },
+   "required": [
+    "domain_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://sdm-backend.brevo.com/api/domain/{domain_id}/validate-record/all",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "dkim": "dkim",
+   "dmarc": "dmarc",
+   "brevo_code": "dns"
+  },
+  "status": "verified",
+  "public_equivalent": "authenticateDomain",
+  "evidence": {
+   "captures": [
+    "c185777",
+    "c186077"
+   ],
+   "ui_path": "Domains > wizard Records > Verify records",
+   "mark": "account_settings.verify_domain_records",
+   "replay": "bin/brevo run with new domain zz-agent-r3x9.example.com: add_domain -> id 6b10c239...; set_domain_config_option cname -> success; get_domain_dns_records/get_domain_config returned that domain records; verify_domain_records -> booleans; list_domains showed it; delete_domain --yes -> {status:ok}; list_domains then count 0"
+  },
+  "notes": "Response booleans per record: dkim, dkim_cname1, dkim_cname2, dmarc, dns (brevo-code), img, r; dmarc_compliance string.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "domain_id of fixture",
+   "confirmed_by": "booleans per record (dkim false, dmarc true, dns false), plausible for an unpublished domain",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_dns_providers",
+  "name": "List supported DNS providers",
+  "kind": "read",
+  "description": "Lists the DNS provider names Brevo knows (to format records or change the detected provider of a domain).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://sdm-backend.brevo.com/api/domain/domain-provider-list",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c186212"
+   ],
+   "ui_path": "Domains > wizard Records > Update your email service provider",
+   "mark": "account_settings.change_domain_provider",
+   "replay": "bin/brevo run with new domain zz-agent-r3x9.example.com: add_domain -> id 6b10c239...; set_domain_config_option cname -> success; get_domain_dns_records/get_domain_config returned that domain records; verify_domain_records -> booleans; list_domains showed it; delete_domain --yes -> {status:ok}; list_domains then count 0"
+  },
+  "notes": "Plain array of 49 names (Cloudflare, GoDaddy, Other...).",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.delete_domain",
+  "name": "Delete a sending domain",
+  "kind": "destructive",
+  "description": "Removes a sending domain from the account.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain_id": {
+     "type": "string",
+     "description": "24-hex id from list_domains domains[].id or add_domain"
+    }
+   },
+   "required": [
+    "domain_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://sdm-backend.brevo.com/api/domain/{domain_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteDomain",
+  "evidence": {
+   "captures": [
+    "c187303"
+   ],
+   "ui_path": "Domains > More options > Delete domain > Delete domain",
+   "mark": "account_settings.delete_domain",
+   "replay": "bin/brevo run with new domain zz-agent-r3x9.example.com: add_domain -> id 6b10c239...; set_domain_config_option cname -> success; get_domain_dns_records/get_domain_config returned that domain records; verify_domain_records -> booleans; list_domains showed it; delete_domain --yes -> {status:ok}; list_domains then count 0"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "delete_domain --yes on domain zz-verify-account-settings-1.example.com (id 6b10c887fc8fe6392c040dcd; hyphens because domain names reject underscores) -> {status:ok}",
+   "confirmed_by": "list_domains afterwards: count 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_available_dedicated_ips",
+  "name": "List dedicated IPs available to senders",
+  "kind": "read",
+  "description": "Lists the dedicated IPs that can be attached to senders/domains (empty on plans without dedicated IPs).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://sdm-backend.brevo.com/api/ip/list/available",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "ips": "ips",
+   "count": "count"
+  },
+  "status": "verified",
+  "public_equivalent": "getIps",
+  "evidence": {
+   "captures": [
+    "c184559"
+   ],
+   "ui_path": "Settings > Senders, domains, IPs (loaded with the add-domain form)",
+   "mark": "account_settings.list_domains",
+   "replay": "bin/brevo run with new domain zz-agent-r3x9.example.com: add_domain -> id 6b10c239...; set_domain_config_option cname -> success; get_domain_dns_records/get_domain_config returned that domain records; verify_domain_records -> booleans; list_domains showed it; delete_domain --yes -> {status:ok}; list_domains then count 0"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {ips: [], count: int}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_sender_settings_permissions",
+  "name": "Get sender/IP feature flags and permissions",
+  "kind": "read",
+  "description": "Returns which sender, domain and dedicated-IP features the account has (dedicated_ip, entri automatic DNS, branded domains, frequency cap...) and the user's permissions on them.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://ip-management-api.brevo.com/api/account/permissions",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "dedicated_ip": "dedicated_ip",
+   "permissions": "permissions"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c183627"
+   ],
+   "ui_path": "Settings > Senders, domains, IPs",
+   "mark": "account_settings.list_senders",
+   "replay": "bin/brevo run with new domain zz-agent-r3x9.example.com: add_domain -> id 6b10c239...; set_domain_config_option cname -> success; get_domain_dns_records/get_domain_config returned that domain records; verify_domain_records -> booleans; list_domains showed it; delete_domain --yes -> {status:ok}; list_domains then count 0"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {dedicated_ip: bool, permissions: {template, email, sender_ip_domain}}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.validate_sender",
+  "name": "Pre-check a sender address",
+  "kind": "read",
+  "description": "Checks a from name/email before adding or updating a sender; tells whether the address is on a free mailbox domain (gmail...) or a domain that is not authenticated, which triggers the UI warning.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "from_name": {
+     "type": "string",
+     "example": "zz-agent-account_settings-2"
+    },
+    "from_email": {
+     "type": "string",
+     "description": "sender email address",
+     "example": "owner@example.com"
+    },
+    "ips": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "dedicated IPs to attach ([] on shared IP plans)",
+     "example": []
+    }
+   },
+   "required": [
+    "from_name",
+    "from_email"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://sdm-backend.brevo.com/api/sender/validate",
+   "body": {
+    "from_name": "{{from_name}}",
+    "from_email": "{{from_email}}",
+    "ips": "{{ips}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "success": "success",
+   "message": "message",
+   "domain": "domain"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c190954",
+    "c191963"
+   ],
+   "ui_path": "Senders > Add sender > Add sender",
+   "mark": "account_settings.create_sender",
+   "replay": "bin/brevo run with owner address and name zz-agent-account_settings-2: validate_sender -> free_domain warning; create_sender -> id 6b10c33a...; send_sender_verification_code --yes -> ok (code emailed to the owner); update_sender rename -> 2b; get_sender showed 2b; delete_sender --yes -> ok; list_senders then showed only ACME"
+  },
+  "notes": "Returns success:false message:'free_domain' for gmail etc.; this is a warning only, the UI still lets you add the sender.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "validate zz-verify-account_settings-1@example.com -> success:false dmarc_error; @zz-verify.invalid -> success:false authenticate_domain",
+   "confirmed_by": "responses are the expected pre-check warnings; create_sender behaved accordingly (rejected for example.com, accepted for .invalid)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.create_sender",
+  "name": "Add a sender",
+  "kind": "write",
+  "description": "Adds a new email sender (from name + from email). The sender stays unverified until the 6-digit code emailed to that address is entered; then it can be used in campaigns.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "from_name": {
+     "type": "string",
+     "example": "zz-agent-account_settings-2"
+    },
+    "from_email": {
+     "type": "string",
+     "description": "address that will receive the verification code",
+     "example": "owner@example.com"
+    }
+   },
+   "required": [
+    "from_name",
+    "from_email"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://sdm-backend.brevo.com/api/sender/add",
+   "body": {
+    "from_name": "{{from_name}}",
+    "from_email": "{{from_email}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "sender_id": "sender.id",
+   "numeric_sender_id": "sender.sender_id",
+   "verified": "sender.verified"
+  },
+  "status": "verified",
+  "public_equivalent": "createSender",
+  "evidence": {
+   "captures": [
+    "c191107"
+   ],
+   "ui_path": "Senders > Add sender > Add sender > Add this sender anyway",
+   "mark": "account_settings.create_sender2",
+   "replay": "bin/brevo run with owner address and name zz-agent-account_settings-2: validate_sender -> free_domain warning; create_sender -> id 6b10c33a...; send_sender_verification_code --yes -> ok (code emailed to the owner); update_sender rename -> 2b; get_sender showed 2b; delete_sender --yes -> ok; list_senders then showed only ACME"
+  },
+  "notes": "The UI calls validate_sender first, then this, then send_sender_verification_code automatically. Remove with delete_sender.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "first try with @example.com -> 400 bad_configuration (example.com DMARC policy requires an authenticated domain); then created sender zz-verify-account_settings-1@zz-verify.invalid (id 6b10c8cf4cecedd48d04a747) -> 200 verified:false",
+   "confirmed_by": "get_sender returned the new sender; list_senders after delete shows it gone",
+   "error": "",
+   "diagnosis": "works; example.com/any DMARC p=reject domain needs domain authentication first",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.send_sender_verification_code",
+  "name": "Send a sender verification code",
+  "kind": "sends_messages",
+  "description": "Emails a 6-digit verification code to the sender's address (also used for Resend code). Sends a real email to that address.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_id": {
+     "type": "string",
+     "description": "24-hex id from create_sender sender.id or list_senders senders[].id"
+    }
+   },
+   "required": [
+    "sender_id"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://sdm-backend.brevo.com/api/sender/{sender_id}/verify",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c191120",
+    "c192019"
+   ],
+   "ui_path": "Senders > Add sender (automatic) / Verify sender page",
+   "mark": "account_settings.create_sender2",
+   "replay": "bin/brevo run with owner address and name zz-agent-account_settings-2: validate_sender -> free_domain warning; create_sender -> id 6b10c33a...; send_sender_verification_code --yes -> ok (code emailed to the owner); update_sender rename -> 2b; get_sender showed 2b; delete_sender --yes -> ok; list_senders then showed only ACME"
+  },
+  "notes": "Entering the code (Verify sender button) was not executed: it needs the code from the mailbox. Public API validateSenderByOTP does that step.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "send_sender_verification_code --yes on fixture sender (address on RFC 6761 .invalid domain, undeliverable, no real recipient) -> {status:ok}",
+   "confirmed_by": "only the 200 {status:ok}; no read action exposes the code email, so delivery cannot be observed",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_sender",
+  "name": "Get a sender",
+  "kind": "read",
+  "description": "Returns one sender's from name, email, verification status, domain and IPs.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_id": {
+     "type": "string",
+     "description": "24-hex id from list_senders senders[].id"
+    }
+   },
+   "required": [
+    "sender_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://sdm-backend.brevo.com/api/sender/{sender_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "from_name": "from_name",
+   "from_email": "from_email",
+   "verified": "verified"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c191696"
+   ],
+   "ui_path": "Senders > ... > Edit sender",
+   "mark": "account_settings.get_sender",
+   "replay": "bin/brevo run with owner address and name zz-agent-account_settings-2: validate_sender -> free_domain warning; create_sender -> id 6b10c33a...; send_sender_verification_code --yes -> ok (code emailed to the owner); update_sender rename -> 2b; get_sender showed 2b; delete_sender --yes -> ok; list_senders then showed only ACME"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get_sender on fixture before and after update",
+   "confirmed_by": "from_name changed from zz-verify-account_settings-1 to ...-1b",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.update_sender",
+  "name": "Rename a sender",
+  "kind": "write",
+  "description": "Changes the from name of an existing sender.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_id": {
+     "type": "string",
+     "description": "24-hex id from list_senders senders[].id"
+    },
+    "from_name": {
+     "type": "string",
+     "example": "zz-agent-account_settings-2b"
+    }
+   },
+   "required": [
+    "sender_id",
+    "from_name"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://sdm-backend.brevo.com/api/sender/{sender_id}",
+   "body": {
+    "from_name": "{{from_name}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "from_name": "sender.from_name",
+   "verified": "sender.verified"
+  },
+  "status": "verified",
+  "public_equivalent": "updateSender",
+  "evidence": {
+   "captures": [
+    "c192010"
+   ],
+   "ui_path": "Senders > ... > Edit sender > Update sender > Update this sender anyway",
+   "mark": "account_settings.update_sender",
+   "replay": "bin/brevo run with owner address and name zz-agent-account_settings-2: validate_sender -> free_domain warning; create_sender -> id 6b10c33a...; send_sender_verification_code --yes -> ok (code emailed to the owner); update_sender rename -> 2b; get_sender showed 2b; delete_sender --yes -> ok; list_senders then showed only ACME"
+  },
+  "notes": "After saving, the UI also called send_sender_verification_code (another code email) even for a rename.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "rename fixture sender to zz-verify-account_settings-1b",
+   "confirmed_by": "get_sender showed the new from_name",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.delete_sender",
+  "name": "Delete a sender",
+  "kind": "destructive",
+  "description": "Deletes a sender. Templates, active automations, scheduled campaigns and lists using it must be switched to another sender.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_id": {
+     "type": "string",
+     "description": "24-hex id from list_senders senders[].id"
+    }
+   },
+   "required": [
+    "sender_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://sdm-backend.brevo.com/api/sender/{sender_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteSender",
+  "evidence": {
+   "captures": [
+    "c192849"
+   ],
+   "ui_path": "Senders > ... > Delete sender > Delete sender",
+   "mark": "account_settings.delete_sender",
+   "replay": "bin/brevo run with owner address and name zz-agent-account_settings-2: validate_sender -> free_domain warning; create_sender -> id 6b10c33a...; send_sender_verification_code --yes -> ok (code emailed to the owner); update_sender rename -> 2b; get_sender showed 2b; delete_sender --yes -> ok; list_senders then showed only ACME"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "delete_sender --yes on fixture sender -> {status:ok}",
+   "confirmed_by": "list_senders afterwards: only the pre-existing ACME sender, count 1",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_dedicated_ips",
+  "name": "List dedicated IPs",
+  "kind": "read",
+  "description": "Lists the account's dedicated sending IPs with their warm-up state (Dedicated IPs tab). Empty on plans without the dedicated IP add-on.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "example": 10
+    },
+    "page": {
+     "type": "integer",
+     "example": 1
+    }
+   },
+   "required": [
+    "limit",
+    "page"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://sdm-backend.brevo.com/api/ip/list",
+   "query": {
+    "limit": "{{limit}}",
+    "page": "{{page}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "ips": "ips",
+   "count": "count"
+  },
+  "status": "verified",
+  "public_equivalent": "getIps",
+  "evidence": {
+   "captures": [
+    "c193372"
+   ],
+   "ui_path": "Settings > Senders, domains, IPs > Dedicated IPs",
+   "mark": "account_settings.list_dedicated_ips",
+   "replay": "bin/brevo run returned 200 with the same data the UI showed (empty IP lists; cadence all disabled)"
+  },
+  "notes": "Adding a dedicated IP is plan-gated (the tab shows 'Upgrade your plan'); not executed.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {ips: [], count: int}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_active_dedicated_ips",
+  "name": "List active dedicated IPs",
+  "kind": "read",
+  "description": "Lists only the dedicated IPs currently active for sending.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://sdm-backend.brevo.com/api/ip/list/active",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "ips": "ips",
+   "count": "count"
+  },
+  "status": "verified",
+  "public_equivalent": "getIps",
+  "evidence": {
+   "captures": [
+    "c193371"
+   ],
+   "ui_path": "Settings > Senders, domains, IPs > Dedicated IPs",
+   "mark": "account_settings.list_dedicated_ips",
+   "replay": "bin/brevo run returned 200 with the same data the UI showed (empty IP lists; cadence all disabled)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {ips: [], count: int}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_sending_cadence",
+  "name": "Get sending cadence settings",
+  "kind": "read",
+  "description": "Returns the marketing pressure settings: email overload prevention, frequency cap (max emails per contact per period) and delay.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/settings/sending-cadence",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "email_overload": "email_overload",
+   "frequency_cap": "frequency_cap",
+   "delay": "delay"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c193452"
+   ],
+   "ui_path": "Settings > Senders, domains, IPs > Sending cadence",
+   "mark": "account_settings.get_sending_cadence",
+   "replay": "bin/brevo run returned 200 with the same data the UI showed (empty IP lists; cadence all disabled)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {email_overload: {enabled, duration, unit}, frequency_cap: {enabled, count, unit}, delay: int}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.update_frequency_cap",
+  "name": "Set the email frequency cap",
+  "kind": "write",
+  "description": "Enables/disables the frequency cap: the maximum number of marketing emails a contact can receive in a period (applies to email campaigns and the new automation editor).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "enabled": {
+     "type": "boolean"
+    },
+    "count": {
+     "type": "integer",
+     "description": "max emails per period"
+    },
+    "unit": {
+     "type": "string",
+     "description": "period unit (shape of get_sending_cadence frequency_cap.unit, e.g. day/week)"
+    }
+   },
+   "required": [
+    "enabled"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://marketing-common-api.brevo.com/settings/sending-cadence/frequency_cap",
+   "body": {
+    "enabled": "{{enabled}}",
+    "count": "{{count}}",
+    "unit": "{{unit}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Senders, domains, IPs > Sending cadence (toggle disabled, 'Upgrade' button)",
+   "source": "catalog/inferred/static-email_campaigns.json inferred.email_campaigns.update_frequency_cap"
+  },
+  "notes": "plan-gated: the toggle is disabled and the screen shows an Upgrade button (plan not named; feature flag email_campaign_frequency_cap=false in get_sender_settings_permissions). Body shape assumed from the GET response, not observed.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind write); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.update_email_overload",
+  "name": "Set email overload prevention",
+  "kind": "write",
+  "description": "Enables/disables email overload prevention (minimum time between two marketing emails to the same contact).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "enabled": {
+     "type": "boolean"
+    },
+    "duration": {
+     "type": "integer"
+    },
+    "unit": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "enabled"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://marketing-common-api.brevo.com/settings/sending-cadence/email_overload",
+   "body": {
+    "enabled": "{{enabled}}",
+    "duration": "{{duration}}",
+    "unit": "{{unit}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Senders, domains, IPs > Sending cadence",
+   "source": "catalog/inferred/static-email_campaigns.json inferred.email_campaigns.update_email_overload"
+  },
+  "notes": "plan-gated: same Sending cadence screen, disabled with an Upgrade button (plan not named). Body shape assumed from get_sending_cadence email_overload, not observed.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind write); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_profile",
+  "name": "Get my profile",
+  "kind": "read",
+  "description": "Returns the signed-in user's profile and company details: name, email, phone, company name, website, postal address, country, newsletter preference, owner/corporate flags.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://onboarding-backend-api.brevo.com/profile/information",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "email": "email",
+   "first_name": "fname",
+   "last_name": "lname",
+   "phone_number": "phoneNumber",
+   "company_name": "companyInfo.name",
+   "website": "companyInfo.websiteUrl",
+   "street_address": "address.streetAddress",
+   "postal_code": "address.postalCode",
+   "locality": "address.locality",
+   "country_code": "address.countryCode",
+   "country_id": "address.countryId",
+   "state_code": "address.stateCode",
+   "is_owner": "isOwner"
+  },
+  "status": "verified",
+  "public_equivalent": "getAccount",
+  "evidence": {
+   "captures": [
+    "c193915"
+   ],
+   "ui_path": "Settings > Profile > Information",
+   "mark": "account_settings.get_profile",
+   "replay": "UI set website to a zz-agent URL; bin/brevo run update_profile with get_profile values and website_url '' + state_code '' (without eHawkTalon) -> success data_updated; get_profile then showed websiteUrl '' and stateCode '' (original values restored)"
+  },
+  "notes": "Provides every current value needed by update_profile (which replaces all fields).",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted (values omitted)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.update_profile",
+  "name": "Update my profile and company details",
+  "kind": "write",
+  "description": "Saves the profile form: first/last name, phone, newsletter opt-in, and company details (name, website, postal address, country). Every field is sent, so pass the current values (from get_profile) for the ones you do not change.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "given_name": {
+     "type": "string",
+     "description": "first name (get_profile fname)"
+    },
+    "family_name": {
+     "type": "string",
+     "description": "last name (get_profile lname)"
+    },
+    "phone_number": {
+     "type": "string",
+     "description": "E.164 without spaces (get_profile phone_number output)"
+    },
+    "email": {
+     "type": "string",
+     "description": "current login email (get_profile email). Changing it is an account-security change: do not."
+    },
+    "asked_for_newsletter": {
+     "type": "boolean",
+     "example": false
+    },
+    "sms_opt_in": {
+     "type": "boolean",
+     "example": false
+    },
+    "organization_name": {
+     "type": "string",
+     "description": "company name (get_profile companyInfo.name)"
+    },
+    "website_url": {
+     "type": "string",
+     "description": "company website, '' for none",
+     "example": "https://zz-agent-account-settings.example.com"
+    },
+    "street_address": {
+     "type": "string"
+    },
+    "postal_code": {
+     "type": "string"
+    },
+    "locality": {
+     "type": "string",
+     "description": "city"
+    },
+    "country_code": {
+     "type": "string",
+     "description": "ISO-2, e.g. BR"
+    },
+    "country_id": {
+     "type": "integer",
+     "description": "get_profile address.countryId (33 = Brazil)"
+    },
+    "state_code": {
+     "type": "string",
+     "description": "state/region code; get_profile address.stateCode (may be '')"
+    }
+   },
+   "required": [
+    "given_name",
+    "family_name",
+    "phone_number",
+    "email",
+    "organization_name",
+    "website_url",
+    "street_address",
+    "postal_code",
+    "locality",
+    "country_code",
+    "country_id",
+    "state_code"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://onboarding-backend-api.brevo.com/profile/update",
+   "body": {
+    "givenName": "{{given_name}}",
+    "familyName": "{{family_name}}",
+    "phoneNumber": "{{phone_number}}",
+    "email": "{{email}}",
+    "askedForNewsletter": "{{asked_for_newsletter}}",
+    "communicationOptions": {
+     "sms": "{{sms_opt_in}}"
+    },
+    "organizationData": {
+     "organizationName": "{{organization_name}}",
+     "websiteUrl": "{{website_url}}",
+     "streetAddress": "{{street_address}}",
+     "postalCode": "{{postal_code}}",
+     "locality": "{{locality}}",
+     "countryCode": "{{country_code}}",
+     "countryId": "{{country_id}}",
+     "stateCode": "{{state_code}}"
+    }
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "success": "success",
+   "message": "message",
+   "email_changed": "isEmailChanged"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c194298"
+   ],
+   "ui_path": "Settings > Profile > Information > Update my profile",
+   "mark": "account_settings.update_profile",
+   "replay": "UI set website to a zz-agent URL; bin/brevo run update_profile with get_profile values and website_url '' + state_code '' (without eHawkTalon) -> success data_updated; get_profile then showed websiteUrl '' and stateCode '' (original values restored)"
+  },
+  "notes": "The UI also sends eHawkTalon (a browser fingerprint string for fraud scoring); the template omits it. The UI sent stateCode 'AL' although the stored value was '' (state picker default for Brazil) - pass the value you want explicitly.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "round-trip: website_url  -> https://zz-verify-account-settings.example.com with all other current get_profile values, then restored to ",
+   "confirmed_by": "get_profile showed the new website; after restore get_profile extracted values identical to the original",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_general_settings",
+  "name": "Get general account settings",
+  "kind": "read",
+  "description": "Returns the General settings: account/organization timezone, time and date format, notification preferences (Brevo activity emails, low SMS credit alert and threshold), invoice-by-email on renewal, support access permission, account locale.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://account-management-backend.brevo.com/api/settings",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "timezone": "account_timezone",
+   "time_format": "time_format",
+   "date_format": "date_format",
+   "disable_notification_email": "disable_notification_email",
+   "sms_notification_enable": "sms_notification_enable",
+   "sms_limit": "sms_limit",
+   "invoices_renewal": "invoices_renewal",
+   "is_user_accessible": "is_user_accessible",
+   "account_locale": "account_locale"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c195522"
+   ],
+   "ui_path": "Settings > General",
+   "mark": "account_settings.get_general_settings",
+   "replay": "UI switched time format to 12h; bin/brevo run update_general_settings with current values and time_format 24 -> {status:ok}; get_general_settings then showed time_format 24 (original restored); list_timezones -> 418 entries"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted (values omitted)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_timezones",
+  "name": "List timezones",
+  "kind": "read",
+  "description": "Lists the timezones offered by the General settings (label + IANA value).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://account-management-backend.brevo.com/api/settings/list-timezone",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "timezones": "timezones"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c195528"
+   ],
+   "ui_path": "Settings > General",
+   "mark": "account_settings.get_general_settings",
+   "replay": "UI switched time format to 12h; bin/brevo run update_general_settings with current values and time_format 24 -> {status:ok}; get_general_settings then showed time_format 24 (original restored); list_timezones -> 418 entries"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted (values omitted)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.update_general_settings",
+  "name": "Update general settings and notification preferences",
+  "kind": "write",
+  "description": "Saves the General settings page: timezone, 12/24h time format, date format, Brevo activity notification emails, low SMS credit alert + threshold, invoices by email at renewal, and whether Brevo support may access the account. Every field is sent: pass current values from get_general_settings for the ones you keep.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "timezone": {
+     "type": "string",
+     "description": "IANA value from list_timezones (get_general_settings timezone)",
+     "example": "America/Sao_Paulo"
+    },
+    "time_format": {
+     "type": "string",
+     "enum": [
+      "24",
+      "12"
+     ]
+    },
+    "date_format": {
+     "type": "string",
+     "description": "dd-mm-yyyy or mm-dd-yyyy"
+    },
+    "invoices_renewal": {
+     "type": "boolean",
+     "description": "email the invoice at each renewal"
+    },
+    "disable_notification_email": {
+     "type": "boolean",
+     "description": "true = stop notification emails about Brevo activity"
+    },
+    "is_user_accessible": {
+     "type": "boolean",
+     "description": "allow Brevo support to access the account"
+    },
+    "sms_notification_enable": {
+     "type": "boolean",
+     "description": "email me when SMS credits fall below sms_limit"
+    },
+    "sms_limit": {
+     "type": "integer"
+    },
+    "account_locale": {
+     "type": "string",
+     "description": "get_general_settings account_locale, e.g. pt_BR"
+    }
+   },
+   "required": [
+    "timezone",
+    "time_format",
+    "date_format",
+    "invoices_renewal",
+    "disable_notification_email",
+    "is_user_accessible",
+    "sms_notification_enable",
+    "sms_limit",
+    "account_locale"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://account-management-backend.brevo.com/api/settings",
+   "body": {
+    "account_timezone": "{{timezone}}",
+    "organization_timezone": "{{timezone}}",
+    "time_format": "{{time_format}}",
+    "date_format": "{{date_format}}",
+    "invoices_renewal": "{{invoices_renewal}}",
+    "disable_notification_email": "{{disable_notification_email}}",
+    "is_user_accessible": "{{is_user_accessible}}",
+    "sms_notification_enable": "{{sms_notification_enable}}",
+    "sms_limit": "{{sms_limit}}",
+    "account_locale": "{{account_locale}}",
+    "timezone": "{{timezone}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "status": "status"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c196112"
+   ],
+   "ui_path": "Settings > General > (Time format 12h) > Save",
+   "mark": "account_settings.update_general_settings",
+   "replay": "UI switched time format to 12h; bin/brevo run update_general_settings with current values and time_format 24 -> {status:ok}; get_general_settings then showed time_format 24 (original restored); list_timezones -> 418 entries"
+  },
+  "notes": "The UI sends the same timezone in account_timezone, organization_timezone and timezone.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "changed date_format dd-mm-yyyy -> mm-dd-yyyy with all other current values, then restored",
+   "confirmed_by": "get_general_settings showed mm-dd-yyyy, then dd-mm-yyyy after restore",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.close_account",
+  "name": "Close the account permanently",
+  "kind": "destructive",
+  "description": "Permanently closes the Brevo account/organization (owner only).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "token": {
+     "type": "string",
+     "description": "CSRF token from GET https://account-app.brevo.com/account/generate/csrf-token/close-account"
+    }
+   },
+   "required": [
+    "token"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://account-app.brevo.com/account/organization/close-account",
+   "body": {
+    "token": "{{token}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > General > Close your account > Close the account permanently",
+   "source": "catalog/inferred/static-account_users_billing.json inferred.account.close_account"
+  },
+  "notes": "observed, not executed: deleting the account is forbidden in this exercise. Button seen on Settings > General; endpoint and body come from the app code (needs the close-account CSRF token first). Irreversible.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind destructive); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.update_localization",
+  "name": "Change interface language and timezone",
+  "kind": "write",
+  "description": "Sets the signed-in user's interface language and timezone (Settings > Language). The app reloads in the new language.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "locale": {
+     "type": "string",
+     "description": "en_US, en_GB, fr_FR, it_IT, es_ES, pt_BR or de_DE",
+     "example": "pt_BR"
+    },
+    "timezone": {
+     "type": "string",
+     "description": "IANA value from list_timezones",
+     "example": "America/Sao_Paulo"
+    }
+   },
+   "required": [
+    "locale",
+    "timezone"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://account-app.brevo.com/account/api/settings/localization",
+   "body": {
+    "locale": "{{locale}}",
+    "timezone": "{{timezone}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c196541"
+   ],
+   "ui_path": "Settings > Language > English (United States) > Save preferences",
+   "mark": "account_settings.update_localization",
+   "replay": "UI switched language to en_US (get_general_settings account_locale en_US); bin/brevo run update_localization {locale:pt_BR,timezone:America/Sao_Paulo} -> 200; get_general_settings then showed account_locale pt_BR (original restored)"
+  },
+  "notes": "Empty 200 response. Affects every open tab of the user (UI language). Read the current values with get_general_settings (account_locale, account_timezone).",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "locale pt_BR -> en_GB (timezone unchanged), then back to pt_BR",
+   "confirmed_by": "get_general_settings account_locale en_GB, then pt_BR after restore",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_users",
+  "name": "List users of the organization",
+  "kind": "read",
+  "description": "Lists the organization members and pending invitations with status, owner flag, per-product access level (marketing, conversations, CRM, transactional, phone), role, locale and timezone.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "example": 10
+    }
+   },
+   "required": [
+    "page",
+    "limit"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://user-management-api.brevo.com/user/invited/list",
+   "query": {
+    "page": "{{page}}",
+    "limit": "{{limit}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "users": "users",
+   "count": "count",
+   "first_user_id": "users.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getInvitedUsersList",
+  "evidence": {
+   "captures": [
+    "c197507"
+   ],
+   "ui_path": "Settings > Users > Users",
+   "mark": "account_settings.list_users",
+   "replay": "bin/brevo run returned 200 with the same data the UI showed (owner as only user, no partner users, invitation_limit 1, activity log entries for the last week)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted (values omitted)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_partner_users",
+  "name": "List partner (agency) users",
+  "kind": "read",
+  "description": "Lists the partner/agency users invited to help manage the account, and whether agency member access is on.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://user-management-api.brevo.com/user/invited/list",
+   "query": {
+    "agency": "true"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "users": "users",
+   "count": "count",
+   "agency_members_access": "agency_members_access"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c198210"
+   ],
+   "ui_path": "Settings > Users > Partner user",
+   "mark": "account_settings.list_partner_users",
+   "replay": "bin/brevo run returned 200 with the same data the UI showed (owner as only user, no partner users, invitation_limit 1, activity log entries for the last week)"
+  },
+  "notes": "Inviting a partner user (Invite a partner user button) was not executed: inviting users is forbidden in this exercise.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {users: [], count: int, agency_members_access: bool}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_user_invitation_limit",
+  "name": "Get how many users can be invited",
+  "kind": "read",
+  "description": "Returns the number of user seats the plan allows (invitation_limit) - tells whether another user can be invited.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://user-management-api.brevo.com/user/invitation/limit",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "invitation_limit": "invitation_limit"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c197506"
+   ],
+   "ui_path": "Settings > Users",
+   "mark": "account_settings.list_users",
+   "replay": "bin/brevo run returned 200 with the same data the UI showed (owner as only user, no partner users, invitation_limit 1, activity log entries for the last week)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {invitation_limit: int}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_user_management_info",
+  "name": "Get my user-management context",
+  "kind": "read",
+  "description": "Returns the signed-in user and organization context for the Users screens: organization type, owner flag, whether the user can manage plans/members/teams, and which role and team features are enabled.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://user-management-api.brevo.com/user/account/information",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "organization_type": "organizationType",
+   "is_owner": "accountInfo.isOwner",
+   "can_manage_plans": "accountInfo.canManagePlans",
+   "role_management": "isUserRoleManagementEnabled",
+   "team_management": "isTeamManagementEnabled"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c197454"
+   ],
+   "ui_path": "Settings > Users",
+   "mark": "account_settings.list_users",
+   "replay": "bin/brevo run returned 200 with the same data the UI showed (owner as only user, no partner users, invitation_limit 1, activity log entries for the last week)"
+  },
+  "notes": "The UI adds a cache-busting t=<timestamp> query parameter; not needed.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {organization_type: str, is_owner: bool, can_manage_plans: bool, role_management: bool, team_management: bool}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.invite_users",
+  "name": "Invite users",
+  "kind": "account_security",
+  "description": "Invites one or more people by email to the organization with per-product permissions or a role.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "emails": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "privileges": {
+     "type": "array",
+     "description": "permission entries per product area, as the permissions form builds them"
+    },
+    "all_resources_access": {
+     "type": "boolean"
+    },
+    "role_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "custom role id (enterprise)"
+    },
+    "agency": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "emails"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://user-management-api.brevo.com/user/invitation/send",
+   "body": {
+    "emails": "{{emails}}",
+    "privileges": "{{privileges}}",
+    "all_resources_access": "{{all_resources_access}}",
+    "role_id": "{{role_id}}",
+    "agency": "{{agency}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": "inviteuser",
+  "evidence": {
+   "ui_path": "Settings > Users > Add users",
+   "source": "catalog/inferred/static-account_users_billing.json inferred.users.invite_users"
+  },
+  "notes": "observed, not executed: inviting users is forbidden here. plan-gated: Standard (Add users opens an \"Integrate your team with the Standard plan\" upgrade dialog; invitation_limit is 1 on this plan). Body from app code, not captured.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind account_security); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_activity_log_members",
+  "name": "List members for the activity log filter",
+  "kind": "read",
+  "description": "Lists the organization members (id, email, name, status) used to filter the user activity log.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://user-activity.brevo.com/api/org-members",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c198462"
+   ],
+   "ui_path": "Settings > Users > Activity logs",
+   "mark": "account_settings.search_activity_logs",
+   "replay": "bin/brevo run returned 200 with the same data the UI showed (owner as only user, no partner users, invitation_limit 1, activity log entries for the last week)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.search_activity_logs",
+  "name": "Search the user activity (audit) log",
+  "kind": "read",
+  "description": "Returns the security/audit log of user actions (logins, failed logins, password reset, email change, authorised IP changes, 2FA changes, API/SMTP key changes, invitations, location tracking toggles) with date, user, IP and user agent, for a date range.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "start_date": {
+     "type": "string",
+     "description": "ISO timestamp, start of range",
+     "example": "2026-11-02T03:00:00.000Z"
+    },
+    "end_date": {
+     "type": "string",
+     "description": "ISO timestamp, end of range",
+     "example": "2026-12-03T02:59:59.999Z"
+    },
+    "limit": {
+     "type": "integer",
+     "example": 20
+    },
+    "offset": {
+     "type": "integer",
+     "example": 0
+    }
+   },
+   "required": [
+    "start_date",
+    "end_date",
+    "limit",
+    "offset"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://user-activity.brevo.com/api/logs",
+   "body": {
+    "actions": [
+     {
+      "name": "change-email",
+      "metadata": [
+       "email",
+       "new_login_email",
+       "email_after_revert",
+       "status"
+      ]
+     },
+     {
+      "name": "forgot_password",
+      "metadata": [
+       "email",
+       "new_login_email",
+       "email_after_revert",
+       "status"
+      ]
+     },
+     {
+      "name": "auth-ip-add-new-ip",
+      "metadata": [
+       "ip_addresses",
+       "count",
+       "transitioned_to_active",
+       "ip_list"
+      ]
+     },
+     {
+      "name": "auth-ip-revoke-ip",
+      "metadata": [
+       "ip_addresses",
+       "count",
+       "ip_list"
+      ]
+     },
+     {
+      "name": "auth-ip-export-ips",
+      "metadata": [
+       "count"
+      ]
+     },
+     {
+      "name": "auth-ip-update-feature-toggles",
+      "metadata": [
+       "enable-ato-smart-detection",
+       "enable-smtp-smart-detection",
+       "enable-master-auth-ip-sharing",
+       "ato-smart-detection-enforced",
+       "ato-smtp-smart-detection-enforced",
+       "ip_automatic_authorisation"
+      ]
+     },
+     {
+      "name": "2fa-phone-number-enable",
+      "metadata": []
+     },
+     {
+      "name": "2fa-authenticator-app-enable",
+      "metadata": []
+     },
+     {
+      "name": "2fa-disable-setup",
+      "metadata": []
+     },
+     {
+      "name": "2fa-reset-backup-codes",
+      "metadata": []
+     },
+     {
+      "name": "2fa-update-setup",
+      "metadata": [
+       "action_performed"
+      ]
+     },
+     {
+      "name": "create_apiv3_key",
+      "metadata": [
+       "key",
+       "key_name"
+      ]
+     },
+     {
+      "name": "delete_apiv3_key",
+      "metadata": [
+       "key",
+       "key_name"
+      ]
+     },
+     {
+      "name": "update-api-key",
+      "metadata": [
+       "key",
+       "is_mcp",
+       "status",
+       "reason",
+       "message"
+      ]
+     },
+     {
+      "name": "create_smtp_key",
+      "metadata": [
+       "key",
+       "key_name"
+      ]
+     },
+     {
+      "name": "delete_smtp_key",
+      "metadata": [
+       "key",
+       "key_name"
+      ]
+     },
+     {
+      "name": "activate_smtp_key",
+      "metadata": [
+       "key"
+      ]
+     },
+     {
+      "name": "deactivate-smtp-key",
+      "metadata": [
+       "key"
+      ]
+     },
+     {
+      "name": "regenerate-smtp-credentials",
+      "metadata": []
+     },
+     {
+      "name": "login-success",
+      "metadata": [
+       "method",
+       "device_type",
+       "new_device",
+       "2fa_method",
+       "visitor_id",
+       "ato"
+      ]
+     },
+     {
+      "name": "login-failure",
+      "metadata": [
+       "method",
+       "failure_reason"
+      ]
+     },
+     {
+      "name": "enable_last_detected_location",
+      "metadata": [
+       "setting_key",
+       "previous_value",
+       "new_value",
+       "source"
+      ]
+     },
+     {
+      "name": "disable_last_detected_location",
+      "metadata": [
+       "setting_key",
+       "previous_value",
+       "new_value",
+       "source"
+      ]
+     },
+     {
+      "name": "invite-member",
+      "metadata": [
+       "invitee_emails",
+       "source",
+       "client_type"
+      ]
+     },
+     {
+      "name": "resend-invite",
+      "metadata": [
+       "invitee_emails",
+       "source",
+       "client_type"
+      ]
+     },
+     {
+      "name": "cancel-invite",
+      "metadata": [
+       "invitee_emails",
+       "source",
+       "client_type"
+      ]
+     }
+    ],
+    "filter": {
+     "startDate": "{{start_date}}",
+     "endDate": "{{end_date}}"
+    },
+    "limit": "{{limit}}",
+    "offset": "{{offset}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "logs": "logs",
+   "count": "count",
+   "allowed_months": "allowed_months"
+  },
+  "status": "verified",
+  "public_equivalent": "getAccountActivity",
+  "evidence": {
+   "captures": [
+    "c198467"
+   ],
+   "ui_path": "Settings > Users > Activity logs",
+   "mark": "account_settings.search_activity_logs",
+   "replay": "bin/brevo run returned 200 with the same data the UI showed (owner as only user, no partner users, invitation_limit 1, activity log entries for the last week)"
+  },
+  "notes": "actions is the fixed list of 26 tracked action names with the metadata keys to return, always sent by the UI (kept literal). History depth is plan-limited (allowed_months; the page shows an Upgrade to Enterprise banner). Export CSV button not executed.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted (values omitted)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_two_factor_setup",
+  "name": "Get two-factor authentication setup",
+  "kind": "read",
+  "description": "Returns the two-factor authentication methods configured for the signed-in user (empty array when 2FA is off).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://account-app.brevo.com/account/api/two-factor-authentication/setup",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c199697"
+   ],
+   "ui_path": "Settings > Security > Two-factor authentication",
+   "mark": "account_settings.get_security",
+   "replay": "bin/brevo run returned 200 with what the UI showed (2FA off, one automatically authorised IP, no blocked IPs, API-key IP protection on)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.enable_two_factor_sms",
+  "name": "Start enabling SMS two-factor authentication",
+  "kind": "account_security",
+  "description": "First step of enabling 2FA by SMS: sends a code to the given phone number; a confirm call with the code and an enable call follow.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "country_code": {
+     "type": "string"
+    },
+    "number": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "country_code",
+    "number"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://account-app.brevo.com/account/api/two-factor-authentication/method/phone-number/request",
+   "body": {
+    "country_code": "{{country_code}}",
+    "number": "{{number}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Security > Two-factor authentication > Enable two-factor authentication",
+   "source": "catalog/inferred/bundles-1.json inferred.security.request_2fa_sms_code"
+  },
+  "notes": "observed, not executed: changing 2FA is forbidden in this exercise. Follow-ups (from app code): POST .../phone-number/request/{request_id}/confirm, POST .../phone-number/{identifier}/enable; DELETE .../two-factor-authentication/setup disables 2FA.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind account_security); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_authorized_ips",
+  "name": "List authorised IP addresses",
+  "kind": "read",
+  "description": "Lists the IP addresses authorised to use the account (login, API keys) with how and when each was authorised and its network (ASN). Pass type=undetected to list blocked/unrecognised IPs awaiting authorisation.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "example": 20
+    },
+    "offset": {
+     "type": "integer",
+     "example": 0
+    },
+    "type": {
+     "type": "string",
+     "description": "omit for authorised IPs; 'undetected' for blocked IPs waiting for approval"
+    }
+   },
+   "required": [
+    "limit",
+    "offset"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://ato-manager.brevo.com/ips/list",
+   "query": {
+    "type": "{{type}}",
+    "limit": "{{limit}}",
+    "offset": "{{offset}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "ips": "ips",
+   "count": "count",
+   "total_count": "total_count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c199887",
+    "c199886"
+   ],
+   "ui_path": "Settings > Security > Authorised IPs",
+   "mark": "account_settings.list_authorized_ips",
+   "replay": "bin/brevo run returned 200 with what the UI showed (2FA off, one automatically authorised IP, no blocked IPs, API-key IP protection on)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted (values omitted)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_ip_protection_settings",
+  "name": "Get authorised-IP protection settings",
+  "kind": "read",
+  "description": "Returns whether unknown-IP blocking (smart detection) is on for API keys and for SMTP keys, and whether it is enforced.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://ato-manager.brevo.com/user/feature-toggle",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "api_keys_protection": "ato-smart-detection",
+   "smtp_keys_protection": "ato-smtp-smart-detection"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c199885"
+   ],
+   "ui_path": "Settings > Security > Authorised IPs",
+   "mark": "account_settings.list_authorized_ips",
+   "replay": "bin/brevo run returned 200 with what the UI showed (2FA off, one automatically authorised IP, no blocked IPs, API-key IP protection on)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {api_keys_protection: bool, smtp_keys_protection: bool}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.update_ip_protection_settings",
+  "name": "Turn IP blocking on/off for API or SMTP keys",
+  "kind": "account_security",
+  "description": "Enables or disables blocking of unknown IPs for API keys / SMTP keys (Deactivate for API keys / Activate for SMTP keys buttons).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "toggle map in the shape of get_ip_protection_settings, e.g. {\"ato-smart-detection\":false}"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://ato-manager.brevo.com/user/feature-toggle",
+   "body": "{{body}}",
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Security > Authorised IPs > Deactivate for API keys",
+   "source": "catalog/inferred/static-sweep.json inferred.account_security.update_ip_protection_toggles"
+  },
+  "notes": "observed, not executed: authorised IP settings are view-only in this exercise (weakens account security).",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind account_security); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.add_authorized_ips",
+  "name": "Authorise IP addresses",
+  "kind": "account_security",
+  "description": "Adds IP addresses to the authorised list (Authorise IP addresses button).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip_addresses": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "ip_addresses"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://ato-manager.brevo.com/ips/bulk-create",
+   "body": {
+    "ip_addresses": "{{ip_addresses}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Security > Authorised IPs > Authorise IP addresses",
+   "source": "catalog/inferred/static-sweep.json inferred.account_security.bulk_add_authorised_ips"
+  },
+  "notes": "observed, not executed: authorised IPs are view-only in this exercise. Approving a blocked (undetected) IP uses PUT https://ato-manager.brevo.com/ips/authorize with the same body.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind account_security); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.delete_authorized_ips",
+  "name": "Remove authorised IP addresses",
+  "kind": "account_security",
+  "description": "Removes IP addresses from the authorised list (trash icon per row).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ip_addresses": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "ip_addresses"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://ato-manager.brevo.com/ips/delete",
+   "body": {
+    "ip_addresses": "{{ip_addresses}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Security > Authorised IPs > Delete authorised IP address",
+   "source": "catalog/inferred/static-sweep.json inferred.account_security.delete_authorised_ips"
+  },
+  "notes": "observed, not executed: view-only in this exercise; removing the current IP would lock the session out.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind account_security); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_content_localization_settings",
+  "name": "Get multi-language content settings",
+  "kind": "read",
+  "description": "Returns the organization Localization settings for multi-language emails: whether the feature is on, the max number of languages and the default language mapping.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/localization/settings",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "feature_enabled": "featureEnabled",
+   "max_languages": "maxLanguages"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c200777"
+   ],
+   "ui_path": "Settings > Localization",
+   "mark": "account_settings.get_org_localization",
+   "replay": "bin/brevo run -> 200 {featureEnabled:false,maxLanguages:0} as the UI showed"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {feature_enabled: bool, max_languages: int}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.update_content_localization_settings",
+  "name": "Configure languages for multi-language emails",
+  "kind": "write",
+  "description": "Sets the default language, the contact attribute holding each contact's language, and the language-to-value mapping used to send localized email versions.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "defaultLanguage": {
+     "type": "string",
+     "description": "default language code"
+    },
+    "contactAttribute": {
+     "type": "string",
+     "description": "contact attribute storing the contact's language"
+    },
+    "languagesMapping": {
+     "type": "object",
+     "description": "language code -> attribute value"
+    }
+   },
+   "required": [
+    "defaultLanguage"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://editor-api.brevo.com/editor-api/localization/settings",
+   "body": {
+    "defaultLanguage": "{{defaultLanguage}}",
+    "contactAttribute": "{{contactAttribute}}",
+    "languagesMapping": "{{languagesMapping}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Localization (Upgrade to Professional)",
+   "source": "catalog/inferred/static-templates_editor.json inferred.email_campaigns.save_language_settings"
+  },
+  "notes": "plan-gated: Professional (the page only shows 'Configure your languages' with an 'Upgrade to Professional' button; featureEnabled=false, maxLanguages=0).",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind write); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_account_validation_status",
+  "name": "Get account sending-compliance status",
+  "kind": "read",
+  "description": "Returns the account's compliance/validation state for sending email (validated or not, profile completed, phone validated) and the validation history. Use to check whether the account is allowed to send campaigns.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://onboarding-backend-api.brevo.com/compliance/validation-info",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "is_active": "isActive",
+   "profile_completed": "profileCompleted",
+   "phone_validated": "phoneValidated",
+   "status": "data.0.status"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c201100"
+   ],
+   "ui_path": "Settings > Deliverability center > Your account",
+   "mark": "account_settings.get_deliverability",
+   "replay": "bin/brevo run -> 200 with the values the Deliverability center showed (validated account, empty score data)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {is_active: bool, profile_completed: bool, phone_validated: bool, status: str}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_deliverability_score",
+  "name": "Get deliverability score breakdown",
+  "kind": "read",
+  "description": "Returns the deliverability score analysis per factor for recent days (Deliverability center > Score analysis > Breakdown). Empty until campaigns have been sent.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://onboarding-backend-api.brevo.com/scores-days",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "data": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c201098"
+   ],
+   "ui_path": "Settings > Deliverability center > Score analysis > Breakdown",
+   "mark": "account_settings.get_deliverability",
+   "replay": "bin/brevo run -> 200 with the values the Deliverability center showed (validated account, empty score data)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {data: {}}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_deliverability_score_history",
+  "name": "Get deliverability score history",
+  "kind": "read",
+  "description": "Returns the history of the account's deliverability score (Score analysis > History).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://onboarding-backend-api.brevo.com/scores-history",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "history": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c201099"
+   ],
+   "ui_path": "Settings > Deliverability center > Score analysis > History",
+   "mark": "account_settings.get_deliverability",
+   "replay": "bin/brevo run -> 200 with the values the Deliverability center showed (validated account, empty score data)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {history: []}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_deliverability_support_data",
+  "name": "Get deliverability support eligibility",
+  "kind": "read",
+  "description": "Returns the deliverability expert support data (dedicated deliverability help) shown in Settings > Deliverability center. Only plans that include deliverability support get data; on any other plan, including this free test account, it always answers HTTP 400 'deliverability support data is nil', which means 'not included in your plan', not a malformed request.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/get-deliverability-data",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "captured",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c201097"
+   ],
+   "ui_path": "Settings > Deliverability center",
+   "mark": "account_settings.get_deliverability",
+   "replay": "2026-12-02: bin/brevo run account_settings.get_deliverability_support_data '{}' -> HTTP 400 'deliverability support data is nil', identical to the UI capture c201097. Success cannot be confirmed on this plan."
+  },
+  "notes": "plan-gated: deliverability expert support (not named by the UI; the Deliverability center shows no support section on the free plan). The template is exactly what the UI sends: GET with no query, no body, session cookies only, Origin https://app.brevo.com. The UI's own call (c201097) got the same 400 'exception.base / deliverability support data is nil' and the page ignores it. Treat that 400 as 'no deliverability support on this plan'. Response shape on an eligible plan is unknown, so no output mapping.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "fail",
+   "status": 400,
+   "test": "read with no inputs",
+   "confirmed_by": "",
+   "error": "{error: {message, developer_message}}",
+   "diagnosis": "plan limit: free account has no deliverability support data (catalog notes predict this 400); request itself is well-formed",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_billing_account_info",
+  "name": "Get billing account context",
+  "kind": "read",
+  "description": "Returns the billing context of the account: pricing version, whether currency change, direct debit and dedicated IP purchase are allowed, owner flag, enterprise flag.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/account/information",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "pricing_version": "pricing_version",
+   "currency_change_allowed": "currency_change_allowed",
+   "allow_ip_purchase": "allow_ip_purchase",
+   "owner": "owner"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c201931"
+   ],
+   "ui_path": "Usage and plan > My plan > Account usage",
+   "mark": "account_settings.get_my_plan",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "notes": "Response also carries a user_token_id (masked in captures).",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {pricing_version: str, currency_change_allowed: bool, allow_ip_purchase: bool, owner: bool}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_current_plan",
+  "name": "Get the current plan",
+  "kind": "read",
+  "description": "Returns the active subscription per product (marketing, transactional): plan name and category (Free, Starter...), billing period, status, renewal/expiry date and add-ons with limits and usage (CRM deals, pipelines, users...).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/package",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "marketing_plan": "marketing.name",
+   "marketing_status": "marketing.status",
+   "renewal_date": "marketing.renewal_date"
+  },
+  "status": "verified",
+  "public_equivalent": "getAccount",
+  "evidence": {
+   "captures": [
+    "c201979"
+   ],
+   "ui_path": "Usage and plan > My plan > Account usage",
+   "mark": "account_settings.get_my_plan",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {marketing_plan: str, marketing_status: str, renewal_date: str}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_credits_usage",
+  "name": "Get credits and usage",
+  "kind": "read",
+  "description": "Returns remaining credits: daily free email credits, marketing contact credits, CRM deal/pipeline credits, prepaid (pay-as-you-go) credits, recurring credits, SMS and user seats.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/credits/usage",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "daily_free_credits": "daily_free_credits",
+   "marketing_contact_credits": "marketing_contact_credits",
+   "pag_credits": "pag_credits"
+  },
+  "status": "verified",
+  "public_equivalent": "getAccount",
+  "evidence": {
+   "captures": [
+    "c201980"
+   ],
+   "ui_path": "Usage and plan > My plan > Account usage",
+   "mark": "account_settings.get_my_plan",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {daily_free_credits: int, marketing_contact_credits: int, pag_credits: int}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_plans",
+  "name": "List available plans and prices",
+  "kind": "read",
+  "description": "Lists the subscription plans with prices in the account currency, user-seat ranges and term discounts (catalog shown on Upgrade plan).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/plans",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "currency": "currency_code",
+   "plans": "plans"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202002"
+   ],
+   "ui_path": "Usage and plan > My plan > Upgrade plan",
+   "mark": "account_settings.get_my_plan",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted (values omitted)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_user_plans",
+  "name": "List plans for a product and term",
+  "kind": "read",
+  "description": "Lists the plans of one product (vertical) for a billing term with contact limits, prices, add-on prices and the current plan.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "vertical": {
+     "type": "string",
+     "description": "marketing (seen); sales likely",
+     "example": "marketing"
+    },
+    "term": {
+     "type": "string",
+     "description": "month or year",
+     "example": "month"
+    }
+   },
+   "required": [
+    "vertical",
+    "term"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/user-plans",
+   "query": {
+    "vertical": "{{vertical}}",
+    "term": "{{term}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "current_plan": "current_plan",
+   "plans": "plans"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202004"
+   ],
+   "ui_path": "Usage and plan > My plan > Upgrade plan",
+   "mark": "account_settings.get_my_plan",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted (values omitted)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_dedicated_ip_count",
+  "name": "Get number of dedicated IPs owned",
+  "kind": "read",
+  "description": "Returns how many dedicated IPs the organization has purchased.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/organization/ip",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "ip": "ip"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c201977"
+   ],
+   "ui_path": "Usage and plan > My plan > Account usage",
+   "mark": "account_settings.get_my_plan",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {ip: int}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_dedicated_ip_price",
+  "name": "Get dedicated IP price",
+  "kind": "read",
+  "description": "Returns the dedicated IP add-on product id, name and price in the account currency (cents).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/plans/ip",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "price": "price",
+   "currency": "currency_code"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202000"
+   ],
+   "ui_path": "Usage and plan > My plan > Account usage",
+   "mark": "account_settings.get_my_plan",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {price: int, currency: str}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_special_discount_info",
+  "name": "Get special discount offer",
+  "kind": "read",
+  "description": "Returns the special discount offered to this account, if any (empty object when none).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/get-special-discount-info",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202003"
+   ],
+   "ui_path": "Usage and plan > My plan > Account usage",
+   "mark": "account_settings.get_my_plan",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_billing_currency",
+  "name": "Get billing currency",
+  "kind": "read",
+  "description": "Returns the billing currency of the organization (e.g. BRL).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/organization/currency",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "currency_code": "currency_code"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202084"
+   ],
+   "ui_path": "Usage and plan > My plan > Payment methods",
+   "mark": "account_settings.list_payment_methods",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {currency_code: str}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_billing_address",
+  "name": "Get billing information",
+  "kind": "read",
+  "description": "Returns the billing profile: name, company, postal address, country, billing email, VAT number, invoice email notification and SMS-credit alert settings.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/address",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "company": "address.profile.company",
+   "email": "address.profile.email",
+   "country": "address.profile.country"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202085"
+   ],
+   "ui_path": "Usage and plan > My plan > Billing information",
+   "mark": "account_settings.list_payment_methods",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {company: str, email: str, country: str}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_payment_methods",
+  "name": "List payment methods",
+  "kind": "read",
+  "description": "Lists saved payment methods by type (cards, PayPal, direct debit, UPI, netbanking).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "example": 20
+    }
+   },
+   "required": [
+    "limit"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://billing-v2.brevo.com/billing/api/v2/payment-methods/list",
+   "query": {
+    "limit": "{{limit}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "cards": "payment_methods.cards"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202087"
+   ],
+   "ui_path": "Usage and plan > My plan > Payment methods",
+   "mark": "account_settings.list_payment_methods",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {cards: []}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_invoices",
+  "name": "List invoices",
+  "kind": "read",
+  "description": "Lists the billing history invoices (empty on a free account).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "example": 10
+    },
+    "offset": {
+     "type": "string",
+     "description": "next_offset from the previous page; empty for the first page",
+     "example": ""
+    }
+   },
+   "required": [
+    "limit"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://billing-v2.brevo.com/billing/api/v2/invoices/list",
+   "query": {
+    "offset": "{{offset}}",
+    "limit": "{{limit}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "invoices": "invoices"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202379"
+   ],
+   "ui_path": "Usage and plan > My plan > Invoices",
+   "mark": "account_settings.list_invoices",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {invoices: []}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_upcoming_invoice",
+  "name": "Get the upcoming invoice estimate",
+  "kind": "read",
+  "description": "Returns the estimate of the next invoice (empty when nothing is due).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/estimate/upcoming-invoice",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202376"
+   ],
+   "ui_path": "Usage and plan > My plan > Invoices",
+   "mark": "account_settings.list_invoices",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_virtual_bank_accounts",
+  "name": "List virtual bank accounts for transfers",
+  "kind": "read",
+  "description": "Lists the virtual bank accounts (VBAN) the customer can pay invoices to by bank transfer (empty when not applicable).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/vba/list",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202377"
+   ],
+   "ui_path": "Usage and plan > My plan > Invoices",
+   "mark": "account_settings.list_invoices",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_credit_notes",
+  "name": "List credit notes and refunds",
+  "kind": "read",
+  "description": "Lists credit notes and refunds issued to the account.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "example": 10
+    },
+    "offset": {
+     "type": "string",
+     "example": ""
+    }
+   },
+   "required": [
+    "limit"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/credit-notes/list",
+   "query": {
+    "offset": "{{offset}}",
+    "limit": "{{limit}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "credit_notes": "credit_notes"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202456"
+   ],
+   "ui_path": "Usage and plan > My plan > Credit notes and refunds",
+   "mark": "account_settings.list_credit_notes",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {credit_notes: []}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_credit_balance",
+  "name": "Get account credit balance",
+  "kind": "read",
+  "description": "Returns the promotional and refundable credit balance in the billing currency.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/organization/credits",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "promotional_credits": "promotional_credits",
+   "refundable_credits": "refundable_credits",
+   "currency": "currency_code"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202457"
+   ],
+   "ui_path": "Usage and plan > My plan > Credit notes and refunds",
+   "mark": "account_settings.list_credit_notes",
+   "replay": "bin/brevo run -> 200 with the values the My plan tabs showed (Free plan, 299 daily credits, BRL, no cards/invoices/credit notes)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {promotional_credits: int, refundable_credits: int, currency: str}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.update_billing_address",
+  "name": "Update billing information",
+  "kind": "billing",
+  "description": "Saves the billing information form (name, company, address, country, VAT number, invoice notification).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "billing": {
+     "type": "object",
+     "description": "billing profile in the shape of get_billing_address address.profile"
+    },
+    "vat_number": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "vat_consent": {
+     "type": "boolean"
+    },
+    "invoice_notification": {
+     "type": "integer"
+    },
+    "sms_notification": {
+     "type": "object"
+    },
+    "e_invoice": {
+     "type": "object"
+    }
+   },
+   "required": [
+    "billing"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://pricing-backend.brevo.com/public/pricing/api/address/update/billing",
+   "body": {
+    "billing": "{{billing}}",
+    "vat_number": "{{vat_number}}",
+    "vat_consent": "{{vat_consent}}",
+    "invoice_notification": "{{invoice_notification}}",
+    "sms_notification": "{{sms_notification}}",
+    "e_invoice": "{{e_invoice}}"
+   },
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Usage and plan > My plan > Billing information > Save",
+   "source": "catalog/inferred/static-account_users_billing.json inferred.pricing.update_billing_address"
+  },
+  "notes": "observed, not executed: submitting a billing form is forbidden in this exercise. Form fields seen: first name, last name, company, address, postal code, city, country.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind billing); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.add_payment_card",
+  "name": "Add a payment card",
+  "kind": "billing",
+  "description": "Adds a card as payment method (Add a new payment method). The card is tokenized by the payment provider in the page first; the body carries that token.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "provider token payload built by the card form"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://billing-v2.brevo.com/billing/api/v2/payment-methods/add/card",
+   "body": "{{body}}",
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Usage and plan > My plan > Payment methods > Add a new payment method",
+   "source": "catalog/inferred/static-account_users_billing.json inferred.plans_billing.add_card"
+  },
+  "notes": "observed, not executed: adding a payment method is forbidden in this exercise.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind billing); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.upgrade_plan_checkout",
+  "name": "Upgrade the plan (checkout)",
+  "kind": "billing",
+  "description": "Buys a plan/add-ons: the Upgrade flow fills a cart (PUT /cart) and then checks it out (POST /cart/checkout) with the default payment method.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "checkout payload built by the upgrade flow"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://billing-v2.brevo.com/billing/api/v2/cart/checkout",
+   "body": "{{body}}",
+   "bodyType": "json",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Usage and plan > My plan > Upgrade to Starter / Upgrade plan",
+   "source": "catalog/inferred/static-account_users_billing.json inferred.plans_billing.checkout_cart"
+  },
+  "notes": "observed, not executed: purchasing/upgrading is forbidden in this exercise. Cart: GET/PUT https://billing-v2.brevo.com/billing/api/v2/cart.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind billing); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_app_categories",
+  "name": "List app store categories",
+  "kind": "read",
+  "description": "Lists the integration categories and authors used to filter the Plugins and integrations catalog.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://app-store-backend.brevo.com/categories",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "categories": "categoryList",
+   "authors": "authorList"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c203001"
+   ],
+   "ui_path": "Plugins and integrations (app store)",
+   "mark": "account_settings.list_apps",
+   "replay": "bin/brevo run -> 200 with the data the app store showed (categories, no installed integrations; get_app with a different id 72 -> HubSpot)"
+  },
+  "notes": "Searching the catalog itself is commerce_analytics.list_store_plugins (GET /apps).",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted (values omitted)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_app",
+  "name": "Get an integration app details",
+  "kind": "read",
+  "description": "Returns one app of the integrations catalog (name, description, author, content, setup action).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "app_id": {
+     "type": "integer",
+     "description": "app id from commerce_analytics.list_store_plugins appList[].id",
+     "example": 85
+    }
+   },
+   "required": [
+    "app_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://app-store-backend.brevo.com/apps/{app_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "name": "appName",
+   "setup_action": "setupAction"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c203190"
+   ],
+   "ui_path": "Plugins and integrations > app card",
+   "mark": "account_settings.get_app",
+   "replay": "bin/brevo run -> 200 with the data the app store showed (categories, no installed integrations; get_app with a different id 72 -> HubSpot)"
+  },
+  "notes": "Installing/connecting an app (OAuth or credentials) was not executed: third-party integrations are forbidden in this exercise.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {name: str, setup_action: {show, modal, redirectLink, target}}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_installed_integrations",
+  "name": "List installed integrations",
+  "kind": "read",
+  "description": "Lists the integrations installed on the account (Manage integrations).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://app-store-backend.brevo.com/apps/installed",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "installed": "data",
+   "total": "pagination.total"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c203376"
+   ],
+   "ui_path": "Plugins and integrations > Manage integrations",
+   "mark": "account_settings.list_installed_integrations",
+   "replay": "bin/brevo run -> 200 with the data the app store showed (categories, no installed integrations; get_app with a different id 72 -> HubSpot)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {installed: [], total: int}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.list_integry_integrations",
+  "name": "List embedded (Integry) integrations",
+  "kind": "read",
+  "description": "Lists the integrations created through the embedded Integry connector catalog.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://app-store-backend.brevo.com/integry/integrations",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c203385"
+   ],
+   "ui_path": "Plugins and integrations > Manage integrations",
+   "mark": "account_settings.list_installed_integrations",
+   "replay": "bin/brevo run -> 200 with the data the app store showed (categories, no installed integrations; get_app with a different id 72 -> HubSpot)"
+  },
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_app_store_account_info",
+  "name": "Get app store account context",
+  "kind": "read",
+  "description": "Returns the account and organization ids, org name/email and feature toggles (e.g. incoming webhooks) the app store uses.",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://app-store-backend.brevo.com/account-info",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "organization_id": "organizationId",
+   "client_id": "clientId",
+   "feature_incoming_webhook": "feature_incoming_webhook"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c202964"
+   ],
+   "ui_path": "Plugins and integrations",
+   "mark": "account_settings.list_apps",
+   "replay": "bin/brevo run -> 200 with the data the app store showed (categories, no installed integrations; get_app with a different id 72 -> HubSpot)"
+  },
+  "notes": "Response carries a sessionId (masked in captures).",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "read with sensible inputs",
+   "confirmed_by": "200, extracted {organization_id: str, client_id: int, feature_incoming_webhook: bool}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ },
+ {
+  "id": "account_settings.get_saml_config",
+  "name": "Get SAML single sign-on configuration",
+  "kind": "read",
+  "description": "Returns the SAML SSO configuration of the organization (IdP metadata, certificate, enforcement).",
+  "inputs": {
+   "type": "object",
+   "properties": {}
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://account-app.brevo.com/account/api/saml/configuration",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Security (only Two-factor authentication and Authorised IPs tabs are shown)",
+   "source": "catalog/inferred/static-account_users_billing.json inferred.security.get_saml_config"
+  },
+  "notes": "plan-gated: Enterprise (no SAML tab in Settings > Security on this account; the app code gates it on canManageSaml). Not run. Updating/toggling SAML (PUT same URL, POST /account/saml/toggle) is account_security and view-only here.",
+  "area": "Account and settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "status inferred (kind read); skipped per instructions",
+   "ts": "2026-12-03T01:43:34+00:00",
+   "file": "verification/account_settings.jsonl"
+  }
+ }
+]

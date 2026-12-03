@@ -1,0 +1,5680 @@
+[
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_campaigns",
+  "name": "List and search email campaigns",
+  "kind": "read",
+  "description": "Lists the account's email campaigns (drafts, scheduled, sent, archived...) page by page, optionally filtered by status. Use it to find a campaign id.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pageNumber": {
+     "type": "integer",
+     "description": "1-based page; REQUIRED by the server (400 'missing pageNumber parameter' without it)",
+     "example": 1
+    },
+    "pagingLimit": {
+     "type": "integer",
+     "description": "page size (UI uses 25)",
+     "example": 25
+    },
+    "status": {
+     "type": "string",
+     "description": "optional status filter: draft, sent, queued (scheduled), in_process, suspended, archive, rejected, cancelled; omit for all. Archived campaigns appear ONLY with status=archive; the unfiltered list excludes them",
+     "example": "sent"
+    },
+    "searchText": {
+     "type": "string",
+     "description": "optional campaign-name search",
+     "example": "zz-agent"
+    }
+   },
+   "required": [
+    "pageNumber"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns",
+   "query": {
+    "pageNumber": "{{pageNumber}}",
+    "status": "{{status}}",
+    "searchText": "{{searchText}}",
+    "pagingLimit": "{{pagingLimit}}",
+    "showTotal": "true"
+   }
+  },
+  "output": {
+   "campaigns": "campaigns",
+   "total": "total_records",
+   "first_id": "campaigns.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getEmailCampaigns",
+  "evidence": {
+   "captures": [
+    "c010191",
+    "c010238",
+    "c062372",
+    "c060046"
+   ],
+   "ui_path": "Marketing > Campaigns > Email (status dropdown, search box, pagination)",
+   "mark": "email_campaigns.list_campaigns",
+   "replay": "status=suspended + searchText=zz-agent-email_campaigns-2 -> only campaign 7; status=archive / sent filters confirmed archive and unarchive replays; repair 2026-12-02: no pageNumber -> 400 'missing pageNumber parameter'; pageNumber=1 status=archive -> 5 items with name set and camp_name null"
+  },
+  "notes": "pageNumber is mandatory; pagingLimit defaults server-side. Items carry id, name (NOT camp_name, which only get_campaign has), status, and for sent campaigns resendEligible. The default listing (no status) and total_records exclude archived campaigns: query status=archive to see them. Lifecycle: create_campaign (draft) -> update_subject / update_sender / update_recipients / update_content_html -> validate_campaign -> schedule_campaign (status queued) -> suspend_campaign (suspended) -> mark_as_sent / archive_campaigns. Only drafts can be deleted (delete_campaigns); sent/suspended campaigns can only be archived. Sent campaigns unlock the report reads (get_report_*), resend_to_non_openers, get_social_share and download_campaign_pdf. get_campaign.status stays 'Draft' for suspended/archived campaigns: list_campaigns item status is the reliable one. To test schedule/resend without emailing anyone, point the recipients at an empty list you created (contacts.create_list): validate_campaign and schedule_campaign accept an empty audience.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "without pageNumber the executor refuses (required input); pageNumber=1 unfiltered (total 0 while only archived existed), status=archive (5 items), status=draft+searchText (draft 50), later status queued/sent/archive for fixture 50 and resend 52",
+   "confirmed_by": "items carry name (camp_name absent/null); archived excluded from default listing and total; statuses queued/sent/archive observed on fixtures",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.create_campaign",
+  "name": "Create an email campaign draft",
+  "kind": "write",
+  "description": "Creates a regular email campaign as a draft with just a name (and optional tags / folder). Subject, sender, recipients and content are set afterwards with the update_* actions.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "campaign name (max 128 chars)",
+     "example": "zz-agent-email_campaigns-2"
+    },
+    "folder_path": {
+     "type": "string",
+     "description": "folder path, empty string for no folder",
+     "example": ""
+    },
+    "tag_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "tag ids from the tag engine (campaign tags), [] for none",
+     "example": []
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/regular/setup",
+   "body": {
+    "camp_name": "{{name}}",
+    "folder_path": "{{folder_path}}",
+    "tag_ids": "{{tag_ids}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": "createEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c012407"
+   ],
+   "ui_path": "Marketing > Campaigns > Create campaign > Email > Regular > name > Create campaign",
+   "mark": "email_campaigns.create_campaign",
+   "replay": "create_campaign {name:zz-agent-email_campaigns-2} -> 201 {id:7}; list_campaigns shows it as draft"
+  },
+  "notes": "Returns {id}. The draft gets the default sender (account's default from name/email). The UI then opens app.brevo.com/marketing-campaign/edit/{id}. folder_path and tag_ids may be omitted when empty if the server accepts it (UI always sends them). Lifecycle: create_campaign (draft) -> update_subject / update_sender / update_recipients / update_content_html -> validate_campaign -> schedule_campaign (status queued) -> suspend_campaign (suspended) -> mark_as_sent / archive_campaigns. Only drafts can be deleted (delete_campaigns); sent/suspended campaigns can only be archived. Sent campaigns unlock the report reads (get_report_*), resend_to_non_openers, get_social_share and download_campaign_pdf. get_campaign.status stays 'Draft' for suspended/archived campaigns: list_campaigns item status is the reliable one. To test schedule/resend without emailing anyone, point the recipients at an empty list you created (contacts.create_list): validate_campaign and schedule_campaign accept an empty audience.",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "created draft zz-verify-email_campaigns-a2-1 with folder_path '' and tag_ids [] -> id 50; also created zz-verify-email_campaigns-a2-2 with only name -> id 54 (optional fields can be omitted)",
+   "confirmed_by": "list_campaigns status=draft searchText showed id 50 as draft; get_campaign 54 returned 200 Draft",
+   "error": "",
+   "diagnosis": "Lifecycle note matched what happened end to end (draft -> queued -> suspended -> sent -> archive)",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_campaign",
+  "name": "Get an email campaign",
+  "kind": "read",
+  "description": "Returns the full settings of one email campaign: name, status, subject, preview text, sender, reply-to, recipients (list ids, segments, exclusions), content flags, UTM, schedule and recipient count.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id (from create_campaign id or list_campaigns campaigns.N.id)",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaign/{campaignId}"
+  },
+  "output": {
+   "status": "campaign.status",
+   "name": "campaign.camp_name",
+   "subject": "campaign.subject",
+   "preview_text": "campaign.preheader_setup",
+   "from_name": "campaign.from_field",
+   "list_ids": "campaign.list_message",
+   "recipients": "campaign.still_to_process",
+   "archived": "campaign.archived"
+  },
+  "status": "verified",
+  "public_equivalent": "getEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c012433",
+    "c016053"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > open a campaign (app.brevo.com/marketing-campaign/edit/{id})",
+   "mark": "email_campaigns.get_campaign",
+   "replay": "get_campaign {campaignId:7} returned the replayed subject, preview text, from name and list 4"
+  },
+  "notes": "total_contact_count is the number of contacts in the account, not the campaign audience; campaign.still_to_process is the recipient count. campaign.subject is null on a fresh draft (so the extracted 'subject' is absent until update_subject runs). campaign.status stays 'Draft' for suspended and archived campaigns (seen on campaign 7, archived, status 'Draft'): use list_campaigns item status for the lifecycle state and campaign.archived for archiving. Response also carries the account's reply_to address and other personal data: print only what you need.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get_campaign on fresh draft 50, after update_settings/subject/recipients, after archive; and on 54 / deleted 54",
+   "confirmed_by": "fresh draft: subject absent from extracted (null); after update_subject shows subject and preview; archived campaign shows status Draft and archived true; deleted id -> 404 CAMPAIGN_NOT_FOUND",
+   "error": "",
+   "diagnosis": "All notes (null subject, Draft status for archived, archived output) confirmed",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_campaign_count",
+  "name": "Count email campaigns",
+  "kind": "read",
+  "description": "Returns how many email campaigns the account has and how many are scheduled.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaign-count"
+  },
+  "output": {
+   "total": "total_campaigns",
+   "scheduled": "scheduled_campaigns"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c016018"
+   ],
+   "ui_path": "Campaign editor (loaded on open)",
+   "mark": "email_campaigns.get_campaign",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "notes": "Archived campaigns are not counted (returned total 0 while list_campaigns status=archive had 5). For a full inventory use list_campaigns per status.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {} before fixtures (total 0, only archived campaigns existed), after creating draft 50 (total 1, scheduled 0), after scheduling it (total 1, scheduled 1)",
+   "confirmed_by": "counts moved with the fixture; archived campaigns not counted, as notes say",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_campaigns_config",
+  "name": "Get email campaign settings and plan limits",
+  "kind": "read",
+  "description": "Returns the email-campaign configuration for the account: plan type, A/B test add-on, remaining daily emails, default sender, timezone, date format, authorized actions. Use it to know plan limits before scheduling.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/config"
+  },
+  "output": {
+   "plan": "plan_info.type",
+   "remaining_emails_today": "remaining_email_pd",
+   "ab_test_enabled": "is_ax_campaign_enabled"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c010184"
+   ],
+   "ui_path": "Marketing > Campaigns (loaded on open)",
+   "mark": "email_campaigns.list_campaigns",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {} (empty inputs schema accepted)",
+   "confirmed_by": "response: plan FREE, remaining_emails_today 299, ab_test_enabled false",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:34+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.update_subject",
+  "name": "Set campaign subject and preview text",
+  "kind": "write",
+  "description": "Sets the subject line and the preview (preheader) text of an email campaign draft.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id (from create_campaign)",
+     "example": 5
+    },
+    "subject": {
+     "type": "string",
+     "description": "subject line; may contain personalization like {{ contact.FIRSTNAME }}",
+     "example": "zz-agent subject"
+    },
+    "preview_text": {
+     "type": "string",
+     "description": "preview text shown after the subject in inboxes, empty string for none",
+     "example": "zz-agent preview"
+    }
+   },
+   "required": [
+    "campaignId",
+    "subject"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/save-subject",
+   "body": {
+    "subject": "{{subject}}",
+    "preheaderSetup": "{{preview_text}}",
+    "subjectLineSource": "manual",
+    "subjectModifiedAfterAIUse": false
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": "updateEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c013977"
+   ],
+   "ui_path": "Campaign editor > Subject > Add subject > Save",
+   "mark": "email_campaigns.update_subject",
+   "replay": "campaign 7: subject/preview set, confirmed by get_campaign campaign.subject and preheader_setup"
+  },
+  "notes": "Returns 204 with an empty body. Check with get_campaign (campaign.subject, campaign.preheader_setup).",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "set subject 'zz-verify subject 1' and preview text 'zz-verify preview 1' on fixture campaign 25",
+   "confirmed_by": "get_campaign 25: campaign.subject and campaign.preheader_setup show the new values",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:27:03Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_recipient_lists",
+  "name": "List contact lists available as campaign recipients",
+  "kind": "read",
+  "description": "Returns contact lists grouped by folder (id, name, contact count) as shown in the campaign recipient picker.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/lists/details"
+  },
+  "output": {
+   "lists": "lists"
+  },
+  "status": "verified",
+  "public_equivalent": "getLists",
+  "evidence": {
+   "captures": [
+    "c014136"
+   ],
+   "ui_path": "Campaign editor > Recipients > Add recipients",
+   "mark": "email_campaigns.open_recipients",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "notes": "Shape: {lists:{<folderId>:{name, childs:[{id,name,count}]}}}. Use childs[].id as included_list_ids in update_recipients.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response: lists keyed by folder id with childs [{id,name,count}] (e.g. folder 1 Client_Folder)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:34+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_recipient_segments",
+  "name": "List segments available as campaign recipients",
+  "kind": "read",
+  "description": "Returns the contact segments that can be targeted by a campaign.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/advance_segments"
+  },
+  "output": {
+   "segments": "segments"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c014137"
+   ],
+   "ui_path": "Campaign editor > Recipients > Add recipients > Segments tab",
+   "mark": "email_campaigns.open_recipients",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response {segments:[]} (account has no segments)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_recent_recipients",
+  "name": "List recently used campaign recipients",
+  "kind": "read",
+  "description": "Returns the recipient lists/segments used recently in campaigns (suggestions in the recipient picker).",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/recent-recipient"
+  },
+  "output": {
+   "records": "records"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c014140"
+   ],
+   "ui_path": "Campaign editor > Recipients > Add recipients",
+   "mark": "email_campaigns.open_recipients",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "notes": "Returned records:null in this account even after update_recipients and campaign schedules; which event fills it is unknown, so it is not a way to confirm update_recipients (use get_campaign list_message / still_to_process instead).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response {records:null}, as the notes predict",
+   "error": "",
+   "diagnosis": "Returns null records; matches notes (cannot confirm update_recipients)",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.count_recipients",
+  "name": "Count recipients for a recipient selection",
+  "kind": "read",
+  "description": "Computes how many contacts a campaign would reach for a given set of included/excluded lists, segments and contacts, before saving it.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    },
+    "included_list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "list ids to send to (from list_recipient_lists)",
+     "example": [
+      4
+     ]
+    },
+    "excluded_list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "list ids not to send to",
+     "example": []
+    },
+    "included_segment_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "segment ids to send to",
+     "example": []
+    },
+    "excluded_segment_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "segment ids to exclude",
+     "example": []
+    },
+    "apply_unengage_filter": {
+     "type": "boolean",
+     "description": "true to skip unengaged contacts",
+     "example": false
+    }
+   },
+   "required": [
+    "campaignId",
+    "included_list_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/recipient-count",
+   "body": {
+    "included_segment_ids": "{{included_segment_ids}}",
+    "included_list_ids": "{{included_list_ids}}",
+    "excluded_list_ids": "{{excluded_list_ids}}",
+    "excluded_segment_ids": "{{excluded_segment_ids}}",
+    "included_contacts": [],
+    "excluded_contacts": [],
+    "apply_unengage_filter": "{{apply_unengage_filter}}",
+    "filter_fe_query": {}
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "count": "still_to_process"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c017013"
+   ],
+   "ui_path": "Campaign editor > Recipients > select a list",
+   "mark": "email_campaigns.count_recipients",
+   "replay": "campaign 7, list 4 -> {still_to_process:1}"
+  },
+  "notes": "Pass [] for unused arrays and false for apply_unengage_filter: the UI always sends every field.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "count for fixture campaign 25 with included_list_ids [1 x int] -> 1; with the same list also excluded -> 0",
+   "confirmed_by": "list_recipient_lists reports count 1 for list 33 (1 fixture contact created via contacts.create_contact)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:30:44Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.update_recipients",
+  "name": "Set campaign recipients",
+  "kind": "write",
+  "description": "Saves who receives the campaign: included lists/segments, excluded lists/segments and the unengaged-contacts filter.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    },
+    "included_list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "list ids to send to (from list_recipient_lists) The example id is illustrative (it belongs to another test): use a list you own, from list_recipient_lists or contacts.create_list.",
+     "example": [
+      4
+     ]
+    },
+    "excluded_list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "list ids not to send to",
+     "example": []
+    },
+    "included_segment_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "segment ids to send to (from list_recipient_segments)",
+     "example": []
+    },
+    "included_segment_names": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "names of the included segments, same order",
+     "example": []
+    },
+    "excluded_segment_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "segment ids to exclude",
+     "example": []
+    },
+    "apply_unengage_filter": {
+     "type": "boolean",
+     "description": "true = do not send to unengaged contacts",
+     "example": false
+    }
+   },
+   "required": [
+    "campaignId",
+    "included_list_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/save-recipient",
+   "body": {
+    "filter_fe_query": {},
+    "included_list_ids": "{{included_list_ids}}",
+    "excluded_list_ids": "{{excluded_list_ids}}",
+    "excluded_segment_ids": "{{excluded_segment_ids}}",
+    "apply_unengage_filter": "{{apply_unengage_filter}}",
+    "included_segment_ids": "{{included_segment_ids}}",
+    "included_segment_names": "{{included_segment_names}}",
+    "included_contacts": [],
+    "excluded_contacts": []
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "recipients": "still_to_process"
+  },
+  "status": "verified",
+  "public_equivalent": "updateEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c017127"
+   ],
+   "ui_path": "Campaign editor > Recipients > Add recipients > pick list > Save",
+   "mark": "email_campaigns.update_recipients",
+   "replay": "campaign 7: included_list_ids [4] -> 200 {still_to_process:1}; get_campaign list_message [{list_id:4}]"
+  },
+  "notes": "Pass [] for every unused array and false for apply_unengage_filter (the UI sends all fields). Up to 10 individual contacts can also be picked in the UI (included_contacts), not templated here. To test schedule/resend without emailing anyone, include only an empty list you created.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "on draft 50: included_list_ids [1 x int] (empty list I created in my folder 53), all other arrays [], apply_unengage_filter false",
+   "confirmed_by": "response still_to_process 0; get_campaign list_ids [{list_id:54}], recipients 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_senders",
+  "name": "List active senders",
+  "kind": "read",
+  "description": "Lists the verified senders (from name and email) that can be used for a campaign.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/active"
+  },
+  "output": {
+   "senders": "senders_details",
+   "first_sender_id": "senders_details.0.unique_id",
+   "first_sender_mongo_id": "senders_details.0.mongo_id"
+  },
+  "status": "verified",
+  "public_equivalent": "getSenders",
+  "evidence": {
+   "captures": [
+    "c017700"
+   ],
+   "ui_path": "Campaign editor > Sender > Manage sender",
+   "mark": "email_campaigns.list_senders",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response senders_details with 1 sender (unique_id 1, from_name ACME); first_sender_id extracted",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.validate_sender",
+  "name": "Check a sender's deliverability status",
+  "kind": "read",
+  "description": "Checks whether a sender email is fit to send campaigns (DMARC / domain authentication status) before using it.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "sender_mongo_id": {
+     "type": "string",
+     "description": "sender mongo_id from list_senders senders_details.N.mongo_id",
+     "example": "6b106ddc9ab2540552d999ab"
+    },
+    "email": {
+     "type": "string",
+     "description": "sender email",
+     "example": "owner@example.com"
+    }
+   },
+   "required": [
+    "sender_mongo_id",
+    "email"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/{sender_mongo_id}/{email}/validate"
+  },
+  "output": {
+   "validation_status": "sender_validation_status",
+   "success": "success"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c017710"
+   ],
+   "ui_path": "Campaign editor > Sender > Manage sender",
+   "mark": "email_campaigns.list_senders",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "notes": "Free-mail domains (example.com) return dmarc_policy_2024: Brevo rewrites the from domain to @brevosend.com.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "validate account sender (mongo_id + from_email from list_senders) -> dmarc_policy_2024, success true",
+   "confirmed_by": "get_campaign 25 campaign.sender_validation_status = dmarc_policy_2024; list_senders dmarc_compliance = free_domain",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:31:51Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.update_sender",
+  "name": "Set campaign sender",
+  "kind": "write",
+  "description": "Sets the campaign's sender (one of the verified senders) and the displayed from name.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    },
+    "sender_id": {
+     "type": "string",
+     "description": "sender unique_id from list_senders",
+     "example": "1"
+    },
+    "from_name": {
+     "type": "string",
+     "description": "displayed sender name",
+     "example": "ACME"
+    },
+    "email": {
+     "type": "string",
+     "description": "sender email (from list_senders from_email)",
+     "example": "owner@example.com"
+    },
+    "old_email": {
+     "type": "string",
+     "description": "the campaign's current from email (get_campaign campaign.from_email)",
+     "example": "owner@example.com"
+    },
+    "sender_validation_status": {
+     "type": "string",
+     "description": "value returned by validate_sender sender_validation_status",
+     "example": "dmarc_policy_2024"
+    }
+   },
+   "required": [
+    "campaignId",
+    "sender_id",
+    "from_name",
+    "email",
+    "old_email"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/{campaignId}/from",
+   "body": {
+    "sender_id": "{{sender_id}}",
+    "from_field": "{{from_name}}",
+    "old_email": "{{old_email}}",
+    "new_email": "{{email}}",
+    "sender_validation_status": "{{sender_validation_status}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": "updateEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c018037"
+   ],
+   "ui_path": "Campaign editor > Sender > Manage sender > Save",
+   "mark": "email_campaigns.update_sender",
+   "replay": "campaign 7 from_name ACME zz-agent replay -> 204; get_campaign campaign.from_field matches"
+  },
+  "notes": "Returns 204. Check with get_campaign (campaign.from_field).",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "set from name of fixture campaign 25 to 'zz-verify ACME' (same sender id 1 / email)",
+   "confirmed_by": "get_campaign 25 campaign.from_field = 'zz-verify ACME'; list_senders still shows account sender name ACME (campaign-scoped change)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:31:51Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_editor_account",
+  "name": "Get email editor account context",
+  "kind": "read",
+  "description": "Returns the editor's account context, including userHash (needed by update_content_html), plan and editor permissions.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/classic/account"
+  },
+  "output": {
+   "userHash": "userHash",
+   "plan": "plan"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c021416"
+   ],
+   "ui_path": "Campaign editor > Start designing > Custom HTML code (editor opens)",
+   "mark": "email_campaigns.choose_html_editor",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "notes": "The response contains sensitive values (sessionId, the owner's phone number and email): never print or log the whole body; use the extracted userHash/plan only (run without --full, or pipe through jq '.extracted').",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}, saved to scratch, inspected only key names, then deleted the file",
+   "confirmed_by": "response keys id, userHash, sessionId, locale, permissions, features, plan, pricingVersion, phoneNumber; extracted userHash and plan; sensitive-body warning is accurate",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_content",
+  "name": "Get campaign email content (HTML and text)",
+  "kind": "read",
+  "description": "Returns the HTML and plain-text body of an email campaign as stored by the editor.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/classic/content/{campaignId}"
+  },
+  "output": {
+   "html": "html",
+   "text": "text",
+   "messageType": "messageType"
+  },
+  "status": "verified",
+  "public_equivalent": "getEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c021415"
+   ],
+   "ui_path": "Campaign editor > Start designing > Custom HTML code; also Design actions > View HTML code",
+   "mark": "email_campaigns.choose_html_editor",
+   "replay": "campaign 7 -> html/text as stored by update_content_html and update_plain_text"
+  },
+  "notes": "Empty html/text for a campaign with no design yet.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get content of fixture campaign 25 before (empty) and after storing HTML / plain text",
+   "confirmed_by": "empty html/text on the fresh draft; after update_content_html returns the exact stored HTML; after update_plain_text returns the new text",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:33:30Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.update_content_html",
+  "name": "Set campaign content from HTML",
+  "kind": "write",
+  "description": "Stores the email body of a campaign from raw HTML (the 'Custom HTML code' editor). Brevo derives the plain-text version automatically.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    },
+    "html": {
+     "type": "string",
+     "description": "full HTML document; include an unsubscribe link {{ unsubscribe }} or the campaign cannot be scheduled",
+     "example": "<html><body><p>Hello</p><a href=\"{{ unsubscribe }}\">Unsubscribe</a></body></html>"
+    },
+    "userHash": {
+     "type": "string",
+     "description": "from get_editor_account userHash",
+     "example": "00000000000000000000000000000000"
+    }
+   },
+   "required": [
+    "campaignId",
+    "html"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/campaign/{campaignId}/store",
+   "body": {
+    "html": "{{html}}",
+    "storeOnlyText": false,
+    "abVersion": null,
+    "templateLanguageVersion": "2",
+    "makeScreenshot": false,
+    "editorType": "4",
+    "userHash": "{{userHash}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "success": "success",
+   "text": "text"
+  },
+  "status": "verified",
+  "public_equivalent": "updateEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c022108",
+    "c022291"
+   ],
+   "ui_path": "Campaign editor > Start designing > Create from scratch > Custom HTML code > type HTML > Save (or Save and exit)",
+   "mark": "email_campaigns.update_content_html",
+   "replay": "campaign 7, new HTML without userHash -> 200 success; get_content returned the new html"
+  },
+  "notes": "editorType 4 = custom HTML editor. userHash is optional (replay without it succeeded). The drag-and-drop editor stores its own JSON through a different editor and is not templated here.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "store custom HTML (h1 + link + {{ unsubscribe }}) on fixture campaign 25 with userHash from get_editor_account",
+   "confirmed_by": "get_content 25 html equals the HTML sent, auto-generated text contains 'zz-verify hello'",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:33:30Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.validate_content",
+  "name": "Validate campaign content",
+  "kind": "read",
+  "description": "Checks the campaign's content for blocking problems (missing unsubscribe link, broken personalization...) before scheduling.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaignId}/validate-content"
+  },
+  "output": {
+   "hasError": "hasError",
+   "errors": "errors"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c022471",
+    "c026048"
+   ],
+   "ui_path": "Campaign editor (after saving the design or settings)",
+   "mark": "email_campaigns.save_and_exit_editor",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "validate content of fixture campaign 25 after storing HTML with unsubscribe link -> hasError false, errors []",
+   "confirmed_by": "validate_campaign independently reports is_valid true for the same campaign",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:36:47Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.update_plain_text",
+  "name": "Edit the campaign's plain-text version",
+  "kind": "write",
+  "description": "Replaces the plain-text alternative of the campaign email (the version shown by text-only mail clients).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    },
+    "plain_text": {
+     "type": "string",
+     "description": "plain-text body",
+     "example": "Hello. Unsubscribe: {{ unsubscribe }}"
+    }
+   },
+   "required": [
+    "campaignId",
+    "plain_text"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/save-campaign/{campaignId}/save-plain-text",
+   "body": {
+    "plain_text": "{{plain_text}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c024066"
+   ],
+   "ui_path": "Campaign editor > Design > Design actions > View the text version > Edit > Save",
+   "mark": "email_campaigns.update_plain_text",
+   "replay": "campaign 7 -> 204; get_content text equals the new plain text"
+  },
+  "notes": "Returns 204. Read back with get_content (text).",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "set plain text of fixture campaign 25",
+   "confirmed_by": "get_content 25 text = 'zz-verify plain text body. Unsubscribe: {{ unsubscribe }}' while html unchanged",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:33:30Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_utm_settings",
+  "name": "Get account UTM tracking defaults",
+  "kind": "read",
+  "description": "Returns the account-wide UTM parameters (source, medium, campaign, optional ones) used as defaults when UTM tracking is enabled on a campaign.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/settings/utm-settings"
+  },
+  "output": {
+   "enabled": "utmTrackingEnabled",
+   "utmSettings": "utmSettings"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c025165"
+   ],
+   "ui_path": "Campaign editor > Additional settings > Edit settings",
+   "mark": "email_campaigns.open_additional_settings",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response enabled false, utmSettings utm_source/utm_medium/utm_campaign",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_unsubscribe_pages",
+  "name": "List unsubscribe pages",
+  "kind": "read",
+  "description": "Lists the unsubscribe pages that can be attached to a campaign (custom unsubscribe page setting).",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/unsubscribe-forms"
+  },
+  "output": {
+   "first_id": "0.id",
+   "first_name": "0.name"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c012465"
+   ],
+   "ui_path": "Campaign editor (loaded on open); Additional settings > Use a custom unsubscribe page",
+   "mark": "email_campaigns.create_campaign",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response: 1 default unsubscribe page, first_id extracted",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_profile_update_forms",
+  "name": "List profile update forms",
+  "kind": "read",
+  "description": "Lists the profile-update forms that can be linked from a campaign (update profile form setting).",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/profile-forms"
+  },
+  "output": {
+   "first_id": "0.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c012463"
+   ],
+   "ui_path": "Campaign editor (loaded on open); Additional settings > Use an update profile form",
+   "mark": "email_campaigns.create_campaign",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response: 1 default profile update form, first_id extracted",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.update_settings",
+  "name": "Edit campaign additional settings",
+  "kind": "write",
+  "description": "Saves the campaign's additional settings in one call: personalized To field, reply-to address, UTM tracking, 'view in browser' mirror link, expiration date, custom unsubscribe page, profile update form, header/footer, list custom settings, embedded images, attachment. Every field must be sent: omitted fields are dropped and reset.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    },
+    "reply_to": {
+     "type": "string",
+     "description": "reply-to address; empty string = sender address",
+     "example": "owner@example.com"
+    },
+    "to_field": {
+     "type": "string",
+     "description": "personalized To field, e.g. {{ contact.FIRSTNAME }}; empty string for none",
+     "example": "{{ contact.FIRSTNAME }}"
+    },
+    "ga_active": {
+     "type": "boolean",
+     "description": "true = add UTM parameters to links",
+     "example": true
+    },
+    "utm_settings": {
+     "type": "array",
+     "description": "UTM params when ga_active; UI default [{name:utm_source,value:brevo,enabled:true},{name:utm_medium,value:email,enabled:true},{name:utm_campaign,value:[CAMPAIGN_NAME],enabled:true}]",
+     "example": [
+      {
+       "name": "utm_source",
+       "value": "brevo",
+       "enabled": true
+      },
+      {
+       "name": "utm_medium",
+       "value": "email",
+       "enabled": true
+      },
+      {
+       "name": "utm_campaign",
+       "value": "[CAMPAIGN_NAME]",
+       "enabled": true
+      }
+     ]
+    },
+    "mirror_active": {
+     "type": "boolean",
+     "description": "true = add a 'view in browser' link",
+     "example": true
+    },
+    "email_expiry": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "{duration:<n>,unit:'days'|'weeks'|'months'} to expire the email in inboxes, null for none",
+     "example": {
+      "duration": 20,
+      "unit": "days"
+     }
+    },
+    "unsubscribe_form_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "custom unsubscribe page id from list_unsubscribe_pages, null for default",
+     "example": null
+    },
+    "unsubscribe_form_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "name of that unsubscribe page",
+     "example": null
+    },
+    "profile_update_form": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "profile form id from list_profile_update_forms, null for none",
+     "example": null
+    },
+    "ignore_custom_list_sender": {
+     "type": "boolean",
+     "description": "true = ignore list custom settings",
+     "example": false
+    },
+    "inline_image": {
+     "type": "boolean",
+     "description": "true = embed images in the email (plan-gated: Starter)",
+     "example": false
+    },
+    "header": {
+     "type": "string",
+     "description": "custom header HTML, empty for default",
+     "example": ""
+    },
+    "footer": {
+     "type": "string",
+     "description": "'EXISTS' keeps the default footer (what the UI sends)",
+     "example": "EXISTS"
+    }
+   },
+   "required": [
+    "campaignId",
+    "reply_to",
+    "to_field",
+    "ga_active",
+    "utm_settings",
+    "mirror_active",
+    "email_expiry",
+    "unsubscribe_form_id",
+    "unsubscribe_form_name",
+    "profile_update_form",
+    "ignore_custom_list_sender",
+    "inline_image",
+    "header",
+    "footer"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/save-settings",
+   "body": {
+    "ga_active": "{{ga_active}}",
+    "category": null,
+    "utm_campaign": "",
+    "inline_image": "{{inline_image}}",
+    "unsubscribe_form_name": "{{unsubscribe_form_name}}",
+    "unsubscribe_form_id": "{{unsubscribe_form_id}}",
+    "is_new_page": null,
+    "profile_update_form": "{{profile_update_form}}",
+    "mirror_active": "{{mirror_active}}",
+    "header": "{{header}}",
+    "footer": "{{footer}}",
+    "attachment_file": null,
+    "utm_id_active": false,
+    "ignore_custom_list_sender": "{{ignore_custom_list_sender}}",
+    "reply_to": "{{reply_to}}",
+    "to_field": "{{to_field}}",
+    "email_expiry": "{{email_expiry}}",
+    "category_id": null,
+    "utm_settings": "{{utm_settings}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": "updateEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c026042"
+   ],
+   "ui_path": "Campaign editor > Additional settings > Edit settings > toggles > Save",
+   "mark": "email_campaigns.update_additional_settings",
+   "replay": "campaign 7: to_field {{ contact.LASTNAME }}, expiry 2 weeks, mirror on -> 204; get_campaign shows to_field, reply_to, mirror_active, email_expiry updated; repair 2026-12-02: draft 45 with all 13 inputs (to_field {{ contact.FIRSTNAME }}, ga_active true, expiry 3 days, mirror on) -> 204; get_campaign showed every value"
+  },
+  "notes": "ALL inputs are required: the server replaces the whole settings object, so a key you leave out is reset. To change one setting, read get_campaign first and copy the current values from data.campaign: reply_to, to_field, ga_active, utm_settings, mirror_active, email_expiry, unsubscribe_form_id, unsubscribe_form_name, profile_update_form, ignore_custom_list_sender (null there -> send false), inline_image, header ('[DEFAULT_HEADER]' there -> send ''), footer (null -> send 'EXISTS'). Pass JSON null for the nullable ones. reply_to '' is stored as null (= sender address). Returns 204. Attachments are uploaded separately (not captured).",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "on draft 50 sent all 13 inputs: reply_to '', to_field {{ contact.LASTNAME }}, ga_active true, default utm_settings, mirror_active true, email_expiry 2 weeks, nulls for forms, ignore_custom_list_sender false, inline_image false, header '', footer EXISTS",
+   "confirmed_by": "get_campaign: to_field {{ contact.LASTNAME }}, ga_active true, mirror_active true, email_expiry {duration:2,unit:weeks}, reply_to null, footer EXISTS, header [DEFAULT_HEADER]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.rename_campaign",
+  "name": "Rename an email campaign",
+  "kind": "write",
+  "description": "Changes the internal name of an email campaign (not the subject).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    },
+    "name": {
+     "type": "string",
+     "description": "new campaign name (max 128 chars)",
+     "example": "zz-agent-email_campaigns-renamed"
+    }
+   },
+   "required": [
+    "campaignId",
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/metadata",
+   "body": {
+    "camp_name": "{{name}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": "updateEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c028397"
+   ],
+   "ui_path": "Campaign editor > pencil next to the campaign name > check",
+   "mark": "email_campaigns.rename_campaign",
+   "replay": "campaign 7 renamed to zz-agent-email_campaigns-2-renamed -> 204; list_campaigns shows the new name"
+  },
+  "notes": "Returns 204.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "rename fixture campaign 25 to zz-verify-email_campaigns-1-renamed",
+   "confirmed_by": "get_campaign 25 camp_name = zz-verify-email_campaigns-1-renamed",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:27:03Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.preview_campaign",
+  "name": "Preview a campaign email",
+  "kind": "read",
+  "description": "Renders the campaign email (HTML, subject, sender, preview text). With contactId it is rendered with that contact's personalization data.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    },
+    "contactId": {
+     "type": "integer",
+     "description": "optional contact id (from search_preview_contacts) to personalize the preview",
+     "example": 1
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/newsletters/{campaignId}/preview",
+   "body": {
+    "abVersion": null,
+    "contactId": "{{contactId}}",
+    "language": ""
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "html": "html",
+   "subject": "subject",
+   "fromEmail": "fromEmail",
+   "mode": "resultMode"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c028836",
+    "c029110"
+   ],
+   "ui_path": "Campaign editor > Preview & test > Preview (optionally Select a contact)",
+   "mark": "email_campaigns.open_preview_test",
+   "replay": "campaign 7 raw and with contactId 1 (rendered, unsubscribe placeholder resolved)"
+  },
+  "notes": "Without contactId resultMode is raw (placeholders left as-is); with contactId it is rendered. The UI sends params:null with contactId and language:'' without it.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "preview fixture campaign 25 without contactId (mode raw) and with fixture contactId 32 (mode rendered)",
+   "confirmed_by": "raw html equals get_content html; subject equals get_campaign subject; rendered html has UTM params from update_settings and the unsubscribe placeholder resolved",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:36:11Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.search_preview_contacts",
+  "name": "Search contacts to preview a campaign as",
+  "kind": "read",
+  "description": "Finds contacts by email fragment, to pick one for a personalized campaign preview.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "part of the contact email",
+     "example": "zz-agent"
+    }
+   },
+   "required": [
+    "query"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/contacts",
+   "query": {
+    "query": "{{query}}"
+   }
+  },
+  "output": {
+   "contacts": "contacts",
+   "first_id": "contacts.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getContacts",
+  "evidence": {
+   "captures": [
+    "c029016"
+   ],
+   "ui_path": "Campaign editor > Preview & test > Preview > Select a contact",
+   "mark": "email_campaigns.preview_as_contact",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "search preview contacts with query zz-verify-email_campaigns",
+   "confirmed_by": "returned exactly the fixture contact, id 32 = contact_id returned by contacts.create_contact",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:36:11Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_inbox_preview_status",
+  "name": "Check if inbox previews are available",
+  "kind": "read",
+  "description": "Tells whether email-client (inbox) previews are enabled for the account.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/inbox-preview/status"
+  },
+  "output": {
+   "enabled": "clientPreviewEnabled"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c028837"
+   ],
+   "ui_path": "Campaign editor > Preview & test",
+   "mark": "email_campaigns.open_preview_test",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "notes": "Returned false on the Free plan, yet generate_inbox_previews still worked.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response {clientPreviewEnabled:false} (Free plan)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.generate_inbox_previews",
+  "name": "Generate inbox previews across email clients",
+  "kind": "write",
+  "description": "Starts rendering the campaign in many email clients (Gmail, Outlook, iPhone, Apple Mail...) and returns a job id; poll get_inbox_previews for the screenshots.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/inbox-preview",
+   "body": {
+    "newsletterId": "{{campaignId}}",
+    "refresh": true,
+    "selectedAXVersion": null
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "previewId": "id",
+   "finished": "finished"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c029540"
+   ],
+   "ui_path": "Campaign editor > Preview & test > View in inbox > Generate previews",
+   "mark": "email_campaigns.generate_inbox_previews",
+   "replay": "campaign 7 -> previewId; get_inbox_previews returned client screenshots after ~30 s"
+  },
+  "notes": "Help center says Starter plan; on this Free account it ran. May consume preview credits. Sends nothing to contacts.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "generate inbox previews for fixture campaign 25 -> previewId, finished false",
+   "confirmed_by": "get_inbox_previews with that previewId returns 5 client renderings (Yahoo, iPhone...) with screenshot URLs",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:37:29Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_inbox_previews",
+  "name": "Get inbox preview results",
+  "kind": "read",
+  "description": "Polls an inbox-preview job: returns, per email client, the screenshot URL; completed turns true when all clients are done.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "previewId": {
+     "type": "string",
+     "description": "id from generate_inbox_previews",
+     "example": "6b109e971677896198165be6"
+    }
+   },
+   "required": [
+    "previewId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/inbox-preview/{previewId}",
+   "query": {
+    "language": "undefined"
+   }
+  },
+  "output": {
+   "completed": "completed",
+   "clients": "clients"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c029546",
+    "c030063"
+   ],
+   "ui_path": "Campaign editor > Preview & test > View in inbox (polled every few seconds)",
+   "mark": "email_campaigns.generate_inbox_previews",
+   "replay": "polled job of campaign 7: completed false -> 5 clients after 30 s"
+  },
+  "notes": "The UI literally sends language=undefined.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get inbox previews by the previewId from generate_inbox_previews",
+   "confirmed_by": "same id echoed, 5 clients with urls; rendering only exists because generate_inbox_previews was just called for the fixture campaign",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:37:29Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_test_emails",
+  "name": "List test recipients",
+  "kind": "read",
+  "description": "Returns the addresses on the account's test list (the only addresses a test email can be sent to).",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/test-emails"
+  },
+  "output": {
+   "emails": "test_emails"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c030250"
+   ],
+   "ui_path": "Campaign editor > Preview & test > Send a test email",
+   "mark": "email_campaigns.send_test_tab",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response test_emails with 1 address (account owner)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.send_test_email",
+  "name": "Send a test email of a campaign",
+  "kind": "sends_messages",
+  "description": "Sends one test copy of a campaign to addresses on the account's test list (list_test_emails), without sending the campaign to its recipients.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id from create_campaign / list_campaigns; needs subject (update_subject), sender and content (update_content_html)",
+     "example": 5
+    },
+    "emails": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "addresses taken from list_test_emails (normally only the account owner's address); other addresses are refused",
+     "example": [
+      "owner@example.com"
+     ]
+    }
+   },
+   "required": [
+    "campaignId",
+    "emails"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://editor-api.brevo.com/editor-api/newsletters/{campaignId}/sendtest",
+   "body": {
+    "emails": "{{emails}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "sent_to": "result.email_sent"
+  },
+  "status": "captured",
+  "public_equivalent": "sendTestEmail",
+  "evidence": {
+   "captures": [
+    "c031024"
+   ],
+   "ui_path": "Campaign editor > Preview & test > Send a test email > Recipients > Send test",
+   "mark": "email_campaigns.send_test_email",
+   "replay": "campaign 7 to the owner address (only address on the test list) -> 200 result.email_sent [owner]"
+  },
+  "notes": "Sends a real email to the given test addresses. Success = 200 {result:{email_sent:[addresses]}}; that echo is the only signal. The effect cannot be confirmed by any read in the catalog: test sends do not appear in get_campaign_timeline, api.get_email_event_report (transactional log) or get_campaigns_config remaining_email_pd (297 before and 40 min after a send in verification), and the mailbox is outside Brevo. Hence status captured.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "sends_messages: sends a real email to the given addresses; brief says never send anything to anyone",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.validate_campaign",
+  "name": "Check a campaign is ready to send",
+  "kind": "read",
+  "description": "Validates a campaign before scheduling: returns is_valid, the number of recipients and the emails left today on the plan.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaignId}/validate"
+  },
+  "output": {
+   "is_valid": "is_valid",
+   "recipients": "still_to_process",
+   "remaining_today": "remaining_email_pd"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c031765"
+   ],
+   "ui_path": "Campaign editor > Schedule",
+   "mark": "email_campaigns.open_schedule",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "notes": "is_valid only checks that subject, sender and content exist: it is true with 0 recipients (still_to_process 0), so check 'recipients' before scheduling if delivery matters. A campaign without subject returns 400 {message_key:empty_message_content, errors:['subject_field_empty']} (repair 2026-12-02, fresh draft).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "on draft 50 before subject -> 400 subject_field_empty (as notes say); after subject+content+empty-list recipients -> 200",
+   "confirmed_by": "is_valid true, recipients 0, remaining_today 299 (valid with 0 recipients as notes say)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.schedule_campaign",
+  "name": "Schedule an email campaign",
+  "kind": "sends_messages",
+  "description": "Schedules a ready campaign (sender, recipients, subject, content set) to be sent to its recipients at a given date and time.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id (validate_campaign must say is_valid)",
+     "example": 5
+    },
+    "schedule_date_time": {
+     "type": "string",
+     "description": "'YYYY-MM-DD HH:mm:ss' in the account timezone (UI shows it, e.g. America/Sao_Paulo); must be in the future",
+     "example": "2026-12-23 20:00:00"
+    }
+   },
+   "required": [
+    "campaignId",
+    "schedule_date_time"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaignId}/schedule",
+   "body": {
+    "schedule_date_time": "{{schedule_date_time}}",
+    "is_raw_schedule_date_time": true
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": "updateEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c032867"
+   ],
+   "ui_path": "Campaign editor > Schedule > Schedule for later > date/time > Schedule",
+   "mark": "email_campaigns.schedule_campaign",
+   "replay": "campaign 7 (recipients: a list holding only the owner) scheduled 2026-12-28 21:00:00 -> 204; list_campaigns status queued, embargo 2026-12-29 01:00:00 (CET); then suspended at once"
+  },
+  "notes": "Returns 204; the listing then shows status queued with embargo in server time (CET). WILL SEND at that time: undo with suspend_campaign. 'Send now' in the same dialog is not templated (not executed). The server accepts an empty audience (0 recipients). Lifecycle: create_campaign (draft) -> update_subject / update_sender / update_recipients / update_content_html -> validate_campaign -> schedule_campaign (status queued) -> suspend_campaign (suspended) -> mark_as_sent / archive_campaigns. Only drafts can be deleted (delete_campaigns); sent/suspended campaigns can only be archived. Sent campaigns unlock the report reads (get_report_*), resend_to_non_openers, get_social_share and download_campaign_pdf. get_campaign.status stays 'Draft' for suspended/archived campaigns: list_campaigns item status is the reliable one. To test schedule/resend without emailing anyone, point the recipients at an empty list you created (contacts.create_list): validate_campaign and schedule_campaign accept an empty audience.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "scheduled fixture 50 (audience: my empty list 54, 0 recipients) for 2026-12-20 20:00:00 with --yes; then suspended it at once",
+   "confirmed_by": "list_campaigns: status queued, embargo 2026-12-21 00:00:00 (server time); get_campaign_count scheduled 1. Nothing sent (0 recipients, then suspended, marked sent, archived)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.suspend_campaign",
+  "name": "Suspend (unschedule) a scheduled campaign",
+  "kind": "write",
+  "description": "Stops a scheduled (or sending) campaign so it is not sent; the campaign becomes Suspended and can be edited, archived or resumed.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a scheduled campaign (list_campaigns status queued)",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/suspend"
+  },
+  "status": "verified",
+  "public_equivalent": "updateCampaignStatus",
+  "evidence": {
+   "captures": [
+    "c033726"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > scheduled campaign > ... > Suspend > Suspend the campaign (or the pause icon)",
+   "mark": "email_campaigns.suspend_campaign",
+   "replay": "campaign 7 queued -> PUT suspend 204 -> list_campaigns status suspended"
+  },
+  "notes": "Returns 204, no body. list_campaigns then shows status suspended, while get_campaign campaign.status still says Draft.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "suspend the queued fixture campaign 30",
+   "confirmed_by": "list_campaigns status=suspended returns id 30 with status suspended; get_campaign_count scheduled 1 -> 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:56:40Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.set_languages",
+  "name": "Set the languages of a multi-language campaign",
+  "kind": "write",
+  "description": "Turns multi-language on or off for a campaign and sets its default language and translation languages.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/languages",
+   "body": {
+    "multiLanguageEnabled": "{{multiLanguageEnabled}}",
+    "defaultLanguage": "{{defaultLanguage}}",
+    "languages": "{{languages}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Campaign editor > Add languages > Manage languages > Save",
+   "mark": "email_campaigns.open_languages"
+  },
+  "notes": "plan-gated: Professional (dialog Configure your languages only offers Upgrade to Professional; get_language_settings featureEnabled false, maxLanguages 0). Endpoint and body from the campaign editor bundle (PUT email-campaign/api/{id}/languages). AI translation uses editor-api campaign/{id}/clone?toLanguage=... (not templated).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    },
+    "multiLanguageEnabled": {
+     "type": "boolean",
+     "description": "true to enable",
+     "example": true
+    },
+    "defaultLanguage": {
+     "type": "string",
+     "description": "language code from list_languages (e.g. en-US)",
+     "example": "en-US"
+    },
+    "languages": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "translation language codes",
+     "example": [
+      "fr-FR"
+     ]
+    }
+   },
+   "required": [
+    "campaignId",
+    "multiLanguageEnabled",
+    "defaultLanguage",
+    "languages"
+   ]
+  },
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (write)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:24Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_languages",
+  "name": "List languages for multi-language campaigns",
+  "kind": "read",
+  "description": "Lists the languages (id, code, name) available for campaign translations.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/localization/languages"
+  },
+  "output": {
+   "languages": "languages"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c012462"
+   ],
+   "ui_path": "Campaign editor (loaded on open)",
+   "mark": "email_campaigns.create_campaign",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response: language list [{id,code,name,translatedName}]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_language_settings",
+  "name": "Get multi-language feature settings",
+  "kind": "read",
+  "description": "Tells whether multi-language campaigns are enabled on the plan and how many languages are allowed.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/localization/settings"
+  },
+  "output": {
+   "enabled": "featureEnabled",
+   "max": "maxLanguages"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c012477"
+   ],
+   "ui_path": "Campaign editor (loaded on open)",
+   "mark": "email_campaigns.create_campaign",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response featureEnabled false, maxLanguages 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_plan",
+  "name": "Get campaign-report plan limits",
+  "kind": "read",
+  "description": "Tells whether advanced campaign-report sections are gated on the account's plan (is_gated, user_type).",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-plan-data"
+  },
+  "output": {
+   "is_gated": "is_gated",
+   "user_type": "user_type"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c042180"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > sent campaign > Report",
+   "mark": "email_campaigns.get_report",
+   "replay": "campaign 5 (marked as sent) -> 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response is_gated true, user_type free",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_details",
+  "name": "Get campaign report header details",
+  "kind": "read",
+  "description": "Returns the report header of a sent campaign: status, send/end time, sender, reply-to, subject, included/excluded lists and segments, content HTML, archive/cancel flags.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-campaign-details",
+   "query": {
+    "campaign_id": "{{campaignId}}"
+   }
+  },
+  "output": {
+   "status": "status",
+   "sent_at": "end_time",
+   "subject": "subject",
+   "lists": "included_lists"
+  },
+  "status": "verified",
+  "public_equivalent": "getEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c042183"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > sent campaign > ... > Report (app.brevo.com/marketing-reports/email/{id}/overview)",
+   "mark": "email_campaigns.get_report",
+   "replay": "campaign 5 (marked as sent) -> 200 with the expected shape (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "report header of existing sent campaign 5 (read-only; no sent campaign of my own, see schedule_campaign)",
+   "confirmed_by": "status sent, end_time 2026-12-02 23:52:01 and subject equal the list_campaigns item for id 5; included_lists [1 x int]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:49:53Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_stats",
+  "name": "Get campaign statistics (report overview)",
+  "kind": "read",
+  "description": "Returns the delivery and engagement counters of a campaign: delivered, opens (unique/total, Apple MPP, bots), clicks, bounces (hard/soft), unsubscribes, complaints, deferred, last open/click dates.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "variantId": {
+     "type": "integer",
+     "description": "optional variant id (A/B or multi-language variant)",
+     "example": null
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/campaign-event-stats",
+   "query": {
+    "campaign_id": "{{campaignId}}",
+    "variant_id": "{{variantId}}"
+   }
+  },
+  "output": {
+   "delivered": "data.delivered",
+   "openers": "data.openers",
+   "unique_clicks": "data.unique_clicks",
+   "unsubscribed": "data.unsubscribed",
+   "hard_bounced": "data.hard_bounced"
+  },
+  "status": "verified",
+  "public_equivalent": "getEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c042186"
+   ],
+   "ui_path": "Campaign report > Overview",
+   "mark": "email_campaigns.get_report",
+   "replay": "campaign 5 (marked as sent) -> 200 with the expected shape (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "report stats of existing sent campaign 5 (read-only) -> all counters 0",
+   "confirmed_by": "consistent with get_report_by_list (sent 0 for list 4), get_report_bounces (0) and get_campaigns_click_stats ({}): campaign was marked as sent, never delivered",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:49:53Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_by_list",
+  "name": "Get campaign statistics per recipient list",
+  "kind": "read",
+  "description": "Breaks the campaign statistics down by recipient list (sent, delivered, opens, clicks, bounces, unsubscribes, spam per list). Used by the Overview audience block and the Opens/Clicks 'breakdown by lists'.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "variantId": {
+     "type": "integer",
+     "description": "optional variant id (A/B or multi-language variant)",
+     "example": null
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-list-data",
+   "query": {
+    "campaign_id": "{{campaignId}}",
+    "variant_id": "{{variantId}}"
+   }
+  },
+  "output": {
+   "lists": "data.lists",
+   "total_delivered": "data.total_delivered"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c042187"
+   ],
+   "ui_path": "Campaign report > Overview (Campaign audience); Opens/Clicks > breakdown by lists",
+   "mark": "email_campaigns.get_report",
+   "replay": "campaign 5 (marked as sent) -> 200 with the expected shape (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "per-list report of existing sent campaign 5 (read-only)",
+   "confirmed_by": "list key 4 with name zz-agent-email_campaigns-owner-list equals list_recipient_lists entry and get_report_details included_lists",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:49:53Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_bounces",
+  "name": "Get campaign bounce breakdown (deliverability)",
+  "kind": "read",
+  "description": "Returns hard bounces, soft bounces and skipped sends of a campaign with their classifications (Deliverability tab).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "event_type": {
+     "type": "string",
+     "description": "soft_bounce (what the tab sends), hard_bounce or skip",
+     "example": "soft_bounce"
+    },
+    "variantId": {
+     "type": "integer",
+     "description": "optional variant id (A/B or multi-language variant)",
+     "example": null
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-bounce-data",
+   "query": {
+    "campaign_id": "{{campaignId}}",
+    "event_type": "{{event_type}}",
+    "variant_id": "{{variantId}}"
+   }
+  },
+  "output": {
+   "events": "events"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c042758"
+   ],
+   "ui_path": "Campaign report > Deliverability",
+   "mark": "email_campaigns.report_deliverability",
+   "replay": "campaign 5 (marked as sent) -> 200 with the expected shape (2026-12-02)"
+  },
+  "notes": "The response always carries hard_bounce, soft_bounce and skip counts; event_type selects which classification is detailed.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "bounce breakdown (event_type soft_bounce) of existing sent campaign 5 (read-only) -> hard/soft/skip all 0",
+   "confirmed_by": "get_report_stats hard_bounced 0 for the same campaign",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:49:53Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_campaign_timeline",
+  "name": "Get a campaign's activity timeline",
+  "kind": "read",
+  "description": "Lists the events of one campaign (created, scheduled, suspended, duplicated, marked as sent, CSV exports...) shown in the report's Timeline.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    },
+    "number": {
+     "type": "integer",
+     "description": "page size (UI: 100)",
+     "example": 100
+    },
+    "page": {
+     "type": "integer",
+     "description": "1-based page",
+     "example": 1
+    }
+   },
+   "required": [
+    "campaignId",
+    "number",
+    "page"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-notification.brevo.com/marketing/notification-list",
+   "query": {
+    "number": "{{number}}",
+    "page": "{{page}}",
+    "msgId": "{{campaignId}}"
+   }
+  },
+  "output": {
+   "events": "result"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c042188"
+   ],
+   "ui_path": "Campaign report > Overview > Timeline",
+   "mark": "email_campaigns.get_report",
+   "replay": "campaign 5, number 100 page 1 -> 200, events include the CSV export and mark-as-sent entries"
+  },
+  "notes": "number and page are required (400 Invalid parameter value for number without them). Without msgId the same endpoint is the account-wide notification bell list.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "timeline of fixture campaign 25 (number 100, page 1)",
+   "confirmed_by": "contains CAMPAIGNADD event '[1 x int] zz-verify-email_campaigns-1' at the time create_campaign ran",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:36:47Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.export_report_csv",
+  "name": "Export a campaign report as CSV (emailed)",
+  "kind": "read",
+  "description": "Asks Brevo to build a CSV export of a campaign report (all data per contact, per list, or one report section) and email a download link to the account owner.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "event_type": {
+     "type": "string",
+     "description": "'' = all data by contact; 'opens_breakdown_by_list' = Opens section by list; other section values exist (clicks/unsubscribes breakdown)",
+     "example": ""
+    },
+    "variantId": {
+     "type": "integer",
+     "description": "optional variant id (A/B or multi-language variant)",
+     "example": null
+    }
+   },
+   "required": [
+    "campaignId",
+    "event_type"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://reports.brevo.com/email/api/export-csv",
+   "body": {
+    "campaign_id": "{{campaignId}}",
+    "event_type": "{{event_type}}",
+    "variant_id": "{{variantId}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": "emailExportRecipients",
+  "evidence": {
+   "captures": [
+    "c045553",
+    "c043933",
+    "c053736"
+   ],
+   "ui_path": "Campaign report > Export report > Export CSV > Export all data by contact > Export CSV; Opens > Export",
+   "mark": "email_campaigns.export_report_csv",
+   "replay": "campaign 5 -> 201; a new completed CSV export entry appeared in get_campaign_timeline"
+  },
+  "notes": "Returns 201 with an empty body; the file link is emailed to the account owner and appears in get_campaign_timeline (description.link). The UI sent event_type \"\" for the whole-report export and opens_breakdown_by_list for the Opens section export. Export by domain is plan-gated: Standard.",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "export whole report (event_type '') of fixture sent campaign 30 (0 recipients); the link is emailed to the account owner only",
+   "confirmed_by": "get_campaign_timeline 30 shows a SEARCH_EXPORT_USERS event with a storage.brevo.com campaign-[1 x int]...csv link created at the time of the call",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:01:26Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.download_report_pdf",
+  "name": "Download a campaign report as PDF",
+  "kind": "read",
+  "description": "Renders the campaign report as a PDF from the report data the caller passes in (details and stats).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a campaign that was sent. In this account sent test campaigns are archived: list campaigns with status archive and pick one (the listing does not say which were sent before archiving: a campaign archived as a draft answers 400, so try the next)",
+     "example": 5
+    },
+    "campaign_details": {
+     "type": "object",
+     "description": "the `data` field of the get_report_details result",
+     "example": {}
+    },
+    "campaign_stats": {
+     "type": "object",
+     "description": "the `data.data` object of the get_report_stats result",
+     "example": {}
+    },
+    "included_lists": {
+     "type": "array",
+     "description": "array of {id, name} built from the get_report_by_list result (data.lists; pass [] when that is empty or an object with no entries)",
+     "example": []
+    },
+    "lang": {
+     "type": "string",
+     "description": "UI language code",
+     "example": "en"
+    }
+   },
+   "required": [
+    "campaignId",
+    "campaign_details",
+    "campaign_stats"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://reports.brevo.com/email/api/pdf-report",
+   "body": {
+    "campaign_id": "{{campaignId}}",
+    "token": "",
+    "campaign_details": "{{campaign_details}}",
+    "campaign_stats": "{{campaign_stats}}",
+    "included_lists": "{{included_lists}}",
+    "excluded_lists": [],
+    "included_segments": [],
+    "excluded_segments": [],
+    "ab_stats": {},
+    "lang": "{{lang}}",
+    "variant_id": null,
+    "multilingual_all_language_placeholder": "Varies by language"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c045870"
+   ],
+   "ui_path": "Campaign report > Export report > Download PDF",
+   "mark": "email_campaigns.download_report_pdf",
+   "replay": "re-run through bin/brevo on 2026-12-02 after the executor learned binary bodies and typed file parts"
+  },
+  "notes": "The response is the PDF itself: run with --out <file>.pdf (without --out you get {binary, contentType, bytes}). The request template itself is correct (verified: a 2-page PDF titled with the campaign name): campaign_details = get_report_details data (whole object), campaign_stats = get_report_stats data.data, included_lists = [{id,name}] from get_report_by_list data.lists (counters optional), lang 'en'.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "chained get_report_details, get_report_stats, get_report_by_list for campaign 5; passed details=data, stats=data.data, included_lists=[] (by_list data.lists was an empty object), lang=en",
+   "confirmed_by": "application/pdf 51748 bytes; `file` says PDF v1.4; first bytes %PDF-1.4; PDF /Title is the campaign name zz-agent-email_campaigns-1-renamed",
+   "error": "",
+   "diagnosis": "works; input descriptions ambiguous about which part of the executor envelope to pass (details input says 'whole object', notes say 'data'), and get_report_by_list returns lists as an object, not the array the input expects",
+   "ts": "2026-12-03T01:11:58.734981+00:00",
+   "file": "verification/email_campaigns.attempt3.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.share_report",
+  "name": "Share a campaign report by email",
+  "kind": "sends_messages",
+  "description": "Emails a link to the campaign report to the given addresses, with an optional custom message.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "send_to": {
+     "type": "string",
+     "description": "comma-separated recipient emails",
+     "example": "owner@example.com"
+    },
+    "message_body": {
+     "type": "string",
+     "description": "optional message added to the email",
+     "example": ""
+    },
+    "lang": {
+     "type": "string",
+     "description": "UI language",
+     "example": "en"
+    }
+   },
+   "required": [
+    "campaignId",
+    "send_to"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://reports.brevo.com/email/api/sharereport",
+   "body": {
+    "campaign_id": "{{campaignId}}",
+    "type": "email",
+    "lang": "{{lang}}",
+    "send_to": "{{send_to}}",
+    "message_body": "{{message_body}}",
+    "variant_id": null
+   },
+   "bodyType": "json"
+  },
+  "status": "inferred",
+  "public_equivalent": "sendReport",
+  "evidence": {
+   "ui_path": "Campaign report > share icon (next to Export report) > Recipient email, Message > Share",
+   "mark": "email_campaigns.share_report_open"
+  },
+  "notes": "observed, not executed: sends email to arbitrary recipients. Endpoint and body from the reports bundle (shareReport mutation: POST /sharereport, body {campaign_id,type:'email',lang,send_to,message_body,variant_id}).",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (sends_messages)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:24Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_opens_by_hour",
+  "name": "Get opens and clicks hour by hour",
+  "kind": "read",
+  "description": "Hour-by-hour opens/clicks curve of a campaign (best time to send).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "variantId": {
+     "type": "integer",
+     "description": "optional variant id (A/B or multi-language variant)",
+     "example": null
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-linechart-data",
+   "query": {
+    "campaign_id": "{{campaignId}}",
+    "variant_id": "{{variantId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Campaign report > Opens (and Clicks) > hour-by-hour chart"
+  },
+  "notes": "plan-gated: Standard (UI shows 'Upgrade to Standard' instead of this section on the Free plan). Endpoint and query from the marketing-reports bundle; not called by the UI on this plan. Direct call on this Free account returned 200 with (empty) data: the gate is enforced by the UI only.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (read)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:24Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_map",
+  "name": "Get opens or clicks distribution map",
+  "kind": "read",
+  "description": "Geographic distribution of opens or clicks of a campaign.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "variantId": {
+     "type": "integer",
+     "description": "optional variant id (A/B or multi-language variant)",
+     "example": null
+    },
+    "event": {
+     "type": "string",
+     "description": "open or click (opens/clicks are rejected: invalid event type)",
+     "example": "open"
+    }
+   },
+   "required": [
+    "campaignId",
+    "event"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-google-map-data",
+   "query": {
+    "campaign_id": "{{campaignId}}",
+    "variant_id": "{{variantId}}",
+    "event": "{{event}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Campaign report > Opens/Clicks > distribution map"
+  },
+  "notes": "plan-gated: Standard (UI shows 'Upgrade to Standard' instead of this section on the Free plan). Endpoint and query from the marketing-reports bundle; not called by the UI on this plan. Direct call with event=open returned 200 {result:{latlang:[],total_unique_count:0}}.",
+  "output": {
+   "points": "result.latlang",
+   "total": "result.total_unique_count"
+  },
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (read)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:24Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_by_country",
+  "name": "Get campaign statistics by country",
+  "kind": "read",
+  "description": "Opens and clicks of a campaign per country.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "variantId": {
+     "type": "integer",
+     "description": "optional variant id (A/B or multi-language variant)",
+     "example": null
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-country-wise-event-stats",
+   "query": {
+    "campaign_id": "{{campaignId}}",
+    "variant_id": "{{variantId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Campaign report > Opens/Clicks > distribution by country"
+  },
+  "notes": "plan-gated: Standard (UI shows 'Upgrade to Standard' instead of this section on the Free plan). Endpoint and query from the marketing-reports bundle; not called by the UI on this plan. Direct call on this Free account returned 200 with (empty) data: the gate is enforced by the UI only.",
+  "output": {
+   "open": "open",
+   "click": "click"
+  },
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (read)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_by_device",
+  "name": "Get opens and clicks by device",
+  "kind": "read",
+  "description": "Opens/clicks breakdown by device type (desktop, mobile, tablet).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "variantId": {
+     "type": "integer",
+     "description": "optional variant id (A/B or multi-language variant)",
+     "example": null
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-device-stats",
+   "query": {
+    "campaign_id": "{{campaignId}}",
+    "variant_id": "{{variantId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Campaign report > Opens > breakdown by device"
+  },
+  "notes": "plan-gated: Standard (UI shows 'Upgrade to Standard' instead of this section on the Free plan). Endpoint and query from the marketing-reports bundle; not called by the UI on this plan. Direct call on this Free account returned 200 with (empty) data: the gate is enforced by the UI only.",
+  "output": {
+   "events": "events"
+  },
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (read)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_by_browser",
+  "name": "Get opens and clicks by browser / email client",
+  "kind": "read",
+  "description": "Opens/clicks breakdown by browser or email client.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "variantId": {
+     "type": "integer",
+     "description": "optional variant id (A/B or multi-language variant)",
+     "example": null
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-browser-stats",
+   "query": {
+    "campaign_id": "{{campaignId}}",
+    "variant_id": "{{variantId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Campaign report > Opens > breakdown by browser"
+  },
+  "notes": "plan-gated: Standard (UI shows 'Upgrade to Standard' instead of this section on the Free plan). Endpoint and query from the marketing-reports bundle; not called by the UI on this plan. Direct call on this Free account returned 200 with (empty) data: the gate is enforced by the UI only.",
+  "output": {
+   "events": "events"
+  },
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (read)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_click_heatmap",
+  "name": "Get the clicks heatmap",
+  "kind": "read",
+  "description": "Per-link click counts over the email design (clicked links / heatmap).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "variantId": {
+     "type": "integer",
+     "description": "optional variant id (A/B or multi-language variant)",
+     "example": null
+    },
+    "version": {
+     "type": "string",
+     "description": "optional A/B version (a or b)",
+     "example": null
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-message-heatmap",
+   "query": {
+    "campaign_id": "{{campaignId}}",
+    "variant_id": "{{variantId}}",
+    "version": "{{version}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Campaign report > Clicks > heatmap / links clicked"
+  },
+  "notes": "plan-gated: Standard (UI shows 'Upgrade to Standard' instead of this section on the Free plan). Endpoint and query from the marketing-reports bundle; not called by the UI on this plan. Direct call on this Free account returned 200 with (empty) data: the gate is enforced by the UI only.",
+  "output": {
+   "linkStats": "linkStats",
+   "message": "message"
+  },
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (read)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_by_domain",
+  "name": "Get campaign deliverability by recipient domain",
+  "kind": "read",
+  "description": "Delivery, opens, clicks and bounces per recipient email domain (example.com, outlook.com...).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "variantId": {
+     "type": "integer",
+     "description": "optional variant id (A/B or multi-language variant)",
+     "example": null
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-domain-data",
+   "query": {
+    "campaign_id": "{{campaignId}}",
+    "variant_id": "{{variantId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Campaign report > Deliverability > breakdown by domains"
+  },
+  "notes": "plan-gated: Standard (help center; only 'lists' is offered in the breakdown dropdown on Free). Endpoint from the marketing-reports bundle. Direct call on this Free account returned 200 with (empty) data: the gate is enforced by the UI only.",
+  "output": {
+   "domains": "data.domains"
+  },
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (read)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_report_conversions",
+  "name": "Get campaign conversions",
+  "kind": "read",
+  "description": "Conversions and revenue attributed to a campaign.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign (list_campaigns status sent)",
+     "example": 5
+    },
+    "deliveredCount": {
+     "type": "integer",
+     "description": "delivered count from get_report_stats data.delivered; must be > 0 (400 otherwise)",
+     "example": 1
+    }
+   },
+   "required": [
+    "campaignId",
+    "deliveredCount"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-conversion-data",
+   "query": {
+    "campaign_id": "{{campaignId}}",
+    "deliveredCount": "{{deliveredCount}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "getAttributionMetricsForOneOrMoreBrevoCampaignsOrWorkflows",
+  "evidence": {
+   "ui_path": "Campaign report > Conversions"
+  },
+  "notes": "plan-gated: paid plan with conversions (tab shows 'Unlock conversions... Upgrade'; help center says Starter). Endpoint from the marketing-reports bundle.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (read)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_ab_test_report",
+  "name": "Get A/B test results of a campaign",
+  "kind": "read",
+  "description": "Results of an A/B test campaign: stats of version A and B and the winner.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent A/B campaign",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://reports.brevo.com/email/api/get-ab-test-stats",
+   "query": {
+    "campaign_id": "{{campaignId}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": "getAbTestCampaignResult",
+  "evidence": {
+   "ui_path": "Campaign report of an A/B campaign > A/B testing details"
+  },
+  "notes": "plan-gated: A/B testing needs the A/B add-on / a paid plan (config is_ax_campaign_enabled false; the A/B tab of campaign creation is locked). Endpoint from the marketing-reports bundle. Direct call on this Free account returned 200 with (empty) data: the gate is enforced by the UI only.",
+  "output": {
+   "a": "aVersionData",
+   "b": "bVersionData"
+  },
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (read)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.resend_to_non_openers",
+  "name": "Resend a campaign to non-openers",
+  "kind": "sends_messages",
+  "description": "Schedules a resend of a sent campaign to the contacts who did not open it, optionally with a new subject. Brevo creates a separate campaign for the resend.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign whose list_campaigns item has resendEligible true",
+     "example": 5
+    },
+    "schedule_date_time": {
+     "type": "string",
+     "description": "'YYYY-MM-DD HH:mm:ss' in the account timezone, between 48 hours and 30 days after the original send and after its embargo",
+     "example": "2026-12-27 20:00:00"
+    },
+    "subject": {
+     "type": "string",
+     "description": "subject of the resend (UI pre-fills the original one)",
+     "example": "Did you miss this?"
+    }
+   },
+   "required": [
+    "campaignId",
+    "schedule_date_time",
+    "subject"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/resend",
+   "body": {
+    "campaign_id": "{{campaignId}}",
+    "schedule_date_time": "{{schedule_date_time}}",
+    "subject": "{{subject}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c056050"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > sent campaign > ... > Resend campaign > Contacts who did not open > date, time, new subject > Schedule resend",
+   "mark": "email_campaigns.resend_non_openers",
+   "replay": "campaign 5 (list with only the owner), 2026-12-27 20:00:00 -> 201 {id:20}; list_campaigns showed campaign 20 queued with the new subject; suspended at once with suspend_campaign"
+  },
+  "notes": "WILL SEND at that time to non-openers. Errors: 400 {error:INVALID_PARAM,errorMsg:schedule_date_time_before_embargo} when the date is before the original campaign's embargo + 48 h. On a sent campaign the menu also offers 'Send to new contacts' (not executed). To test without emailing anyone, the original campaign must have been sent to an empty list you created; suspend the resend campaign (id output) at once.",
+  "output": {
+   "id": "id"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "on fixture 50 after mark_as_sent (embargo 2026-12-21, audience empty list): schedule_date_time 2026-12-24 20:00:00, subject zz-verify-email_campaigns resend, --yes; suspended the resend campaign at once",
+   "confirmed_by": "response id 52; list_campaigns showed 52 zz-verify-email_campaigns-a2-1_copy queued embargo 2026-12-25; get_campaign 52 list 54, recipients 0. Suspended then archived 50 and 52 (status archive confirmed)",
+   "error": "",
+   "diagnosis": "Nothing sent: audience was an empty list and the resend was suspended before its date",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.duplicate_campaign",
+  "name": "Duplicate an email campaign",
+  "kind": "write",
+  "description": "Creates a draft copy of a campaign (named '<name>_copy'), choosing which parts to keep: sender, recipients, subject, design, additional settings.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id to copy",
+     "example": 5
+    },
+    "sender": {
+     "type": "boolean",
+     "description": "keep the sender",
+     "example": true
+    },
+    "recipients": {
+     "type": "boolean",
+     "description": "keep the recipients",
+     "example": true
+    },
+    "subject": {
+     "type": "boolean",
+     "description": "keep the subject",
+     "example": true
+    },
+    "design": {
+     "type": "boolean",
+     "description": "keep the design",
+     "example": true
+    },
+    "additionalSettings": {
+     "type": "boolean",
+     "description": "keep the additional settings",
+     "example": true
+    }
+   },
+   "required": [
+    "campaignId",
+    "sender",
+    "recipients",
+    "subject",
+    "design",
+    "additionalSettings"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/duplicate",
+   "body": {
+    "sender": "{{sender}}",
+    "recipients": "{{recipients}}",
+    "subject": "{{subject}}",
+    "design": "{{design}}",
+    "additionalSettings": "{{additionalSettings}}",
+    "splitRules": false
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c038450"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > ... > Duplicate > choose elements > Duplicate campaign",
+   "mark": "email_campaigns.duplicate_campaign",
+   "replay": "campaign 7 -> 201 {id:21}; get_campaign 21 is a Draft named ..._copy with subject, sender and list 4 kept"
+  },
+  "notes": "Returns 201 {id}. splitRules applies to A/B campaigns only.",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "duplicate fixture campaign 25 keeping sender, recipients, subject, design, settings -> id 30",
+   "confirmed_by": "get_campaign 30: name ..._copy, same subject/preview/from name, list_message [1 x int]; get_content 30 returns the copied HTML",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:43:35Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.mark_as_sent",
+  "name": "Mark a suspended campaign as sent",
+  "kind": "write",
+  "description": "Closes a suspended campaign by marking it as sent without sending anything more; it then appears under Sent with a report.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a suspended campaign",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/mark-as-sent"
+  },
+  "status": "verified",
+  "public_equivalent": "updateCampaignStatus",
+  "evidence": {
+   "captures": [
+    "c041198"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > suspended campaign > ... > Mark as sent (no confirmation)",
+   "mark": "email_campaigns.mark_as_sent",
+   "replay": "campaign 7 (suspended) -> 204; list_campaigns status=sent lists it"
+  },
+  "notes": "Returns 204. No email is sent. The campaign keeps its original scheduled date as embargo, which matters for resend_to_non_openers.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "mark the suspended fixture campaign 30 (0 recipients) as sent",
+   "confirmed_by": "list_campaigns status=sent shows id 30 status sent, sentDate 2026-12-03 00:57:00, resendEligible true; get_report_details 30 status sent with the same end_time",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:58:56Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.archive_campaigns",
+  "name": "Archive email campaigns",
+  "kind": "write",
+  "description": "Moves sent, suspended or cancelled campaigns to the Archived list (they stay viewable and can be unarchived).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "campaign ids (sent/suspended/cancelled)",
+     "example": [
+      5
+     ]
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns/archive",
+   "body": {
+    "ids": "{{ids}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": "updateCampaignStatus",
+  "evidence": {
+   "captures": [
+    "c059629"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > sent campaign > ... > Archive > Archive campaign",
+   "mark": "email_campaigns.archive_campaign",
+   "replay": "ids [7] -> 204; list_campaigns status=archive shows campaign 7"
+  },
+  "notes": "Returns 204. list_campaigns status=archive shows them.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "archive fixture sent campaign 30",
+   "confirmed_by": "list_campaigns status=archive lists id 30 with status archive and status=sent no longer lists it; timeline shows CAMPAIGN_ARCHIVE",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:01:26Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.unarchive_campaigns",
+  "name": "Unarchive email campaigns",
+  "kind": "write",
+  "description": "Restores archived campaigns to the active campaign list.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "archived campaign ids (list_campaigns status=archive)",
+     "example": [
+      5
+     ]
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns/unarchive",
+   "body": {
+    "ids": "{{ids}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": "updateCampaignStatus",
+  "evidence": {
+   "captures": [
+    "c061781"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > status filter Archived > ... > Unarchive (no confirmation)",
+   "mark": "email_campaigns.unarchive_campaign",
+   "replay": "ids [7] -> 204; campaign 7 back under status=sent"
+  },
+  "notes": "Returns 204.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "unarchive fixture campaign 30",
+   "confirmed_by": "list_campaigns status=archive no longer lists 30 (4 -> 3) and status=sent lists it again; timeline shows CAMPAIGN_DARCHIVE",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:01:26Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_template_share_link",
+  "name": "Get a share link for a campaign's design",
+  "kind": "read",
+  "description": "Returns a public link other Brevo users can open to import the campaign's design as a template.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/generate-share-link/{campaignId}"
+  },
+  "output": {
+   "link": "link",
+   "name": "name"
+  },
+  "status": "verified",
+  "public_equivalent": "getSharedTemplateUrl",
+  "evidence": {
+   "captures": [
+    "c040026"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > ... > Share template > Copy",
+   "mark": "email_campaigns.share_template",
+   "replay": "campaign 7 -> 200 with an import link"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get share link of fixture campaign 25 (draft)",
+   "confirmed_by": "response name equals the campaign's current name from get_campaign (zz-verify-email_campaigns-1-renamed); link is an app.brevo.com/templates/email/import/<token> URL",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:47:54Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_social_share",
+  "name": "Get a campaign's social share preview",
+  "kind": "read",
+  "description": "Returns the social-media share card of a sent campaign (title, description, image) and its public web link.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a SENT campaign (list_campaigns status sent, or archive after being sent); drafts return 400",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/social-share/{campaignId}"
+  },
+  "output": {
+   "link": "link",
+   "title": "title",
+   "description": "description"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c058689"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > sent campaign > ... > Share on social media",
+   "mark": "email_campaigns.open_social_share",
+   "replay": "campaign 7 -> 200 with the replayed title"
+  },
+  "notes": "Only for sent campaigns: a draft returns 400 {error_msg:'You cannot Share this campaign on social media.'}. update_social_share edits the card.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "on draft 50 -> 400 'You cannot Share this campaign on social media.' (as notes say); after schedule+suspend+mark_as_sent -> 200",
+   "confirmed_by": "200 with link https://sh1.sendinblue.com/mk/sc/..., title and description empty",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.update_social_share",
+  "name": "Create or update a campaign's social share preview",
+  "kind": "write",
+  "description": "Sets the title, description and image shown when a sent campaign's public link is shared on social networks.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign",
+     "example": 5
+    },
+    "title": {
+     "type": "string",
+     "description": "max 60 chars",
+     "example": "Our news"
+    },
+    "description": {
+     "type": "string",
+     "description": "max 150 chars",
+     "example": "Read our latest newsletter"
+    },
+    "image": {
+     "type": "string",
+     "description": "image URL, empty string for none (the UI uploads images through upload-image-for-social-media first)",
+     "example": ""
+    }
+   },
+   "required": [
+    "campaignId",
+    "title",
+    "description"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PATCH",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/social-share/{campaignId}",
+   "body": {
+    "description": "{{description}}",
+    "image": "{{image}}",
+    "title": "{{title}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c058879"
+   ],
+   "ui_path": "Share on social media > Title, Description > Create preview without image (or Update)",
+   "mark": "email_campaigns.create_social_share",
+   "replay": "campaign 7 title/description -> 204; get_social_share returns them"
+  },
+  "notes": "Returns 204. Posting to Facebook / X from the same dialog opens those sites (third-party, not executed).",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "set social title/description on fixture sent campaign 30 (image '')",
+   "confirmed_by": "get_social_share 30 returns title 'zz-verify social title' and description 'zz-verify social description' (both empty before)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:58:56Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.download_campaign_pdf",
+  "name": "Download a campaign email as PDF",
+  "kind": "read",
+  "description": "Returns the campaign's email rendered as a PDF file.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a campaign that was sent. In this account sent test campaigns are archived: list campaigns with status archive and pick one (the listing does not say which were sent before archiving: a campaign archived as a draft answers 400, so try the next)",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaignId}/download-pdf"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c058267"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > sent campaign > ... > Download PDF",
+   "mark": "email_campaigns.download_campaign_pdf",
+   "replay": "re-run through bin/brevo on 2026-12-02 after the executor learned binary bodies and typed file parts"
+  },
+  "notes": "The response is the PDF itself: run with --out <file>.pdf (without --out you get {binary, contentType, bytes}). Only for sent campaigns: a draft returns 400 {message_key:invalid_campaign_action, message:'You cannot download PDF for this campaign.'} (repair 2026-12-02, draft 45). With --out an error body is still saved under the given file name; check status first.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_campaigns status=sent returned 0 items; status=archive listed 7 zz-* campaigns; ran download_campaign_pdf campaignId=5 (zz-agent-email_campaigns-1-renamed, archived after send) with --out",
+   "confirmed_by": "application/pdf 34050 bytes; `file` says PDF document v1.4, 1 page; first bytes %PDF-1.4",
+   "error": "",
+   "diagnosis": "works as described",
+   "ts": "2026-12-03T01:11:58.734842+00:00",
+   "file": "verification/email_campaigns.attempt3.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_campaigns_click_stats",
+  "name": "Get click statistics for campaigns in the listing",
+  "kind": "read",
+  "description": "Returns click stats for a set of campaign ids, as shown in the campaign listing rows.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignIds": {
+     "type": "string",
+     "description": "comma-separated campaign ids",
+     "example": "5,7"
+    }
+   },
+   "required": [
+    "campaignIds"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns/stats",
+   "query": {
+    "campaignIds": "{{campaignIds}}"
+   }
+  },
+  "output": {
+   "stats": "campaignClickStats"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c033029",
+    "c041207"
+   ],
+   "ui_path": "Marketing > Campaigns > Email (rows)",
+   "mark": "email_campaigns.mark_as_sent",
+   "replay": "campaignIds 5,7 -> 200 {campaignClickStats:{}}"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "click stats for ids 5,7,25 -> campaignClickStats {}",
+   "confirmed_by": "get_report_stats unique_clicks 0 for campaign 5 (no clicks anywhere); empty map is the only plausible value",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:49:53Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_sending_health",
+  "name": "Get email sending health verdict",
+  "kind": "read",
+  "description": "Returns Brevo's sending-health verdict for the account (banner on the campaign listing).",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/sending-health"
+  },
+  "output": {
+   "verdict": "verdict",
+   "newAccount": "newAccount"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c033007"
+   ],
+   "ui_path": "Marketing > Campaigns > Email",
+   "mark": "email_campaigns.schedule_campaign",
+   "replay": "-> 200 {verdict:none,newAccount:true}"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response verdict none, newAccount true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.send_to_new_contacts",
+  "name": "Send a sent campaign to contacts added since",
+  "kind": "sends_messages",
+  "description": "Immediately sends an already-sent campaign to the contacts added to its lists after the original send.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a sent campaign",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaignId}/replicate"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c057539"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > sent campaign > ... > Send to new contacts > Send to new contacts",
+   "mark": "email_campaigns.open_send_to_new_contacts"
+  },
+  "notes": "observed, not executed: sends immediately to real contacts. Endpoint from the campaign-listing bundle (legacy emailAPI slice: POST /campaign/{id}/replicate on MARKETING_CAMPAIGN_API_URL; the classic Brevo name of send-to-new-contacts is replicate). The dialog first calls validate_campaign.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (sends_messages)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.delete_campaigns",
+  "name": "Delete email campaigns",
+  "kind": "destructive",
+  "description": "Permanently deletes one or more email campaigns (drafts, suspended...). Cannot be undone.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "ids of DRAFT campaigns (list_campaigns status=draft); sent, suspended and archived ids are refused",
+     "example": [
+      19
+     ]
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns",
+   "body": {
+    "ids": "{{ids}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "result": "result"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c064877"
+   ],
+   "ui_path": "Marketing > Campaigns > Email > draft > ... > Delete > Delete campaign",
+   "mark": "email_campaigns.delete_campaign",
+   "replay": "deleted draft 35 (result ok) and draft 21; get_campaign then returned 404 CAMPAIGN_NOT_FOUND (2026-12-02); repair 2026-12-02: draft 45 -> 200 {result:ok}, get_campaign 45 -> 404 CAMPAIGN_NOT_FOUND"
+  },
+  "notes": "DELETE with a JSON body {ids:[...]}; returns {result:'ok'}. Only drafts can be deleted: a sent, suspended or archived id gives 424 DELETION_FAILED, and a batch containing one may fail as a whole (reports differ on whether the drafts in it are deleted): delete drafts in their own call and re-check with get_campaign (404 CAMPAIGN_NOT_FOUND = gone). Sent/suspended campaigns cannot be removed at all from the catalog or the UI: archive_campaigns is the only cleanup.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "created draft zz-verify-email_campaigns-a2-2 (id 54), ran delete_campaigns {ids:[1 x int]} --yes",
+   "confirmed_by": "response {result:ok}; get_campaign 54 -> 404 CAMPAIGN_NOT_FOUND",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.resume_campaign",
+  "name": "Resume a suspended campaign",
+  "kind": "sends_messages",
+  "description": "Resumes a suspended campaign: it is re-queued and sent to the recipients who had not received it yet (immediately, or at its scheduled date if still in the future).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a suspended campaign",
+     "example": 7
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaignId}/re-queue"
+  },
+  "status": "inferred",
+  "public_equivalent": "updateCampaignStatus",
+  "evidence": {
+   "ui_path": "Marketing > Campaigns > Email > suspended campaign > ... > Resume campaign > Confirm (or the reload icon)",
+   "mark": "email_campaigns.suspend_campaign"
+  },
+  "notes": "observed, not executed: resuming sends the campaign. Endpoint from the campaign-listing bundle (emailAPI slice, requeueCampaign: POST /campaign/{id}/re-queue on MARKETING_CAMPAIGN_API_URL).",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (sends_messages)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.cancel_campaign",
+  "name": "Cancel a campaign being sent",
+  "kind": "write",
+  "description": "Cancels a campaign (status becomes Cancelled); used for campaigns in progress.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id (in progress)",
+     "example": 7
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/cancel"
+  },
+  "status": "inferred",
+  "public_equivalent": "updateCampaignStatus",
+  "evidence": {
+   "ui_path": "Marketing > Campaigns > Email > campaign in progress > ... > Cancel"
+  },
+  "notes": "Not offered by the UI for this account's campaigns (no campaign was ever in progress). Endpoint from the campaign-listing bundle (emailCampaignAPI.cancelCampaigns: PUT /{id}/cancel). For scheduled campaigns use suspend_campaign.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (write)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_campaign_links",
+  "name": "List the links of a sent campaign (edit links)",
+  "kind": "read",
+  "description": "Lists the tracked links of a sent campaign, to correct them within 24 hours after sending.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a campaign sent less than 24 h ago",
+     "example": 5
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/get-campaign-links"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Marketing > Campaigns > Email > sent campaign > ... > Edit links",
+   "mark": "email_campaigns.open_edit_links"
+  },
+  "notes": "plan-gated: Enterprise (dialog 'Wrong link? No problem!' only offers 'Upgrade to Enterprise'). Endpoint from the campaign-listing bundle.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (read)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.update_campaign_link",
+  "name": "Edit a link in a sent campaign",
+  "kind": "write",
+  "description": "Replaces a link URL in a campaign already sent (within 24 hours), so recipients clicking it land on the new URL.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "id of a campaign sent less than 24 h ago",
+     "example": 5
+    },
+    "newUrl": {
+     "type": "string",
+     "description": "new URL",
+     "example": "https://example.com/new"
+    },
+    "oldUrl": {
+     "type": "string",
+     "description": "current URL (from get_campaign_links)",
+     "example": "https://example.com/old"
+    },
+    "linkId": {
+     "type": "integer",
+     "description": "link id from get_campaign_links",
+     "example": 1
+    },
+    "version": {
+     "type": "string",
+     "description": "A/B version or null",
+     "example": null
+    }
+   },
+   "required": [
+    "campaignId",
+    "newUrl",
+    "oldUrl",
+    "linkId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/update-campaign-links",
+   "body": [
+    {
+     "url": "{{newUrl}}",
+     "oldUrl": "{{oldUrl}}",
+     "linkId": "{{linkId}}",
+     "version": "{{version}}"
+    }
+   ],
+   "bodyType": "json"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Marketing > Campaigns > Email > sent campaign > ... > Edit links > check icon > Save",
+   "mark": "email_campaigns.open_edit_links"
+  },
+  "notes": "plan-gated: Enterprise. Endpoint and body from the campaign-listing bundle (submitLinks: PUT /{id}/update-campaign-links, body [{url,oldUrl,linkId,version}]).",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (write)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.reset_design",
+  "name": "Reset a campaign's design",
+  "kind": "destructive",
+  "description": "Erases the campaign's email content (HTML, plain text, header/footer) so a new design can be chosen.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "campaign id",
+     "example": 21
+    }
+   },
+   "required": [
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/reset-design",
+   "body": {},
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c069957"
+   ],
+   "ui_path": "Campaign editor > Design > Design actions > Reset design > Confirm",
+   "mark": "email_campaigns.reset_design",
+   "replay": "campaign 21 -> 204; get_content html empty afterwards"
+  },
+  "notes": "Returns 204. Body may carry variant_id for multi-language/A-B variants. Content is lost (no undo).",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "reset design of the duplicated fixture campaign 30 (--yes)",
+   "confirmed_by": "get_content 30 html and text empty afterwards (had the copied HTML before)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:43:35Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.use_template",
+  "name": "Use a saved template as campaign content",
+  "kind": "write",
+  "description": "Copies the design of a saved email template (or of another campaign) into a campaign, replacing its content.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "templateId": {
+     "type": "integer",
+     "description": "source id: a saved template (list_saved_templates template_id) or a campaign (list_campaign_designs id); templates and campaigns share this id space",
+     "example": 4
+    },
+    "campaignId": {
+     "type": "integer",
+     "description": "target campaign id; it must have no design yet (run reset_design first)",
+     "example": 21
+    }
+   },
+   "required": [
+    "templateId",
+    "campaignId"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/campaign/{templateId}/clone",
+   "query": {
+    "to": "{{campaignId}}"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": "updateEmailCampaign",
+  "evidence": {
+   "captures": [
+    "c071979",
+    "c072020"
+   ],
+   "ui_path": "Campaign editor > Start designing > Your templates > Use template",
+   "mark": "email_campaigns.use_saved_template",
+   "replay": "template 3 -> campaign 21 (after reset_design): 200, get_content shows the template html; campaign 7 as source also worked; cloning onto a campaign that already has a design -> 400 Cannot clone to content that already has design"
+  },
+  "notes": "A GET with side effects: copies the source design into the target campaign. Precondition: the target has no design (fresh draft or after reset_design), else 400 {message:Cannot clone to content that already has design}. The UI then opens the editor of the source editor type. Read the result with get_content.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "clone design of fixture campaign 25 into fixture campaign 30 after reset_design -> 'Campaign cloned', targetId 30",
+   "confirmed_by": "get_content 30 returns the fixture HTML again",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:43:35Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_saved_templates",
+  "name": "List saved email templates for a campaign design",
+  "kind": "read",
+  "description": "Lists the account's saved email templates (id, name, editor type, thumbnail) offered when designing a campaign.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "1-based page",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size (UI: 12)",
+     "example": 12
+    }
+   },
+   "required": [
+    "page",
+    "limit"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates",
+   "query": {
+    "page_number": "{{page}}",
+    "paging_limit": "{{limit}}",
+    "sort_by": "id",
+    "sort_order": "desc",
+    "thumblink": "true",
+    "editor_types": "3,4,6"
+   }
+  },
+  "output": {
+   "templates": "templates",
+   "first_id": "templates.0.template_id"
+  },
+  "status": "verified",
+  "public_equivalent": "getSmtpTemplates",
+  "evidence": {
+   "captures": [
+    "c016118"
+   ],
+   "ui_path": "Campaign editor > Start designing > Your templates",
+   "mark": "email_campaigns.get_campaign",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list saved templates page 1 limit 12 -> 5 templates, total_records 5",
+   "confirmed_by": "includes zz-verify-templates_content-v2-t1 (id 33), an object another verifier created independently, plus the 4 default templates",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:53:21Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_campaign_designs",
+  "name": "List past campaigns to reuse their design",
+  "kind": "read",
+  "description": "Lists existing campaigns with a thumbnail, to start a new campaign from a previous campaign's design.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "1-based page",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "description": "page size (UI: 12)",
+     "example": 12
+    }
+   },
+   "required": [
+    "page",
+    "limit"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns",
+   "query": {
+    "pageNumber": "{{page}}",
+    "pagingLimit": "{{limit}}",
+    "sortBy": "id",
+    "sort": "desc",
+    "thumblink": "true",
+    "editorTypes": "3,4,6",
+    "showTotal": "true"
+   }
+  },
+  "output": {
+   "campaigns": "campaigns"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c070441"
+   ],
+   "ui_path": "Campaign editor > Start designing > Email campaigns",
+   "mark": "email_campaigns.design_gallery_campaign_designs",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "notes": "Pass an id from here as templateId of use_template (verified: campaign 7 cloned into 21).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list campaign designs page 1 limit 12 -> 2 campaigns",
+   "confirmed_by": "both fixture campaigns (30 copy and 25) listed with the names set by rename_campaign / duplicate_campaign; id 25 worked as use_template source",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:53:21Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_layout_templates",
+  "name": "List basic layout templates",
+  "kind": "read",
+  "description": "Lists Brevo's basic layout templates (default, sell a product...) for the drag-and-drop editor.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "1-based page",
+     "example": 1
+    },
+    "perPageRecords": {
+     "type": "integer",
+     "description": "page size",
+     "example": 5
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/layout-templates",
+   "query": {
+    "page": "{{page}}",
+    "perPageRecords": "{{perPageRecords}}"
+   }
+  },
+  "output": {
+   "templates": "templates",
+   "total": "total_records"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c070819",
+    "c070820"
+   ],
+   "ui_path": "Campaign editor > Start designing > Basic templates",
+   "mark": "email_campaigns.design_gallery_basic_templates",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list layout templates page 1 perPageRecords 5 -> 5 of total 6, category Layout",
+   "confirmed_by": "page size honoured (5 of 6); category 'Layout' exists in list_template_tags",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:53:21Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_gallery_templates",
+  "name": "List ready-to-use template gallery",
+  "kind": "read",
+  "description": "Lists Brevo's ready-to-use email designs (by category: Black Friday, newsletter, welcome...).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "1-based page",
+     "example": 1
+    },
+    "perPageRecords": {
+     "type": "integer",
+     "description": "page size (UI: 12)",
+     "example": 12
+    },
+    "excludeCategory": {
+     "type": "string",
+     "description": "category to exclude (UI: Layout)",
+     "example": "Layout"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/gallery-templates",
+   "query": {
+    "page": "{{page}}",
+    "perPageRecords": "{{perPageRecords}}",
+    "excludeCategory": "{{excludeCategory}}"
+   }
+  },
+  "output": {
+   "templates": "templates",
+   "total": "total_records"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c070951"
+   ],
+   "ui_path": "Campaign editor > Start designing > Ready to use",
+   "mark": "email_campaigns.design_gallery_ready_templates",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list gallery templates page 1, 12 per page, excludeCategory Layout -> 12 of total 55",
+   "confirmed_by": "page size honoured; no Layout category in the result (filter applied); categories returned are translations present in list_template_tags",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:53:21Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_template_tags",
+  "name": "List template gallery categories",
+  "kind": "read",
+  "description": "Lists the categories (tags) of the ready-to-use template gallery with their translated names.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://editor-api.brevo.com/editor-api/template-tags"
+  },
+  "output": {
+   "tags": "tags"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c070949"
+   ],
+   "ui_path": "Campaign editor > Start designing > Ready to use",
+   "mark": "email_campaigns.design_gallery_ready_templates",
+   "replay": "bin/brevo run returned 200 with the expected shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response: list of template tag name->translation maps",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.create_ab_campaign",
+  "name": "Create an A/B test email campaign",
+  "kind": "write",
+  "description": "Creates an A/B test campaign draft testing either two subject lines or two designs.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "campaign name",
+     "example": "zz-agent ab"
+    },
+    "ax_type_variable": {
+     "type": "string",
+     "description": "what is tested: subject or content (UI choices 'Subject lines' / 'Email content')",
+     "example": "subject"
+    },
+    "folder_path": {
+     "type": "string",
+     "description": "folder path, empty for none",
+     "example": ""
+    },
+    "tag_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "tag ids",
+     "example": []
+    }
+   },
+   "required": [
+    "name",
+    "ax_type_variable"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/ax-campaign/setup",
+   "body": {
+    "camp_name": "{{name}}",
+    "ax_type_variable": "{{ax_type_variable}}",
+    "folder_path": "{{folder_path}}",
+    "tag_ids": "{{tag_ids}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "id": "id"
+  },
+  "status": "inferred",
+  "public_equivalent": "createEmailCampaign",
+  "evidence": {
+   "ui_path": "Marketing > Campaigns > Create campaign > Email > A/B test > Create A/B campaign",
+   "mark": "email_campaigns.open_ab_test"
+  },
+  "notes": "plan-gated: paid plan / A/B testing add-on (the A/B tab shows 'Compare performances...' with an 'Upgrade' button and every field disabled; config plan_info.ab_test_addon false, is_ax_campaign_enabled false). Endpoint and body from the campaign editor bundle; exact ax_type_variable values not confirmed.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (write)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.update_ab_subjects",
+  "name": "Set A/B test subject lines",
+  "kind": "write",
+  "description": "Sets subject A and subject B (and the preview text) of an A/B subject-test campaign.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "A/B campaign id",
+     "example": 30
+    },
+    "subject_a": {
+     "type": "string",
+     "description": "version A",
+     "example": "Hello"
+    },
+    "subject_b": {
+     "type": "string",
+     "description": "version B",
+     "example": "Hi there"
+    },
+    "preview_text": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "preview text or null",
+     "example": null
+    }
+   },
+   "required": [
+    "campaignId",
+    "subject_a",
+    "subject_b"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/save-ax-subject",
+   "body": {
+    "subjectVersions": [
+     "{{subject_a}}",
+     "{{subject_b}}"
+    ],
+    "preheaderSetup": "{{preview_text}}",
+    "subjectLineSource": "manual",
+    "subjectModifiedAfterAIUse": false
+   },
+   "bodyType": "json"
+  },
+  "status": "inferred",
+  "public_equivalent": "updateEmailCampaign",
+  "evidence": {
+   "ui_path": "A/B campaign editor > Subject > subjects A and B > Save"
+  },
+  "notes": "plan-gated: paid plan / A/B testing add-on. Endpoint and body from the campaign editor bundle.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (write)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.update_ab_split_rules",
+  "name": "Set A/B test split and winner rules",
+  "kind": "write",
+  "description": "Defines the A/B test group sizes, the winning criterion (opens or clicks) and how long the test runs before the winner is sent to the rest.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "campaignId": {
+     "type": "integer",
+     "description": "A/B campaign id",
+     "example": 30
+    },
+    "version_a": {
+     "type": "integer",
+     "description": "% of recipients getting A",
+     "example": 10
+    },
+    "version_b": {
+     "type": "integer",
+     "description": "% getting B",
+     "example": 10
+    },
+    "winning_version": {
+     "type": "integer",
+     "description": "% receiving the winner",
+     "example": 80
+    },
+    "winner_criteria": {
+     "type": "string",
+     "description": "open or click (unconfirmed values)",
+     "example": "open"
+    },
+    "winner_delay": {
+     "type": "integer",
+     "description": "test duration in seconds (UI converts hours/days)",
+     "example": 86400
+    }
+   },
+   "required": [
+    "campaignId",
+    "version_a",
+    "version_b",
+    "winning_version",
+    "winner_criteria",
+    "winner_delay"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{campaignId}/save-ax-split-rules",
+   "body": {
+    "version_a": "{{version_a}}",
+    "version_b": "{{version_b}}",
+    "winning_version": "{{winning_version}}",
+    "tooltip_status": false,
+    "winner_criteria": "{{winner_criteria}}",
+    "winner_delay": "{{winner_delay}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "inferred",
+  "public_equivalent": "updateEmailCampaign",
+  "evidence": {
+   "ui_path": "A/B campaign editor > A/B test settings > test group size, winner criteria, duration > Save"
+  },
+  "notes": "plan-gated: paid plan / A/B testing add-on. Endpoint and body from the campaign editor bundle.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred (write)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "inferred actions are recorded as skipped per the test brief",
+   "ts": "2026-12-02T23:24:25Z",
+   "file": "verification/email_campaigns.early.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_test_list",
+  "name": "Get test list (settings)",
+  "kind": "read",
+  "description": "Returns the account's email test list as shown on Campaign settings > Test list.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/settings/test-list"
+  },
+  "output": {
+   "contacts": "contacts"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c074445"
+   ],
+   "ui_path": "Campaigns > Settings > Test list",
+   "replay": "bin/brevo run returned 200 with the owner address (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ran with {} before and after add/remove of zz-verify-email_campaigns-1@example.com",
+   "confirmed_by": "response contacts [{email}]: 1 entry before, 2 after add, 1 after remove",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.add_test_emails",
+  "name": "Add test list addresses",
+  "kind": "write",
+  "description": "Adds one or more addresses to the email test list. Additive: addresses already on the list are kept.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "contacts": {
+     "type": "array",
+     "description": "Array of {email} objects"
+    }
+   },
+   "required": [
+    "contacts"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://marketing-common-api.brevo.com/settings/test-list",
+   "body": {
+    "contacts": "{{contacts}}"
+   },
+   "bodyType": "json"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c077413"
+   ],
+   "ui_path": "Campaigns > Settings > Test list > Add test user > Save",
+   "mark": "email_campaigns.add_test_email",
+   "replay": "added zz-agent-email_campaigns-2@example.com; get_test_list showed it (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "added {contacts:[{email:zz-verify-email_campaigns-1@example.com}]}",
+   "confirmed_by": "response 'test list saved successfully'; get_test_list and list_test_emails both showed the address (existing entry kept, so it appends)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.remove_test_emails",
+  "name": "Remove test list addresses",
+  "kind": "destructive",
+  "description": "Removes addresses from the email test list. Returns 204.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "emails": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "emails"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://marketing-common-api.brevo.com/settings/test-list",
+   "body": {
+    "emails": "{{emails}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c078817"
+   ],
+   "ui_path": "Campaigns > Settings > Test list > Remove (trash icon) > Delete email address",
+   "mark": "email_campaigns.remove_test_email",
+   "replay": "removed zz-agent-email_campaigns-2@example.com (204); get_test_list showed only the owner (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "removed {emails:[zz-verify-email_campaigns-1@example.com]} with --yes (only my fixture)",
+   "confirmed_by": "get_test_list back to 1 entry, fixture address gone",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_default_settings",
+  "name": "Get default campaign settings",
+  "kind": "read",
+  "description": "Returns account-wide campaign defaults: sender name/email, reply-to, header/footer text, timezone, time/date format, CSV delimiter, URL obfuscation, IP anonymization, mirror link, Apple MPP/bot open exclusion, notification flags.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/settings/default-settings"
+  },
+  "output": {
+   "from_name": "from_name",
+   "email": "email",
+   "reply_to": "reply_to",
+   "timezone": "timezone",
+   "is_sender_active": "is_sender_active"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c081335"
+   ],
+   "ui_path": "Campaigns > Settings > Default settings",
+   "mark": "email_campaigns.default_settings_page",
+   "replay": "bin/brevo run returned 200 with sender ACME and is_sender_active true (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response from_name, email, reply_to, timezone America/Sao_Paulo, is_sender_active true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.update_default_settings",
+  "name": "Update default campaign settings",
+  "kind": "write",
+  "description": "Saves the whole default-settings object (same shape as get_default_settings). Fails with error SENDER_NOT_ACTIVE if the default sender is not active.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "settings": {
+     "type": "object",
+     "description": "Full object as returned by get_default_settings, with edits"
+    }
+   },
+   "required": [
+    "settings"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://marketing-common-api.brevo.com/settings/default-settings",
+   "body": "{{settings}}",
+   "bodyType": "json"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Campaigns > Settings > Default settings > Save",
+   "source": "templates_frontend webpack module 19357 (DefaultSettings): fe.uE(MARKETING_COMMON_API_URL, 'settings/default-settings', {method:'PUT', data})"
+  },
+  "notes": "observed, not executed: changes account-wide defaults (sender, footer, timezone) shared with other agents' areas"
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_marketing_statistics",
+  "name": "Get marketing campaign statistics",
+  "kind": "read",
+  "description": "Statistics page (Marketing > Statistics): per-campaign stats and period totals for sent campaigns in a date range. Omit campaignType for the combined summary; email or sms for the per-channel tables.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "startDate": {
+     "type": "string",
+     "description": "YYYY-MM-DD"
+    },
+    "endDate": {
+     "type": "string",
+     "description": "YYYY-MM-DD"
+    },
+    "page": {
+     "type": "integer"
+    },
+    "pageSize": {
+     "type": "integer"
+    },
+    "sortBy": {
+     "type": "string",
+     "description": "e.g. sendDate"
+    },
+    "sortOrder": {
+     "type": "string",
+     "enum": [
+      "asc",
+      "desc"
+     ]
+    },
+    "campaignType": {
+     "type": "string",
+     "enum": [
+      "email",
+      "sms"
+     ]
+    }
+   },
+   "required": [
+    "startDate",
+    "endDate"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-report-statistics.brevo.com/campaigns/statistics",
+   "query": {
+    "startDate": "{{startDate}}",
+    "endDate": "{{endDate}}",
+    "page": "{{page}}",
+    "pageSize": "{{pageSize}}",
+    "sortBy": "{{sortBy}}",
+    "sortOrder": "{{sortOrder}}",
+    "campaignType": "{{campaignType}}"
+   }
+  },
+  "output": {
+   "campaigns": "data",
+   "total": "total",
+   "source": "source"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c092886",
+    "c092887",
+    "c092888"
+   ],
+   "ui_path": "Marketing > Statistics",
+   "mark": "email_campaigns.marketing_statistics_page2",
+   "replay": "bin/brevo run with range 2025-06-01..2026-12-02 returned 200 with the expected shape; no sent campaigns in range (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "startDate 2026-11-01, endDate 2026-12-31, page 1, pageSize 10, sortBy sendDate, sortOrder desc, campaignType email",
+   "confirmed_by": "200 with data [] and a totals object (total_sent 0 etc.)",
+   "error": "",
+   "diagnosis": "Empty data (no real sends in the account), so item shape not confirmed",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_campaign_calendar",
+  "name": "Get campaign send-date calendar",
+  "kind": "read",
+  "description": "Dates in a range on which campaigns were sent; used to highlight days in the Statistics date picker.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "startDate": {
+     "type": "string"
+    },
+    "endDate": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "startDate",
+    "endDate"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-report-statistics.brevo.com/campaigns/calendar",
+   "query": {
+    "startDate": "{{startDate}}",
+    "endDate": "{{endDate}}"
+   }
+  },
+  "output": {
+   "dates": "dates"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c092885"
+   ],
+   "ui_path": "Marketing > Statistics (date picker)",
+   "mark": "email_campaigns.marketing_statistics_page2",
+   "replay": "bin/brevo run with range 2025-06-01..2026-12-02 returned 200 with the expected shape; no sent campaigns in range (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "startDate 2026-11-01, endDate 2026-12-31",
+   "confirmed_by": "200 {dates:[]}",
+   "error": "",
+   "diagnosis": "Empty result: no sent campaigns in range, only the call path is confirmed",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.export_marketing_statistics_csv",
+  "name": "Export email campaign statistics (CSV)",
+  "kind": "read",
+  "description": "Downloads the email-campaign statistics table for a date range as a semicolon-separated CSV (attachment data.csv).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "startDate": {
+     "type": "string"
+    },
+    "endDate": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "startDate",
+    "endDate"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-report-statistics.brevo.com/campaigns/email/csv",
+   "query": {
+    "startDate": "{{startDate}}",
+    "endDate": "{{endDate}}"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c094883"
+   ],
+   "ui_path": "Marketing > Statistics > Email campaigns > Export (.csv file)",
+   "mark": "email_campaigns.export_statistics_csv",
+   "replay": "bin/brevo run with range 2025-06-01..2026-12-02 returned 200 with the expected shape; no sent campaigns in range (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "startDate 2026-11-01, endDate 2026-12-31",
+   "confirmed_by": "200 with CSV text body: header row 'Campaign ID;Campaign Name;...;Complaints rate', no data rows",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_upgrade_flags",
+  "name": "Get folder/tag upgrade flags",
+  "kind": "read",
+  "description": "Whether the campaign listing must show the upgrade dialog instead of folder and tag features (both true on the Free plan).",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://marketing-common-api.brevo.com/client/upgrade-flags"
+  },
+  "output": {
+   "show_tag_upgrade": "show_tag_upgrade",
+   "show_folder_upgrade": "show_folder_upgrade"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c098261"
+   ],
+   "ui_path": "Campaigns > Email (listing load)",
+   "mark": "email_campaigns.listing_folders_tags",
+   "replay": "bin/brevo run returned the expected status and shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response show_tag_upgrade true, show_folder_upgrade true",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_folders",
+  "name": "List campaign folders",
+  "kind": "read",
+  "description": "Folder tree used by the campaign listing. Returns 204 with an empty body when the account has no folders.",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://folder-engine.brevo.com/folders/layers"
+  },
+  "output": {
+   "folders": "folders"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c098178"
+   ],
+   "ui_path": "Campaigns > Email (listing load)",
+   "mark": "email_campaigns.listing_folders_tags",
+   "replay": "bin/brevo run returned the expected status and shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "run with {}",
+   "confirmed_by": "204 with empty body, consistent with get_upgrade_flags show_folder_upgrade true (no campaign folders on Free plan)",
+   "error": "",
+   "diagnosis": "Empty result: no folders exist, so only the call path is confirmed, not the item shape",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_tags",
+  "name": "List campaign tags",
+  "kind": "read",
+  "description": "Tag groups available for tagging campaigns (empty array when none).",
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://tag-engine.brevo.com/tags"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c098180"
+   ],
+   "ui_path": "Campaigns > Email (listing load, tag filter)",
+   "mark": "email_campaigns.listing_folders_tags",
+   "replay": "bin/brevo run returned the expected status and shape (2026-12-02)"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run with {}",
+   "confirmed_by": "response [] consistent with get_upgrade_flags show_tag_upgrade true (no campaign tags)",
+   "error": "",
+   "diagnosis": "Empty result: only the call path is confirmed, not the item shape",
+   "ts": "2026-12-03T01:02:35+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.list_tags_paged",
+  "name": "List tags (paged)",
+  "kind": "read",
+  "description": "Paged tag list used by the tag filter.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer"
+    },
+    "offset": {
+     "type": "integer"
+    }
+   }
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://tag-engine.brevo.com/v2/tags",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}"
+   }
+  },
+  "output": {
+   "items": "items",
+   "total": "total"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c098319"
+   ],
+   "ui_path": "Campaigns > Email (listing load)",
+   "mark": "email_campaigns.listing_folders_tags",
+   "replay": "bin/brevo run returned the expected status and shape (2026-12-02)"
+  },
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "limit 20, offset 0",
+   "confirmed_by": "200 {items:[],total:0,offset:0,limit:20}",
+   "error": "",
+   "diagnosis": "Empty result (no tags on Free plan), only the call path is confirmed",
+   "ts": "2026-12-03T01:06:30+00:00",
+   "file": "verification/email_campaigns.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_campaigns_folders",
+  "name": "Get folders of campaigns",
+  "kind": "read",
+  "description": "Folder membership for a set of campaigns (the listing calls it when folders exist).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "string",
+     "description": "Comma-separated campaign ids"
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://folder-engine.brevo.com/folders/get-details",
+   "query": {
+    "service": "email",
+    "type": "campaign",
+    "ids": "{{ids}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "unified-campaign-listing 14500.125b639176232386b205.js (RTK folderAPI/tagsMarketingAPI): getCampaignsFolders url /folders/get-details?service=..&type=..&ids=.."
+  },
+  "notes": "not triggered by the UI on this account (no folders: plan-gated); a direct bin/brevo call with ids=21 returned 200 []"
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.get_campaigns_tags",
+  "name": "Get tags of campaigns",
+  "kind": "read",
+  "description": "Tags linked to a set of campaigns.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "entity_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "entity_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://tag-engine.brevo.com/tags-entity",
+   "body": {
+    "service": "email",
+    "entity_type": "campaign",
+    "entity_ids": "{{entity_ids}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "unified-campaign-listing 14500.125b639176232386b205.js (RTK folderAPI/tagsMarketingAPI): url /tags-entity POST {service|services, entity_type, entity_ids}"
+  },
+  "notes": "not triggered by the UI on this account (no tags: plan-gated); a direct bin/brevo call with entity_ids [\"21\"] returned 200 []"
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.add_to_folder",
+  "name": "Add campaigns to a folder",
+  "kind": "write",
+  "description": "Links campaigns to a folder.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "description": "[{id, service:'email', type:'campaign', path:<folder_id>}]"
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://folder-engine.brevo.com/folders/link",
+   "body": {
+    "ids": "{{ids}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Campaigns > Email > row menu > Add to folder (upgrade dialog)",
+   "mark": "email_campaigns.add_to_folder",
+   "source": "unified-campaign-listing 14500.125b639176232386b205.js (RTK folderAPI/tagsMarketingAPI): addToFolders"
+  },
+  "notes": "plan-gated: upgrade dialog 'Stay organized with folders', plan not named (show_folder_upgrade=true on Free)"
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.remove_from_folder",
+  "name": "Remove campaigns from folder",
+  "kind": "write",
+  "description": "Unlinks campaigns from their folder.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "description": "[{id, service:'email'}]"
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://folder-engine.brevo.com/folders/removelinks",
+   "body": {
+    "ids": "{{ids}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "source": "unified-campaign-listing 14500.125b639176232386b205.js (RTK folderAPI/tagsMarketingAPI): removeFromFolder"
+  },
+  "notes": "plan-gated: folders need an upgrade (plan not named)"
+ },
+ {
+  "area": "Email campaigns",
+  "visibility": "private",
+  "id": "email_campaigns.assign_tags",
+  "name": "Assign tags to campaigns",
+  "kind": "write",
+  "description": "Sets the tag linked to each campaign.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "entity_tags_map": {
+     "type": "array",
+     "description": "[{entity_id:'21', tag_id}]"
+    }
+   },
+   "required": [
+    "entity_tags_map"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://tag-engine.brevo.com/tags/link",
+   "body": {
+    "service": "email",
+    "entity_type": "campaign",
+    "entity_tags_map": "{{entity_tags_map}}"
+   },
+   "bodyType": "json"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Campaigns > Email > row menu > Assign tag (upgrade dialog)",
+   "mark": "email_campaigns.assign_tag",
+   "source": "unified-campaign-listing 14500.125b639176232386b205.js (RTK folderAPI/tagsMarketingAPI): url /tags/link PUT"
+  },
+  "notes": "plan-gated: upgrade dialog 'Stay organized using tags', plan not named (show_tag_upgrade=true on Free)"
+ }
+]

@@ -1,0 +1,3364 @@
+[
+ {
+  "id": "lists_segments.list_lists",
+  "name": "List contact lists",
+  "area": "Lists, folders and segments",
+  "description": "Returns the static contact lists (id, name, contact count, folder id, creation date), optionally only those of one folder or whose name contains a text, paginated and sorted. Use it to find a list id by name. When nothing matches, data is null (not []) and first_id is absent.",
+  "kind": "read",
+  "visibility": "private",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "folder_id": {
+     "type": "integer",
+     "description": "Only lists of this folder (lists_segments.list_folders folders_data.N.folder_id; integer, the same id create_list/move_list take). Omit for all folders.",
+     "example": 42
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Rows per page (UI offers 10/20/50/100).",
+     "example": 20
+    },
+    "page": {
+     "type": "integer",
+     "description": "1-based page number (default 1). The API names this query parameter offset, but it is a page index, not a row offset: limit 2 + page 2 returns rows 3-4.",
+     "example": 1
+    },
+    "sort_key": {
+     "type": "string",
+     "enum": [
+      "name",
+      "id",
+      "list_parent",
+      "count",
+      "entered"
+     ],
+     "description": "Column to sort by.",
+     "example": "entered"
+    },
+    "sort_order": {
+     "type": "string",
+     "enum": [
+      "asc",
+      "desc"
+     ],
+     "example": "desc"
+    },
+    "search_key": {
+     "type": "string",
+     "description": "Filter lists whose name contains this text (the list page search box).",
+     "example": "zz-agent"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "method": "GET",
+   "url": "https://contacts-api-v2.brevo.com/lists/get-lists",
+   "query": {
+    "folder_id": "{{folder_id}}",
+    "search_key": "{{search_key}}",
+    "limit": "{{limit}}",
+    "offset": "{{page}}",
+    "sort_key": "{{sort_key}}",
+    "sort_order": "{{sort_order}}"
+   },
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "lists": "data",
+   "total": "total_count",
+   "first_id": "data.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getLists",
+  "evidence": {
+   "captures": [
+    "c010593",
+    "c012340",
+    "c020683"
+   ],
+   "ui_path": "CRM > Contacts > Lists",
+   "mark": "lists_segments.list_lists",
+   "replay": "list_lists {search_key:zz-agent-lists_segments, sort_key:id, sort_order:asc, limit:50} and {folder_id:\"12\"} -> 200 with the expected lists"
+  },
+  "notes": "data is null (not []) when nothing matches: use (.data.data // []) in jq. isDynamicList=1 marks segment-backed lists. The UI sends folder_id= (empty) for all folders, offset=1 for the first page.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_lists folder_id=46 search_key=zz-verify-lists_segments-a2 limit=20 page=1 sort id asc",
+   "confirmed_by": "returned exactly my 3 fixture lists 47,48,49 with list_parent 46, total_count 3",
+   "error": "",
+   "diagnosis": "first attempt returned executor error 'no session browser at 127.0.0.1:9222' while bin/brevo session said alive; transient, passed on retry",
+   "ts": "2026-12-03T00:43:34+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.list_folders",
+  "name": "List list folders",
+  "description": "Returns every list folder with its id, name and number of lists, plus account-wide totals of static and dynamic lists. Use it to find a folder id.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api-v2.brevo.com/lists/get-folders"
+  },
+  "output": {
+   "folders": "folders_data",
+   "first_folder_id": "folders_data.0.folder_id",
+   "total_list_count": "total_list_count"
+  },
+  "status": "verified",
+  "public_equivalent": "getFolders",
+  "evidence": {
+   "captures": [
+    "c010588",
+    "c014046"
+   ],
+   "ui_path": "CRM > Contacts > Lists > folder dropdown",
+   "mark": "lists_segments.list_lists",
+   "replay": "list_folders {} -> 200, folder 12 present with the renamed name"
+  },
+  "notes": "folders_data[]: {folder_id, folder_name, list_count, is_default}. The default folder is named Client_Folder here (shown as \"Your First Folder\" in the UI).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_folders {} -> 200, folders_data with folder_id/folder_name/list_count; total_list_count 3 before fixtures",
+   "confirmed_by": "response shape plausible; later showed fixture folders 19/20 after create",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:21:21+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.create_folder",
+  "name": "Create a list folder",
+  "description": "Creates an empty folder to group contact lists. Returns the new folder id.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "folder_name": {
+     "type": "string",
+     "description": "Folder name, max 50 characters.",
+     "example": "zz-agent-lists_segments-folder-9"
+    }
+   },
+   "required": [
+    "folder_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/lists/create",
+   "body": {
+    "folder_name": "{{folder_name}}",
+    "is_folder": true
+   }
+  },
+  "output": {
+   "folder_id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": "createFolder",
+  "evidence": {
+   "captures": [
+    "c012339",
+    "c014821"
+   ],
+   "ui_path": "CRM > Contacts > Lists > folder dropdown > Create a new folder",
+   "mark": "lists_segments.create_folder",
+   "replay": "bin/brevo run lists_segments.create_folder {folder_name:zz-agent-lists_segments-folder-r1} -> 201 {folder_id:12}; lists_segments.list_folders listed it"
+  },
+  "notes": "Same endpoint as lists_segments.create_list with is_folder=true. Folders and lists share one id sequence. Body read in-page (recorder did not log it).",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "create_folder {folder_name:zz-verify-lists_segments-folder-1} -> 201 {folder_id:19}; also folder-2 -> 20",
+   "confirmed_by": "list_folders listed folder 19 and 20",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:21:21+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.rename_folder",
+  "name": "Rename a list folder",
+  "description": "Changes the name of an existing list folder.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "folder_id": {
+     "type": "integer",
+     "description": "Folder id (lists_segments.list_folders folders_data.N.folder_id or lists_segments.create_folder folder_id).",
+     "example": 3
+    },
+    "folder_name": {
+     "type": "string",
+     "description": "New name, max 50 characters.",
+     "example": "zz-agent-lists_segments-folder-9b"
+    }
+   },
+   "required": [
+    "folder_id",
+    "folder_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://contacts-api-v2.brevo.com/lists/folder-update",
+   "body": {
+    "folder_id": "{{folder_id}}",
+    "folder_name": "{{folder_name}}"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": "updateFolder",
+  "evidence": {
+   "captures": [
+    "c014045"
+   ],
+   "ui_path": "CRM > Contacts > Lists > folder dropdown > pick folder > Edit folder",
+   "mark": "lists_segments.rename_folder",
+   "replay": "rename_folder {folder_id:12, folder_name:...-folder-r1b} -> 204; list_folders showed the new name"
+  },
+  "notes": "204 No Content on success.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "rename_folder {folder_id:19, folder_name:zz-verify-lists_segments-folder-1b} -> 204",
+   "confirmed_by": "list_folders showed folder 19 named zz-verify-lists_segments-folder-1b",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:21:21+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.create_list",
+  "name": "Create a contact list",
+  "description": "Creates an empty static contact list inside a folder. Returns the new list id.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "List name, max 255 characters.",
+     "example": "zz-agent-lists_segments-list-9"
+    },
+    "folder_id": {
+     "type": "integer",
+     "description": "Folder that will hold the list (lists_segments.list_folders folders_data.N.folder_id).",
+     "example": 5
+    },
+    "folder_name": {
+     "type": "string",
+     "description": "Name of that folder, as the UI sends it (lists_segments.list_folders folders_data.N.folder_name).",
+     "example": "zz-agent-lists_segments-folder-2"
+    }
+   },
+   "required": [
+    "name",
+    "folder_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/lists/create",
+   "body": {
+    "name": "{{name}}",
+    "is_folder": false,
+    "folder_id": "{{folder_id}}",
+    "folder_name": "{{folder_name}}"
+   }
+  },
+  "output": {
+   "list_id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": "createList",
+  "evidence": {
+   "captures": [
+    "c015340",
+    "c065096"
+   ],
+   "ui_path": "CRM > Contacts > Lists > Create a list",
+   "mark": "lists_segments.create_list",
+   "replay": "create_list {name:zz-agent-lists_segments-list-r1, folder_id:12} (no folder_name) -> 201 {list_id:13}; list_folders list_count=1 for folder 12"
+  },
+  "notes": "Returns 201 {id}. folder_name is optional (replay without it worked). The \"Add to list(s) > Add a new list\" shortcut (contacts, segment and list views) uses this same call, then lists_segments.add_contacts_to_lists with the new id (help center: create a new list from a segment).",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "create_list {name:zz-verify-lists_segments-list-1, folder_id:19, folder_name:...} -> 201 {list_id:21}; also list-3 without folder_name -> 22",
+   "confirmed_by": "list_lists {folder_id:'19', search_key:zz-verify-lists_segments} returned lists 21 and 22 with list_parent 19",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:21:47+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.rename_list",
+  "name": "Rename a contact list",
+  "description": "Changes the name of an existing static list.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_id": {
+     "type": "integer",
+     "description": "List id (lists_segments.list_lists data.N.id).",
+     "example": 6
+    },
+    "list_name": {
+     "type": "string",
+     "description": "New name, max 255 characters.",
+     "example": "zz-agent-lists_segments-list-9b"
+    }
+   },
+   "required": [
+    "list_id",
+    "list_name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://contacts-api-v2.brevo.com/lists/update",
+   "body": {
+    "list_id": "{{list_id}}",
+    "list_name": "{{list_name}}"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": "updateList",
+  "evidence": {
+   "captures": [
+    "c016911"
+   ],
+   "ui_path": "CRM > Contacts > Lists > row menu > Rename (also list page > Rename list)",
+   "mark": "lists_segments.rename_list",
+   "replay": "rename_list {list_id:13, list_name:...-list-r1b} -> 204; list_lists search showed the new name"
+  },
+  "notes": "204 No Content. Same endpoint as lists_segments.move_list with a different field.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "rename_list {list_id:21, list_name:zz-verify-lists_segments-list-1b} -> 204",
+   "confirmed_by": "list_lists search returned list 21 named zz-verify-lists_segments-list-1b",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:21:47+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.duplicate_list",
+  "name": "Duplicate a contact list",
+  "description": "Copies a static list (with its contacts) into a new list in the chosen folder. Returns the new list id.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "source_list": {
+     "type": "integer",
+     "description": "Id of the list to copy (lists_segments.list_lists data.N.id).",
+     "example": 6
+    },
+    "list_name": {
+     "type": "string",
+     "description": "Name of the copy (UI default: \"Duplicado de <name>\").",
+     "example": "zz-agent-lists_segments-dup-9"
+    },
+    "folder_id": {
+     "type": "integer",
+     "description": "Destination folder id (lists_segments.list_folders).",
+     "example": 5
+    }
+   },
+   "required": [
+    "source_list",
+    "list_name",
+    "folder_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/lists/duplicate",
+   "body": {
+    "source_list": "{{source_list}}",
+    "list_name": "{{list_name}}",
+    "folder_id": "{{folder_id}}"
+   }
+  },
+  "output": {
+   "list_id": "id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c017418"
+   ],
+   "ui_path": "CRM > Contacts > Lists > row menu > Duplicate",
+   "mark": "lists_segments.duplicate_list",
+   "replay": "duplicate_list {source_list:6, list_name:...-dup-r1, folder_id:5} -> 201 {list_id:14}; list_lists showed list 14 with count 3 (same contacts as list 6)"
+  },
+  "notes": "201 {id}. The copy of the contacts may finish asynchronously; the list page did not show the new list until reloaded.",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "duplicate_list {source_list:21, list_name:zz-verify-lists_segments-dup-1, folder_id:19} -> 201 {list_id:23}",
+   "confirmed_by": "list_lists folder 19 showed list 23 with count 2; count_list_contacts list 23 = 2 (same contacts as source)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:24:05+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.move_list",
+  "name": "Move a list to another folder",
+  "description": "Moves a static list into a different folder.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_id": {
+     "type": "integer",
+     "description": "List id (lists_segments.list_lists data.N.id).",
+     "example": 8
+    },
+    "folder_id": {
+     "type": "integer",
+     "description": "Destination folder id (lists_segments.list_folders).",
+     "example": 3
+    }
+   },
+   "required": [
+    "list_id",
+    "folder_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://contacts-api-v2.brevo.com/lists/update",
+   "body": {
+    "list_id": "{{list_id}}",
+    "folder_id": "{{folder_id}}"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": "updateList",
+  "evidence": {
+   "captures": [
+    "c019808"
+   ],
+   "ui_path": "CRM > Contacts > Lists > row menu > Move",
+   "mark": "lists_segments.move_list",
+   "replay": "move_list {list_id:14, folder_id:12} -> 204; list_lists {folder_id:\"12\"} returned list 14 with list_parent 12"
+  },
+  "notes": "204 No Content.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "move_list {list_id:23, folder_id:20} -> 204",
+   "confirmed_by": "list_lists {folder_id:'20'} returned list 23 with list_parent 20",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:24:25+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.recalculate_list_counts",
+  "name": "Recalculate list contact counts",
+  "description": "Asks Brevo to recount the contacts of every list (the \"Recalculate now\" button on the Lists page). Use when list counts look stale.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api-v2.brevo.com/lists/list-count-sync",
+   "body": {}
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c020364"
+   ],
+   "ui_path": "CRM > Contacts > Lists > Recalculate now",
+   "mark": "lists_segments.recalculate_list_counts",
+   "replay": "recalculate_list_counts {} -> 200; list counts then reported 3 for lists 6 and 14"
+  },
+  "notes": "200 with an empty body; the recount runs in the background and leaves no timestamp or job anywhere. Its effect is only visible when counts were stale beforehand (list_lists count), and no read reports that a recount happened, so replays (200, counts already right) could not confirm it: status stays captured. Harmless to call.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "after removing contacts from fixture lists (list 21 still listed count 2), recalculate_list_counts {} -> 200 empty body",
+   "confirmed_by": "8s later list_lists search zz-verify-lists_segments showed list 21 count 0, 22 count 0, 23 count 1 (matching real membership); count_list_contacts 21 then 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:28:37+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.list_lists_and_segments",
+  "name": "List all folders, lists and segments",
+  "description": "One call returning every list folder, every static list (with folder name and count) and every saved segment with segment categories. Use it to resolve names to ids across lists and segments.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/contacts/lists_and_segments"
+  },
+  "output": {
+   "folders": "folder",
+   "lists": "list",
+   "segments": "segment",
+   "categories": "category"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c015345",
+    "c024895"
+   ],
+   "ui_path": "CRM > Contacts > Lists (after create) / list page",
+   "mark": "lists_segments.create_list",
+   "replay": "list_lists_and_segments {} -> 200 with folder/list/segment arrays"
+  },
+  "notes": "list[]: {id,name,list_parent (folder id),parent_name,count,entered,is_folder:0}; folder[]: same shape with is_folder:1; category[] are segment folders ({id,name,default}).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_lists_and_segments {} -> 200 with folder/list/segment/category arrays",
+   "confirmed_by": "contained fixture folders 19/20 and lists 21 (parent 19), 22 (parent 19), 23 (parent 20, count 1); category 'My segments'",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:28:37+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.list_lists_by_folder",
+  "name": "List lists grouped by folder",
+  "description": "Returns each folder name with the id and name of its lists, as used by list pickers (segment conditions, add-to-list dialogs).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/lists"
+  },
+  "output": {
+   "groups": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c024949",
+    "c029014"
+   ],
+   "ui_path": "CRM > Contacts > Lists > open a list (list picker)",
+   "mark": "lists_segments.get_list",
+   "replay": "list_lists_by_folder {} -> 200 grouped lists"
+  },
+  "notes": "data[]: {folderName, lists:[{id,name}]}. Read-only helper; no counts.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_lists_by_folder {} -> 200 data[] {folderName, lists[]}",
+   "confirmed_by": "group zz-verify-lists_segments-folder-1b had lists 21,22 and folder-2 had list 23, matching list_lists",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:29:55+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.check_folder_dependencies",
+  "name": "Check automations that use a list or folder",
+  "description": "Lists the automation workflows that depend on a list or folder id; the UI calls it before deleting so it can warn. Use before deleting a list or folder.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "entity_id": {
+     "type": "integer",
+     "description": "List or folder id.",
+     "example": 3
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Max dependencies to return (UI sends 1).",
+     "example": 1
+    }
+   },
+   "required": [
+    "entity_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://automation-engine-http-public.brevo.com/dependency/check/list-folder",
+   "query": {
+    "entity_id": "{{entity_id}}",
+    "limit": "{{limit}}"
+   }
+  },
+  "output": {
+   "dependencies": "data",
+   "total": "totalCount"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c012342",
+    "c014826"
+   ],
+   "ui_path": "CRM > Contacts > Lists > select folder",
+   "mark": "lists_segments.create_folder",
+   "replay": "check_folder_dependencies {entity_id:12, limit:1} -> 200 {data:null,totalCount:0}"
+  },
+  "notes": "data is null and totalCount 0 when nothing depends on it. Only the empty answer has been observed (no automation in this account uses a list or segment), so the shape of a non-empty data array is unknown; treat totalCount > 0 as 'in use, do not delete without asking'.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "check_folder_dependencies entity_id 46 (my fresh folder) limit 1",
+   "confirmed_by": "{data:null,totalCount:0}: expected for a folder no automation uses (documented empty shape)",
+   "error": "",
+   "diagnosis": "only the empty answer can be exercised here",
+   "ts": "2026-12-03T00:56:41+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.list_segment_folders",
+  "name": "List segment folders",
+  "description": "Returns the folders (categories) that group saved segments, with their ids. Use to find a category_id for lists_segments.create_segment.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/folder/listing"
+  },
+  "output": {
+   "folders": "data",
+   "default_folder_id": "data.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c024958",
+    "c028051"
+   ],
+   "ui_path": "CRM > Contacts > Segments > folder dropdown",
+   "mark": "lists_segments.create_segment_folder",
+   "replay": "list_segment_folders {} -> 200 three folders"
+  },
+  "notes": "data[]: {id (24-hex string), name, default}. \"My segments\" is the default folder.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_segment_folders {} -> 200 data[] {id,name,default}",
+   "confirmed_by": "returned 'My segments' (default) and, after creation, the fixture folders 6b10aac8... and 6b10aad8...",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:35:15+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.create_segment_folder",
+  "name": "Create a segment folder",
+  "description": "Creates a folder to organise saved segments. Returns its id.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Folder name.",
+     "example": "zz-agent-lists_segments-segfolder-9"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/folder",
+   "body": {
+    "name": "{{name}}"
+   }
+  },
+  "output": {
+   "folder_id": "data.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c028041"
+   ],
+   "ui_path": "CRM > Contacts > Segments > folder dropdown > Create a new folder",
+   "mark": "lists_segments.create_segment_folder",
+   "replay": "create_segment_folder {name:...-segfolder-r1} -> 201 {folder_id:6b10a053...}; list_segment_folders listed it"
+  },
+  "notes": "201 {data:{id}}; the id is a 24-hex string.",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "create_segment_folder {name:zz-verify-lists_segments-segfolder-1} -> 201 {folder_id:6b10aac871f0fb9ea9ab1242}; also segfolder-2 -> 6b10aad8740acd5f6d79de70",
+   "confirmed_by": "list_segment_folders listed both new folders",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:35:15+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.rename_segment_folder",
+  "name": "Rename a segment folder",
+  "description": "Changes the name of a segment folder.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "folder_id": {
+     "type": "string",
+     "description": "Segment folder id (lists_segments.list_segment_folders data.N.id). A 24-hex string: segment folders are not list folders (list folder ids are integers).",
+     "example": "6b109e31740acd5f6d79de54"
+    },
+    "name": {
+     "type": "string",
+     "description": "New name.",
+     "example": "zz-agent-lists_segments-segfolder-9b"
+    }
+   },
+   "required": [
+    "folder_id",
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://segments-api.brevo.com/segment/folder/{folder_id}",
+   "body": {
+    "name": "{{name}}"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c028503"
+   ],
+   "ui_path": "CRM > Contacts > Segments > folder dropdown > pick folder > Edit folder",
+   "mark": "lists_segments.rename_segment_folder",
+   "replay": "rename_segment_folder {folder_id:6b10a053740acd5f6d79de58, name:...-segfolder-r1b} -> 204; list_segment_folders showed the new name"
+  },
+  "notes": "204 No Content.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "create_segment_folder zz-verify-lists_segments-a2-segfolder (id 6b10be4e4e87e58ab7f7fbfc), then rename_segment_folder to ...-segfolder-renamed",
+   "confirmed_by": "204; list_segment_folders shows id 6b10be4e... with name zz-verify-lists_segments-a2-segfolder-renamed",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:57:07+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.list_segments",
+  "name": "List segments",
+  "description": "Returns saved segments (dynamic contact groups defined by conditions), paginated and sorted. Use to find a segment id.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "page": {
+     "type": "integer",
+     "description": "1-based page.",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Rows per page.",
+     "example": 20
+    },
+    "sort_key": {
+     "type": "string",
+     "description": "Sort column (UI default updated).",
+     "example": "updated"
+    },
+    "sort_order": {
+     "type": "string",
+     "enum": [
+      "asc",
+      "desc"
+     ],
+     "example": "desc"
+    },
+    "category": {
+     "type": "string",
+     "description": "Only segments of this segment folder id (lists_segments.list_segment_folders).",
+     "example": "6b109e31740acd5f6d79de54"
+    },
+    "search_text": {
+     "type": "string",
+     "description": "Only segments whose name contains this text (the Segments page search box).",
+     "example": "zz-agent"
+    }
+   },
+   "required": [
+    "page",
+    "limit"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/listing",
+   "query": {
+    "category": "{{category}}",
+    "page": "{{page}}",
+    "limit": "{{limit}}",
+    "search_text": "{{search_text}}",
+    "sort_key": "{{sort_key}}",
+    "sort_order": "{{sort_order}}"
+   }
+  },
+  "output": {
+   "segments": "data",
+   "total": "metadata.page.totalCount",
+   "first_id": "data.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getSegments",
+  "evidence": {
+   "captures": [
+    "c026986",
+    "c028052",
+    "c059822"
+   ],
+   "ui_path": "CRM > Contacts > Segments",
+   "mark": "lists_segments.list_segments",
+   "replay": "list_segments {page:1,limit:20,sort_key:updated,sort_order:desc} -> segment 1; {category:6b109e31...} -> only that folder; {search_text:\"seg-s1\"} -> total 1, {search_text:\"nomatchxyz\"} -> total 0"
+  },
+  "notes": "metadata.page: {total,current,pageCount,limit,totalCount}. page and limit are mandatory (422 invalid query parameter: limit / skip without them).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_segments {page:1,limit:20,sort_key:updated,sort_order:desc,search_text:zz-verify-lists_segments} and {page:1,limit:20,category:6b10aac8...} -> 200",
+   "confirmed_by": "both returned exactly fixture segment 6 (total 1), consistent with create_segment",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:37:30+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.preview_segment_count",
+  "name": "Count contacts matching segment conditions",
+  "description": "Counts the contacts that match a set of filter conditions (fe_query) without saving anything; the live counter of the segment editor. Use to preview a segment before creating it.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "fe_query": {
+     "type": "object",
+     "description": "Conditions: {\"or\":[{\"and\":[{\"contact\":{\"field\":\"Email\",\"dataType\":\"email\",\"operator\":\"startsWith\",\"value\":[\"abc\"]},\"isValidated\":true}]}]}. Outer \"or\" of \"and\" groups; field/dataType from lists_segments.list_segment_filter_properties; {} = all contacts.",
+     "example": {
+      "or": [
+       {
+        "and": [
+         {
+          "contact": {
+           "field": "Email",
+           "dataType": "email",
+           "operator": "startsWith",
+           "value": [
+            "zz-agent-lists_segments"
+           ]
+          },
+          "isValidated": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "searchBy": {
+     "type": "string",
+     "description": "Free-text search on top of the conditions; \"\" for none.",
+     "example": ""
+    }
+   },
+   "required": [
+    "fe_query"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/count",
+   "body": {
+    "fe_query": "{{fe_query}}",
+    "searchBy": "{{searchBy}}"
+   }
+  },
+  "output": {
+   "contact_count": "contact_count",
+   "total_count": "total_count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c024959",
+    "c029028"
+   ],
+   "ui_path": "CRM > Contacts > Segments > Create a segment > Add filter",
+   "mark": "lists_segments.preview_segment",
+   "replay": "preview_segment_count {fe_query: List in [14]} -> 200 {contact_count:3,total_count:3}"
+  },
+  "notes": "The UI sends it with content-type text/plain; JSON works too. Operators seen: equals, notEquals, contains, notContains, startsWith, notStartsWith, endsWith, notEndsWith, isEmpty, isNotEmpty (UI labels). List membership: {\"contact\":{\"field\":\"List\",\"dataType\":\"list\",\"operator\":\"in\",\"value\":[<list id>]}}. Sent as application/json by bin/brevo; accepted.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "preview_segment_count with fe_query List in [1 x int] -> {contact_count:1}; Email startsWith zz-verify-lists_segments-1@ -> 1; Email startsWith zz-verify-lists_segments- -> 5",
+   "confirmed_by": "list 23 holds exactly 1 fixture contact (contacts.get_contact 23 list_ids [1 x int]); exactly one contact zz-verify-lists_segments-1@example.com exists; prefix count 5 includes another concurrent agent's zz-verify-lists_segments-early contacts",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:35:15+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.create_segment",
+  "name": "Create a segment",
+  "description": "Saves a set of filter conditions as a named segment (dynamic list) in a segment folder. Returns the numeric segment id.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Segment name, max 50 characters.",
+     "example": "zz-agent-lists_segments-seg-9"
+    },
+    "fe_query": {
+     "type": "object",
+     "description": "Segment conditions. Shape: {\"or\":[{\"and\":[<condition>,...]},...]}; a condition is e.g. {\"contact\":{\"field\":\"Email\",\"dataType\":\"email\",\"operator\":\"startsWith\",\"value\":[\"abc\"]},\"isValidated\":true} or list membership {\"contact\":{\"field\":\"List\",\"dataType\":\"list\",\"operator\":\"in\",\"value\":[<list id>]},\"isValidated\":true}. Fields/dataTypes come from lists_segments.list_segment_filter_properties.",
+     "example": {
+      "or": [
+       {
+        "and": [
+         {
+          "contact": {
+           "field": "Email",
+           "dataType": "email",
+           "operator": "startsWith",
+           "value": [
+            "zz-agent-lists_segments"
+           ]
+          },
+          "isValidated": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "category_id": {
+     "type": "string",
+     "description": "Segment folder id (lists_segments.list_segment_folders data.N.id).",
+     "example": "6b109e31740acd5f6d79de54"
+    },
+    "source": {
+     "type": "string",
+     "description": "UI screen that saved it: \"listing\" (segment editor) ; keep the default.",
+     "example": "listing"
+    }
+   },
+   "required": [
+    "name",
+    "fe_query",
+    "category_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment",
+   "body": {
+    "name": "{{name}}",
+    "fe_query": "{{fe_query}}",
+    "category_id": "{{category_id}}",
+    "source": "{{source}}"
+   }
+  },
+  "output": {
+   "segment_id": "data.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c034913"
+   ],
+   "ui_path": "CRM > Contacts > Segments > Create a segment > Create segment from scratch > Add filter > Save as segment",
+   "mark": "lists_segments.create_segment",
+   "replay": "create_segment {name:...-seg-r1, fe_query Email startsWith zz-agent-lists_segments, category_id:6b10a053..., source:listing} -> 201 {segment_id:3}; list_lists_and_segments showed it"
+  },
+  "notes": "201 {data:{id},message}. Templates on the \"Create a segment\" page (engaged/unengaged/new subscribers...) only prefill fe_query; saving uses this same call. \"Save as new segment\" from an existing segment also lands here.",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "create_segment {name:zz-verify-lists_segments-seg-1, fe_query Email startsWith zz-verify-lists_segments-1@, category_id:6b10aac8... (fixture folder), source:listing} -> 201 {segment_id:6}",
+   "confirmed_by": "list_segments search_text zz-verify-lists_segments -> total 1 segment 6 with category_id 6b10aac8...; list_segments category filter returned it",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:37:30+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.rename_segment",
+  "name": "Rename a segment",
+  "description": "Changes the name of a saved segment.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "segment_id": {
+     "type": "integer",
+     "description": "Segment id (lists_segments.list_segments data.N.id).",
+     "example": 1
+    },
+    "name": {
+     "type": "string",
+     "description": "New name, max 50 characters.",
+     "example": "zz-agent-lists_segments-seg-9b"
+    }
+   },
+   "required": [
+    "segment_id",
+    "name"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://segments-api.brevo.com/segment/{segment_id}",
+   "body": {
+    "name": "{{name}}",
+    "source": "segments"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c039591"
+   ],
+   "ui_path": "CRM > Contacts > Segments > open segment > Rename segment (or row menu > Rename)",
+   "mark": "lists_segments.rename_segment",
+   "replay": "rename_segment {segment_id:3, name:...-seg-r1b} -> 204; list_lists_and_segments showed the new name"
+  },
+  "notes": "204. Same PUT endpoint as update_segment and move_segment; only the fields sent change.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "rename_segment {segment_id:6, name:zz-verify-lists_segments-seg-1b} -> 204",
+   "confirmed_by": "list_lists_and_segments segment 6 name zz-verify-lists_segments-seg-1b",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:37:30+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.update_segment",
+  "name": "Edit segment conditions",
+  "description": "Replaces the filter conditions of a saved segment.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "segment_id": {
+     "type": "integer",
+     "description": "Segment id (lists_segments.list_segments data.N.id).",
+     "example": 1
+    },
+    "fe_query": {
+     "type": "object",
+     "description": "Segment conditions. Shape: {\"or\":[{\"and\":[<condition>,...]},...]}; a condition is e.g. {\"contact\":{\"field\":\"Email\",\"dataType\":\"email\",\"operator\":\"startsWith\",\"value\":[\"abc\"]},\"isValidated\":true} or list membership {\"contact\":{\"field\":\"List\",\"dataType\":\"list\",\"operator\":\"in\",\"value\":[<list id>]},\"isValidated\":true}. Fields/dataTypes come from lists_segments.list_segment_filter_properties.",
+     "example": {
+      "or": [
+       {
+        "and": [
+         {
+          "contact": {
+           "field": "Email",
+           "dataType": "email",
+           "operator": "startsWith",
+           "value": [
+            "zz-agent-lists_segments"
+           ]
+          },
+          "isValidated": true
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "segment_id",
+    "fe_query"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://segments-api.brevo.com/segment/{segment_id}",
+   "body": {
+    "fe_query": "{{fe_query}}",
+    "source": "listing",
+    "object_used": null
+   }
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c041022"
+   ],
+   "ui_path": "CRM > Contacts > Segments > open segment > change filters > Save changes",
+   "mark": "lists_segments.update_segment",
+   "replay": "update_segment {segment_id:3, fe_query: Email startsWith AND List in [6]} -> 204; list_lists_and_segments segment 3 fe_query had both conditions; get_segment_counts -> 2"
+  },
+  "notes": "204. The current definition of a segment is in lists_segments.list_lists_and_segments segment[].fe_query.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "update_segment {segment_id:6, fe_query: Email startsWith zz-verify-lists_segments- AND List in [1 x int]} -> 204",
+   "confirmed_by": "list_lists_and_segments segment 6 fe_query now has both conditions; get_segment_counts -> 1 (contact 23 only)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:37:30+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.move_segment",
+  "name": "Move a segment to another folder",
+  "description": "Moves a saved segment into a different segment folder.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "segment_id": {
+     "type": "integer",
+     "description": "Segment id.",
+     "example": 2
+    },
+    "category_id": {
+     "type": "string",
+     "description": "Destination segment folder id (lists_segments.list_segment_folders).",
+     "example": "6b10a053740acd5f6d79de58"
+    }
+   },
+   "required": [
+    "segment_id",
+    "category_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://segments-api.brevo.com/segment/{segment_id}",
+   "body": {
+    "category_id": "{{category_id}}",
+    "source": "segments"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c042932"
+   ],
+   "ui_path": "CRM > Contacts > Segments > row menu > Move segment",
+   "mark": "lists_segments.move_segment",
+   "replay": "move_segment {segment_id:4, category_id:6b109e31...} -> 204; list_lists_and_segments showed category_name segfolder-1b"
+  },
+  "notes": "204.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "move_segment {segment_id:6, category_id:6b10aad8... (segfolder-2)} -> 204",
+   "confirmed_by": "list_lists_and_segments segment 6 category_id 6b10aad8... category_name zz-verify-lists_segments-segfolder-2; list_segments category filter on that folder returned segment 6",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:38:42+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.duplicate_segment",
+  "name": "Duplicate a segment",
+  "description": "Copies a saved segment (same conditions) under a new name and folder. Returns the new segment with its id.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "segment_id": {
+     "type": "integer",
+     "description": "Segment to copy.",
+     "example": 1
+    },
+    "name": {
+     "type": "string",
+     "description": "Name of the copy (UI default \"Duplicado de <name>\").",
+     "example": "zz-agent-lists_segments-seg-dup9"
+    },
+    "category_id": {
+     "type": "string",
+     "description": "Destination segment folder id.",
+     "example": "6b109e31740acd5f6d79de54"
+    }
+   },
+   "required": [
+    "segment_id",
+    "name",
+    "category_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/duplicate/{segment_id}",
+   "body": {
+    "name": "{{name}}",
+    "category_id": "{{category_id}}"
+   }
+  },
+  "output": {
+   "segment_id": "data.id"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c042005"
+   ],
+   "ui_path": "CRM > Contacts > Segments > row menu > Duplicate",
+   "mark": "lists_segments.duplicate_segment",
+   "replay": "duplicate_segment {segment_id:3, name:...-seg-dup-r1, category_id:6b10a053...} -> 201 {segment_id:4} with the same fe_query"
+  },
+  "notes": "201 {message,data:{id,segmentId,name,category_id,fe_query}}. The new segment count starts \"in_progress\".",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "duplicate_segment {segment_id:6, name:zz-verify-lists_segments-seg-dup-1, category_id:6b10aac8...} -> 201 {segment_id:7} with identical fe_query",
+   "confirmed_by": "list_lists_and_segments listed segment 7 in segfolder-1b",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:38:43+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.refresh_segment_count",
+  "name": "Refresh segment contact counts",
+  "description": "Asks Brevo to recompute the contact count of one or more segments (row menu \"Refresh data\"). Read the result with lists_segments.get_segment_counts.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Segment ids.",
+     "example": [
+      2
+     ]
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/contact/count-refresh",
+   "body": {
+    "ids": "{{ids}}"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c043144"
+   ],
+   "ui_path": "CRM > Contacts > Segments > row menu > Refresh data",
+   "mark": "lists_segments.refresh_segment_count",
+   "replay": "refresh_segment_count {ids:[3,4]} -> 204; get_segment_counts then status computed, count 2"
+  },
+  "notes": "204; runs in the background.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "refresh_segment_count {ids:[1 x int]} -> 204",
+   "confirmed_by": "get_segment_counts before: updated_at 23:36:29, is_manual_refresh_allowed true; 8s after: status computed, updated_at 23:36:57, is_manual_refresh_allowed false, count 1",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:37:30+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.get_segment_counts",
+  "name": "Get segment contact counts",
+  "description": "Returns the latest computed contact count of the given segments with its status (computed / in_progress).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Segment ids.",
+     "example": [
+      1,
+      2
+     ]
+    }
+   },
+   "required": [
+    "ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/contact/get-refreshed-count",
+   "body": {
+    "ids": "{{ids}}"
+   }
+  },
+  "output": {
+   "counts": "data",
+   "first_count": "data.0.count_metadata.count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c042018",
+    "c043179"
+   ],
+   "ui_path": "CRM > Contacts > Segments (polled after duplicate / refresh)",
+   "mark": "lists_segments.refresh_segment_count",
+   "replay": "get_segment_counts {ids:[3,4]} -> 200 count_metadata.count 2 each"
+  },
+  "notes": "data[]: {id, count_metadata:{count,updated_at,status,is_manual_refresh_allowed}}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get_segment_counts {ids:[1 x int]} -> 200 data[1 x int].count_metadata {count:1,status:computed}",
+   "confirmed_by": "count 1 matches preview_segment_count for the same conditions (only contact 23 is in list 23)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:37:30+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.list_list_contacts",
+  "name": "List the contacts of a list",
+  "description": "Returns one page of the contacts that belong to a static list (the list page table). The same call with any other fe_query previews the contacts of a segment.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_id": {
+     "type": "integer",
+     "description": "List id (lists_segments.list_lists).",
+     "example": 6
+    },
+    "page": {
+     "type": "integer",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "example": 20
+    }
+   },
+   "required": [
+    "list_id",
+    "page",
+    "limit"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/query",
+   "body": {
+    "fe_query": {
+     "or": [
+      {
+       "and": [
+        {
+         "contact": {
+          "field": "List",
+          "dataType": "list",
+          "operator": "in",
+          "value": [
+           "{{list_id}}"
+          ]
+         },
+         "isValidated": true
+        }
+       ]
+      }
+     ]
+    },
+    "page": "{{page}}",
+    "limit": "{{limit}}",
+    "force_refresh": true
+   }
+  },
+  "output": {
+   "contacts": "data",
+   "first_id": "data.0.id",
+   "first_email": "data.0.email"
+  },
+  "status": "verified",
+  "public_equivalent": "getContactsFromList",
+  "evidence": {
+   "captures": [
+    "c024977",
+    "c045285"
+   ],
+   "ui_path": "CRM > Contacts > Lists > click a list",
+   "mark": "lists_segments.get_list",
+   "replay": "list_list_contacts {list_id:14,page:1,limit:20} -> 200 data[0].email zz-agent-lists_segments-1@example.com (moved there just before)"
+  },
+  "notes": "data[]: {id,email,attributes,entered,last_modified,blacklisted,subscriptions...}. page and limit are needed (UI: 1 and 20). The UI sends content-type text/plain; JSON is accepted. Add \"searchBy\":\"text\" to search inside the list.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_list_contacts {list_id:21,page:1,limit:20} -> 200",
+   "confirmed_by": "returned exactly the 2 fixture contacts (21, 23) added to list 21",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:23:40+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.count_list_contacts",
+  "name": "Count the contacts of a list",
+  "description": "Returns how many contacts a static list has, using the segment counter of the list page. The counter is cached: after a membership change it can lag for several minutes. For a fresh number after a write, use lists_segments.list_list_contacts or api.get_contact_info.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_id": {
+     "type": "integer",
+     "description": "List id.",
+     "example": 6
+    }
+   },
+   "required": [
+    "list_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/count",
+   "body": {
+    "fe_query": {
+     "or": [
+      {
+       "and": [
+        {
+         "contact": {
+          "field": "List",
+          "dataType": "list",
+          "operator": "in",
+          "value": [
+           "{{list_id}}"
+          ]
+         },
+         "isValidated": true
+        }
+       ]
+      }
+     ]
+    },
+    "searchBy": ""
+   }
+  },
+  "output": {
+   "count": "contact_count",
+   "total_count": "total_count"
+  },
+  "status": "verified",
+  "public_equivalent": "getList",
+  "evidence": {
+   "captures": [
+    "c024959"
+   ],
+   "ui_path": "CRM > Contacts > Lists > click a list (count above the table)",
+   "mark": "lists_segments.get_list",
+   "replay": "count_list_contacts {list_id:6} -> contact_count 1 and {list_id:14} -> 0, matching public getContactInfo listIds after the replays"
+  },
+  "notes": "Returns {contact_count,total_count}. The list page also calls /segment/paginated_count with the same body, but that one answers {cache_ready:false,count:0} until a /segment/query with the same fe_query has run (lists_segments.list_list_contacts), so it is not used here. Stale cache seen by a verifier: after removing a contact from a list, contact_count kept the old value for at least 3 minutes (right ~15 minutes later) while list_list_contacts and list_lists were already right.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "count_list_contacts list_id=47 after adding 3 fixture contacts",
+   "confirmed_by": "contact_count 3 total_count 3, matches the 3 contacts api.get_contact_info shows in list 47",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:45:59+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.add_contacts_to_lists",
+  "name": "Add contacts to lists",
+  "description": "Adds selected contacts to one or more static lists (bulk action \"Add to list(s)\").",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact ids (contacts.list_contacts / lists_segments.list_list_contacts data.N.id).",
+     "example": [
+      6,
+      7
+     ]
+    },
+    "link_list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Destination list ids (lists_segments.list_lists).",
+     "example": [
+      6
+     ]
+    }
+   },
+   "required": [
+    "ids",
+    "link_list_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions/list",
+   "body": {
+    "action": "ADD_TO_LIST",
+    "is_all_selected": false,
+    "is_anonymous_selected": false,
+    "is_conversation_anonymous_contact_selected": false,
+    "is_wonderpush_anonymous_contact_selected": false,
+    "ids": "{{ids}}",
+    "link_list_ids": "{{link_list_ids}}",
+    "fe_query": {},
+    "searchBy": "",
+    "sourceId": null,
+    "sourceType": null
+   }
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": "addContactToList",
+  "evidence": {
+   "captures": [
+    "c031231"
+   ],
+   "ui_path": "CRM > Contacts (or a segment / list view) > select contacts > Add to list(s)",
+   "mark": "lists_segments.add_contacts_to_lists",
+   "replay": "add_contacts_to_lists {ids:[7], link_list_ids:[13]} -> 200 dispatched; 4 s later public getContactInfo listIds [13]"
+  },
+  "notes": "Asynchronous: returns {\"message\":\"Process dispatched successfully\"}; membership shows a few seconds later. With is_all_selected=true the UI sends the current fe_query/searchBy instead of ids (all contacts matching the filter). Returns only {message:'Process dispatched successfully'}: no job id, nothing to poll. Wait ~8-10 s (8 s was enough in tests; 4 s sometimes too short), then confirm with api.get_contact_info listIds or lists_segments.list_list_contacts. Do not confirm with count_list_contacts: its counter is cached for minutes.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "add contacts 41,42,43 (my fixtures) to lists [2 x int]",
+   "confirmed_by": "after 10 s api.get_contact_info: all three listIds [2 x int]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:44:33+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.move_contacts_to_list",
+  "name": "Move contacts from one list to another",
+  "description": "Adds selected contacts of a list to other list(s) and removes them from the source list (Add to list(s) with \"also remove from this list\" ticked).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact ids (contacts.list_contacts / lists_segments.list_list_contacts data.N.id).",
+     "example": [
+      6,
+      7
+     ]
+    },
+    "link_list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Destination list ids.",
+     "example": [
+      13
+     ]
+    },
+    "source_list": {
+     "type": "integer",
+     "description": "List the contacts are taken out of.",
+     "example": 14
+    }
+   },
+   "required": [
+    "ids",
+    "link_list_ids",
+    "source_list"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions/list",
+   "body": {
+    "action": "MOVE_TO_LIST",
+    "is_all_selected": false,
+    "is_anonymous_selected": false,
+    "is_conversation_anonymous_contact_selected": false,
+    "is_wonderpush_anonymous_contact_selected": false,
+    "ids": "{{ids}}",
+    "link_list_ids": "{{link_list_ids}}",
+    "fe_query": {
+     "or": [
+      {
+       "and": [
+        {
+         "contact": {
+          "field": "List",
+          "dataType": "list",
+          "operator": "in",
+          "value": [
+           "{{source_list}}"
+          ]
+         },
+         "isValidated": true
+        }
+       ]
+      }
+     ]
+    },
+    "searchBy": "",
+    "source_list": "{{source_list}}",
+    "sourceId": "{{source_list}}",
+    "sourceType": "list"
+   }
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c047447"
+   ],
+   "ui_path": "CRM > Contacts > Lists > open list > select contacts > Add to list(s) > tick \"Also remove the contacts from list X\"",
+   "mark": "lists_segments.move_contacts_to_list",
+   "replay": "move_contacts_to_list {ids:[6], link_list_ids:[14], source_list:13} -> 200; getContactInfo listIds went [6,13] -> [6,14]"
+  },
+  "notes": "Asynchronous (\"Process dispatched successfully\"). Returns only {message:'Process dispatched successfully'}: no job id, nothing to poll. Wait ~8-10 s (8 s was enough in tests; 4 s sometimes too short), then confirm with api.get_contact_info listIds or lists_segments.list_list_contacts. Do not confirm with count_list_contacts: its counter is cached for minutes.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "move_contacts_to_list ids [1 x int] source_list 47 -> link_list_ids [1 x int] (contact 43 was in [2 x int])",
+   "confirmed_by": "api.get_contact_info 43 listIds [2 x int] and list_list_contacts {list_id:49} shows contact 43",
+   "error": "",
+   "diagnosis": "Effect was NOT visible after 10 s nor 30 s (still [2 x int]); visible after ~75 s (modifiedAt ~50 s after the call). The 8-10 s wait in notes is too optimistic under load; poll up to ~2 min.",
+   "ts": "2026-12-03T00:53:50+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.remove_contacts_from_list",
+  "name": "Remove contacts from a list",
+  "description": "Takes selected contacts out of one static list; the contacts themselves are kept.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact ids (contacts.list_contacts / lists_segments.list_list_contacts data.N.id).",
+     "example": [
+      6,
+      7
+     ]
+    },
+    "list_id": {
+     "type": "integer",
+     "description": "List to remove them from.",
+     "example": 14
+    }
+   },
+   "required": [
+    "ids",
+    "list_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions/list",
+   "body": {
+    "action": "DELETE_FROM_LIST",
+    "is_all_selected": false,
+    "ids": "{{ids}}",
+    "fe_query": {
+     "or": [
+      {
+       "and": [
+        {
+         "contact": {
+          "field": "List",
+          "dataType": "list",
+          "operator": "in",
+          "value": [
+           "{{list_id}}"
+          ]
+         },
+         "isValidated": true
+        }
+       ]
+      }
+     ]
+    },
+    "searchBy": "",
+    "unlink_list_ids": [
+     "{{list_id}}"
+    ]
+   }
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": "removeContactFromList",
+  "evidence": {
+   "captures": [
+    "c045319"
+   ],
+   "ui_path": "CRM > Contacts > Lists > open list > select contacts > More actions > Remove from list(s) > Remove only from this list",
+   "mark": "lists_segments.remove_contacts_from_list",
+   "replay": "remove_contacts_from_list {ids:[7], list_id:13} -> 200; getContactInfo listIds [13] -> []"
+  },
+  "notes": "Asynchronous. Verified in the UI run: contact 8 left list 14 and stayed in list 6. Returns only {message:'Process dispatched successfully'}: no job id, nothing to poll. Wait ~8-10 s (8 s was enough in tests; 4 s sometimes too short), then confirm with api.get_contact_info listIds or lists_segments.list_list_contacts. Do not confirm with count_list_contacts: its counter is cached for minutes.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "remove_contacts_from_list ids [1 x int] list_id 48 (contact 42 was in [2 x int])",
+   "confirmed_by": "api.get_contact_info 42 listIds [1 x int] after 12 s (stayed in 47)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:54:12+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.remove_contacts_from_all_lists",
+  "name": "Remove contacts from all lists",
+  "description": "Takes selected contacts out of every static list they belong to; the contacts themselves are kept.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact ids (contacts.list_contacts / lists_segments.list_list_contacts data.N.id).",
+     "example": [
+      6,
+      7
+     ]
+    },
+    "list_id": {
+     "type": "integer",
+     "description": "List currently open in the UI (sent as the filter context).",
+     "example": 14
+    },
+    "all_list_ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Ids of ALL lists of the account (the UI sends every list id it knows, from lists_segments.list_lists_and_segments list[].id). Only lists given here are unlinked.",
+     "example": [
+      2,
+      4,
+      6,
+      13,
+      14
+     ]
+    }
+   },
+   "required": [
+    "ids",
+    "list_id",
+    "all_list_ids"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions/list",
+   "body": {
+    "action": "DELETE_FROM_ALL_LIST",
+    "is_all_selected": false,
+    "ids": "{{ids}}",
+    "fe_query": {
+     "or": [
+      {
+       "and": [
+        {
+         "contact": {
+          "field": "List",
+          "dataType": "list",
+          "operator": "in",
+          "value": [
+           "{{list_id}}"
+          ]
+         },
+         "isValidated": true
+        }
+       ]
+      }
+     ]
+    },
+    "searchBy": "",
+    "unlink_list_ids": "{{all_list_ids}}"
+   }
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": "removeContactFromList",
+  "evidence": {
+   "captures": [
+    "c045835"
+   ],
+   "ui_path": "CRM > Contacts > Lists > open list > select contacts > More actions > Remove from list(s) > Remove them from all your lists",
+   "mark": "lists_segments.remove_contacts_from_all_lists",
+   "replay": "remove_contacts_from_all_lists {ids:[6], list_id:14, all_list_ids:[6,8,13,14]} -> 200; getContactInfo listIds [6,14] -> []"
+  },
+  "notes": "Asynchronous. Verified in the UI run: contact 7 then had listIds [] (public getContactInfo). Returns only {message:'Process dispatched successfully'}: no job id, nothing to poll. Wait ~8-10 s (8 s was enough in tests; 4 s sometimes too short), then confirm with api.get_contact_info listIds or lists_segments.list_list_contacts. Do not confirm with count_list_contacts: its counter is cached for minutes.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "remove_contacts_from_all_lists ids [1 x int] list_id 47 all_list_ids [3 x int] (only my lists; contact 41 was in [1 x int])",
+   "confirmed_by": "api.get_contact_info 41 listIds [] after 12 s",
+   "error": "",
+   "diagnosis": "weak-ish test: contact was in one list at that moment (multi-list removal not exercised here; contact 43 still holds 2 lists for the next test)",
+   "ts": "2026-12-03T00:55:02+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.split_segment_into_lists",
+  "name": "Split a segment into lists",
+  "description": "Randomly splits the contacts of a segment into several static lists by percentage or count (A/B tests, control groups).",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "type": "object",
+     "description": "Split definition; shape not observed (feature locked on this plan).",
+     "example": {}
+    }
+   },
+   "required": [
+    "body"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/split",
+   "body": "{{body}}"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "CRM > Contacts > Segments > row menu > Split into lists",
+   "mark": "lists_segments.open_split_segment"
+  },
+  "notes": "plan-gated: Professional (the menu opens an \"Upgrade to Professional\" dialog). Endpoint from the contacts web bundle: splitSegmentIntoLists = POST /segment/split on the segments API; body shape unknown.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (status inferred)",
+   "ts": "2026-12-02T23:42:45+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.delete_list",
+  "name": "Delete a contact list",
+  "description": "Deletes a static list. The contacts in it are kept.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_id": {
+     "type": "integer",
+     "description": "List id (lists_segments.list_lists).",
+     "example": 13
+    }
+   },
+   "required": [
+    "list_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://contacts-api-v2.brevo.com/lists/{list_id}"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteList",
+  "evidence": {
+   "captures": [
+    "c057600"
+   ],
+   "ui_path": "CRM > Contacts > Lists > row menu > Delete list",
+   "mark": "lists_segments.delete_list",
+   "replay": "delete_list {list_id:13} --yes -> 204; list_lists {folder_id:\"12\"} then returned only list 14"
+  },
+  "notes": "204. The UI first calls lists_segments.check_list_dependencies to warn about automations using the list.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "delete_list {list_id:22 (fixture)} --yes -> 204",
+   "confirmed_by": "list_lists {folder_id:'19'} then returned only list 21 (22 gone)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:47:14+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.delete_folder",
+  "name": "Delete a list folder and its lists",
+  "description": "Deletes a list folder together with every list inside it. Contacts are kept.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "folder_id": {
+     "type": "integer",
+     "description": "Folder id (lists_segments.list_folders).",
+     "example": 12
+    }
+   },
+   "required": [
+    "folder_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://contacts-api-v2.brevo.com/lists/folder/{folder_id}"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteFolder",
+  "evidence": {
+   "captures": [
+    "c058511"
+   ],
+   "ui_path": "CRM > Contacts > Lists > folder dropdown > pick folder > Delete folder > tick \"I am sure\" > Delete folder and lists",
+   "mark": "lists_segments.delete_folder",
+   "replay": "delete_folder {folder_id:12} --yes -> 204; folder 12 gone from list_folders and its list 14 gone from list_lists"
+  },
+  "notes": "204. Also deletes the lists in the folder. The UI checks lists_segments.check_folder_dependencies first.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "delete_folder {folder_id:20 (fixture, holding list 23)} --yes -> 204; also folder 19 (holding list 21) -> 204",
+   "confirmed_by": "list_folders no longer has 19/20; list_lists (all) no longer has lists 21/23 (lists in the folders deleted too)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:47:14+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.check_list_dependencies",
+  "name": "Check automations that use a list",
+  "description": "Returns the automation workflows that use a list; the UI calls it before deleting the list.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "entity_id": {
+     "type": "integer",
+     "description": "List id.",
+     "example": 6
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Max items (UI sends 10).",
+     "example": 10
+    }
+   },
+   "required": [
+    "entity_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://automation-engine-http-public.brevo.com/dependency/check/list",
+   "query": {
+    "entity_id": "{{entity_id}}",
+    "limit": "{{limit}}"
+   }
+  },
+  "output": {
+   "dependencies": "data",
+   "total": "totalCount"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c057449"
+   ],
+   "ui_path": "CRM > Contacts > Lists > row menu > Delete list (dialog)",
+   "mark": "lists_segments.open_delete_list",
+   "replay": "check_list_dependencies {entity_id:13,limit:10} -> 200 {data:null,totalCount:0}"
+  },
+  "notes": "data null / totalCount 0 when unused. Only the empty answer has been observed (no automation in this account uses a list or segment), so the shape of a non-empty data array is unknown; treat totalCount > 0 as 'in use, do not delete without asking'.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "check_list_dependencies entity_id 47 (my fresh list) limit 10",
+   "confirmed_by": "{data:null,totalCount:0}: expected for a list no automation uses (documented empty shape)",
+   "error": "",
+   "diagnosis": "only the empty answer can be exercised here",
+   "ts": "2026-12-03T00:56:41+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.check_segment_dependencies",
+  "name": "Check automations that use a segment",
+  "description": "Returns the automation workflows that use a segment; the UI calls it before deleting the segment.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "entity_id": {
+     "type": "integer",
+     "description": "Segment id.",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "example": 10
+    }
+   },
+   "required": [
+    "entity_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://automation-engine-http-public.brevo.com/dependency/check/segment",
+   "query": {
+    "entity_id": "{{entity_id}}",
+    "limit": "{{limit}}"
+   }
+  },
+  "output": {
+   "dependencies": "data",
+   "total": "totalCount"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c059096"
+   ],
+   "ui_path": "CRM > Contacts > Segments > row menu > Delete segment (dialog)",
+   "mark": "lists_segments.open_delete_segment",
+   "replay": "check_segment_dependencies {entity_id:1,limit:10} -> 200 {data:null,totalCount:0}"
+  },
+  "notes": "data null / totalCount 0 when unused. Only the empty answer has been observed (no automation in this account uses a list or segment), so the shape of a non-empty data array is unknown; treat totalCount > 0 as 'in use, do not delete without asking'.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "check_segment_dependencies entity_id 12 (segment I created in my segment folder, filter List in [1 x int]) limit 10",
+   "confirmed_by": "{data:null,totalCount:0}: expected for a fresh segment no automation uses",
+   "error": "",
+   "diagnosis": "only the empty answer can be exercised here",
+   "ts": "2026-12-03T00:57:26+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.delete_segment",
+  "name": "Delete a segment",
+  "description": "Deletes a saved segment. The contacts it matched are kept.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "segment_id": {
+     "type": "integer",
+     "description": "Segment id (lists_segments.list_segments).",
+     "example": 1
+    }
+   },
+   "required": [
+    "segment_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://segments-api.brevo.com/segment/{segment_id}"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c059505"
+   ],
+   "ui_path": "CRM > Contacts > Segments > row menu > Delete segment",
+   "mark": "lists_segments.delete_segment",
+   "replay": "delete_segment {segment_id:4} --yes -> 204; list_segments {category:6b109e31...} then returned only segment 1"
+  },
+  "notes": "204.",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "delete_segment {segment_id:7 (fixture duplicate)} --yes -> 204",
+   "confirmed_by": "list_segments search_text zz-verify-lists_segments then returned only segment 6 (total 1)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:44:23+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.delete_segment_folder",
+  "name": "Delete a segment folder and its segments",
+  "description": "Deletes a segment folder together with every segment inside it.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "folder_id": {
+     "type": "string",
+     "description": "Segment folder id (lists_segments.list_segment_folders). A 24-hex string: segment folders are not list folders (list folder ids are integers).",
+     "example": "6b109e31740acd5f6d79de54"
+    }
+   },
+   "required": [
+    "folder_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "DELETE",
+   "url": "https://segments-api.brevo.com/segment/folder/{folder_id}"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c060120"
+   ],
+   "ui_path": "CRM > Contacts > Segments > folder dropdown > pick folder > Delete folder > tick \"I am sure\" > Delete folder and segments",
+   "mark": "lists_segments.delete_segment_folder",
+   "replay": "delete_segment_folder {folder_id:6b109e31740acd5f6d79de54} --yes -> 204; list_segment_folders left only \"My segments\" and list_segments returned [] (segment 1 inside was deleted too)"
+  },
+  "notes": "204. Segments inside are deleted too (seen: segment 3 disappeared with folder 6b10a053...).",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "delete_segment_folder 6b10be4e4e87e58ab7f7fbfc (my renamed segment folder holding my segment 12) --yes",
+   "confirmed_by": "list_segments category=folder showed segment 12 before; after 204, list_segment_folders no longer has the id and list_segments search_text zz-verify-lists_segments-a2 returns none (segment deleted with folder)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:57:48+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.list_segment_filter_properties",
+  "name": "List segment filter fields",
+  "description": "Returns the contact attributes (field, dataType, category values) that can be used in segment conditions. Use it to build fe_query for create/update/preview segment.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/segment/properties"
+  },
+  "output": {
+   "attributes": "data.attributes"
+  },
+  "status": "verified",
+  "public_equivalent": "getAttributes",
+  "evidence": {
+   "captures": [
+    "c038821"
+   ],
+   "ui_path": "CRM > Contacts > Segments > Create a segment (filter panel)",
+   "mark": "lists_segments.get_segment",
+   "replay": "list_segment_filter_properties {} -> 200 data.attributes (Email, NOME, ...)"
+  },
+  "notes": "data.attributes[]: {field, field_key, dataType (email,text,category,date,list,...), catAttrib for categories}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_segment_filter_properties {} -> 200 data.attributes (26 entries)",
+   "confirmed_by": "contains Email/email, NOME, SOBRENOME, SMS, List/list, Added Date etc., plausible account attributes; Email/email dataType used successfully in segment fe_query later",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:32:58+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.list_segment_event_types",
+  "name": "List events usable in segment conditions",
+  "description": "Returns event sources with their event names and properties (conversations, email, commerce...) that segment conditions can filter on.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/events/unified"
+  },
+  "output": {
+   "sources": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c038818"
+   ],
+   "ui_path": "CRM > Contacts > Segments > Create a segment (filter panel > contact events)",
+   "mark": "lists_segments.get_segment",
+   "replay": "list_segment_event_types {} -> 200 sources (Conversations, ...)"
+  },
+  "notes": "data[]: {source:{name}, events:[{name, properties:[{name,type}]}]}. Companion reads: GET /segment/events/status (enabled event families) and GET /segment/unified_object/paths/contact/associations (deal/company/... attributes).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_segment_event_types {} -> 200 data[] sources with events and properties",
+   "confirmed_by": "Conversations source with conversation_started/ended events and typed properties; plausible",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:41:19+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.list_segment_associations",
+  "name": "List associated objects usable in segment conditions",
+  "description": "Returns the objects associated with contacts (deals, companies, loyalty...) and their attributes, as offered under \"Associated objects\" in the segment filter panel.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/unified_object/paths/contact/associations"
+  },
+  "output": {
+   "associations": "data.associations"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c038820"
+   ],
+   "ui_path": "CRM > Contacts > Segments > Create a segment (filter panel)",
+   "mark": "lists_segments.get_segment",
+   "replay": "list_segment_associations {} -> 200 deal/company associations"
+  },
+  "notes": "data: {object_type:\"contact\", associations:[{object_type, cardinality, singular_label, attributes:[...]}]}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_segment_associations {} -> 200 data {object_type:contact, associations[]}",
+   "confirmed_by": "deal (n-n, with company) association and deal attributes (deal_owner, deal_name, amount...); plausible",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:41:19+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.list_segment_contact_owners",
+  "name": "List contact owners for segment conditions",
+  "description": "Returns the users that can own contacts, for the \"contact owner\" segment condition.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/all-contact-owners"
+  },
+  "output": {
+   "owners": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c038811"
+   ],
+   "ui_path": "CRM > Contacts > Segments > open a segment",
+   "mark": "lists_segments.get_segment",
+   "replay": "list_segment_contact_owners {} -> 200 one owner"
+  },
+  "notes": "data[]: {id, display_name, status}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_segment_contact_owners {} -> 200 data[] {id,display_name,status}",
+   "confirmed_by": "one active owner whose id matches get_segment_settings current_account.id",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:41:19+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.export_list_contacts",
+  "name": "Export the contacts of a list",
+  "description": "Starts a CSV export of contacts of a list (selected ids, or all with is_all_selected) with chosen attributes; the file is prepared in the background.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_id": {
+     "type": "integer",
+     "description": "List id.",
+     "example": 6
+    },
+    "ids": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "description": "Contact ids to export (lists_segments.list_list_contacts). Always required: pass [] together with is_all_selected=true to export the whole list.",
+     "example": [
+      8
+     ]
+    },
+    "is_all_selected": {
+     "type": "boolean",
+     "example": false,
+     "description": "true = export every contact of the list (then ids is []); false or omitted = only ids."
+    },
+    "attributes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Attribute keys to include (lists_segments.list_segment_filter_properties field).",
+     "example": [
+      "NOME",
+      "JOB_TITLE"
+     ]
+    },
+    "send_email_notification": {
+     "type": "boolean",
+     "description": "Email the account user when the file is ready.",
+     "example": false
+    }
+   },
+   "required": [
+    "list_id",
+    "ids",
+    "attributes"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://contacts-api.brevo.com/contact/backend/actions/export",
+   "body": {
+    "action": "EXPORT",
+    "ids": "{{ids}}",
+    "is_all_selected": "{{is_all_selected}}",
+    "fe_query": {
+     "or": [
+      {
+       "and": [
+        {
+         "contact": {
+          "field": "List",
+          "dataType": "list",
+          "operator": "in",
+          "value": [
+           "{{list_id}}"
+          ]
+         },
+         "isValidated": true
+        }
+       ]
+      }
+     ]
+    },
+    "searchBy": "",
+    "attributes": "{{attributes}}",
+    "exportSubscriptionStatus": [
+     "email_marketing"
+    ],
+    "exportInternalMetaData": [
+     "email AS EMAIL",
+     "entered AS ADDED_TIME",
+     "last_modified AS MODIFIED_TIME"
+    ],
+    "delimiter": ",",
+    "sourceId": null,
+    "sourceType": null,
+    "send_email_notification": "{{send_email_notification}}"
+   }
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "verified",
+  "public_equivalent": "requestContactExport",
+  "evidence": {
+   "captures": [
+    "c056216"
+   ],
+   "ui_path": "CRM > Contacts > Lists > open list > select contacts > More actions > Export > Start export",
+   "mark": "lists_segments.export_list_contacts",
+   "replay": "export_list_contacts {list_id:6, ids:[8], attributes:[NOME], send_email_notification:false} -> 200 dispatched; marketing notification-list then showed SEARCH_EXPORT_USERS completed with a CSV link"
+  },
+  "notes": "Returns {\"message\":\"Process dispachted successfully\"} (sic): no job id. The finished file appears in the app notifications (contacts.list_process_notifications, type SEARCH_EXPORT_USERS, with a CSV link) about a minute later, but those entries do not name the list, so a call can only be matched to its file by time; when other exports run at the same time, compare the CSV content. The export page first reads GET https://contacts-api-v2.brevo.com/export/preferences?objectType=contact and, on start, PUTs the same path with the chosen columns (saveExportSettings decides whether they are remembered); this action does not touch those preferences.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "export_list_contacts list_id 48 ids [1 x int] is_all_selected false attributes [EMAIL] send_email_notification false (list 48 held only my contact 43)",
+   "confirmed_by": "contacts.list_process_notifications 15 s later: new SEARCH_EXPORT_USERS entry at 00:55:5x UTC, cs completed, description.link to a .csv, description.pid 48 = my list id (CSV not downloaded)",
+   "error": "",
+   "diagnosis": "catalog notes say notification entries do not name the list; this one carried description.pid = list id, which identifies it",
+   "ts": "2026-12-03T00:56:27+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.get_list_details",
+  "name": "Get list details (legacy)",
+  "description": "Returns one list with its folder (list_parent, parent_name), creation date and its per-list campaign defaults (campaign.0: fromName, fromEmail, replyTo, header, footer, description; the key is absent until they were set once). The only JSON read of those defaults, so use it before and after lists_segments.update_list_settings.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_id": {
+     "type": "integer",
+     "example": 6,
+     "description": "List id (lists_segments.list_lists lists.N.id or lists_segments.create_list output list_id)."
+    }
+   },
+   "required": [
+    "list_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://my.brevo.com/lists/add-attributes?activeTab=transactional#",
+   "method": "POST",
+   "url": "https://my.brevo.com/list/listdetails",
+   "bodyType": "form",
+   "headers": {
+    "x-requested-with": "XMLHttpRequest"
+   },
+   "body": {
+    "list_id": "{{list_id}}"
+   }
+  },
+  "output": {
+   "list": "result.0",
+   "name": "result.0.name",
+   "folder_id": "result.0.list_parent",
+   "campaign": "result.0.campaign.0"
+  },
+  "status": "verified",
+  "public_equivalent": "getList",
+  "evidence": {
+   "captures": [
+    "c021274"
+   ],
+   "ui_path": "CRM > Contacts > Lists > row menu > List settings",
+   "mark": "lists_segments.get_list_settings",
+   "replay": "2026-12-03 repair: bin/brevo run lists_segments.get_list_details {list_id:43} -> 200 result[0].name zz-agent-lists_segments-fix-list-a, list_parent 42; after update_list_settings the same call returned campaign[0] with the new values."
+  },
+  "notes": "Legacy my.brevo.com endpoint; request.origin is a my.brevo.com page URL on purpose (the bare origin redirects to app.brevo.com, which made the fetch cross-origin). No token needed. result is an array with one element; an unknown id gives an empty result.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get_list_details list_id=47 (my fixture)",
+   "confirmed_by": "result[1 x int]: id 47, name zz-verify-lists_segments-a2-list-a, list_parent 46, parent_name of my folder, count 3; matches create_list/create_folder/add_contacts; campaign absent before settings were set (as described)",
+   "error": "",
+   "diagnosis": "executor intermittently answered 'no session browser at 127.0.0.1:9222' (bin/brevo session too) and needed retries; not an action defect",
+   "ts": "2026-12-03T00:51:28+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.get_list_settings_page",
+  "name": "Get list settings page (legacy, with tokens)",
+  "description": "Returns the HTML of a list's legacy settings page. Its only use for an agent: it embeds the fresh anti-CSRF tokens that lists_segments.update_list_settings (addListToken) and the two 'remove contacts ... other lists' actions (usersProcessRequestToken) need. The current campaign defaults are NOT in this HTML (the page fills them by script): read them with lists_segments.get_list_details.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_id": {
+     "type": "integer",
+     "description": "List id (lists_segments.list_lists or create_list output list_id).",
+     "example": 37
+    }
+   },
+   "required": [
+    "list_id"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://my.brevo.com/lists/add-attributes?activeTab=transactional#",
+   "method": "GET",
+   "url": "https://my.brevo.com/lists/settings/id/{list_id}",
+   "headers": {
+    "accept": "text/html,application/xhtml+xml"
+   }
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c153014",
+    "c153715"
+   ],
+   "ui_path": "CRM > Contacts > Lists > row menu > List settings (legacy page my.brevo.com/lists/settings/id/{list_id})",
+   "mark": "page load",
+   "replay": "2026-12-03 repair: bin/brevo run lists_segments.get_list_settings_page {list_id:43} --out p.json; jq -r .data p.json | grep -oE \"addListToken = '[^']+'\" gave a 271-char JWT, and the same for usersProcessRequestToken; both tokens were then accepted by update_list_settings and the two remove actions."
+  },
+  "notes": "Legacy my.brevo.com endpoint; request.origin is a my.brevo.com page URL on purpose (the bare origin redirects to app.brevo.com, which made the fetch cross-origin). Response is HTML (data is a string). Extract: addListToken\\s*=\\s*'([^']+)' and usersProcessRequestToken\\s*=\\s*'([^']+)' (single quotes, e.g. var addListToken = 'eyJ0...'). Shell recipe: bin/brevo run lists_segments.get_list_settings_page '{\"list_id\":43}' --out /tmp/p.json; T=$(jq -r .data /tmp/p.json | grep -oE \"usersProcessRequestToken = '[^']+'\" | cut -d\"'\" -f2). Seen twice out of ~8 calls while other agents used legacy pages: the body was another legacy page (title 'Contact attributes') with no token. If the regex finds nothing, wait 3 s and call again. Use --out or --full: the default output truncates the HTML.",
+  "output": {},
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get_list_settings_page list_id=47 --out page.json; regex-extracted tokens from data HTML",
+   "confirmed_by": "HTML (68 KB, title 'Definições da Lista') contained addListToken (271-char JWT) and usersProcessRequestToken (271 chars); both tokens then accepted by update_list_settings / remove actions (see those lines)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:51:40+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.update_list_settings",
+  "name": "Update list campaign settings",
+  "description": "Sets the per-list defaults used by campaigns sent to the list: from name, from email, reply-to, header, footer and a description (legacy List settings form). Every field is overwritten, so send the current values of the ones you do not change.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_id": {
+     "type": "integer",
+     "example": 6,
+     "description": "List id (lists_segments.list_lists lists.N.id)."
+    },
+    "list_name": {
+     "type": "string",
+     "description": "The list's current name, sent back unchanged (lists_segments.get_list_details output name). Renaming is lists_segments.rename_list.",
+     "example": "zz-agent-lists_segments-list-1b"
+    },
+    "folder_id": {
+     "type": "integer",
+     "description": "The list's current folder id, sent back unchanged (lists_segments.get_list_details output folder_id).",
+     "example": 5
+    },
+    "from_name": {
+     "type": "string",
+     "example": "zz-agent-lists_segments-from",
+     "description": "New value; \"\" clears it. To keep the current value pass lists_segments.get_list_details output campaign.fromName (or \"\" if campaign is absent)."
+    },
+    "from_email": {
+     "type": "string",
+     "description": "New value; \"\" clears it. To keep the current value pass lists_segments.get_list_details output campaign.fromEmail (or \"\" if campaign is absent). Must be a verified sender address of the account, or \"\".",
+     "example": ""
+    },
+    "reply_to": {
+     "type": "string",
+     "example": "zz-agent-lists_segments-1@example.com",
+     "description": "New value; \"\" clears it. To keep the current value pass lists_segments.get_list_details output campaign.replyTo (or \"\" if campaign is absent)."
+    },
+    "header": {
+     "type": "string",
+     "example": "zz-agent header",
+     "description": "New value; \"\" clears it. To keep the current value pass lists_segments.get_list_details output campaign.header (or \"\" if campaign is absent)."
+    },
+    "footer": {
+     "type": "string",
+     "example": "zz-agent footer",
+     "description": "New value; \"\" clears it. To keep the current value pass lists_segments.get_list_details output campaign.footer (or \"\" if campaign is absent)."
+    },
+    "description": {
+     "type": "string",
+     "example": "zz-agent description",
+     "description": "New value; \"\" clears it. To keep the current value pass lists_segments.get_list_details output campaign.description (or \"\" if campaign is absent)."
+    },
+    "token": {
+     "type": "string",
+     "description": "Anti-CSRF JWT addListToken. Fetch it right before the call: run lists_segments.get_list_settings_page with any list id (the token is not tied to the list) and take group 1 of the regex addListToken\\s*=\\s*'([^']+)' from the returned HTML (data). Each page load issues a new token."
+    }
+   },
+   "required": [
+    "list_id",
+    "list_name",
+    "folder_id",
+    "from_name",
+    "from_email",
+    "reply_to",
+    "header",
+    "footer",
+    "description",
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://my.brevo.com/lists/add-attributes?activeTab=transactional#",
+   "method": "POST",
+   "url": "https://my.brevo.com/lists/processrequest",
+   "bodyType": "form",
+   "headers": {
+    "x-requested-with": "XMLHttpRequest"
+   },
+   "body": {
+    "webaction": "LISTNOTIFY",
+    "list_id": "{{list_id}}",
+    "listName": "{{list_name}}",
+    "numberOfChilds": "",
+    "fromName": "{{from_name}}",
+    "fromEmail": "{{from_email}}",
+    "replyTo": "{{reply_to}}",
+    "header": "{{header}}",
+    "footer": "{{footer}}",
+    "description": "{{description}}",
+    "list_parent": "{{folder_id}}",
+    "token": "{{token}}"
+   }
+  },
+  "output": {
+   "result": "result"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c022069"
+   ],
+   "ui_path": "CRM > Contacts > Lists > row menu > List settings > Save",
+   "mark": "lists_segments.update_list_settings",
+   "replay": "2026-12-03 repair: token from get_list_settings_page {list_id:43}, then bin/brevo run lists_segments.update_list_settings {list_id:43, list_name:zz-agent-lists_segments-fix-list-a, folder_id:42, from_name:zz-agent-lists_segments-from-fx, from_email:\"\", reply_to:zz-agent-lists_segments-fx@example.com, header/footer/description zz-agent ... fx, token} -> 200 echo; lists_segments.get_list_details {list_id:43} then returned campaign[0] with exactly those values."
+  },
+  "notes": "Legacy my.brevo.com endpoint; request.origin is a my.brevo.com page URL on purpose (the bare origin redirects to app.brevo.com, which made the fetch cross-origin). Dependency: token from lists_segments.get_list_settings_page (regex in its notes); without a valid token the answer is 200 {status:KO, errorMsg:'Invalid request. Refresh the page...'} (ok:true but nothing changed: check data.result). Success echoes {result:{list_parent,campaign:[{fromName,fromEmail,replyTo,header,footer,description}],name}}. Confirm with lists_segments.get_list_details (campaign). All fields are required because the form overwrites every one of them.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "fresh addListToken from get_list_settings_page {list_id:47}; update_list_settings list 47 (name/folder unchanged) from_name zz-verify-lists_segments-from, from_email '', reply_to zz-verify-lists_segments-a2-1@example.com, header/footer/description zz-verify ...",
+   "confirmed_by": "response echoed result.campaign[1 x int] with the new values; get_list_details {list_id:47} then returned campaign with exactly those values, name and folder 46 unchanged",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:52:05+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.remove_list_contacts_from_other_lists",
+  "name": "Remove this list's contacts from all other lists",
+  "description": "For every contact of the given list, removes the contact from all other lists (List settings > \"Remove contacts from other lists if they are in this list\"). Cannot be undone.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_id": {
+     "type": "integer",
+     "example": 6,
+     "description": "List id (lists_segments.list_lists lists.N.id)."
+    },
+    "token": {
+     "type": "string",
+     "description": "Anti-CSRF JWT usersProcessRequestToken. Fetch it right before the call: run lists_segments.get_list_settings_page with any list id (the token is not tied to the list) and take group 1 of the regex usersProcessRequestToken\\s*=\\s*'([^']+)' from the returned HTML (data). Each page load issues a new token."
+    }
+   },
+   "required": [
+    "list_id",
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://my.brevo.com/lists/add-attributes?activeTab=transactional#",
+   "method": "POST",
+   "url": "https://my.brevo.com/users/processrequest",
+   "bodyType": "form",
+   "headers": {
+    "x-requested-with": "XMLHttpRequest"
+   },
+   "body": {
+    "webaction": "DELUSEROTHER",
+    "listid": "{{list_id}}",
+    "token": "{{token}}"
+   }
+  },
+  "output": {
+   "result": "result"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c053971"
+   ],
+   "ui_path": "CRM > Contacts > Lists > row menu > List settings > Remove contacts from other lists if they are in this list > confirm",
+   "mark": "lists_segments.remove_list_contacts_from_other_lists",
+   "replay": "2026-12-03 repair: contact 36 in lists [43,44]; token from get_list_settings_page {list_id:43}; bin/brevo run lists_segments.remove_list_contacts_from_other_lists {list_id:43, token} --yes -> 200 {result:OK}; 8 s later api.get_contact_info 36 listIds [43]."
+  },
+  "notes": "Legacy my.brevo.com endpoint; request.origin is a my.brevo.com page URL on purpose (the bare origin redirects to app.brevo.com, which made the fetch cross-origin). Dependency: token from lists_segments.get_list_settings_page (regex in its notes); without a valid token: 200 {status:KO, errorMsg:'Invalid request...'} and nothing changes (ok:true, so check data.result == 'OK'). Asynchronous: {result:OK} comes back at once; wait ~8 s, then confirm with api.get_contact_info listIds or lists_segments.list_list_contacts. Example: Contact in lists [43,44], run on list 43 -> listIds [43]. Cannot be undone, and it touches every list the contacts belong to, including lists other people use.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "state before: 41 in [2 x int], 42 in [1 x int], 43 in [2 x int] (control, not in 47). Fresh usersProcessRequestToken from get_list_settings_page {list_id:47}; run on list 47 --yes",
+   "confirmed_by": "data.result OK; 12 s later api.get_contact_info: 41 [1 x int] (removed from 48), 42 [1 x int], control 43 unchanged [2 x int]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:54:37+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.remove_contacts_in_other_lists_from_list",
+  "name": "Remove from a list the contacts that are in other lists",
+  "description": "Removes from the given list every contact that also belongs to another list (List settings > \"Remove contacts from this list if they are in other lists\"). Cannot be undone.",
+  "kind": "destructive",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "list_id": {
+     "type": "integer",
+     "example": 13,
+     "description": "List id (lists_segments.list_lists lists.N.id)."
+    },
+    "token": {
+     "type": "string",
+     "description": "Anti-CSRF JWT usersProcessRequestToken. Fetch it right before the call: run lists_segments.get_list_settings_page with any list id (the token is not tied to the list) and take group 1 of the regex usersProcessRequestToken\\s*=\\s*'([^']+)' from the returned HTML (data). Each page load issues a new token."
+    }
+   },
+   "required": [
+    "list_id",
+    "token"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://my.brevo.com/lists/add-attributes?activeTab=transactional#",
+   "method": "POST",
+   "url": "https://my.brevo.com/users/processrequest",
+   "bodyType": "form",
+   "headers": {
+    "x-requested-with": "XMLHttpRequest"
+   },
+   "body": {
+    "webaction": "DELUSERTHIS",
+    "listid": "{{list_id}}",
+    "token": "{{token}}"
+   }
+  },
+  "output": {
+   "result": "result"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c055069"
+   ],
+   "ui_path": "CRM > Contacts > Lists > row menu > List settings > Remove contacts from this list if they are in other lists > confirm",
+   "mark": "lists_segments.remove_contacts_in_other_lists_from_list",
+   "replay": "2026-12-03 repair: contact 36 in [43,44], contact 37 in [44]; token from get_list_settings_page {list_id:44}; bin/brevo run lists_segments.remove_contacts_in_other_lists_from_list {list_id:44, token} --yes -> 200 {result:OK}; 8 s later api.get_contact_info: 36 -> [43], 37 -> [44]."
+  },
+  "notes": "Legacy my.brevo.com endpoint; request.origin is a my.brevo.com page URL on purpose (the bare origin redirects to app.brevo.com, which made the fetch cross-origin). Dependency: token from lists_segments.get_list_settings_page (regex in its notes); without a valid token: 200 {status:KO, errorMsg:'Invalid request...'} and nothing changes (ok:true, so check data.result == 'OK'). Asynchronous: {result:OK} comes back at once; wait ~8 s, then confirm with api.get_contact_info listIds or lists_segments.list_list_contacts. Example: Contacts A in [43,44] and B in [44] only, run on list 44 -> A [43], B [44]. Cannot be undone, and it touches every list the contacts belong to, including lists other people use.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "state before: list 49 holds 42 (only in [1 x int]) and 43 (in [2 x int]). Fresh usersProcessRequestToken from get_list_settings_page {list_id:49}; run on list 49 --yes",
+   "confirmed_by": "data.result OK; 12 s later api.get_contact_info: 43 [1 x int] (removed from 49 because it is in another list), 42 still [1 x int]",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T00:55:49+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.get_unengaged_definition",
+  "name": "Get the unengaged contacts definition",
+  "description": "Returns the conditions (fe_query) that define the account's \"Unengaged contacts\" segment, used to exclude unengaged contacts from campaigns.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/unengaged"
+  },
+  "output": {
+   "fe_query": "data.fe_query"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c066122"
+   ],
+   "ui_path": "Settings > Contacts > Unengaged contacts (app.brevo.com/contact/settings/unengaged-segment)",
+   "mark": "lists_segments.get_unengaged_settings",
+   "replay": "get_unengaged_definition {} -> 200 data.fe_query with the two default OR groups"
+  },
+  "notes": "Default: added more than 365 days ago AND (received >=1 marketing email but opened none in 365 days, OR was sent none in 365 days). The page first tries GET /segment/unengaged?segments_query_txt=true, which answered 404 \"unengaged segment not found\" here.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get_unengaged_definition {} -> 200 data.fe_query",
+   "confirmed_by": "fe_query present: Added Date moreOffset -380 days AND not sent marketing event in 365 days (one OR group; differs from the catalog's described default with two groups, likely edited in the account)",
+   "error": "",
+   "diagnosis": "catalog note says the default has two OR groups; current definition has one group with -380 days, so the account setting was probably changed by someone; read itself works",
+   "ts": "2026-12-02T23:41:19+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.update_unengaged_definition",
+  "name": "Change the unengaged contacts definition",
+  "description": "Saves new conditions for the account-wide \"Unengaged contacts\" segment.",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "fe_query": {
+     "type": "object",
+     "description": "New conditions, same shape as lists_segments.get_unengaged_definition data.fe_query."
+    }
+   },
+   "required": [
+    "fe_query"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/unengaged",
+   "body": {
+    "fe_query": "{{fe_query}}"
+   }
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Settings > Contacts > Unengaged contacts > edit filters > Save",
+   "mark": "lists_segments.get_unengaged_settings"
+  },
+  "notes": "observed, not executed: the unengaged-contacts definition is one account-wide setting that campaigns of other areas use to exclude contacts, not test data of this area. Endpoint from the contacts web bundle (updateUnengagedCriteria = POST /unengaged on the segments API); the exact body wrapper is not confirmed.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (status inferred)",
+   "ts": "2026-12-02T23:42:45+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.restore_unengaged_definition",
+  "name": "Restore the default unengaged contacts definition",
+  "description": "Resets the \"Unengaged contacts\" segment to Brevo's default conditions (button \"Restore default filters\").",
+  "kind": "write",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "PUT",
+   "url": "https://segments-api.brevo.com/segment/unengaged"
+  },
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [],
+   "ui_path": "Settings > Contacts > Unengaged contacts > Restore default filters",
+   "mark": "lists_segments.get_unengaged_settings"
+  },
+  "notes": "observed, not executed: the unengaged-contacts definition is one account-wide setting that campaigns of other areas use to exclude contacts, not test data of this area. Endpoint from the contacts web bundle (restoreUnengagedCriteria = PUT /unengaged, no body). A related bundle call recreateUnengagedFilters = POST /segment/recreate-unengaged was not seen in use.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "skipped per instructions (status inferred)",
+   "ts": "2026-12-02T23:42:45+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.list_segment_campaigns",
+  "name": "List campaigns usable in segment conditions",
+  "description": "Returns email campaigns (id, name, A/B variants) that segment conditions such as \"opened / clicked campaign X\" can point to.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "pageNumber": {
+     "type": "integer",
+     "example": 1
+    },
+    "limit": {
+     "type": "integer",
+     "example": 100
+    },
+    "type": {
+     "type": "string",
+     "description": "Campaign type (UI sends classic).",
+     "example": "classic"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://segments-api.brevo.com/segment/campaign/list",
+   "query": {
+    "pageNumber": "{{pageNumber}}",
+    "limit": "{{limit}}",
+    "type": "{{type}}"
+   }
+  },
+  "output": {
+   "campaigns": "data",
+   "count": "metadata.count"
+  },
+  "status": "verified",
+  "public_equivalent": "getEmailCampaigns",
+  "evidence": {
+   "captures": [
+    "c044937"
+   ],
+   "ui_path": "CRM > Contacts > Segments > Create a segment > Add filter > Marketing > email campaign",
+   "mark": "lists_segments.preview_segment",
+   "replay": "list_segment_campaigns {pageNumber:1,limit:100,type:classic} -> 200 three campaigns"
+  },
+  "notes": "Seen in another agent's contact filter flow on the same segments API; data[]: {id,name,type,variants}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_segment_campaigns {pageNumber:1,limit:100,type:classic} -> 200, metadata.count 3",
+   "confirmed_by": "returned campaigns 20, 7, 5, all present in public api.get_email_campaigns (which lists 5 classic campaigns; the 2 missing ones are the newest, likely drafts/not-yet-indexed and not offered as segment conditions)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:41:19+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.list_segment_event_property_values",
+  "name": "List top values of an event property",
+  "description": "Returns the most frequent values of an event property (e.g. campaign variants) to offer as choices in a segment condition.",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "event_filter": {
+     "type": "object",
+     "description": "{\"condition\":\"received\",\"type\":\"marketing\",\"property\":{\"field\":\"variants\",\"value\":\"\"}}",
+     "example": {
+      "condition": "received",
+      "type": "marketing",
+      "property": {
+       "field": "variants",
+       "value": ""
+      }
+     }
+    },
+    "limit": {
+     "type": "integer",
+     "example": 100
+    }
+   },
+   "required": [
+    "event_filter"
+   ]
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "POST",
+   "url": "https://segments-api.brevo.com/segment/events/top-properties",
+   "body": {
+    "event_filter": "{{event_filter}}",
+    "limit": "{{limit}}"
+   }
+  },
+  "output": {
+   "values": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c044943",
+    "c066225"
+   ],
+   "ui_path": "Settings > Contacts > Unengaged contacts (event conditions) / segment editor event filters",
+   "mark": "lists_segments.get_unengaged_settings",
+   "replay": "list_segment_event_property_values {event_filter received/marketing/variants, limit:100} -> 200 {data:null} (no events in this account)"
+  },
+  "notes": "data is null when the account has no events of that kind yet (the only answer observed here: no campaign has been sent). The shape of a non-empty answer was not observed; the UI shows it as a list of values.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "list_segment_event_property_values event_filter {condition:received,type:marketing,property:{field:variants,value:''}} limit 100",
+   "confirmed_by": "200 {data:null}: the documented answer when the account has no such events (no campaign sent); request accepted, no validation error",
+   "error": "",
+   "diagnosis": "non-empty shape cannot be exercised in this account",
+   "ts": "2026-12-03T00:57:26+00:00",
+   "file": "verification/lists_segments.attempt2.jsonl"
+  }
+ },
+ {
+  "area": "Lists, folders and segments",
+  "visibility": "private",
+  "id": "lists_segments.get_segment_settings",
+  "name": "Get segment editor settings",
+  "description": "Returns organization and user settings the segment editor needs (plan tag, ENT/Pro flags, date format, account members).",
+  "kind": "read",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com",
+   "method": "GET",
+   "url": "https://contacts-api.brevo.com/contact/backend/settings/segment"
+  },
+  "output": {
+   "plan": "organization_config.planTag",
+   "is_pro": "organization_config.isPro"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c026965"
+   ],
+   "ui_path": "CRM > Contacts > Segments",
+   "mark": "lists_segments.list_segments",
+   "replay": "get_segment_settings {} -> 200 planTag Free, isPro false"
+  },
+  "notes": "Tells whether plan-gated segment features (Split into lists = Professional) are available.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "get_segment_settings {} -> 200 organization_config + current_account",
+   "confirmed_by": "planTag Free, isPro false, isENT false, dateFormat dd-mm-yyyy; current_account id matches the contact owner listed by list_segment_contact_owners",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-02T23:41:19+00:00",
+   "file": "verification/lists_segments.jsonl"
+  }
+ }
+]

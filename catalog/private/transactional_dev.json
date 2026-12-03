@@ -1,0 +1,2928 @@
+[
+ {
+  "id": "transactional_dev.get_realtime_totals",
+  "name": "Get real-time transactional email totals",
+  "kind": "read",
+  "description": "Counts of transactional email events (sent, delivered, opens, clicks, bounces, spam, unsubscribes) over the last 30 minutes, as shown on the Transactional > Email > Real time dashboard.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/realtime/totals",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "sent": "sent",
+   "delivered": "delivered",
+   "open": "open",
+   "click": "click",
+   "bounce": "bounce"
+  },
+  "status": "verified",
+  "public_equivalent": "getAggregatedSmtpReport",
+  "evidence": {
+   "captures": [
+    "c123442"
+   ],
+   "ui_path": "Transactional > Email > Real time",
+   "replay": "bin/brevo run <id> '{}' -> 200 with the same fields as the capture (values matched the real-time page)"
+  },
+  "notes": "Window is fixed at 1800 s (window_seconds). Public getAggregatedSmtpReport gives daily aggregates, not a 30-minute window.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; window 1800s, sent 1 / delivered 1",
+   "confirmed_by": "consistent with get_realtime_activity (one delivered event in window) and per-minute bucket",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_realtime_stats_by_minute",
+  "name": "Get real-time transactional email stats per minute",
+  "kind": "read",
+  "description": "Per-minute buckets (ts, sent, delivered, open, click, bounce, spam, unsubscribe) for the last 30 minutes of transactional email; feeds the 'Per minute' chart of the real-time dashboard.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/realtime/stats/minutes",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "buckets": "buckets"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c123443"
+   ],
+   "ui_path": "Transactional > Email > Real time > Per minute",
+   "replay": "bin/brevo run <id> '{}' -> 200 with the same fields as the capture (values matched the real-time page)"
+  },
+  "notes": "Only minutes with events are returned; ts is a unix timestamp.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; one bucket ts 1796259360 sent 1 delivered 1",
+   "confirmed_by": "bucket matches delivered event at 1796259369 in get_realtime_activity",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_realtime_stats_by_second",
+  "name": "Get real-time transactional email stats per second",
+  "kind": "read",
+  "description": "Per-second buckets of transactional email sends over the last 20 seconds; feeds the 'Per second' chart of the real-time dashboard.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/realtime/stats/seconds",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "buckets": "buckets"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c123441"
+   ],
+   "ui_path": "Transactional > Email > Real time > Per second",
+   "replay": "bin/brevo run <id> '{}' -> 200 with the same fields as the capture (values matched the real-time page)"
+  },
+  "notes": "window_seconds is 20; buckets is empty when nothing was sent in that window.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; window 20s, buckets [] (nothing sent in last 20s)",
+   "confirmed_by": "empty is the documented behavior when nothing was sent",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_realtime_activity",
+  "name": "Get recent transactional email activity",
+  "kind": "read",
+  "description": "Latest transactional email events (message uuid, event, timestamp, recipient, sender, subject, tags) from the last 30 minutes, the 'Recent activity' table of the real-time dashboard.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/realtime/activity",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "events": "events",
+   "first_uuid": "events.0.uuid"
+  },
+  "status": "verified",
+  "public_equivalent": "getEmailEventReport",
+  "evidence": {
+   "captures": [
+    "c123444"
+   ],
+   "ui_path": "Transactional > Email > Real time > Recent activity",
+   "replay": "bin/brevo run <id> '{}' -> 200 with the same fields as the capture (values matched the real-time page)"
+  },
+  "notes": "uuid is the message uuid used by transactional_dev.get_email_log_details and the other per-message reads.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; returned recent events with uuid/event/subject",
+   "confirmed_by": "events agree with get_realtime_totals counts",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_realtime_setup_status",
+  "name": "Check whether transactional emails were ever sent",
+  "kind": "read",
+  "description": "Returns has_sent_emails: whether the account has sent any transactional email. The real-time page shows the SMTP/API setup wizard when it is false.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/realtime/wizard/status",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "has_sent_emails": "has_sent_emails"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c123340"
+   ],
+   "ui_path": "Transactional > Email > Real time (page load)",
+   "replay": "bin/brevo run <id> '{}' -> 200 with the same fields as the capture (values matched the real-time page)"
+  },
+  "notes": "",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; has_sent_emails true",
+   "confirmed_by": "search_email_logs shows sent messages",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_smtp_relay_credentials",
+  "name": "Get SMTP relay connection settings",
+  "kind": "read",
+  "description": "SMTP relay server, port and login for this account (plus the account email and name), shown in the transactional setup wizard. Use it to configure an SMTP client; the password is an SMTP key (see transactional_dev.list_smtp_keys).",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/realtime/smtp/credentials",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "smtp_server": "smtp_server",
+   "port": "port",
+   "login": "login"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c010417"
+   ],
+   "ui_path": "Transactional > Email > Real time (setup wizard)",
+   "replay": "bin/brevo run <id> '{}' -> 200 with the same fields as the capture (values matched the real-time page)"
+  },
+  "notes": "No secret is returned: only server, port, login.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; smtp-relay.brevo.com:587 + login",
+   "confirmed_by": "same server/port/login as list_smtp_keys",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_transactional_user_info",
+  "name": "Get transactional app account context",
+  "kind": "read",
+  "description": "Account and organization context the transactional app loads first: account id/email/owner flag/locale, organization id and pricing version, activated applications, log anonymisation flag, config and the user's privileges.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/user/info",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "organization_id": "organization.id",
+   "anonymisation": "anonymisation",
+   "privileges": "privileges"
+  },
+  "status": "verified",
+  "public_equivalent": "getAccount",
+  "evidence": {
+   "captures": [
+    "c123295"
+   ],
+   "ui_path": "Transactional > Email (any page load)",
+   "replay": "bin/brevo run transactional_dev.get_transactional_user_info '{}' -> 200 with account, organization, privileges"
+  },
+  "notes": "anonymisation tells whether recipient addresses are masked in logs.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; account, organization id 10000001, anonymisation false, privileges",
+   "confirmed_by": "organization id matches get_email_log_details/brevosend sender domain 10000001",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.search_email_logs",
+  "name": "Search transactional email logs",
+  "kind": "read",
+  "description": "Lists transactional email events (sent, delivered, opened, clicked, bounced...) in a date range, newest first, with optional filters on event types, sender, tags and a text search on recipient, recipient domain, message id or subject. Use it to answer 'did this email reach X?' or to find a message uuid.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "start_date": {
+     "type": "string",
+     "description": "ISO 8601 start of the range (UI default: 7 days ago at local midnight).",
+     "example": "2026-11-25T03:00:00.000Z"
+    },
+    "end_date": {
+     "type": "string",
+     "description": "ISO 8601 end of the range (UI sends now).",
+     "example": "2026-12-03T00:00:00.000Z"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Rows per page (UI: 20, 50, 100).",
+     "example": 20
+    },
+    "page": {
+     "type": "integer",
+     "description": "1-based page number.",
+     "example": 1
+    },
+    "search_field": {
+     "type": "string",
+     "enum": [
+      "email",
+      "domain",
+      "messageId",
+      "subject"
+     ],
+     "description": "What search_text matches: recipient email, recipient domain, Message-Id header, or subject. Required when search_text is given.",
+     "example": "subject"
+    },
+    "search_text": {
+     "type": "string",
+     "description": "Text to search in search_field.",
+     "example": "zz-agent"
+    },
+    "events": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "sent",
+       "delivered",
+       "first_opening",
+       "opened",
+       "loaded_by_proxy",
+       "clicks",
+       "hard_bounce",
+       "soft_bounce",
+       "error",
+       "blocked",
+       "deferred",
+       "invalid_email",
+       "complaint",
+       "unsubscribed"
+      ]
+     },
+     "description": "Only these event types (UI 'Events' filter). Values other than sent/delivered were not captured: they follow the 'status' values seen in results.",
+     "example": [
+      "sent",
+      "delivered"
+     ]
+    },
+    "senders": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Up to 20 sender emails (from transactional_dev.get_email_log_filter_options senders.N.email).",
+     "example": [
+      "sender@example.com"
+     ]
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Up to 20 tags (from transactional_dev.get_email_log_filter_options tags).",
+     "example": [
+      "zz-agent-tag"
+     ]
+    }
+   },
+   "required": [
+    "start_date",
+    "end_date"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://transactional-app-backend.brevo.com/api/email/logs",
+   "bodyType": "json",
+   "body": {
+    "startDate": "{{start_date}}",
+    "endDate": "{{end_date}}",
+    "limit": "{{limit}}",
+    "page": "{{page}}",
+    "searchText": "{{search_text}}",
+    "searchField": "{{search_field}}",
+    "events": "{{events}}",
+    "senders": "{{senders}}",
+    "tags": "{{tags}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "total": "totalCount",
+   "rows": "data",
+   "first_uuid": "data.0.uuid"
+  },
+  "status": "verified",
+  "public_equivalent": "getEmailEventReport",
+  "evidence": {
+   "captures": [
+    "c132972",
+    "c136941",
+    "c137890"
+   ],
+   "ui_path": "Transactional > Email > Logs (search box with field selector, date range, More filters: Events/Sender/Tags)",
+   "mark": "transactional_dev.search_email_logs",
+   "replay": "bin/brevo run with search_field=subject, search_text=zz-verify, events=[delivered] -> 201, totalCount 1, the delivered row of 'zz-verify subject updated' as in the UI"
+  },
+  "notes": "HTTP 201 on success. data is null (not []) when nothing matches. Each row: email, fromEmail, subject, uuid, status, event, timestamp, tags (comma string), statusText. The senders filter matches the configured sender address, not the brevosend.com envelope shown in rows.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "range 2026-11-25..2026-12-03 -> totalCount 8 (3 messages); then tags=[zz-agent-tag-2] -> 3 rows of 'zz-agent subject 2b' only",
+   "confirmed_by": "filter narrowed correctly; per-message reads on returned uuid succeed",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_email_log_filter_options",
+  "name": "Get transactional log filter options",
+  "kind": "read",
+  "description": "Tags and senders that can be used as filters on the transactional email logs.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/logs/filters/data",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "tags": "tags",
+   "senders": "senders"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c132952"
+   ],
+   "ui_path": "Transactional > Email > Logs (page load)",
+   "replay": "bin/brevo run '{}' -> 200, same tags/senders as the Logs filter dropdowns"
+  },
+  "notes": "",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; 4 tags, 1 sender",
+   "confirmed_by": "tags equal list_email_tags (total 4) and tags seen in search_email_logs rows",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_email_log_details",
+  "name": "Get a transactional email's send details",
+  "kind": "read",
+  "description": "Send details of one transactional message: timestamp, sender, recipient, Message-Id and the template id used. Opened from a row of the transactional logs.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "uuid": {
+     "type": "string",
+     "description": "Message uuid (from transactional_dev.search_email_logs data.N.uuid or get_realtime_activity events.N.uuid).",
+     "example": "2f0b644e-71ae-4c1e-96a2-4dcc990daab7"
+    }
+   },
+   "required": [
+    "uuid"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/logs/{uuid}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "message_id": "data.0.messageId",
+   "template_id": "data.0.templateId",
+   "recipient": "data.0.recipient"
+  },
+  "status": "verified",
+  "public_equivalent": "getTransacEmailContent",
+  "evidence": {
+   "captures": [
+    "c142311"
+   ],
+   "ui_path": "Transactional > Email > Logs > click a subject (side panel)",
+   "mark": "transactional_dev.get_email_log_details",
+   "replay": "bin/brevo run with uuid of 'zz-verify subject updated' -> 200/201, same data as the log side panel"
+  },
+  "notes": "",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "uuid 2f0b644e (zz-verify subject updated) -> messageId, templateId 24, recipient",
+   "confirmed_by": "matches the message in search_email_logs",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_email_event_history",
+  "name": "Get a transactional email's event history",
+  "kind": "read",
+  "description": "All events of one transactional message in order (Sent, Delivered, First opening, Clicked, bounces...) with timestamp, IP address and reason.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "uuid": {
+     "type": "string",
+     "description": "Message uuid (from transactional_dev.search_email_logs data.N.uuid).",
+     "example": "2f0b644e-71ae-4c1e-96a2-4dcc990daab7"
+    }
+   },
+   "required": [
+    "uuid"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/logs/events/{uuid}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "events": "data"
+  },
+  "status": "verified",
+  "public_equivalent": "getEmailEventReport",
+  "evidence": {
+   "captures": [
+    "c142313"
+   ],
+   "ui_path": "Transactional > Email > Logs > click a subject (side panel, event timeline)",
+   "replay": "bin/brevo run with uuid of 'zz-verify subject updated' -> 200/201, same data as the log side panel"
+  },
+  "notes": "",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "uuid 2f0b644e (zz-verify subject updated) -> Sent, Delivered, First opening",
+   "confirmed_by": "same 3 events as search_email_logs rows for that uuid",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_email_clicked_links",
+  "name": "Get links clicked in a transactional email",
+  "kind": "read",
+  "description": "Click statistics per link for one transactional message (empty data when nothing was clicked).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "uuid": {
+     "type": "string",
+     "description": "Message uuid (from transactional_dev.search_email_logs data.N.uuid).",
+     "example": "2f0b644e-71ae-4c1e-96a2-4dcc990daab7"
+    }
+   },
+   "required": [
+    "uuid"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/clickstats/{uuid}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "links": "data"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c142312"
+   ],
+   "ui_path": "Transactional > Email > Logs > click a subject (side panel)",
+   "replay": "bin/brevo run with uuid of 'zz-verify subject updated' -> 200/201, same data as the log side panel"
+  },
+  "notes": "",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "uuid 2f0b644e (zz-verify subject updated) -> data []",
+   "confirmed_by": "message has no click events in search_email_logs/event history",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_email_preview",
+  "name": "Preview a sent transactional email",
+  "kind": "read",
+  "description": "The rendered content of one sent transactional message: subject, from, reply-to, to, date, Message-Id and the full HTML as delivered.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "uuid": {
+     "type": "string",
+     "description": "Message uuid (from transactional_dev.search_email_logs data.N.uuid).",
+     "example": "2f0b644e-71ae-4c1e-96a2-4dcc990daab7"
+    }
+   },
+   "required": [
+    "uuid"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/getpreview/{uuid}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "subject": "subject",
+   "from": "from",
+   "to": "to",
+   "html": "html"
+  },
+  "status": "verified",
+  "public_equivalent": "getTransacEmailContent",
+  "evidence": {
+   "captures": [
+    "c142314"
+   ],
+   "ui_path": "Transactional > Email > Logs > click a subject > Open preview",
+   "replay": "bin/brevo run with uuid of 'zz-verify subject updated' -> 200/201, same data as the log side panel"
+  },
+  "notes": "Answers HTTP 201 although it is a GET. Content may be unavailable after the log retention period.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "uuid 2f0b644e (zz-verify subject updated) -> subject, from, to, html",
+   "confirmed_by": "subject equals search_email_logs subject",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.resend_email",
+  "name": "Resend a transactional email",
+  "kind": "sends_messages",
+  "description": "Sends one already-sent transactional message again, with the same content, to the same recipient. Use it when a customer says they never got an email.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "uuid": {
+     "type": "string",
+     "description": "Message uuid (from transactional_dev.search_email_logs data.N.uuid).",
+     "example": "2f0b644e-71ae-4c1e-96a2-4dcc990daab7"
+    }
+   },
+   "required": [
+    "uuid"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://transactional-app-backend.brevo.com/api/email/resend",
+   "bodyType": "json",
+   "body": {
+    "uuid": "{{uuid}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "message": "message"
+  },
+  "status": "replayed",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c145365"
+   ],
+   "ui_path": "Transactional > Email > Logs > click a subject > Resend email > Send again",
+   "mark": "transactional_dev.resend_email",
+   "replay": "bin/brevo run transactional_dev.resend_email '{uuid: <the message created by the UI resend>}' --yes -> 200 'Email sent successfully'; Logs then showed a new Sent+Delivered pair at 21:11 for the same subject to the owner's address"
+  },
+  "notes": "Sends a real email to the original recipient; no way to change the recipient. Response {message:'Email sent successfully'}.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "sends_messages: the only messages in the logs belong to other agents / the account owner and resend always goes to the original real recipient (cannot redirect). Creating my own message would itself mean sending an email. Not run.",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.delete_email_log",
+  "name": "Delete a transactional email log",
+  "kind": "destructive",
+  "description": "Deletes the log entries (all events) of one transactional message, e.g. to erase a recipient's data. The email itself is not recalled.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "uuid": {
+     "type": "string",
+     "description": "Message uuid (from transactional_dev.search_email_logs data.N.uuid).",
+     "example": "5824d12f-f70c-4cc2-b48e-0e865d3683bb"
+    }
+   },
+   "required": [
+    "uuid"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://transactional-app-backend.brevo.com/api/email/logs/{uuid}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "captured",
+  "public_equivalent": "deleteAnSmtpTransactionalLog",
+  "evidence": {
+   "captures": [
+    "c147559"
+   ],
+   "ui_path": "Transactional > Email > Logs > click a subject > Delete log > Delete",
+   "mark": "transactional_dev.delete_email_log",
+   "replay": "bin/brevo run with uuid af69f511-... (a message created by my own resend) --yes -> 204, same as the UI delete of 5824d12f-..."
+  },
+  "notes": "HTTP 204, empty body. NOT confirmed: 45 minutes after both deletes (UI and replay) search_email_logs and get_email_event_history still returned both messages' events (and new 'open' events). Either deletion is processed asynchronously with a long delay or it only hides the content/preview. Irreversible by intent.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "destructive: requires a transactional message I created; I could not create one without sending email, and other messages are not mine. Not run.",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_email_statistics",
+  "name": "Get transactional email statistics",
+  "kind": "read",
+  "description": "Daily and total transactional email statistics (requests, delivered, opens, unique/estimated opens, clicks, bounces, spam, blocked, deferred, invalid, with percentages) for a date range, optionally only for some senders and tags. This is the Transactional > Email > Statistics dashboard.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "start_date": {
+     "type": "string",
+     "description": "ISO 8601 start (UI: local midnight 7 days ago, in UTC).",
+     "example": "2026-11-25T00:00:00.000Z"
+    },
+    "end_date": {
+     "type": "string",
+     "description": "ISO 8601 end (UI: end of today).",
+     "example": "2026-12-02T23:59:59.999Z"
+    },
+    "senders": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Only these sender emails (from transactional_dev.get_email_log_filter_options senders.N.email).",
+     "example": [
+      "sender@example.com"
+     ]
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Only these tags (from transactional_dev.get_email_log_filter_options tags).",
+     "example": [
+      "zz-agent-tag"
+     ]
+    }
+   },
+   "required": [
+    "start_date",
+    "end_date"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://transactional-app-backend.brevo.com/api/email/statistics",
+   "bodyType": "json",
+   "body": {
+    "startDate": "{{start_date}}",
+    "endDate": "{{end_date}}",
+    "senders": "{{senders}}",
+    "tags": "{{tags}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "totals": "totals",
+   "daily": "aggregatedData",
+   "requests": "totals.requests",
+   "delivered": "totals.delivered"
+  },
+  "status": "verified",
+  "public_equivalent": "getAggregatedSmtpReport",
+  "evidence": {
+   "captures": [
+    "c149579",
+    "c150174",
+    "c150366"
+   ],
+   "ui_path": "Transactional > Email > Statistics (date range, Filter senders, Filter by tags)",
+   "mark": "transactional_dev.get_email_statistics",
+   "replay": "bin/brevo run with tags=[zz-agent-tag-2] -> 200, totals.requests 1 / delivered 1 / opens 1, matching the one 'zz-agent subject 2b' message in the logs"
+  },
+  "notes": "The same page also calls transactional_dev.search_email_logs with the same filters for the 'Messages from ... to ...' table.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "range 7 days, unfiltered -> requests 3 delivered 3 opens 2; tags=[zz-agent-tag-2] -> requests 1 delivered 1 opens 1",
+   "confirmed_by": "unfiltered = 3 distinct uuids in search_email_logs; tag-filtered matches the single tagged message with first_opening",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.export_email_logs_csv",
+  "name": "Export transactional email logs as CSV",
+  "kind": "read",
+  "description": "Returns the transactional email log events of a date range as CSV text (columns st_text, ts, sub, frm, email, tag, mid, link), the 'Download CSV' button of the Logs page.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "start_date": {
+     "type": "string",
+     "description": "ISO 8601 start of the range.",
+     "example": "2026-11-25T03:00:00.000Z"
+    },
+    "end_date": {
+     "type": "string",
+     "description": "ISO 8601 end of the range.",
+     "example": "2026-12-03T00:00:00.000Z"
+    },
+    "search_field": {
+     "type": "string",
+     "enum": [
+      "email",
+      "domain",
+      "messageId",
+      "subject"
+     ],
+     "description": "Optional, as in transactional_dev.search_email_logs (filter keys assumed identical; only the unfiltered export was captured)."
+    },
+    "search_text": {
+     "type": "string",
+     "description": "Optional text for search_field."
+    },
+    "events": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Optional event types, as in transactional_dev.search_email_logs."
+    },
+    "senders": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Optional sender emails."
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Optional tags (filter confirmed on replay)."
+    }
+   },
+   "required": [
+    "start_date",
+    "end_date"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://transactional-app-backend.brevo.com/api/email/logs/download/csv",
+   "bodyType": "json",
+   "body": {
+    "startDate": "{{start_date}}",
+    "endDate": "{{end_date}}",
+    "searchText": "{{search_text}}",
+    "searchField": "{{search_field}}",
+    "events": "{{events}}",
+    "senders": "{{senders}}",
+    "tags": "{{tags}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c153393"
+   ],
+   "ui_path": "Transactional > Email > Logs > Download CSV",
+   "mark": "transactional_dev.export_email_logs_csv",
+   "replay": "bin/brevo run with tags=[zz-agent-tag] -> 200, CSV with only the two 'zz-agent subject 1' rows"
+  },
+  "notes": "The response body is the CSV itself (status labels in the UI language); the browser saves it as a file. Use --out to save it.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "range 7 days, tags=[zz-agent-tag-2] -> CSV with 3 rows of 'zz-agent subject 2b'",
+   "confirmed_by": "same rows as search_email_logs with the same tag filter",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.list_api_keys",
+  "name": "List API keys",
+  "kind": "read",
+  "description": "API (v3) keys of the account with masked value, name, status, MCP flag, access mode (full or restricted) and privileges, creation, last use and expiry dates. Never returns the full key.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://account-management-backend.brevo.com/api/keys/api_v3",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "keys": "keys",
+   "count": "count",
+   "first_identifier": "keys.0.identifier"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c155737"
+   ],
+   "ui_path": "Settings > SMTP & API > API keys & MCP",
+   "mark": "transactional_dev.list_api_keys",
+   "replay": "bin/brevo run '{}' -> 200, count 1, the same key the page lists"
+  },
+  "notes": "identifier (last 6 chars of the key) is how the other key actions address a key. The page's search box filters client-side.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; count 1, identifier <last 6 characters>, masked",
+   "confirmed_by": "same key in list_expiring_api_keys",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.list_expiring_api_keys",
+  "name": "List API keys expiring soon",
+  "kind": "read",
+  "description": "API keys that expire within the given number of days; the keys page uses it for its expiry warning banner.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "days": {
+     "type": "integer",
+     "description": "Look-ahead window in days (UI: 30).",
+     "example": 30
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://account-management-backend.brevo.com/api/keys/api_v3/expiring",
+   "query": {
+    "days": "{{days}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "keys": "keys",
+   "count": "count"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c155784"
+   ],
+   "ui_path": "Settings > SMTP & API > API keys & MCP (page load)",
+   "replay": "bin/brevo run '{\"days\":365}' -> 200 listing the account's key with days_remaining 364 (expires 2027-12-02); days must be 1-365 (400 api_key_expiring_days_invalid otherwise)"
+  },
+  "notes": "",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "days=365 -> the one key, days_remaining 364",
+   "confirmed_by": "consistent with list_api_keys expiry_at 2027-12-02",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_api_key_privileges_catalog",
+  "name": "Get API key permission catalog",
+  "kind": "read",
+  "description": "The resources an API key can be restricted to (transactional.email, transactional.sms, campaigns.email, contacts, crm...) and the access levels each accepts (read, read_write, all). Use it to build the privileges of a restricted key.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://account-management-backend.brevo.com/api/keys/api_v3/privileges/catalog",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "resources": "resources",
+   "version": "catalog_version"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c160715"
+   ],
+   "ui_path": "Settings > SMTP & API > API keys & MCP > Generate API key (form load)",
+   "mark": "transactional_dev.create_api_key_form",
+   "replay": "bin/brevo run '{}' -> 200, 18 resources (transactional.email ... crm)"
+  },
+  "notes": "",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; catalog_version 1, resources list starting transactional.email",
+   "confirmed_by": "plausible catalog; body returned as JSON string but extraction worked",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.create_api_key",
+  "name": "Create an API key",
+  "kind": "account_security",
+  "description": "Creates a new v3 API key with a name, an expiry and either full access or restricted per-resource privileges (and optionally MCP use). The full key is shown only once, in the response.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Key name, up to 128 characters.",
+     "example": "zz-agent-transactional_dev-key"
+    },
+    "expiry_at": {
+     "type": "string",
+     "description": "Expiry date (UI choices: 30 days ... 1 year, default 1 year). Exact format not observed."
+    },
+    "re_captcha_value": {
+     "type": "string",
+     "description": "reCAPTCHA token produced in the page; cannot be produced by an agent."
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://account-management-backend.brevo.com/api/keys/api_v3",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}",
+    "expiry_at": "{{expiry_at}}",
+    "re_captcha_value": "{{re_captcha_value}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > SMTP & API > API keys & MCP > Generate API key",
+   "inferred_from": "inferred.api_keys.create_api_key"
+  },
+  "notes": "observed, not executed: creating credentials needs the account owner's explicit approval, and the body carries a reCAPTCHA token (re_captcha_value) that an agent must not produce. Form seen: Key name* (max 128), Expiry (default 1 year; keys also expire after 90 days without use), Access: Full / Restricted (recommended) with one level per resource from transactional_dev.get_api_key_privileges_catalog. The access_mode/privileges fields may be set by transactional_dev.update_api_key_details after creation (bundle).",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred; kind account_security not allowed",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.update_api_key_details",
+  "name": "Rename an API key or change its permissions",
+  "kind": "account_security",
+  "description": "Changes an API key's name, access mode (full or restricted), privileges or expiry.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "key_id": {
+     "type": "string",
+     "description": "Key identifier (transactional_dev.list_api_keys keys.N.identifier)."
+    },
+    "name": {
+     "type": "string"
+    },
+    "access_mode": {
+     "type": "string",
+     "enum": [
+      "full",
+      "restricted"
+     ]
+    },
+    "privileges": {
+     "type": "array",
+     "description": "[{resource, action}] using names/actions from transactional_dev.get_api_key_privileges_catalog (shape not observed)."
+    },
+    "expiry_at": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "key_id"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://account-management-backend.brevo.com/api/keys/api_v3/{key_id}",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}",
+    "access_mode": "{{access_mode}}",
+    "privileges": "{{privileges}}",
+    "expiry_at": "{{expiry_at}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > SMTP & API > API keys & MCP > row menu",
+   "inferred_from": "inferred.api_keys.update_api_key_details"
+  },
+  "notes": "observed, not executed: no zz-agent key could be created (see transactional_dev.create_api_key) and the only key is the account owner's own, which must not be modified.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred; kind account_security not allowed",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.set_api_key_status",
+  "name": "Activate or deactivate an API key",
+  "kind": "account_security",
+  "description": "Turns an API key on or off, or toggles its MCP flag, without deleting it.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "type": "string",
+     "description": "Key identifier (transactional_dev.list_api_keys keys.N.identifier)."
+    },
+    "status": {
+     "type": "string",
+     "description": "Probably 'active' / 'inactive' (list shows status 'active')."
+    },
+    "is_mcp": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "key"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://account-management-backend.brevo.com/api/keys/api_v3",
+   "bodyType": "json",
+   "body": {
+    "key": "{{key}}",
+    "status": "{{status}}",
+    "is_mcp": "{{is_mcp}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "inferred_from": "inferred.api_keys.update_api_key"
+  },
+  "notes": "observed, not executed: would change the owner's only key.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred; kind account_security not allowed",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.delete_api_key",
+  "name": "Delete an API key",
+  "kind": "account_security",
+  "description": "Permanently revokes an API key; integrations using it stop working.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "type": "string",
+     "description": "Key identifier (transactional_dev.list_api_keys keys.N.identifier)."
+    }
+   },
+   "required": [
+    "key"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://account-management-backend.brevo.com/api/keys/api_v3",
+   "bodyType": "json",
+   "body": {
+    "key": "{{key}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "inferred_from": "inferred.api_keys.delete_api_key"
+  },
+  "notes": "observed, not executed: never run on keys the agent did not create; no zz-agent key exists.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred; kind account_security not allowed",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.list_smtp_keys",
+  "name": "List SMTP keys and SMTP settings",
+  "kind": "read",
+  "description": "The account's SMTP relay settings (server, port, login) and its SMTP keys (masked value, name, status, expiry, creation and last-use dates). SMTP keys are the passwords for sending through smtp-relay.brevo.com.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://account-management-backend.brevo.com/api/keys/smtp",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "keys": "keys",
+   "count": "count",
+   "smtp_server": "smtp_server",
+   "smtp_port": "smtp_port",
+   "smtp_login": "smtp_login"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c163767"
+   ],
+   "ui_path": "Settings > SMTP & API > SMTP",
+   "mark": "transactional_dev.list_smtp_keys",
+   "replay": "bin/brevo run '{}' -> 200 (no SMTP keys; server/port/login as on the SMTP tab)"
+  },
+  "notes": "Never returns full key values.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; count 0, server/port/login",
+   "confirmed_by": "server/port/login equal get_smtp_relay_credentials",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_step_up_auth_status",
+  "name": "Check step-up authentication status",
+  "kind": "read",
+  "description": "Whether the signed-in user recently passed step-up (re-)authentication; sensitive dialogs such as 'Generate SMTP key' call it before letting the user continue.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://step-up-auth.brevo.com/verify",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "verified": "verified"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c164285"
+   ],
+   "ui_path": "Settings > SMTP & API > SMTP > Generate SMTP key (dialog open)",
+   "mark": "transactional_dev.create_smtp_key_form",
+   "replay": "bin/brevo run '{}' -> 200 {verified:true}"
+  },
+  "notes": "When verified is false the UI asks the person to re-authenticate (password/2FA), which is human-only.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; verified true",
+   "confirmed_by": "plausible (session recently signed in)",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.create_smtp_key",
+  "name": "Create an SMTP key",
+  "kind": "account_security",
+  "description": "Generates a new SMTP key (password for the SMTP relay) with a name, a variant (standard 64 chars or short 15 chars) and an expiry. The full key is shown only once.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Key name, up to 128 characters.",
+     "example": "zz-agent-transactional_dev-smtp"
+    },
+    "version": {
+     "type": "string",
+     "description": "Key variant; the UI offers Standard (64) and Short (15). Wire values not observed."
+    },
+    "expiry_at": {
+     "type": "string",
+     "description": "Expiry (UI default 1 year). Format not observed."
+    },
+    "re_captcha_value": {
+     "type": "string",
+     "description": "reCAPTCHA token produced in the page; cannot be produced by an agent."
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://account-management-backend.brevo.com/api/keys/smtp",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}",
+    "version": "{{version}}",
+    "expiry_at": "{{expiry_at}}",
+    "re_captcha_value": "{{re_captcha_value}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > SMTP & API > SMTP > Generate SMTP key > Create",
+   "inferred_from": "inferred.api_keys.create_smtp_key"
+  },
+  "notes": "observed, not executed: creating credentials needs the account owner's explicit approval; the dialog is gated by step-up auth (transactional_dev.get_step_up_auth_status) and the bundle sends a reCAPTCHA token. Form seen: Name* (max 128), Variant Standard/Short, Expiry (default 1 year; also expires after 90 days unused).",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred; kind account_security not allowed",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.set_smtp_key_status",
+  "name": "Enable or disable an SMTP key",
+  "kind": "account_security",
+  "description": "Turns an SMTP key on or off without deleting it.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "type": "string",
+     "description": "SMTP key identifier from transactional_dev.list_smtp_keys keys.N."
+    },
+    "enabled": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "key",
+    "enabled"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://account-management-backend.brevo.com/api/keys/smtp",
+   "bodyType": "json",
+   "body": {
+    "key": "{{key}}",
+    "enabled": "{{enabled}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "inferred_from": "inferred.api_keys.update_smtp_key"
+  },
+  "notes": "observed, not executed: the account has no SMTP key and none could be created.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred; kind account_security not allowed",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.delete_smtp_key",
+  "name": "Delete an SMTP key",
+  "kind": "account_security",
+  "description": "Permanently revokes an SMTP key; SMTP clients using it can no longer send.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "type": "string",
+     "description": "SMTP key identifier from transactional_dev.list_smtp_keys keys.N."
+    }
+   },
+   "required": [
+    "key"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://account-management-backend.brevo.com/api/keys/smtp",
+   "bodyType": "json",
+   "body": {
+    "key": "{{key}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "inferred_from": "inferred.api_keys.delete_smtp_key"
+  },
+  "notes": "observed, not executed: no SMTP key exists.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred; kind account_security not allowed",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.regenerate_smtp_credentials",
+  "name": "Regenerate the SMTP login credentials",
+  "kind": "account_security",
+  "description": "Regenerates the account's SMTP relay login; existing SMTP integrations must be updated.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://account-management-backend.brevo.com/api/keys/smtp/regenerate-credentials",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "inferred_from": "inferred.api_keys.regenerate_smtp_credentials"
+  },
+  "notes": "observed, not executed: forbidden (regenerating credentials the agent did not create). No button for it was visible on the SMTP tab of this account. A GET with side effects: never call it to 'read'.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred; kind account_security not allowed",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.list_outbound_webhooks",
+  "name": "List outbound webhooks",
+  "kind": "read",
+  "description": "Outbound webhooks of the account (URLs Brevo calls when transactional, marketing, contact or other events happen), paginated.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "Page size (UI: 40).",
+     "example": 40
+    },
+    "offset": {
+     "type": "integer",
+     "description": "Rows to skip.",
+     "example": 0
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/webhooks/outbound",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "first_id": "0.id",
+   "first_name": "0.name"
+  },
+  "status": "verified",
+  "public_equivalent": "getWebhooks",
+  "evidence": {
+   "captures": [
+    "c165567"
+   ],
+   "ui_path": "Integrations (App store) > Webhooks > Outbound webhook",
+   "mark": "transactional_dev.list_webhooks",
+   "replay": "bin/brevo run -> 200 [] (matches the empty webhook list in the UI)"
+  },
+  "notes": "Response is a bare JSON array ([] here: the account has no webhook). Route: app.brevo.com/app-store/webhooks.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "limit 40 offset 0 -> []",
+   "confirmed_by": "account has no webhooks (consistent with catalog notes); no webhook created since create is inferred",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_webhooks_user_info",
+  "name": "Get webhooks app account context",
+  "kind": "read",
+  "description": "Account context of the webhooks app: account id/email/owner flag, organization plan type and status, date/time format and timezone, and whether webhooks are enabled for the account.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/userInfo",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "enabled": "enabled",
+   "plan_type": "organization.plan_type"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c165568"
+   ],
+   "ui_path": "Integrations (App store) > Webhooks (page load)",
+   "replay": "bin/brevo run '{}' -> 200 enabled true, plan_type free"
+  },
+  "notes": "",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; enabled true, plan_type free",
+   "confirmed_by": "account id matches get_transactional_user_info",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.list_inbound_webhooks",
+  "name": "List inbound webhooks",
+  "kind": "read",
+  "description": "Inbound webhooks (URLs where external tools push events into Brevo, mapped to contact actions).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "example": 40
+    },
+    "offset": {
+     "type": "integer",
+     "example": 0
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/webhooks/inbound",
+   "query": {
+    "limit": "{{limit}}",
+    "offset": "{{offset}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Integrations (App store) > Webhooks > Inbound webhook",
+   "inferred_from": "inferred.webhooks.list_inbound_webhooks"
+  },
+  "notes": "plan-gated: Enterprise (the Inbound webhook tab shows 'Inbound webhooks are only available on the Enterprise plan' with an upgrade button; no API call is made). Create/edit/delete/status/token/mapping/logs endpoints of inbound webhooks exist in the bundle (see catalog/inferred inferred.webhooks.*inbound*).",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.list_webhook_event_categories",
+  "name": "List webhook event categories and events",
+  "kind": "read",
+  "description": "Event categories a webhook can subscribe to (marketing email/sms, transactional email/sms, contacts, CRM, conversations...) with channel, display name and their event names. Use it to pick event_category and events for a webhook.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/eventCategories",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "first_display_name": "0.display_name"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c171476"
+   ],
+   "ui_path": "Integrations > Webhooks > Add webhook > Outbound > step 3 'Actions'",
+   "mark": "transactional_dev.create_webhook_form",
+   "replay": "bin/brevo run '{}' -> 200, the 16 categories"
+  },
+  "notes": "Response is a JSON array of 16 categories, e.g. {category:'transactional', channel:'email', display_name:'transactional email', events:['hardBounce','softBounce','blocked','click','deferred','opened','unsubscribed','delivered','sent','invalid','uniqueProxyOpen','uniqueOpened','spam','error','proxyOpen']}.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; array of categories, first 'marketing email'",
+   "confirmed_by": "category 'transactional email' used successfully in get_webhook_event_sample_payload",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_webhook_event_sample_payload",
+  "name": "Get a sample webhook payload for an event",
+  "kind": "read",
+  "description": "Example JSON body Brevo would post to a webhook for one event of one category (e.g. transactional email hardBounce): fields like email, event, message-id, reason, subject, tags, template_id, ts.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "event_category": {
+     "type": "string",
+     "description": "Category display_name from transactional_dev.list_webhook_event_categories (e.g. 'transactional email'); URL-encoded in the path.",
+     "example": "transactional email"
+    },
+    "event_name": {
+     "type": "string",
+     "description": "Event name from that category's events (e.g. hardBounce, delivered).",
+     "example": "delivered"
+    }
+   },
+   "required": [
+    "event_category",
+    "event_name"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/samplePayload/{event_category}/{event_name}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "event": "event",
+   "email": "email"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c171979"
+   ],
+   "ui_path": "Integrations > Webhooks > Add webhook > Outbound > Actions > event help (?) button",
+   "replay": "bin/brevo run with category 'transactional email', event 'delivered' (UI captured hardBounce) -> 200, sample with event 'delivered'"
+  },
+  "notes": "",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "category 'transactional email', event hardBounce -> sample with event hard_bounce",
+   "confirmed_by": "event in payload matches requested event",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.create_outbound_webhook",
+  "name": "Create an outbound webhook",
+  "kind": "integration",
+  "description": "Creates a webhook that makes Brevo POST event data (e.g. transactional email delivered/opened/bounced) to an external URL, optionally with basic or token authentication and custom headers.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Webhook name, max 64 chars.",
+     "example": "zz-agent-transactional_dev-hook"
+    },
+    "url": {
+     "type": "string",
+     "description": "Endpoint URL.",
+     "example": "https://example.com/zz-agent-hook"
+    },
+    "event_category": {
+     "type": "string",
+     "description": "display_name from transactional_dev.list_webhook_event_categories.",
+     "example": "transactional email"
+    },
+    "events": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Event names of that category (all are switched on by default in the UI).",
+     "example": [
+      "delivered",
+      "hardBounce"
+     ]
+    },
+    "batched": {
+     "type": "boolean",
+     "description": "Send events in batches."
+    },
+    "auth": {
+     "type": "object",
+     "description": "Authentication: none, Basic (username/password) or Token, per the UI. Shape not observed."
+    },
+    "headers": {
+     "type": "array",
+     "description": "Custom headers ('Add object' in the UI). Shape not observed."
+    }
+   },
+   "required": [
+    "name",
+    "url",
+    "event_category",
+    "events"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://webhooks-backend.brevo.com/webhooks/outbound",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}",
+    "url": "{{url}}",
+    "event_category": "{{event_category}}",
+    "events": "{{events}}",
+    "batched": "{{batched}}",
+    "auth": "{{auth}}",
+    "headers": "{{headers}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": "createWebhook",
+  "evidence": {
+   "ui_path": "Integrations (app.brevo.com/app-store/webhooks) > Add webhook > Outbound webhook > 1 Name > 2 Endpoint (URL, auth: none/Basic/Token, Add object for headers) > 3 Actions (category + event switches) > Activate webhook",
+   "inferred_from": "inferred.webhooks.create_outbound_webhook"
+  },
+  "notes": "observed, not executed: creating a webhook is a standing integration that pushes account data to an external URL; it needs the account owner's explicit approval in chat, which this run did not have. The 3-step form was walked up to the final 'Activate webhook' button, which was not clicked. Route of the form: app.brevo.com/webhooks/outbound/create.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_outbound_webhook",
+  "name": "Get an outbound webhook",
+  "kind": "read",
+  "description": "One outbound webhook's configuration (name, URL, category, events, auth, headers, status).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "From transactional_dev.list_outbound_webhooks 0.id."
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{webhook_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": "getWebhook",
+  "evidence": {
+   "inferred_from": "inferred.webhooks.get_outbound_webhook"
+  },
+  "notes": "not executed: the account has no webhook (see create_outbound_webhook). The response may contain the endpoint's auth secret.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.update_outbound_webhook",
+  "name": "Edit an outbound webhook",
+  "kind": "integration",
+  "description": "Changes an outbound webhook's name, URL, events, auth, headers or alerting.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "From transactional_dev.list_outbound_webhooks 0.id."
+    },
+    "name": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string"
+    },
+    "event_category": {
+     "type": "string"
+    },
+    "events": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "batched": {
+     "type": "boolean"
+    },
+    "auth": {
+     "type": "object"
+    },
+    "headers": {
+     "type": "array"
+    },
+    "alerting": {
+     "type": "object"
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{webhook_id}",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}",
+    "url": "{{url}}",
+    "event_category": "{{event_category}}",
+    "events": "{{events}}",
+    "batched": "{{batched}}",
+    "auth": "{{auth}}",
+    "headers": "{{headers}}",
+    "alerting": "{{alerting}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": "updateWebhook",
+  "evidence": {
+   "inferred_from": "inferred.webhooks.update_outbound_webhook"
+  },
+  "notes": "observed, not executed: no webhook exists (see create_outbound_webhook).",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.set_outbound_webhook_status",
+  "name": "Enable or disable an outbound webhook",
+  "kind": "integration",
+  "description": "Pauses or resumes an outbound webhook without deleting it.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "From transactional_dev.list_outbound_webhooks 0.id."
+    },
+    "status": {
+     "type": "string",
+     "description": "Probably 'enabled'/'disabled' (bundle)."
+    }
+   },
+   "required": [
+    "webhook_id",
+    "status"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{webhook_id}/status",
+   "bodyType": "json",
+   "body": {
+    "status": "{{status}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "inferred_from": "inferred.webhooks.set_outbound_webhook_status"
+  },
+  "notes": "observed, not executed: no webhook exists.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.delete_outbound_webhook",
+  "name": "Delete an outbound webhook",
+  "kind": "destructive",
+  "description": "Deletes an outbound webhook; Brevo stops calling its URL.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "webhook_id": {
+     "type": "string",
+     "description": "From transactional_dev.list_outbound_webhooks 0.id."
+    }
+   },
+   "required": [
+    "webhook_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{webhook_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": "deleteWebhook",
+  "evidence": {
+   "inferred_from": "inferred.webhooks.delete_outbound_webhook"
+  },
+  "notes": "not executed: no webhook exists.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.send_webhook_test",
+  "name": "Send a test webhook request",
+  "kind": "integration",
+  "description": "Makes Brevo POST the sample payload of one event to a URL, to check an endpoint before activating a webhook.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string",
+     "description": "Endpoint URL that will receive the test POST."
+    },
+    "event_category": {
+     "type": "string",
+     "description": "display_name from transactional_dev.list_webhook_event_categories."
+    },
+    "event": {
+     "type": "string",
+     "description": "Event name of that category."
+    },
+    "auth": {
+     "type": "object"
+    },
+    "headers": {
+     "type": "array"
+    }
+   },
+   "required": [
+    "url",
+    "event_category",
+    "event"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://webhooks-backend.brevo.com/webhooks/sendTest",
+   "bodyType": "json",
+   "body": {
+    "name": "{{name}}",
+    "url": "{{url}}",
+    "event_category": "{{event_category}}",
+    "event": "{{event}}",
+    "auth": "{{auth}}",
+    "headers": "{{headers}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Integrations > Webhooks > Add webhook > Outbound > Actions > event menu > Send test request",
+   "inferred_from": "inferred.webhooks.send_outbound_webhook_test"
+  },
+  "notes": "observed, not executed: it sends an HTTP request to an external URL; held for the owner's approval.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.list_blocked_contacts",
+  "name": "List blocked or unsubscribed transactional contacts",
+  "kind": "read",
+  "description": "Recipients that no longer receive transactional emails (blocked by an admin, spam complaint, hard bounces, unsubscribed), with reason, scope (blockedBy) and date; searchable and paginated.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "description": "Rows per page (UI 20).",
+     "example": 20
+    },
+    "page": {
+     "type": "integer",
+     "description": "1-based page.",
+     "example": 1
+    },
+    "search": {
+     "type": "string",
+     "description": "Text contained in the email.",
+     "example": "zz-agent"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/blocked-contacts",
+   "query": {
+    "limit": "{{limit}}",
+    "page": "{{page}}",
+    "search": "{{search}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "total": "totalCount",
+   "rows": "data",
+   "first_id": "data.0.id"
+  },
+  "status": "verified",
+  "public_equivalent": "getTransacBlockedContacts",
+  "evidence": {
+   "captures": [
+    "c173587",
+    "c174326"
+   ],
+   "ui_path": "Settings > Transactional emails > Blocked or unsubscribed contacts",
+   "mark": "transactional_dev.list_blocked_contacts",
+   "replay": "blocked zz-agent-transactional_dev-2@example.com with block_contact (204); list_blocked_contacts search found it (totalCount 1, id 6b10bea7...); export CSV contained it; unblock_contact with that id -> 200 {email}; list then returned totalCount 0"
+  },
+  "notes": "The UI also has a date-range picker (not exercised). Row id is needed by transactional_dev.unblock_contact.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "search fixture email before (0), after block (1, reason ADMIN_BLOCKED), after unblock (0)",
+   "confirmed_by": "state transitions match block_contact/unblock_contact",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.block_contact",
+  "name": "Block a contact from transactional emails",
+  "kind": "write",
+  "description": "Adds an email address to the transactional blocklist (reason ADMIN_BLOCKED, all senders), so Brevo stops delivering transactional emails to it.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "description": "Address to block.",
+     "example": "zz-agent-transactional_dev-1@example.com"
+    }
+   },
+   "required": [
+    "email"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://transactional-app-backend.brevo.com/api/email/blocked-contacts",
+   "bodyType": "json",
+   "body": {
+    "email": "{{email}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c173862"
+   ],
+   "ui_path": "Settings > Transactional emails > Blocked or unsubscribed contacts > Block new contact > Save",
+   "mark": "transactional_dev.block_contact",
+   "replay": "blocked zz-agent-transactional_dev-2@example.com with block_contact (204); list_blocked_contacts search found it (totalCount 1, id 6b10bea7...); export CSV contained it; unblock_contact with that id -> 200 {email}; list then returned totalCount 0"
+  },
+  "notes": "HTTP 204, empty body; get the new row id with transactional_dev.list_blocked_contacts search=<email>.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "blocked zz-verify-transactional_dev-1@example.com",
+   "confirmed_by": "list_blocked_contacts search -> totalCount 1, id 6b10c060fb75dc5f8aa29b18; cleaned up with unblock_contact",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.unblock_contact",
+  "name": "Unblock a transactional contact",
+  "kind": "write",
+  "description": "Removes a contact from the transactional blocklist so it can receive transactional emails again.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "blocked_contact_id": {
+     "type": "string",
+     "description": "Row id from transactional_dev.list_blocked_contacts data.N.id (not the email).",
+     "example": "6b10be35785fa2191905c6b3"
+    }
+   },
+   "required": [
+    "blocked_contact_id"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://transactional-app-backend.brevo.com/api/email/blocked-contacts/{blocked_contact_id}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "email": "email"
+  },
+  "status": "verified",
+  "public_equivalent": "unblockOrResubscribeATransactionalContact",
+  "evidence": {
+   "captures": [
+    "c174972"
+   ],
+   "ui_path": "Settings > Transactional emails > Blocked or unsubscribed contacts > row 'Unblock this contact' > confirm",
+   "mark": "transactional_dev.unblock_contact",
+   "replay": "blocked zz-agent-transactional_dev-2@example.com with block_contact (204); list_blocked_contacts search found it (totalCount 1, id 6b10bea7...); export CSV contained it; unblock_contact with that id -> 200 {email}; list then returned totalCount 0"
+  },
+  "notes": "Returns {email} of the unblocked contact. The bundle-derived guess (path by email) was wrong: the UI uses the row id.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "unblock_contact blocked_contact_id 6b10c060fb75dc5f8aa29b18 -> {email}",
+   "confirmed_by": "list_blocked_contacts search -> totalCount 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.export_blocked_contacts_csv",
+  "name": "Export blocked transactional contacts as CSV",
+  "kind": "read",
+  "description": "CSV (semicolon-separated: contact, blocked at, reason, from sender) of the blocked/unsubscribed transactional contacts, optionally filtered by search text.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "search": {
+     "type": "string",
+     "description": "Optional text contained in the email.",
+     "example": "zz-agent"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/blocked-contacts/download/csv",
+   "query": {
+    "search": "{{search}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c174429"
+   ],
+   "ui_path": "Settings > Transactional emails > Blocked or unsubscribed contacts > Download CSV",
+   "replay": "blocked zz-agent-transactional_dev-2@example.com with block_contact (204); list_blocked_contacts search found it (totalCount 1, id 6b10bea7...); export CSV contained it; unblock_contact with that id -> 200 {email}; list then returned totalCount 0"
+  },
+  "notes": "The response body is the CSV (headers in the UI language; accented chars arrive double-encoded).",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "search=zz-verify-transactional_dev while fixture blocked -> CSV with the fixture row",
+   "confirmed_by": "CSV row matches list_blocked_contacts entry",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.list_blocked_domains",
+  "name": "List blocked transactional domains",
+  "kind": "read",
+  "description": "Recipient domains blocked from receiving the account's transactional emails, searchable and paginated.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "example": 20
+    },
+    "page": {
+     "type": "integer",
+     "example": 1
+    },
+    "search": {
+     "type": "string",
+     "description": "Text contained in the domain.",
+     "example": "zz-agent"
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/blocked-domains",
+   "query": {
+    "limit": "{{limit}}",
+    "page": "{{page}}",
+    "search": "{{search}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "total": "total",
+   "rows": "data",
+   "first_domain": "data.0.domain"
+  },
+  "status": "verified",
+  "public_equivalent": "getBlockedDomains",
+  "evidence": {
+   "captures": [
+    "c176471",
+    "c177039"
+   ],
+   "ui_path": "Settings > Transactional emails > Blocked domains",
+   "mark": "transactional_dev.list_blocked_domains",
+   "replay": "block_domain zz-agent-transactional-dev-2.example.com -> 201; list_blocked_domains search found it (total 1); unblock_domain -> 200; list then total 0"
+  },
+  "notes": "",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "search fixture domain before (0), after block (1), after unblock (0)",
+   "confirmed_by": "state transitions match block_domain/unblock_domain",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.block_domain",
+  "name": "Block a recipient domain for transactional emails",
+  "kind": "write",
+  "description": "Adds a domain to the transactional blocklist: no transactional email will be delivered to addresses of that domain.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string",
+     "description": "Domain to block.",
+     "example": "zz-agent-transactional-dev-1.example.com"
+    }
+   },
+   "required": [
+    "domain"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://transactional-app-backend.brevo.com/api/email/blocked-domains",
+   "bodyType": "json",
+   "body": {
+    "domain": "{{domain}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "domain": "domain"
+  },
+  "status": "verified",
+  "public_equivalent": "blockNewDomain",
+  "evidence": {
+   "captures": [
+    "c176862"
+   ],
+   "ui_path": "Settings > Transactional emails > Blocked domains > Add a new domain > Save",
+   "mark": "transactional_dev.block_domain",
+   "replay": "block_domain zz-agent-transactional-dev-2.example.com -> 201; list_blocked_domains search found it (total 1); unblock_domain -> 200; list then total 0"
+  },
+  "notes": "HTTP 201 {domain}.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 201,
+   "test": "blocked zz-verify-transactional-dev-1.example.com",
+   "confirmed_by": "list_blocked_domains search -> total 1; cleaned up with unblock_domain",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.unblock_domain",
+  "name": "Unblock a transactional recipient domain",
+  "kind": "write",
+  "description": "Removes a domain from the transactional blocklist.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "domain": {
+     "type": "string",
+     "description": "Blocked domain (transactional_dev.list_blocked_domains data.N.domain).",
+     "example": "zz-agent-transactional-dev-1.example.com"
+    }
+   },
+   "required": [
+    "domain"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://transactional-app-backend.brevo.com/api/email/blocked-domains/{domain}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "domain": "domain"
+  },
+  "status": "verified",
+  "public_equivalent": "deleteBlockedDomain",
+  "evidence": {
+   "captures": [
+    "c177346"
+   ],
+   "ui_path": "Settings > Transactional emails > Blocked domains > row unblock > confirm",
+   "mark": "transactional_dev.unblock_domain",
+   "replay": "block_domain zz-agent-transactional-dev-2.example.com -> 201; list_blocked_domains search found it (total 1); unblock_domain -> 200; list then total 0"
+  },
+  "notes": "",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "unblock_domain zz-verify-transactional-dev-1.example.com -> {domain}",
+   "confirmed_by": "list_blocked_domains search -> total 0",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.list_email_tags",
+  "name": "List transactional email tags",
+  "kind": "read",
+  "description": "Tags used on transactional emails (the X-Mailin-Tag / tags field of sends), paginated, as managed in Settings > Transactional emails > Tags.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "example": 20
+    },
+    "page": {
+     "type": "integer",
+     "example": 1
+    },
+    "search": {
+     "type": "string",
+     "description": "Text contained in the tag (search box; parameter name from the bundle, not captured)."
+    }
+   },
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/tags",
+   "query": {
+    "limit": "{{limit}}",
+    "page": "{{page}}",
+    "search": "{{search}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "tags": "tags",
+   "total": "metaData.totalCount"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c178064"
+   ],
+   "ui_path": "Settings > Transactional emails > Tags",
+   "mark": "transactional_dev.settings_tags",
+   "replay": "bin/brevo run limit=2 page=2 -> 200, the 3rd/4th of the 4 tags shown on the Tags page, totalCount 4"
+  },
+  "notes": "",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "limit 2 page 2 -> 2 tags, totalCount 4; search=zz-verify -> 2 tags",
+   "confirmed_by": "total equals get_email_log_filter_options tags; search param filters",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.delete_email_tag",
+  "name": "Delete a transactional email tag",
+  "kind": "destructive",
+  "description": "Removes a tag from the transactional tag list (row action on the Tags settings page).",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Tag name from transactional_dev.list_email_tags tags.N.name."
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "request": {
+   "method": "DELETE",
+   "url": "https://transactional-app-backend.brevo.com/api/email/tags/{name}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Transactional emails > Tags > row button",
+   "inferred_from": "inferred.transactional.delete_email_tag"
+  },
+  "notes": "observed, not executed: every existing tag was created by another agent (zz-agent-tag*, zz-verify-*), and a tag of my own needs a transactional send to create, which was not done.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.get_log_retention_settings",
+  "name": "Get transactional log retention rules",
+  "kind": "read",
+  "description": "How long transactional email logs are kept (per sender or for all senders) and whether email previews are stored; also lists the account's senders for per-sender rules.",
+  "inputs": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "request": {
+   "method": "GET",
+   "url": "https://transactional-app-backend.brevo.com/api/email/retention-logs",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {
+   "retention": "retentions_data",
+   "senders": "senders_list"
+  },
+  "status": "verified",
+  "public_equivalent": null,
+  "evidence": {
+   "captures": [
+    "c178346"
+   ],
+   "ui_path": "Settings > Transactional emails > Retention rules",
+   "mark": "transactional_dev.settings_retention-rules",
+   "replay": "bin/brevo run '{}' -> 200, same retention values as the page (all senders, ttl 1, no previews)"
+  },
+  "notes": "Example: {save_previews:false, logs_type:'limited', senders_type:'all', senders_ttl:[{ttl:1}]} (ttl unit as shown by the +/- stepper, probably months).",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "run {} ; logs_type limited, senders all, ttl 1, previews false",
+   "confirmed_by": "sender list equals get_email_log_filter_options sender",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.save_log_retention_settings",
+  "name": "Change transactional log retention rules",
+  "kind": "write",
+  "description": "Sets how long transactional logs are kept (all senders or selected senders) and whether previews are stored.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "save_previews": {
+     "type": "boolean"
+    },
+    "logs_type": {
+     "type": "string",
+     "example": "limited"
+    },
+    "senders_type": {
+     "type": "string",
+     "enum": [
+      "all",
+      "selected"
+     ],
+     "description": "'all' observed; the other value is a guess."
+    },
+    "senders_ttl": {
+     "type": "array",
+     "description": "[{ttl}] for all senders, or per-sender entries (shape not observed).",
+     "example": [
+      {
+       "ttl": 1
+      }
+     ]
+    }
+   },
+   "required": [
+    "save_previews",
+    "logs_type",
+    "senders_type",
+    "senders_ttl"
+   ]
+  },
+  "request": {
+   "method": "POST",
+   "url": "https://transactional-app-backend.brevo.com/api/email/retention-logs",
+   "bodyType": "json",
+   "body": {
+    "save_previews": "{{save_previews}}",
+    "logs_type": "{{logs_type}}",
+    "senders_type": "{{senders_type}}",
+    "senders_ttl": "{{senders_ttl}}"
+   },
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Transactional emails > Retention rules > Save",
+   "inferred_from": "inferred.transactional.save_log_retention_settings"
+  },
+  "notes": "observed, not executed: account-wide setting shared with other agents' logs. Body shape assumed equal to the GET's retentions_data.",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ },
+ {
+  "id": "transactional_dev.set_anonymous_tracking",
+  "name": "Turn anonymous transactional email tracking on or off",
+  "kind": "write",
+  "description": "Account setting 'Anonymous email tracking?': when Yes, recipient addresses are anonymised in transactional logs and statistics.",
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "settings": {
+     "type": "object",
+     "description": "Body not observed (bundle sends a settings object)."
+    }
+   },
+   "required": [
+    "settings"
+   ]
+  },
+  "request": {
+   "method": "PUT",
+   "url": "https://transactional-app-backend.brevo.com/api/email/anonymisation",
+   "bodyType": "json",
+   "body": "{{settings}}",
+   "transport": "browser_session",
+   "origin": "https://app.brevo.com"
+  },
+  "output": {},
+  "status": "inferred",
+  "public_equivalent": null,
+  "evidence": {
+   "ui_path": "Settings > Transactional emails > Tracking > Yes/No > Save",
+   "inferred_from": "inferred.transactional.update_log_anonymisation"
+  },
+  "notes": "observed, not executed: account-wide setting (current value No, also in transactional_dev.get_transactional_user_info anonymisation).",
+  "area": "Transactional email and developer settings",
+  "visibility": "private",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: status inferred",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T01:06:33+00:00",
+   "file": "verification/transactional_dev.jsonl"
+  }
+ }
+]

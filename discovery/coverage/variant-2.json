@@ -1,0 +1,23 @@
+[
+ "sales_crm.deals.import_deals_from_file_create_or_update",
+ "sales_crm.deals.view_deal_import_report",
+ "sales_crm.deals.download_deal_import_error_report",
+ "sales_crm.associations.associate_deal_with_contacts_or_companies_in_deal_creation_form",
+ "sales_crm.associations.associate_company_with_deals_in_company_creation_form",
+ "sales_crm.pipelines_and_stages.delete_deal_stage_from_pipeline",
+ "sales_crm.pipelines_and_stages.set_win_probability_of_deal_stages",
+ "sales_crm.pipelines_and_stages.make_attribute_required_before_deal_can_enter_stage",
+ "sales_crm.tasks.filter_and_sort_tasks",
+ "sales_crm.notes.pin_or_unpin_note",
+ "sales_crm.notes.import_notes_from_file",
+ "sales_crm.notes.view_note_import_report",
+ "sales_crm.notes.download_note_import_error_report",
+ "sales_crm.files.upload_file_to_contact_company_or_deal_history",
+ "sales_crm.missions.mark_enrolled_company_or_contact_as_complete_with_positive_or_negative_outcome",
+ "sales_crm.contact_activities.create_deal",
+ "conversations.inbox.search_conversations",
+ "conversations.inbox.browse_inbox_sections",
+ "conversations.inbox.filter_conversations_channel_status",
+ "conversations.chat_widget.customize_widget_appearance",
+ "conversations.agent.set_chat_profile"
+]
