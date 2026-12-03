@@ -68,7 +68,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getProgram:e.query({query:e=>({url:`programs/${e.loyaltyId}`,method:\"GET\"}),transformResponse:r.Cs"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). Loyalty is a paid add-on: the client treats 404/422 on program reads as 'loyalty not available'."
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). Loyalty is a paid add-on: the client treats 404/422 on program reads as 'loyalty not available'.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "no loyalty program exists",
+   "diagnosis": "commerce_analytics.list_loyalty_programs (verified) returned items list with 0 programs; Loyalty is a plan-gated add-on per the notes",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.update_program",
@@ -234,7 +243,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getRules:e.query({query:e=>({url:`programs/${e.loyaltyId}/rule?limit=${e.limit}&offset=${e.offset}`,method:\"GET\"})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). limit and offset are always put in the query string."
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). limit and offset are always put in the query string.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs loyalty program id, small page; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "commerce_analytics.list_loyalty_programs answered 200 with an empty items list (account has no loyalty program; notes say Loyalty is plan-gated, Enterprise). A placeholder-id call to list_tiers answered 404 with an auth-failed error, so no id is available",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.get_rule",
@@ -274,7 +292,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getRuleById:e.query({query:e=>({url:`programs/${e.loyaltyId}/rule/${e.ruleId}`,method:\"GET\"}),providesTags:[\"rule\"]})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "no loyalty program exists",
+   "diagnosis": "commerce_analytics.list_loyalty_programs (verified) returned items list with 0 programs; Loyalty is a plan-gated add-on per the notes",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.create_rule",
@@ -420,7 +447,7 @@
    "method": "GET",
    "url": "https://loyalty-api.brevo.com/loyalty/operator-matrix"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -428,7 +455,17 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getOperator:e.query({query:()=>({url:\"operator-matrix\",method:\"GET\"})})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object keyed by type (array, balance, boolean, date, number, string, tier), each a list of key/operator/rhs",
+   "error": "",
+   "diagnosis": "200 JSON operator matrix",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.get_expression_reference",
@@ -447,7 +484,7 @@
    "method": "GET",
    "url": "https://loyalty-api.brevo.com/loyalty/expression"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -455,7 +492,17 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getExpression:e.query({query:()=>({url:\"expression\",method:\"GET\"})})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "functions list (50 items: name, prototype, categories) and types list (11 items)",
+   "error": "",
+   "diagnosis": "200 JSON expression reference",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.validate_expression",
@@ -546,7 +593,7 @@
    "method": "GET",
    "url": "https://loyalty-api.brevo.com/loyalty/event-visibility"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -554,7 +601,17 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getEvents:e.query({query:()=>({url:\"/event-visibility\",method:\"GET\"})})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with data list (2 items: source, object, events list)",
+   "error": "",
+   "diagnosis": "200 JSON list of events usable in rules",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.list_reminders",
@@ -589,7 +646,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getReminders:e.query({query:e=>({url:`programs/${e.loyaltyId}/reminder-events`,method:\"GET\"}),transformResponse:r.bC"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "commerce_analytics.list_loyalty_programs answered 200 with an empty items list (account has no loyalty program; notes say Loyalty is plan-gated, Enterprise). A placeholder-id call to list_tiers answered 404 with an auth-failed error, so no id is available",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.create_reminders",
@@ -766,7 +832,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "url:`programs/${e.loyaltyId}/contact-merge?entity_type=${e.entity}&entity_id=${e.entityId}&limit=200&offset=0&sort=created_at&version=draft`"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). limit, offset, sort and version are hard-coded by the app."
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). limit, offset, sort and version are hard-coded by the app.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "no loyalty program exists",
+   "diagnosis": "commerce_analytics.list_loyalty_programs (verified) returned items list with 0 programs; Loyalty is a plan-gated add-on per the notes",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.update_contact_merge_rules",
@@ -842,7 +917,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getProgramDiff:e.query({query:e=>({url:`programs/${e.loyaltyId}/diff`,method:\"GET\"}),providesTags:[\"programDiff\"]})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "no loyalty program exists",
+   "diagnosis": "commerce_analytics.list_loyalty_programs (verified) returned items list with 0 programs; Loyalty is a plan-gated add-on per the notes",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.get_feature_toggles",
@@ -861,7 +945,7 @@
    "method": "GET",
    "url": "https://loyalty-api.brevo.com/loyalty/info"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -869,7 +953,17 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "reducerPath:\"featureTogglesAPI\",baseQuery:(0,r.cw)({baseUrl:i.hL,credentials:\"include\"}),endpoints:e=>({getFeatureToggles:e.query({query:()=>\"info\"})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). i.hL is LOYALTY_API_URL + '/loyalty'."
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/loyalty' (RTK Query fetchBaseQuery, cookies included). i.hL is LOYALTY_API_URL + '/loyalty'.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with features map (1 boolean flag)",
+   "error": "",
+   "diagnosis": "200 JSON feature flags",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.list_balance_definitions",
@@ -904,7 +998,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getBalances:e.query({query:e=>({url:`${e}/balance-definitions`,method:\"GET\"}),providesTags:[\"balanceInfo\"]})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/balance/programs' (RTK Query fetchBaseQuery, cookies included). Also called from the wallet, referral and rewards apps and the classic editor."
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/balance/programs' (RTK Query fetchBaseQuery, cookies included). Also called from the wallet, referral and rewards apps and the classic editor.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "no loyalty program exists",
+   "diagnosis": "commerce_analytics.list_loyalty_programs (verified) returned items list with 0 programs; Loyalty is a plan-gated add-on per the notes",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.create_balance_definition",
@@ -985,7 +1088,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getBalanceById:e.query({query:e=>({url:`${e.loyaltyId}/balance-definitions/${e.balanceId}`,method:\"GET\"}),transformResponse:r.iJ"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/balance/programs' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/balance/programs' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "no loyalty program exists",
+   "diagnosis": "commerce_analytics.list_loyalty_programs (verified) returned items list with 0 programs; Loyalty is a plan-gated add-on per the notes",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.update_balance_definition",
@@ -1173,7 +1285,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getRewards:e.query({query:e=>({url:`${e.loyaltyId}/offers?version=draft&state=${e.state}&limit=${e.limit}&offset=${e.offset}`,method:\"GET\"})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/offer/programs' (RTK Query fetchBaseQuery, cookies included). version=draft is hard-coded."
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/offer/programs' (RTK Query fetchBaseQuery, cookies included). version=draft is hard-coded.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs loyalty program id, state, small page; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "commerce_analytics.list_loyalty_programs answered 200 with an empty items list (account has no loyalty program; notes say Loyalty is plan-gated, Enterprise). A placeholder-id call to list_tiers answered 404 with an auth-failed error, so no id is available",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.create_reward",
@@ -1257,7 +1378,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getRewardById:e.query({query:e=>({url:`${e.loyaltyId}/offers/${e.rewardId}?version=draft`,method:\"GET\"}),transformResponse:r.$f"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/offer/programs' (RTK Query fetchBaseQuery, cookies included). version=draft is hard-coded."
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/offer/programs' (RTK Query fetchBaseQuery, cookies included). version=draft is hard-coded.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "no loyalty program exists",
+   "diagnosis": "commerce_analytics.list_loyalty_programs (verified) returned items list with 0 programs; Loyalty is a plan-gated add-on per the notes",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.update_reward",
@@ -1400,7 +1530,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getProductsList:e.query({query:e=>({url:`${e.loyaltyId}/product-list`,params:{name:e?.search,limit:e?.limit,offset:e?.offset,entity:e?.isCategory?\"category\":\"\"}"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/offer/programs' (RTK Query fetchBaseQuery, cookies included). The referral app calls the same path with limit=100&offset=0."
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/offer/programs' (RTK Query fetchBaseQuery, cookies included). The referral app calls the same path with limit=100&offset=0.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs loyalty program id, small page; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "commerce_analytics.list_loyalty_programs answered 200 with an empty items list (account has no loyalty program; notes say Loyalty is plan-gated, Enterprise). A placeholder-id call to list_tiers answered 404 with an auth-failed error, so no id is available",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.search_reward_products",
@@ -1447,7 +1586,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getSearchProductsList:e.query({query:e=>({url:`${e.loyaltyId}/search-product-list`,params:{name:e?.search,entity:e?.isCategory?\"category\":\"\"}"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/offer/programs' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/offer/programs' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs loyalty program id, search text; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "commerce_analytics.list_loyalty_programs answered 200 with an empty items list (account has no loyalty program; notes say Loyalty is plan-gated, Enterprise). A placeholder-id call to list_tiers answered 404 with an auth-failed error, so no id is available",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.upload_reward_codes_csv",
@@ -1586,7 +1734,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getTiers:e.query({query:e=>({url:`${e}/tiers`,method:\"GET\"}),providesTags:[\"tiers\"]})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/tier/programs' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/tier/programs' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "commerce_analytics.list_loyalty_programs answered 200 with an empty items list (account has no loyalty program; notes say Loyalty is plan-gated, Enterprise). A placeholder-id call to list_tiers answered 404 with an auth-failed error, so no id is available",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.list_tier_groups",
@@ -1621,7 +1778,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getTierGroups:e.query({query:e=>({url:`${e}/tier-groups`,method:\"GET\"}),providesTags:[\"tierGroups\"]})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/tier/programs' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/tier/programs' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "commerce_analytics.list_loyalty_programs answered 200 with an empty items list (account has no loyalty program; notes say Loyalty is plan-gated, Enterprise). A placeholder-id call to list_tiers answered 404 with an auth-failed error, so no id is available",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.get_tier_group",
@@ -1661,7 +1827,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getTierGroupById:e.query({query:e=>({url:`${e.loyaltyId}/tier-groups/${e.tiersGroupId}`,method:\"GET\"})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/tier/programs' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/tier/programs' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "no loyalty program exists",
+   "diagnosis": "commerce_analytics.list_loyalty_programs (verified) returned items list with 0 programs; Loyalty is a plan-gated add-on per the notes",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.list_tier_group_tiers",
@@ -1701,7 +1876,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getTiersByGroupId:e.query({query:e=>({url:`${e.loyaltyId}/tier-groups/${e.tiersGroupId}/tiers`,method:\"GET\"})})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/tier/programs' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/tier/programs' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs loyalty program id and tier group id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "commerce_analytics.list_loyalty_programs answered 200 with an empty items list (account has no loyalty program; notes say Loyalty is plan-gated, Enterprise). A placeholder-id call to list_tiers answered 404 with an auth-failed error, so no id is available",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.create_tier_group",
@@ -2013,7 +2197,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getTiersReward:e.query({query:e=>({url:`/${e.lpid}/rewards/${e.rewardId}/tiers?version=draft`,method:\"GET\"}),providesTags:[\"tierRewards\"]})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/tier/programs' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/tier/programs' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs loyalty program id and reward id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "commerce_analytics.list_loyalty_programs answered 200 with an empty items list (account has no loyalty program; notes say Loyalty is plan-gated, Enterprise). A placeholder-id call to list_tiers answered 404 with an auth-failed error, so no id is available",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.set_reward_tiers",
@@ -2099,7 +2292,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "reducerPath:\"ruleAPI\",baseQuery:(0,u.Su)(m.HL),endpoints:e=>({getRuleActions:e.query({query:e=>({url:`${e}/actions`,method:\"GET\"})})"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/rule/programs' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/rule/programs' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "commerce_analytics.list_loyalty_programs answered 200 with an empty items list (account has no loyalty program; notes say Loyalty is plan-gated, Enterprise). A placeholder-id call to list_tiers answered 404 with an auth-failed error, so no id is available",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.loyalty.list_rule_operators",
@@ -2134,7 +2336,16 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "getOperator:e.query({query:e=>({url:`${e}/operator`,method:\"GET\"})})})}),{useGetRuleActionsQuery:y,useGetOperatorQuery:g}=p"
   },
-  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/rule/programs' (RTK Query fetchBaseQuery, cookies included). "
+  "notes": "Host from LOYALTY_API_URL; the slice base URL is LOYALTY_API_URL + '/rule/programs' (RTK Query fetchBaseQuery, cookies included). ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs loyalty program id; looked with commerce_analytics.list_loyalty_programs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "commerce_analytics.list_loyalty_programs answered 200 with an empty items list (account has no loyalty program; notes say Loyalty is plan-gated, Enterprise). A placeholder-id call to list_tiers answered 404 with an auth-failed error, so no id is available",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.referral.get_referral_program",
@@ -2161,7 +2372,17 @@
    "file": "discovery/bundles/raw/059a915694844633.js",
    "snippet": "baseQuery:(0,a.A)(s.A.REFERRAL_API_URL),tagTypes:[\"GET_REFERRAL\"],endpoints:e=>({getReferral:e.query({query:()=>\"/referral\""
   },
-  "notes": "Host from REFERRAL_API_URL (RTK Query, cookies included). One referral program per account, no id in the path."
+  "notes": "Host from REFERRAL_API_URL (RTK Query, cookies included). One referral program per account, no id in the path.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "no inputs",
+   "confirmed_by": "",
+   "error": "404 JSON 'No referral program found for this organization'",
+   "diagnosis": "the endpoint answers a domain-specific JSON not-found: this account has no referral program and creating one is a write. The route itself looks correct",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.referral.create_referral_program",
@@ -2403,7 +2624,7 @@
     "entity": "{{entity}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2411,7 +2632,17 @@
    "file": "discovery/bundles/raw/059a915694844633.js",
    "snippet": "getProductList:e.query({query:e=>({url:\"/referral/product-list\",params:e})}) ... (0,_.RQ)({entity:\"category\"},{skip:C})"
   },
-  "notes": "Host from REFERRAL_API_URL (RTK Query, cookies included). The hook argument is passed whole as query params; call sites only send entity."
+  "notes": "Host from REFERRAL_API_URL (RTK Query, cookies included). The hook argument is passed whole as query params; call sites only send entity.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "entity empty (products)",
+   "confirmed_by": "200; {items: list[1 x int], total_count: int}",
+   "error": "",
+   "diagnosis": "empty list plausible: no catalog products on this account",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.referral.search_products",
@@ -2446,7 +2677,7 @@
     "entity": "{{entity}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2454,7 +2685,17 @@
    "file": "discovery/bundles/raw/059a915694844633.js",
    "snippet": "searchProductList:e.query({query:e=>({url:\"/referral/search-product-list\",params:e})}) ... (0,_.vN)({name:R,entity:\"category\"},{skip:!C})"
   },
-  "notes": "Host from REFERRAL_API_URL (RTK Query, cookies included)."
+  "notes": "Host from REFERRAL_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "generic product word as search text, entity empty",
+   "confirmed_by": "200; {items: list[1 x int], total_count: int}",
+   "error": "",
+   "diagnosis": "empty list plausible: no catalog products",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.referral.get_event_visibility",
@@ -2473,7 +2714,7 @@
    "method": "GET",
    "url": "https://referral-api.brevo.com/referral/event-visibility"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2481,7 +2722,17 @@
    "file": "discovery/bundles/raw/059a915694844633.js",
    "snippet": "getEventVisibility:e.query({query:()=>\"/referral/event-visibility\"})"
   },
-  "notes": "Host from REFERRAL_API_URL (RTK Query, cookies included)."
+  "notes": "Host from REFERRAL_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "200; {data: list[1 x int] of {source, object, events: list}}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.referral.list_contact_attributes",
@@ -2500,7 +2751,7 @@
    "method": "GET",
    "url": "https://referral-api.brevo.com/referral/contact-attributes"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2508,7 +2759,17 @@
    "file": "discovery/bundles/raw/059a915694844633.js",
    "snippet": "getContactAttributes:e.query({query:()=>\"/referral/contact-attributes\"})"
   },
-  "notes": "Host from REFERRAL_API_URL (RTK Query, cookies included)."
+  "notes": "Host from REFERRAL_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "200; {attributes: list[1 x int] of {key, label}}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.rewards.list_catalog_entities",
@@ -2548,7 +2809,7 @@
     "offset": "{{offset}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2556,7 +2817,17 @@
    "file": "discovery/bundles/raw/6ed5f0e1d80f722d.js",
    "snippet": "getCatalogueEntities:e.query({query:({entity:e,limit:t=i,offset:a=0})=>({url:\"/v1/products\",params:{entity:e,limit:t,offset:a}})"
   },
-  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included)."
+  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "entity product, limit 5, offset 0",
+   "confirmed_by": "200; {entity, items: list[1 x int], total, limit, offset}",
+   "error": "",
+   "diagnosis": "empty list plausible: no catalog products",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.rewards.search_catalog_entities",
@@ -2592,7 +2863,7 @@
     "name": "{{name}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2600,7 +2871,17 @@
    "file": "discovery/bundles/raw/6ed5f0e1d80f722d.js",
    "snippet": "searchCatalogueEntities:e.query({query:({entity:e,name:t})=>({url:\"/v1/products/search\",params:{entity:e,name:t}})})"
   },
-  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included)."
+  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "entity product, generic product word",
+   "confirmed_by": "200; {entity, items: list[1 x int], total}",
+   "error": "",
+   "diagnosis": "empty list plausible: no catalog products",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.rewards.get_dashboard_summary",
@@ -2632,7 +2913,7 @@
     "catalogId": "{{catalog_id}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2640,7 +2921,17 @@
    "file": "discovery/bundles/raw/6ed5f0e1d80f722d.js",
    "snippet": "getDashboardSummary:e.query({query:e=>({url:\"/v1/dashboard/summary\",params:e})}) ... (0,A.Cc)({days:30,catalogId:t},{skip:!t})"
   },
-  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included)."
+  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "days 30, no catalog id",
+   "confirmed_by": "200; {scope, period{days,from,to,...}, rewards{inUse,library}, attributed{count,...}, redeemed{count,...,redemptionRate}}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.rewards.get_dashboard_activity",
@@ -2677,7 +2968,7 @@
     "catalogId": "{{catalog_id}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2685,7 +2976,17 @@
    "file": "discovery/bundles/raw/6ed5f0e1d80f722d.js",
    "snippet": "getDashboardActivity:e.query({query:e=>({url:\"/v1/dashboard/activity\",params:e})}) ... (0,A.nW)({limit:10,offset:0,catalogId:a})"
   },
-  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included)."
+  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "limit 5, offset 0, no catalog id",
+   "confirmed_by": "200; {scope, items: list[1 x int], total, limit, offset}",
+   "error": "",
+   "diagnosis": "works without catalogId (account-level scope); no reward events yet",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.rewards.list_catalogs",
@@ -2704,7 +3005,7 @@
    "method": "GET",
    "url": "https://unified-reward-api.brevo.com/v1/catalogs"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2712,7 +3013,17 @@
    "file": "discovery/bundles/raw/6ed5f0e1d80f722d.js",
    "snippet": "reducerPath:\"catalogApi\",...endpoints:e=>({getCatalogs:e.query({query:()=>\"/v1/catalogs\",providesTags:[\"Catalog\"]})"
   },
-  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included)."
+  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "200; {items: list[1 x int], total, limit, offset}",
+   "error": "",
+   "diagnosis": "account has no reward catalog",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.rewards.create_catalog",
@@ -2805,7 +3116,17 @@
    "file": "discovery/bundles/raw/6ed5f0e1d80f722d.js",
    "snippet": "getRewards:e.query({query:e=>({url:\"/v1/rewards\",params:e}),providesTags:[\"Reward\"]})"
   },
-  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included). The hook argument is passed whole as query params; catalogId and search are seen at call sites, limit/offset and other filters are guessed."
+  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included). The hook argument is passed whole as query params; catalogId and search are seen at call sites, limit/offset and other filters are guessed.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "limit 5, offset 0, no catalog id",
+   "confirmed_by": "",
+   "error": "404 problem+json 'catalog not found'",
+   "diagnosis": "needs a rewards catalog; list_catalogs answered an empty list, so the account cannot provide catalog_id. Note: catalog_id is effectively required although the schema marks it optional",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.rewards.get_reward",
@@ -2853,7 +3174,16 @@
    "file": "discovery/bundles/raw/6ed5f0e1d80f722d.js",
    "snippet": "getReward:e.query({query:({catalogId:e,rewardId:t,version:a})=>({url:`/v1/rewards/${t}`,params:{catalogId:e,version:a}})"
   },
-  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included)."
+  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs catalog id and reward id; looked with inferred.rewards.list_catalogs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "list_catalogs answered 200 with an empty items list, so no catalog or reward id exists on this account",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.rewards.create_reward",
@@ -3194,7 +3524,16 @@
    "file": "discovery/bundles/raw/6ed5f0e1d80f722d.js",
    "snippet": "getRewardCaps:e.query({query:({rewardId:e,...t})=>({url:`/v1/rewards/${e}/caps`,params:t})}) ... (0,m.ax)({...P,scope:h.kk})"
   },
-  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included)."
+  "notes": "Host from REWARD_LIBRARY_API_URL (Rewards library app, RTK Query, cookies included).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs reward id; looked with inferred.rewards.list_catalogs",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "no reward catalog on this account (list_catalogs empty), so no reward id",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.rewards.create_reward_cap",
@@ -3392,7 +3731,7 @@
     "sort": "{{sort}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -3400,7 +3739,17 @@
    "file": "discovery/bundles/raw/0467020d90b48bc1.js",
    "snippet": "e.cursor&&t.set(\"cursor\",e.cursor),e.search&&t.set(\"search\",e.search),e.kinds?.length&&t.set(\"kind\",e.kinds.join(\",\"))...`/rewards?${a}`:\"/rewards\""
   },
-  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included)."
+  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "limit 5",
+   "confirmed_by": "object with items list (0 items)",
+   "error": "",
+   "diagnosis": "200 JSON list; account has no rewards",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.challenges.get_reward",
@@ -3435,7 +3784,16 @@
    "file": "discovery/bundles/raw/0467020d90b48bc1.js",
    "snippet": "getReward:e.query({query:e=>`/rewards/${e}`,providesTags:(e,t,a)=>[{type:\"Rewards\",id:a}]})"
   },
-  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included)."
+  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a reward id; looked with challenges.list_rewards",
+   "confirmed_by": "",
+   "error": "no reward exists",
+   "diagnosis": "inferred.challenges.list_rewards returned 0 items",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.challenges.list_challenges",
@@ -3498,7 +3856,7 @@
     "language": "{{language}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -3506,7 +3864,17 @@
    "file": "discovery/bundles/raw/0467020d90b48bc1.js",
    "snippet": "e.sortField&&t.set(\"sortField\",e.sortField),e.sort&&t.set(\"sort\",e.sort),e.status?.forEach((e=>t.append(\"status\",e)))...`/challenges?${a}`"
   },
-  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included)."
+  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "limit 5, offset 0",
+   "confirmed_by": "JSON array (0 items)",
+   "error": "",
+   "diagnosis": "200 JSON list; account has no challenges",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.challenges.get_statistics_summary",
@@ -3525,7 +3893,7 @@
    "method": "GET",
    "url": "https://challenge-management-api.brevo.com/sem/statistics/summary"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -3533,7 +3901,17 @@
    "file": "discovery/bundles/raw/0467020d90b48bc1.js",
    "snippet": "getStatisticsSummary:e.query({query:()=>\"/statistics/summary\",providesTags:[{type:\"Statistics\",id:\"SUMMARY\"}]})"
   },
-  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included)."
+  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with started and completed counts",
+   "error": "",
+   "diagnosis": "200 JSON summary as described",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.challenges.get_challenge",
@@ -3568,7 +3946,16 @@
    "file": "discovery/bundles/raw/0467020d90b48bc1.js",
    "snippet": "getChallenge:e.query({query:e=>`/challenges/${e}`,providesTags:(e,t,a)=>[{type:\"Challenges\",id:a}]})"
   },
-  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included)."
+  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a challenge id; looked with challenges.list_challenges",
+   "confirmed_by": "",
+   "error": "no challenge exists",
+   "diagnosis": "inferred.challenges.list_challenges returned 0 challenges, so no challenge/participation/step id is available",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.challenges.create_challenge",
@@ -3871,7 +4258,16 @@
    "file": "discovery/bundles/raw/0467020d90b48bc1.js",
    "snippet": "getChallengeSteps:e.query({query:e=>`/challenges/${e}/steps`"
   },
-  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included)."
+  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a challenge id; looked with challenges.list_challenges",
+   "confirmed_by": "",
+   "error": "no challenge exists",
+   "diagnosis": "inferred.challenges.list_challenges returned 0 challenges, so no challenge/participation/step id is available",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.challenges.create_challenge_step",
@@ -4087,7 +4483,16 @@
    "file": "discovery/bundles/raw/0467020d90b48bc1.js",
    "snippet": "getStepMedia:e.query({query:({challengeId:e,participationId:t,stepId:a})=>`/challenges/${e}/participations/${t}/steps/${a}/media`"
   },
-  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included). May return personal data of participants."
+  "notes": "Base URL is CHALLENGE_API_URL + '/sem' (Challenges app, cookies included). May return personal data of participants.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a challenge id; looked with challenges.list_challenges",
+   "confirmed_by": "",
+   "error": "no challenge exists",
+   "diagnosis": "inferred.challenges.list_challenges returned 0 challenges, so no challenge/participation/step id is available",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.challenges.export_participations",
@@ -4175,7 +4580,17 @@
    "file": "discovery/bundles/raw/94ce1fd312fafed0.js",
    "snippet": "getListing:e.query({query:e=>({url:i.H.LISTS,params:e})...LISTS:\"/conversions-goals/list\" ... (0,M.Qt)({page:i,limit:A,model:B})"
   },
-  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included). The UI skips the call until the attribution model is known, so model is effectively always sent. Free plans are flagged by /conversions-goals/config."
+  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included). The UI skips the call until the attribution model is known, so model is effectively always sent. Free plans are flagged by /conversions-goals/config.",
+  "verification": {
+   "result": "skipped",
+   "status": 422,
+   "test": "page 1, limit 5, model 1",
+   "confirmed_by": "error object code/message",
+   "error": "operation_not_allowed: Operation Not Permitted",
+   "diagnosis": "Same plan gate as get_settings: free plan per commerce_analytics.get_conversions_config; no goals can be listed",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.conversions.get_goal",
@@ -4210,7 +4625,16 @@
    "file": "discovery/bundles/raw/5256e5c014725a0f.js",
    "snippet": "getConversionGoal:e.query({query:e=>({url:`${s.H.GET_GOAL}/${e}`,method:\"GET\"})...GET_GOAL:\"/conversions-goals\""
   },
-  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included)."
+  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a goal id; looked with conversions.list_goals",
+   "confirmed_by": "",
+   "error": "no goal id obtainable",
+   "diagnosis": "Conversions goals are not available on this free plan (list_goals answers 422 operation_not_allowed), so no goal id exists",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.conversions.create_goal",
@@ -4406,7 +4830,17 @@
    "file": "discovery/bundles/raw/94ce1fd312fafed0.js",
    "snippet": "getSettings:e.query({query:()=>({url:i.H.SETTINGS})...getAttributionWindowHistory:e.query({query:()=>({url:i.H.SETTINGS,params:{[u]:\"true\"}})"
   },
-  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included). Also read by marketing-reports, marketing-sms-reports for the attribution model."
+  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included). Also read by marketing-reports, marketing-sms-reports for the attribution model.",
+  "verification": {
+   "result": "skipped",
+   "status": 422,
+   "test": "no inputs",
+   "confirmed_by": "error object code/message",
+   "error": "operation_not_allowed: Operation Not Permitted",
+   "diagnosis": "Conversions is plan-gated; commerce_analytics.get_conversions_config (verified) reports user_type free, and the conversions backend refuses with operation_not_allowed",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.conversions.update_settings",
@@ -4482,7 +4916,7 @@
     "destination": "{{destination}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -4490,7 +4924,17 @@
    "file": "discovery/bundles/raw/94ce1fd312fafed0.js",
    "snippet": "getEventsConfiguration:...{url:`/conversions-goals/event-visibility/configuration?destination=${e}`,method:\"GET\"}"
   },
-  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included). The app always sends destination (default value 'default')."
+  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included). The app always sends destination (default value 'default').",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "destination default",
+   "confirmed_by": "object with data list (16 items: source, object, events list)",
+   "error": "",
+   "diagnosis": "200 JSON event configuration as described",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.conversions.get_goal_bar_chart",
@@ -4552,7 +4996,16 @@
    "file": "discovery/bundles/raw/5256e5c014725a0f.js",
    "snippet": "getBarChartData:...{url:`${s.H.BAR_CHART}/${t}`,method:\"GET\",params:{startDate:n,endDate:r,type:a,model:o,group_by:i}}"
   },
-  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included)."
+  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a goal id; looked with conversions.list_goals",
+   "confirmed_by": "",
+   "error": "no goal id obtainable",
+   "diagnosis": "Conversions goals are not available on this free plan (list_goals answers 422 operation_not_allowed), so no goal id exists",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.conversions.get_goal_channel_data",
@@ -4604,7 +5057,16 @@
    "file": "discovery/bundles/raw/5256e5c014725a0f.js",
    "snippet": "getChannelWiseData:...{url:`${s.H.CHANNEL_WISE_DATA}/${t}`,method:\"GET\",params:{startDate:n,endDate:r,model:a}}"
   },
-  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included)."
+  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a goal id; looked with conversions.list_goals",
+   "confirmed_by": "",
+   "error": "no goal id obtainable",
+   "diagnosis": "Conversions goals are not available on this free plan (list_goals answers 422 operation_not_allowed), so no goal id exists",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.conversions.get_goal_marketing_activity",
@@ -4656,7 +5118,16 @@
    "file": "discovery/bundles/raw/5256e5c014725a0f.js",
    "snippet": "getMarketingActivity:...{url:`${s.H.MARKETING_ACTIVITY}/${t}`,method:\"GET\",params:{startDate:n,endDate:r,model:a}}"
   },
-  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included)."
+  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a goal id; looked with conversions.list_goals",
+   "confirmed_by": "",
+   "error": "no goal id obtainable",
+   "diagnosis": "Conversions goals are not available on this free plan (list_goals answers 422 operation_not_allowed), so no goal id exists",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.conversions.get_goal_products",
@@ -4708,7 +5179,16 @@
    "file": "discovery/bundles/raw/5256e5c014725a0f.js",
    "snippet": "getProducts:...{url:`${s.H.PRODUCTS}/${t}`,method:\"GET\",params:{startDate:n,endDate:r,model:a}}"
   },
-  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included)."
+  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a goal id; looked with conversions.list_goals",
+   "confirmed_by": "",
+   "error": "no goal id obtainable",
+   "diagnosis": "Conversions goals are not available on this free plan (list_goals answers 422 operation_not_allowed), so no goal id exists",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.conversions.export_goal_report",
@@ -4795,7 +5275,16 @@
    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
    "snippet": "({ids:e})=>({url:`/conversions-api/sms/conversions?campaignIds=${e}`}) ... baseQuery:(0,i.Ay)(\"CONVERSIONS_API_URL\")"
   },
-  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included). How several ids are joined (the app interpolates its ids value) is assumed to be a comma list."
+  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included). How several ids are joined (the app interpolates its ids value) is assumed to be a comma list.",
+  "verification": {
+   "result": "skipped",
+   "test": "none run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "SMS campaign list read (sms_whatsapp_push.list_sms_campaigns page 1) returned totalRecords 0; the account has no SMS campaign, so no campaign_id exists to test with",
+   "ts": "2026-12-03T12:07:21+00:00",
+   "file": "verification/probe-14.jsonl"
+  }
  },
  {
   "id": "inferred.conversions.get_push_campaign_conversions",
@@ -4833,7 +5322,16 @@
    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
    "snippet": "({ids:e})=>({url:`/conversions-api/push/conversions?campaignIds=${e}`}) ... baseQuery:(0,i.Ay)(\"CONVERSIONS_API_URL\")"
   },
-  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included). How several ids are joined (the app interpolates its ids value) is assumed to be a comma list."
+  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included). How several ids are joined (the app interpolates its ids value) is assumed to be a comma list.",
+  "verification": {
+   "result": "skipped",
+   "test": "none run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Push campaign list reads (sms_whatsapp_push.list_push_campaigns and inferred.push.list_campaigns) returned count 0; the account has no push campaign to pass as campaignIds",
+   "ts": "2026-12-03T12:07:21+00:00",
+   "file": "verification/probe-14.jsonl"
+  }
  },
  {
   "id": "inferred.conversions.get_whatsapp_campaign_conversions",
@@ -4871,7 +5369,16 @@
    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
    "snippet": "({ids:e})=>({url:`/conversions-api/whatsapp/conversions?campaignIds=${e}`}) ... baseQuery:(0,i.Ay)(\"CONVERSIONS_API_URL\")"
   },
-  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included). How several ids are joined (the app interpolates its ids value) is assumed to be a comma list."
+  "notes": "Host from CONVERSIONS_API_URL (RTK Query, cookies included). How several ids are joined (the app interpolates its ids value) is assumed to be a comma list.",
+  "verification": {
+   "result": "skipped",
+   "test": "none run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "sms_whatsapp_push.list_whatsapp_campaigns page 1 returned 204 no content; the account has no WhatsApp campaign to pass as campaignIds",
+   "ts": "2026-12-03T12:07:21+00:00",
+   "file": "verification/probe-14.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.get_dashboard_performance",
@@ -4885,17 +5392,35 @@
    "properties": {
     "current_period_from": {
      "type": "string",
-     "description": "period start (date)"
+     "description": "current period start, YYYY-MM-DD",
+     "example": "2026-11-01"
     },
     "current_period_to": {
      "type": "string",
-     "description": "period end (date)"
+     "description": "current period end, YYYY-MM-DD",
+     "example": "2026-11-30"
+    },
+    "previous_period_from": {
+     "type": "string",
+     "description": "comparison period start, YYYY-MM-DD",
+     "example": "2026-10-01"
+    },
+    "previous_period_to": {
+     "type": "string",
+     "description": "comparison period end, YYYY-MM-DD",
+     "example": "2026-10-31"
     },
     "filter_id": {
      "type": "string",
      "description": "id of a saved ecommerce filter"
     }
-   }
+   },
+   "required": [
+    "current_period_from",
+    "current_period_to",
+    "previous_period_from",
+    "previous_period_to"
+   ]
   },
   "request": {
    "transport": "browser_session",
@@ -4905,6 +5430,8 @@
    "query": {
     "current_period_from": "{{current_period_from}}",
     "current_period_to": "{{current_period_to}}",
+    "previous_period_from": "{{previous_period_from}}",
+    "previous_period_to": "{{previous_period_to}}",
     "filter_id": "{{filter_id}}"
    }
   },
@@ -4916,7 +5443,17 @@
    "file": "discovery/bundles/raw/aad4faa68322546f.js",
    "snippet": "queryKey:[\"dashboard\",\"performance\",{...a,weekStart:t,orderStatuses:(0,st.x)(r)}],queryFn:()=>(0,tt.Jt)(\"dashboard/performance\",a)"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. The period keys come from a helper (current and comparison periods); only the current-period names are confirmed by sibling calls."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. The period keys come from a helper (current and comparison periods); only the current-period names are confirmed by sibling calls. Repaired after a fresh-agent probe: added required query params previous_period_from and previous_period_to (YYYY-MM-DD; the server answered 400 naming them as missing, and the bundle builds the query from the app's periods object, current and previous), marked the four period inputs required, and described their date format. With all four params the request passes validation and this account answers 401 (no store connected, ecommerce app not active), so a 2xx is still unconfirmed.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "four YYYY-MM-DD dates: current = last 30 days, previous = the 30 days before; filter_id omitted",
+   "confirmed_by": "401 with empty body",
+   "error": "401 empty body",
+   "diagnosis": "Ecommerce app not activated (ecommerce_enabled false per commerce_analytics.get_ecommerce_settings); 401 is app-gated, session otherwise valid.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.get_dashboard_live_feed",
@@ -4960,7 +5497,17 @@
    "file": "discovery/bundles/raw/aad4faa68322546f.js",
    "snippet": "queryFn:({pageParam:e})=>(0,tt.Jt)(\"dashboard/live_feed\",{periodFrom:(0,ot.U6)(e.from),periodTo:(0,ot.U6)(e.to)})"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "last 30 days; first as YYYY-MM-DD (400), then ISO date-time",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off. Catalog defect: first call with dates answered 400 'period_from/period_to does not match format date-time'; input descriptions should say ISO 8601 date-time",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.export_dashboard",
@@ -5069,7 +5616,17 @@
    "file": "discovery/bundles/raw/f504b9a49eda560e.js",
    "snippet": "b={periodField:t,...(0,u.bl)({periodFrom:i,periodTo:c},d.Fv),...f&&{filterId:f}};...queryFn:({pageParam:e})=>(0,l.Jt)(\"orders\",{...b,...(0,s.G)(e,m.QL)})"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Paging helper G(page,size) yields {skip,limit}. Responses of /orders are not camel-cased by the client."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Paging helper G(page,size) yields {skip,limit}. Responses of /orders are not camel-cased by the client.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "last 30 days as YYYY-MM-DD, period_field created_at, skip 0 limit 10",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.count_orders",
@@ -5114,7 +5671,17 @@
    "file": "discovery/bundles/raw/f504b9a49eda560e.js",
    "snippet": "queryKey:[p,\"count\",f],queryFn:()=>(0,l.Jt)(\"orders/count\",f)"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Host and snake_case confirmed by account-billing-frontend-v2: fetch(`${ECOMMERCE_API_URL}/orders/count?period_from=1970-01-01&period_to=...`)."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Host and snake_case confirmed by account-billing-frontend-v2: fetch(`${ECOMMERCE_API_URL}/orders/count?period_from=1970-01-01&period_to=...`).",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "last 30 days as YYYY-MM-DD",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.list_products_performance",
@@ -5184,7 +5751,17 @@
    "file": "discovery/bundles/raw/77f8724dcd1adf20.js",
    "snippet": "m=e=>p(\"products/performance\",\"products-performance\",e) ... queryFn:({pageParam:t})=>(0,n.Jt)(e,{...A,...(0,l.G)(t,d.V4)})"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "last 30 days as YYYY-MM-DD, skip 0 limit 10",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.list_product_variants_performance",
@@ -5261,7 +5838,17 @@
    "file": "discovery/bundles/raw/77f8724dcd1adf20.js",
    "snippet": "g=(e,t,r)=>p(`products/${e}/variants/performance`,`variants-performance-${e}`,t,r)"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "placeholder product id (product lists are gated), last 30 days as YYYY-MM-DD, skip 0 limit 10",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "no product obtainable and app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.list_product_bundles",
@@ -5308,7 +5895,17 @@
    "file": "discovery/bundles/raw/77f8724dcd1adf20.js",
    "snippet": "queryKey:[u,\"bundles\",{productId:e,...l}],queryFn:()=>(0,n.Jt)(`products/${e}/bundles`,l)"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Exact period key names come from the caller's period object (not visible); period_from/period_to assumed."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Exact period key names come from the caller's period object (not visible); period_from/period_to assumed.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "placeholder product id (product lists are gated), last 30 days as YYYY-MM-DD",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "no product obtainable and app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off; period key names are assumed by the catalog and not proven by this 401",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.search_products",
@@ -5343,7 +5940,17 @@
    "file": "discovery/bundles/raw/77f8724dcd1adf20.js",
    "snippet": "y=(e,t)=>(0,a.useQuery)({queryKey:[u,{search:e}],queryFn:()=>(0,n.Jt)(\"products\",{search:e}),...t})"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "one-letter search text",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.list_top_products",
@@ -5393,7 +6000,17 @@
    "file": "discovery/bundles/raw/77f8724dcd1adf20.js",
    "snippet": "p={...(0,c.bl)({currentPeriodFrom:l,currentPeriodTo:d},o.Fv),sortBy:e,...r&&{filterId:r}};...queryFn:()=>(0,n.Jt)(\"products/top\",p)"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "last 30 days as YYYY-MM-DD",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.list_products_debug",
@@ -5433,7 +6050,17 @@
    "file": "discovery/bundles/raw/77f8724dcd1adf20.js",
    "snippet": "queryKey:[u,\"debug\",e],queryFn:({pageParam:t})=>(0,n.Jt)(\"products/debug\",{...(0,l.G)(t,d.V4),...e})"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Extra filters of the caller are merged in but not visible. Internal / debug screen."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Extra filters of the caller are merged in but not visible. Internal / debug screen.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "skip 0 limit 10",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.export_products_performance",
@@ -5524,7 +6151,17 @@
    "file": "discovery/bundles/raw/9d7efa4fd9b0feea.js",
    "snippet": "queryKey:[u,\"categories\"],queryFn:()=>(0,i.Jt)(\"categories\"),select:({details:e})=>e"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "no inputs",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.get_back_in_stock_summary",
@@ -5538,13 +6175,31 @@
    "properties": {
     "current_period_from": {
      "type": "string",
-     "description": "period start (date)"
+     "description": "current period start, YYYY-MM-DD",
+     "example": "2026-11-01"
     },
     "current_period_to": {
      "type": "string",
-     "description": "period end (date)"
+     "description": "current period end, YYYY-MM-DD",
+     "example": "2026-11-30"
+    },
+    "previous_period_from": {
+     "type": "string",
+     "description": "comparison period start, YYYY-MM-DD",
+     "example": "2026-10-01"
+    },
+    "previous_period_to": {
+     "type": "string",
+     "description": "comparison period end, YYYY-MM-DD",
+     "example": "2026-10-31"
     }
-   }
+   },
+   "required": [
+    "current_period_from",
+    "current_period_to",
+    "previous_period_from",
+    "previous_period_to"
+   ]
   },
   "request": {
    "transport": "browser_session",
@@ -5553,7 +6208,9 @@
    "url": "https://analytics-api.brevo.com/back_in_stock/summary",
    "query": {
     "current_period_from": "{{current_period_from}}",
-    "current_period_to": "{{current_period_to}}"
+    "current_period_to": "{{current_period_to}}",
+    "previous_period_from": "{{previous_period_from}}",
+    "previous_period_to": "{{previous_period_to}}"
    }
   },
   "status": "inferred",
@@ -5564,7 +6221,17 @@
    "file": "discovery/bundles/raw/9d7efa4fd9b0feea.js",
    "snippet": "n=(0,c.bl)(e,o.Fv);return(0,r.useQuery)({queryKey:[u,\"summary\",n],queryFn:()=>(0,i.Jt)(\"back_in_stock/summary\",n)})"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Period keys come from the app's periods object; names assumed from sibling calls."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Period keys come from the app's periods object; names assumed from sibling calls. Repaired after a fresh-agent probe: added required query params previous_period_from and previous_period_to (YYYY-MM-DD; the server answered 400 naming them as missing, and the bundle builds the query from the app's periods object, current and previous), marked the four period inputs required, and described their date format. With all four params the request passes validation and this account answers 401 (no store connected, ecommerce app not active), so a 2xx is still unconfirmed.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "four YYYY-MM-DD dates: current = last 30 days, previous = the 30 days before",
+   "confirmed_by": "401 with empty body",
+   "error": "401 empty body",
+   "diagnosis": "Ecommerce app not activated: verified commerce_analytics.get_ecommerce_settings shows ecommerce_enabled false and no store sync. Other private calls in the same session return 200, so the 401 is app-gated, not a signed-out session.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.list_back_in_stock_products",
@@ -5637,7 +6304,17 @@
    "file": "discovery/bundles/raw/9d7efa4fd9b0feea.js",
    "snippet": "_={periodFrom:(0,o.Fv)(m),periodTo:(0,o.Fv)(p),sortBy:(0,c.z9)(e),sortOrder:n,...t&&{search:t},...a.length>0&&{categories:a}};...(0,i.Jt)(\"back_in_stock/products\""
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Arrays are serialised with qs arrayFormat 'brackets' in the sibling client."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Arrays are serialised with qs arrayFormat 'brackets' in the sibling client.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "last 30 days as YYYY-MM-DD, skip 0 limit 10",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.get_retention_breakdown",
@@ -5672,7 +6349,17 @@
    "file": "discovery/bundles/raw/2dd18d18ae228052.js",
    "snippet": "a={...e&&{filterId:e}};...queryKey:[\"retention\",\"breakdown\",{...}],queryFn:()=>(0,o.Jt)(\"retention/breakdown\",a)"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "no filter",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.list_retention_cohorts",
@@ -5735,7 +6422,17 @@
    "file": "discovery/bundles/raw/2dd18d18ae228052.js",
    "snippet": "d={type:e,sortBy:(0,u.z9)(t),sortOrder:n,...a&&{filterId:a}};...queryFn:({pageParam:e})=>(0,o.Jt)(\"retention/cohorts\",{...d,...(0,s.G)(e,r)})"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "type 'first_order_month' (400 enum) then 'months', skip 0 limit 10",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off. Catalog defect: type must be one of months, products, coupons, sources (server 400); input description should name the enum",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.export_retention_cohorts",
@@ -5876,7 +6573,17 @@
    "file": "discovery/bundles/raw/c7cc3b3547daf1e3.js",
    "snippet": "r={...(0,c.bl)({currentPeriodFrom:n,currentPeriodTo:t},p.Fv),primaryBreakdownType:(0,c.z9)(e),...a&&{filterId:a}};...(0,i.Jt)(\"revenue/primary_breakdown\",r)"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "last 30 days as YYYY-MM-DD; breakdown 'channel' (400 enum) then 'order_status'",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off. Catalog defect: primary_breakdown_type must be one of order_status, coupon_codes, billing_country, billing_city, payment_method, device, traffic_medium, traffic_source_and_medium, traffic_source (server 400 lists them); input description should name the enum",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.get_revenue_secondary_breakdown",
@@ -5956,7 +6663,17 @@
    "file": "discovery/bundles/raw/c7cc3b3547daf1e3.js",
    "snippet": "_={...,primaryBreakdownType:(0,c.z9)(e),secondaryBreakdownType:(0,c.z9)(a),itemId:n,itemType:t,sortBy:...};...(0,i.Jt)(\"revenue/secondary_breakdown\",_)"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "last 30 days as YYYY-MM-DD, primary order_status, secondary payment_method, item id/type and sort",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.export_revenue_breakdown",
@@ -6052,7 +6769,17 @@
    "file": "discovery/bundles/raw/1f0f802e23f0f26e.js",
    "snippet": "queryKey:[\"contacts\",{search:h}],queryFn:()=>(0,_a.Jt)(\"contacts\",{search:h})"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Returns personal data of customers."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Returns personal data of customers.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "one-letter search text",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.get_contact_performance",
@@ -6087,7 +6814,17 @@
    "file": "discovery/bundles/raw/1f0f802e23f0f26e.js",
    "snippet": "queryKey:[\"contacts\",\"performance\",{id:f}],queryFn:()=>(0,_a.Jt)(`contacts/${f}/performance`)"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Returns personal data (name, email, phone)."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Returns personal data (name, email, phone).",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "real contact id from contacts.list_contacts",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.list_coupon_collections",
@@ -6127,7 +6864,17 @@
    "file": "discovery/bundles/raw/782e6ce02e706176.js",
    "snippet": "l={...n&&{sortBy:(0,o.z9)(n)},sortOrder:e};...queryFn:()=>(0,i.Jt)(\"coupon_collections\",l)"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "no inputs",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.get_coupon_collection",
@@ -6162,7 +6909,17 @@
    "file": "discovery/bundles/raw/782e6ce02e706176.js",
    "snippet": "c=(n,e)=>(0,a.useQuery)({queryKey:[r,{id:n}],queryFn:()=>(0,i.Jt)(`coupon_collections/${n}`),...e})"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "placeholder collection id (coupon list itself is gated, no real id obtainable)",
+   "confirmed_by": "",
+   "error": "401 empty body",
+   "diagnosis": "no coupon collection obtainable and app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.create_coupon_collection",
@@ -6399,7 +7156,17 @@
    "file": "discovery/bundles/raw/0afa245549793091.js",
    "snippet": "w=\"v1/bfcm/2026\" ... (0,b.useQuery)({queryKey:x,queryFn:()=>(0,h.Jt)(w),retry:!1,staleTime:0"
   },
-  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Host confirmed by product-homepage: fetch(`${ECOMMERCE_API_URL}/v1/bfcm/2026`). Gated by the brevo_bfcm feature flag; 404 means not eligible. The task-status update on .../tasks/{id} uses a helper whose HTTP method could not be established."
+  "notes": "Host inferred: the helper module (webpack id 25440) is not in the corpus; the sibling chunk 59544 of the same build creates the axios client with baseURL ECOMMERCE_API_URL = analytics-api.brevo.com, and GET /settings on that host was seen live. Method: helper Jt(path, params, config) has the signature of that chunk's axios.get wrapper and is only used in queries, so GET. Query/body keys are snake_cased by the client's interceptor. Host confirmed by product-homepage: fetch(`${ECOMMERCE_API_URL}/v1/bfcm/2026`). Gated by the brevo_bfcm feature flag; 404 means not eligible. The task-status update on .../tasks/{id} uses a helper whose HTTP method could not be established.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "year 2026 (bundle value); one comparison call with 2025",
+   "confirmed_by": "",
+   "error": "404 empty body",
+   "diagnosis": "not eligible: /v1/bfcm/2026 answers 404 with an empty body while /v1/bfcm/2025 answers the router's 404 'Not Found', so the 2026 route exists and the handler refuses this account, which the catalog notes define as not eligible (brevo_bfcm flag)",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ecommerce.list_contact_products",
@@ -6443,39 +7210,17 @@
    "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
    "snippet": "baseQuery:(0,o.A)(\"ECOMMERCE_PRODUCTS_API_URL_V2\"),endpoints:e=>({getProductDetails:e.query({query:({mySqlId:e,contactID:t})=>`/product-list?organization_id=${e}&contact_id=${t}`"
   },
-  "notes": "Host from ECOMMERCE_PRODUCTS_API_URL_V2. organization_id is the account's numeric (MySQL) id taken from the header info. Only call to this host in the corpus."
- },
- {
-  "id": "inferred.wallet.list_passes",
-  "area": "Ecommerce, payments, loyalty, analytics",
-  "name": "List wallet passes",
-  "description": "Lists the Apple / Google / Samsung wallet passes of the account (Wallet > Passes).",
-  "kind": "read",
-  "visibility": "private",
-  "inputs": {
-   "type": "object",
-   "properties": {}
-  },
-  "request": {
-   "transport": "browser_session",
-   "origin": "https://app.brevo.com",
-   "method": "GET",
-   "url": "https://wallet-app.brevo.com/passes"
-  },
-  "status": "replayed",
-  "public_equivalent": null,
-  "evidence": {
-   "source": "js-bundle",
-   "bundle": "https://fe-wallet.brevo.com",
-   "file": "discovery/bundles/raw/353a1933206cb4e7.js",
-   "snippet": "fetchPasses:e.query({query:e=>{const t=e?`${(0,s.DK)(e)}`:\"\";return t?`/passes?${t}`:\"/passes\"}",
-   "captures": [
-    "c198475"
-   ],
-   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
-   "replay": "re-run through bin/brevo with the parameters of capture c198475: HTTP 200"
-  },
-  "notes": "Host from WALLET_API_URL (RTK Query, cookies included). The app can append filter / paging keys built by helper DK() from the caller's object; their names are not visible, so none is declared."
+  "notes": "Host from ECOMMERCE_PRODUCTS_API_URL_V2. organization_id is the account's numeric (MySQL) id taken from the header info. Only call to this host in the corpus.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "organization_id = organization.mysql_id from account.get_header_info, contact_id = first contact from contacts.list_contacts",
+   "confirmed_by": "plain-text error from the product-list service",
+   "error": "no orders present for this client",
+   "diagnosis": "Endpoint answered from the right service (productList handler) but the contact has no orders: the eCommerce section is not activated on this account (api.get_orders answers 403 'eCommerce section is not yet activated'). Template looks right; cannot get a 2xx without orders",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.wallet.get_pass_editor",
@@ -6510,7 +7255,16 @@
    "file": "discovery/bundles/raw/353a1933206cb4e7.js",
    "snippet": "getPass:e.query({query:e=>({url:`/passes/${e}/editor`,method:\"GET\"})"
   },
-  "notes": "Host from WALLET_API_URL (RTK Query, cookies included)."
+  "notes": "Host from WALLET_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs pass id; looked with inferred.wallet.list_passes",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "list_passes answered 200 with an empty passes list",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.wallet.create_pass",
@@ -6865,7 +7619,7 @@
     "limit": "{{limit}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -6873,7 +7627,17 @@
    "file": "discovery/bundles/raw/353a1933206cb4e7.js",
    "snippet": "searchContacts:...const t=e.trim();return t?{url:\"/contacts/search\",params:{q:t,limit:20}}:{url:\"/contacts/search\"}"
   },
-  "notes": "Host from WALLET_API_URL (RTK Query, cookies included). Returns personal data."
+  "notes": "Host from WALLET_API_URL (RTK Query, cookies included). Returns personal data.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "q = a generic substring of 5 chars, limit 20",
+   "confirmed_by": "object with contacts array (1 item: id, email, attributes)",
+   "error": "first call with a 1-char q returned 400 InvalidFieldValueError: query",
+   "diagnosis": "works with a longer search text; single-character q is rejected by the server",
+   "ts": "2026-12-03T12:03:43Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.wallet.get_credentials",
@@ -6892,7 +7656,7 @@
    "method": "GET",
    "url": "https://wallet-app.brevo.com/credentials"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -6900,7 +7664,17 @@
    "file": "discovery/bundles/raw/353a1933206cb4e7.js",
    "snippet": "getCredentials:e.query({query:()=>({url:\"/credentials\",method:\"GET\"})})"
   },
-  "notes": "Host from WALLET_API_URL (RTK Query, cookies included)."
+  "notes": "Host from WALLET_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 204,
+   "test": "no inputs",
+   "confirmed_by": "204 No Content",
+   "error": "",
+   "diagnosis": "2xx with no body: consistent with no Apple/Google/Samsung credentials configured on this account; the list shape itself could not be observed",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.wallet.get_account_localization",
@@ -6919,7 +7693,7 @@
    "method": "GET",
    "url": "https://wallet-app.brevo.com/account/localization"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -6927,7 +7701,17 @@
    "file": "discovery/bundles/raw/353a1933206cb4e7.js",
    "snippet": "reducerPath:\"accountLocalizationApi\",baseQuery:(0,s.A)(n.NW),...getAccountLocalization:e.query({query:()=>\"/account/localization\""
   },
-  "notes": "Host from WALLET_API_URL (RTK Query, cookies included)."
+  "notes": "Host from WALLET_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "200; {defaultLanguage, availableLanguages: list[1 x int], featureEnabled, maxLanguages}",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.wallet.update_pass_localization",
@@ -7091,7 +7875,7 @@
    "method": "GET",
    "url": "https://wallet-app.brevo.com/installations/count"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -7099,7 +7883,17 @@
    "file": "discovery/bundles/raw/29e533a79ca662e2.js",
    "snippet": "reducerPath:\"walletAPI\",baseQuery:...baseUrl:i.A.WALLET_API_URL,credentials:\"include\"...const o=\"installations/count\",s=await n(o)"
   },
-  "notes": "Host from WALLET_API_URL (RTK Query, cookies included)."
+  "notes": "Host from WALLET_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "200; {apple, google, samsung, total} all int",
+   "error": "",
+   "diagnosis": "",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.wallet.list_locations",
@@ -7118,7 +7912,7 @@
    "method": "GET",
    "url": "https://wallet-app.brevo.com/locations"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -7126,7 +7920,17 @@
    "file": "discovery/bundles/raw/bc4351f5aa3a8b4b.js",
    "snippet": "getLocations:e.query({query:e=>({url:\"/locations\",params:null!=e?e:{}}),providesTags:[\"Locations\"]})"
   },
-  "notes": "Host from WALLET_API_URL (RTK Query, cookies included). The caller may pass filter / paging params as the query string; their names are not visible, so none is declared."
+  "notes": "Host from WALLET_API_URL (RTK Query, cookies included). The caller may pass filter / paging params as the query string; their names are not visible, so none is declared.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with locations array (0 items), total, page, pageSize, totalPages",
+   "error": "",
+   "diagnosis": "2xx with paged locations shape; account has no wallet locations configured",
+   "ts": "2026-12-03T12:03:43Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.wallet.get_location",
@@ -7161,7 +7965,16 @@
    "file": "discovery/bundles/raw/bc4351f5aa3a8b4b.js",
    "snippet": "getLocation:e.query({query:e=>`/locations/${e}`})"
   },
-  "notes": "Host from WALLET_API_URL (RTK Query, cookies included)."
+  "notes": "Host from WALLET_API_URL (RTK Query, cookies included).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs location id; looked with inferred.wallet.list_locations",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "list_locations answered 200 with an empty locations list",
+   "ts": "2026-12-03T12:03:35+00:00",
+   "file": "verification/probe-09.jsonl"
+  }
  },
  {
   "id": "inferred.wallet.create_location",

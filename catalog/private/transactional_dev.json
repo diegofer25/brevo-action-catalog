@@ -1772,7 +1772,7 @@
    "origin": "https://app.brevo.com"
   },
   "output": {},
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "ui_path": "Integrations (App store) > Webhooks > Inbound webhook",
@@ -1782,13 +1782,14 @@
   "area": "Transactional email and developer settings",
   "visibility": "private",
   "verification": {
-   "result": "skipped",
-   "test": "not run: status inferred",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "limit 10, offset 0",
+   "confirmed_by": "JSON list, empty (0 items)",
    "error": "",
-   "diagnosis": "",
-   "ts": "2026-12-03T01:06:33+00:00",
-   "file": "verification/transactional_dev.jsonl"
+   "diagnosis": "Endpoint answers 200 with an empty list; plausible since the account has no inbound webhooks (Enterprise-plan feature per notes). Shape of a non-empty item not observed.",
+   "ts": "2026-12-03T12:06:21+00:00",
+   "file": "verification/probe-18.jsonl"
   }
  },
  {

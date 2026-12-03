@@ -56,7 +56,7 @@
    "method": "GET",
    "url": "https://segments-api.brevo.com/segment/unified_object/properties/{object_type}/object-attributes"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -64,7 +64,17 @@
    "file": "discovery/bundles/raw/36489a7373c236c7.js",
    "snippet": "h=\"unified_object/properties\" ... getUnifiedAssociationAttributes:e.query({query:e=>{let{objectType:t}=e;return{url:S(h,t,\"object-attributes\")}}"
   },
-  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. Path is joined as unified_object/properties/<objectType>/object-attributes; the code reads data.attributes from the response. Object types come from the known associations endpoint."
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. Path is joined as unified_object/properties/<objectType>/object-attributes; the code reads data.attributes from the response. Object types come from the known associations endpoint.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "object_type company, from the associations of get_object_association_paths",
+   "confirmed_by": "data{attributes[1 x int]}",
+   "error": "",
+   "diagnosis": "matches the notes (data.attributes)",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.segments.list_multi_category_attribute_options",
@@ -106,7 +116,17 @@
    "file": "discovery/bundles/raw/36489a7373c236c7.js",
    "snippet": "v=\"properties/attributes\" ... getMultiCategoriesByAttribute:e.query({query:e=>{let{attributeName:t,type:r=\"multi_category\"}=e;return{url:T(S(v,t),{type:r})}}"
   },
-  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. The web app always sends type=multi_category; pass it explicitly. Response read as data[]."
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. The web app always sends type=multi_category; pass it explicitly. Response read as data[].",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "category attribute key from contacts.list_contact_attributes with type multi_category, then type category",
+   "confirmed_by": "{error}",
+   "error": "attribute not found (JSON 404) for both types",
+   "diagnosis": "account has no multi-category attribute (types present: text, category, date, boolean); the endpoint answers JSON from segments-api, so the path resolves, but it does not resolve plain category attributes",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.contacts.get_contact_count_per_channel",
@@ -125,7 +145,7 @@
    "method": "GET",
    "url": "https://segments-api.brevo.com/segment/channel/count"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -133,7 +153,17 @@
    "file": "discovery/bundles/raw/807fdab037d29a65.js",
    "snippet": "getContactsCountPerChannel:e.query({query:()=>({url:\"/channel/count\",method:\"GET\"}),keepUnusedDataFor:300})"
   },
-  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. Fetched lazily when the count dropdown opens; response is an array or {data:[...]}."
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. Fetched lazily when the count dropdown opens; response is an array or {data:[...]}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "{data: list(4) of {channel, count}}",
+   "error": "",
+   "diagnosis": "Matches the documented {data:[...]} form, one entry per channel.",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.segments.list_saved_filter_contacts",
@@ -225,7 +255,16 @@
    "file": "discovery/bundles/raw/807fdab037d29a65.js",
    "snippet": "getFilterInfo:e.query({query:e=>({url:`/filter/${e}`,method:\"GET\"}),transformResponse:e=>({...e,data:e?.data??{}})})"
   },
-  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. The page reads data.name and data.segments_query_txt."
+  "notes": "Base URL = SEGMENTS_API_URL (https://segments-api.brevo.com/segment), the same base as the captured segment endpoints. The page reads data.name and data.segments_query_txt.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a filter id; looked with inferred.lists_segments.list_saved_filters (all types, page 1, limit 20)",
+   "confirmed_by": "none",
+   "error": "",
+   "diagnosis": "account has 0 saved filters, so no filter id can be provided",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.segments.delete_saved_filter",
@@ -421,7 +460,17 @@
    "file": "discovery/bundles/raw/a064096c332c0e20.js",
    "snippet": "baseQuery:x(\"CDP_ANALYTICS_API_URL\"),endpoints:function(e){return{getEmbedUrl:e.query({query:function(){return{url:\"/embed-url\",params:{lang:j()}}}})"
   },
-  "notes": "Base URL = CDP_ANALYTICS_API_URL (no path prefix). A 401 makes the UI show the upgrade page: Analytics studio is plan-gated (Professional/Enterprise). The returned url is a short-lived embed link; do not store it."
+  "notes": "Base URL = CDP_ANALYTICS_API_URL (no path prefix). A 401 makes the UI show the upgrade page: Analytics studio is plan-gated (Professional/Enterprise). The returned url is a short-lived embed link; do not store it.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "lang en",
+   "confirmed_by": "error object message/message_key/code",
+   "error": "analytics_plan_not_enabled",
+   "diagnosis": "Server says Analytics is not enabled for the organization (plan-gated, as the notes warn); endpoint and host are correct",
+   "ts": "2026-12-03T12:02:18+00:00",
+   "file": "verification/probe-08.jsonl"
+  }
  },
  {
   "id": "inferred.event_logs.export_event_logs",
@@ -503,7 +552,17 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getConnectors:e.query({query:()=>\"/connectors\",transformResponse:e=>e?.connectors.map((e=>({id:e.id,name:e.name,appId:e.app_id"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. ",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "no inputs",
+   "confirmed_by": "error object {error, message, details}",
+   "error": "404 validation_error: organization is not enabled",
+   "diagnosis": "Template reached the right service (structured JSON error from the ingestion BFF), but the Data ingestion app is not enabled for this organization: app-not-activated case.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.get_connector_specification",
@@ -538,7 +597,16 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getConnectorSpecification:e.query({query:e=>{let{connectorId:t}=e;return`/connectors/${t}/specification`}})"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs connector id from ingestion.list_connectors",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "ingestion.list_connectors answers 404 'organization is not enabled': the app is not enabled; no connector id.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.enable_connector",
@@ -608,7 +676,16 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getConnectorEnabled:e.query({query:e=>{let{connectorId:t}=e;return`/connectors/${t}/enabled`}})"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs connector id from ingestion.list_connectors",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "ingestion.list_connectors answers 404 'organization is not enabled': the Data ingestion app is not enabled on this account, so no connector id is available.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.list_integrations",
@@ -635,7 +712,17 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getIntegrationsList:e.query({query:()=>\"/integrations\"})"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. ",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "no inputs",
+   "confirmed_by": "error object {error, message, details}",
+   "error": "404 validation_error: organization is not enabled",
+   "diagnosis": "Data ingestion app not enabled for this organization: app-not-activated case.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.get_integration",
@@ -670,7 +757,16 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getIntegrationById:e.query({query:e=>{let{integrationId:t}=e;return`/integrations/${t}`}"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The response includes the stored configuration, which may contain connection settings."
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The response includes the stored configuration, which may contain connection settings.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs integration id from ingestion.list_integrations",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "ingestion.list_integrations answers 404 'organization is not enabled'; no integration exists.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.create_integration",
@@ -893,7 +989,16 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getIntegrationStreams:e.query({query:e=>{let{integrationId:t,refreshKey:n}=e;return n?`/integrations/${t}/streams?forceRefresh=true`:`/integrations/${t}/streams`}})"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs integration id",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Data ingestion app not enabled (list_integrations 404 'organization is not enabled'); no integration.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.list_sources",
@@ -936,7 +1041,16 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getSourceList:e.query({query:e=>{let{integrationId:t,isWithFailureDetails:n}=e;return`/integrations/${t}/sources?with_failure_details=${n}`}})"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The app always sends with_failure_details (true on the integration details page)."
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The app always sends with_failure_details (true on the integration details page).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs integration id",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Data ingestion app not enabled (list_integrations 404 'organization is not enabled'); no integration.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.get_source",
@@ -976,7 +1090,16 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getSourceById:e.query({query:e=>{let{integrationId:t,sourceId:n}=e;return`/integrations/${t}/sources/${n}`}})"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs integration id and source id",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Data ingestion app not enabled (list_integrations 404 'organization is not enabled'); no integration or source.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.create_source",
@@ -1243,7 +1366,16 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "p=e=>{...a&&s.set(\"pageToken\",a),void 0!==r&&s.set(\"pageSize\",String(r));...return`/integrations/${t}/sources/${n}/syncs${o?`?${o}`:\"\"}`}"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs integration id and source id",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Data ingestion app not enabled (list_integrations 404 'organization is not enabled'); no ids.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.get_source_sync",
@@ -1288,7 +1420,16 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getSyncJobDetails:e.query({query:e=>{let{integrationId:t,sourceId:n,syncJobId:a}=e;return`/integrations/${t}/sources/${n}/syncs/${a}`}"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs integration, source and sync job ids",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Data ingestion app not enabled (list_integrations 404 'organization is not enabled'); no ids.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.list_sync_error_samples",
@@ -1333,7 +1474,16 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getSyncJobErrorSamples:e.query({query:e=>{let{sourceId:t,integrationId:n,syncJobId:a}=e;return`/integrations/${n}/sources/${t}/syncs/${a}/error-samples`}"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. Response read as items[]; samples can contain imported personal data."
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. Response read as items[]; samples can contain imported personal data.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs integration/source/sync job ids; looked with inferred.ingestion.list_integrations",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Data ingestion is not enabled for this organization, so no integration, source or sync job id exists to call it with. list_integrations answered 404 validation_error 'organization is not enabled'",
+   "ts": "2026-12-03T12:01:19+00:00",
+   "file": "verification/probe-04.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.list_sync_destination_errors",
@@ -1378,7 +1528,16 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getSyncJobDestinationErrors:e.query({query:e=>{let{sourceId:t,integrationId:n,syncJobId:a}=e;return`/integrations/${n}/sources/${t}/syncs/${a}/destination-errors`}"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. ",
+  "verification": {
+   "result": "skipped",
+   "test": "needs integration, source and sync job ids",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Data ingestion app not enabled (list_integrations 404 'organization is not enabled'); no ids.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.list_target_object_definitions",
@@ -1397,7 +1556,7 @@
    "method": "GET",
    "url": "https://unified-ingestion-api-bff.brevo.com/target-object-definitions"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1405,7 +1564,17 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getTargetObjectDefinitions:e.query({query:()=>\"/target-object-definitions\",transformResponse:e=>e.target_object_definitions?.map("
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. ",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "target_object_definitions[] (4 items) with id, type, domain, singular_label, plural_label, is_system, supports_custom_attributes",
+   "error": "",
+   "diagnosis": "Shape matches description; works even though ingestion integrations are not enabled",
+   "ts": "2026-12-03T12:01:19+00:00",
+   "file": "verification/probe-04.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.list_target_object_attributes",
@@ -1432,7 +1601,7 @@
    "method": "GET",
    "url": "https://unified-ingestion-api-bff.brevo.com/target-object-definitions/{target_object_definition_id}/attributes"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1440,7 +1609,17 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getMappingAttributes:e.query({query:e=>{let{targetObjectDefinitionId:t}=e;return`/target-object-definitions/${t}/attributes`}"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. ",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact object type id from inferred.ingestion.list_target_object_definitions",
+   "confirmed_by": "target_object_attribute_definitions.attribute_definitions[] with key, label, type{kind,type,options}, is_system; body came back as a JSON string rather than parsed object",
+   "error": "",
+   "diagnosis": "2xx with attribute definitions as described; note the executor returned data as a string (likely non-JSON content-type)",
+   "ts": "2026-12-03T12:01:19+00:00",
+   "file": "verification/probe-04.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.create_target_object_attribute",
@@ -1549,7 +1728,7 @@
    "method": "GET",
    "url": "https://unified-ingestion-api-bff.brevo.com/target-object-definitions/{target_object_definition_id}/associations"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1557,7 +1736,17 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getAssociationsByTargetObjectId:e.query({query:e=>{let{targetObjectDefinitionId:t}=e;return`/target-object-definitions/${t}/associations`}"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. "
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. ",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "object type id from inferred.ingestion.list_target_object_definitions (contact type, then order type)",
+   "confirmed_by": "JSON object with association_definitions array (0 items for both types tried)",
+   "error": "",
+   "diagnosis": "2xx JSON with the promised key; empty list is plausible for system types",
+   "ts": "2026-12-03T12:01:19+00:00",
+   "file": "verification/probe-04.jsonl"
+  }
  },
  {
   "id": "inferred.ingestion.validate_data_preparations",
@@ -1701,7 +1890,7 @@
    "method": "GET",
    "url": "https://unified-ingestion-api-bff.brevo.com/app-store-permissions"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1709,6 +1898,16 @@
    "file": "discovery/bundles/raw/74ad32f2f7158008.js",
    "snippet": "getAppStorePermissions:e.query({query:()=>\"/app-store-permissions\"})"
   },
-  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The app reads isOwner and appStorePermissions from the response and shows a no-access page otherwise."
+  "notes": "Base URL is hard-coded in the bundle (https://unified-ingestion-api-bff.brevo.com, no prefix); fetchBaseQuery with credentials. Data ingestion app at /ingestion, limited to users with app-store install/configure permission and probably plan-gated. The app reads isOwner and appStorePermissions from the response and shows a no-access page otherwise.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object {isOwner bool, appStorePermissions null}",
+   "error": "",
+   "diagnosis": "Matches notes (isOwner, appStorePermissions).",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  }
 ]

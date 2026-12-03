@@ -89,7 +89,7 @@
     "agency": "{{agency}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -97,7 +97,17 @@
    "file": "discovery/bundles/raw/79408a33fa46e1c2.js",
    "snippet": "let d=\"/permissions/available\";s&&(d+=\"?agency=true\"),i=await dr.get(d)"
   },
-  "notes": "Base URL is the literal axios baseURL 'https://user-management-api.brevo.com/user' of the Users settings micro-frontend. The agency flag is only added for partner accounts."
+  "notes": "Base URL is the literal axios baseURL 'https://user-management-api.brevo.com/user' of the Users settings micro-frontend. The agency flag is only added for partner accounts.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs (agency omitted)",
+   "confirmed_by": "privileges object keyed by product area (chat, crm, general...) each an array of {resource, actions[]}",
+   "error": "",
+   "diagnosis": "Shape matches the permission catalogue described",
+   "ts": "2026-12-03T12:01:19+00:00",
+   "file": "verification/probe-04.jsonl"
+  }
  },
  {
   "id": "inferred.users.get_user_permissions",
@@ -132,7 +142,17 @@
    "file": "discovery/bundles/raw/79408a33fa46e1c2.js",
    "snippet": "m=\"active\"===a?\"permissions/assigned\":\"invitation/permissions/assigned\";...o=await dr.get(`${m}/${e}`)"
   },
-  "notes": "Base URL is the literal axios baseURL 'https://user-management-api.brevo.com/user' of the Users settings micro-frontend. Used when the user's status is active; pending invitations use the invitation variant."
+  "notes": "Base URL is the literal axios baseURL 'https://user-management-api.brevo.com/user' of the Users settings micro-frontend. Used when the user's status is active; pending invitations use the invitation variant.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "user id of the only user from account_settings.list_users (active owner)",
+   "confirmed_by": "",
+   "error": "404 missing_parameter 'invited user not associated with organization'",
+   "diagnosis": "Account has no invited (non-owner) active user to read permissions for. The only user is the account owner, who is not an invited member; endpoint answers JSON so route exists. No non-owner active user available",
+   "ts": "2026-12-03T12:01:19+00:00",
+   "file": "verification/probe-04.jsonl"
+  }
  },
  {
   "id": "inferred.users.get_invitation_permissions",
@@ -167,7 +187,16 @@
    "file": "discovery/bundles/raw/79408a33fa46e1c2.js",
    "snippet": "m=\"active\"===a?\"permissions/assigned\":\"invitation/permissions/assigned\";...o=await dr.get(`${m}/${e}`)"
   },
-  "notes": "Base URL is the literal axios baseURL 'https://user-management-api.brevo.com/user' of the Users settings micro-frontend. Used when the listed user is not yet active."
+  "notes": "Base URL is the literal axios baseURL 'https://user-management-api.brevo.com/user' of the Users settings micro-frontend. Used when the listed user is not yet active.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a pending invitation id; looked with account_settings.list_users (page 1, limit 10)",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Account has no pending invitation to read. list_users returned 1 user, active owner, no pending invitations",
+   "ts": "2026-12-03T12:01:19+00:00",
+   "file": "verification/probe-04.jsonl"
+  }
  },
  {
   "id": "inferred.users.invite_users",
@@ -875,7 +904,7 @@
     "search": "{{search}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -883,7 +912,17 @@
    "file": "discovery/bundles/raw/79408a33fa46e1c2.js",
    "snippet": "getTeams:e.query({query:({page:e=1,limit:t=20,sort:a=-1,sortBy:n=\"created_at\",search:s=\"\"}={})=>({url:\"/teams\",method:\"GET\",params:{page:e,limit:t,sort:a,sortBy:n,...s?{search:s}:{}}})"
   },
-  "notes": "Base URL is the literal axios baseURL 'https://user-management-api.brevo.com/user' of the Users settings micro-frontend. RTK Query slice teamManagementApi; teams look like an enterprise feature."
+  "notes": "Base URL is the literal axios baseURL 'https://user-management-api.brevo.com/user' of the Users settings micro-frontend. RTK Query slice teamManagementApi; teams look like an enterprise feature.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1, limit 5",
+   "confirmed_by": "object with data[] (0 items) and pager {current, limit, from, to, count, total, max}",
+   "error": "",
+   "diagnosis": "2xx paginated shape; empty is plausible since isTeamManagementEnabled=false and no teams exist",
+   "ts": "2026-12-03T12:01:19+00:00",
+   "file": "verification/probe-04.jsonl"
+  }
  },
  {
   "id": "inferred.users.create_team",
@@ -1032,7 +1071,7 @@
     "name": "{{name}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1040,7 +1079,17 @@
    "file": "discovery/bundles/raw/79408a33fa46e1c2.js",
    "snippet": "checkTeamNameDuplicate:e.query({query:({name:e}={})=>({url:\"/teams/validate\",method:\"GET\",params:{name:e}})})"
   },
-  "notes": "Base URL is the literal axios baseURL 'https://user-management-api.brevo.com/user' of the Users settings micro-frontend. Response shape not seen."
+  "notes": "Base URL is the literal axios baseURL 'https://user-management-api.brevo.com/user' of the Users settings micro-frontend. Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "an invented team name",
+   "confirmed_by": "object with is_valid (bool) and message",
+   "error": "",
+   "diagnosis": "2xx JSON validation answer as described",
+   "ts": "2026-12-03T12:01:19+00:00",
+   "file": "verification/probe-04.jsonl"
+  }
  },
  {
   "id": "inferred.users.list_teams_of_users",
@@ -1209,7 +1258,17 @@
    "file": "discovery/bundles/raw/79408a33fa46e1c2.js",
    "snippet": "zn=({page:e=1,limit:t=10,searchTerm:a}={})=>({url:\"/list\",method:\"GET\",params:{page:e,limit:t,...a?{searchTerm:a}:{}}})"
   },
-  "notes": "Base URL is the literal 'https://user-management-api.brevo.com/user/roles' (permissionSetsApi and the 'yr' axios client). Custom roles are plan-gated (isUserRoleManagementEnabled in the code)."
+  "notes": "Base URL is the literal 'https://user-management-api.brevo.com/user/roles' (permissionSetsApi and the 'yr' axios client). Custom roles are plan-gated (isUserRoleManagementEnabled in the code).",
+  "verification": {
+   "result": "skipped",
+   "status": 403,
+   "test": "page 1, limit 5",
+   "confirmed_by": "",
+   "error": "403 plain-text 'Access Denied'",
+   "diagnosis": "Custom roles plan-gated as the notes predict. account_settings.get_user_management_info reports isUserRoleManagementEnabled=false; other /user endpoints on the same host return 200",
+   "ts": "2026-12-03T12:01:19+00:00",
+   "file": "verification/probe-04.jsonl"
+  }
  },
  {
   "id": "inferred.users.list_role_available_permissions",
@@ -1236,7 +1295,17 @@
    "file": "discovery/bundles/raw/79408a33fa46e1c2.js",
    "snippet": "Wn=()=>({url:\"/available-permissions\",method:\"GET\"}) ... (await yr.get(\"/available-permissions\")).data.privileges"
   },
-  "notes": "Base URL is the literal 'https://user-management-api.brevo.com/user/roles' (permissionSetsApi and the 'yr' axios client). Returns privileges."
+  "notes": "Base URL is the literal 'https://user-management-api.brevo.com/user/roles' (permissionSetsApi and the 'yr' axios client). Returns privileges.",
+  "verification": {
+   "result": "skipped",
+   "status": 403,
+   "test": "no inputs",
+   "confirmed_by": "",
+   "error": "403 plain-text 'Access Denied'",
+   "diagnosis": "Role management not enabled on this plan. account_settings.get_user_management_info reports isUserRoleManagementEnabled=false; other /user endpoints on the same host return 200",
+   "ts": "2026-12-03T12:01:19+00:00",
+   "file": "verification/probe-04.jsonl"
+  }
  },
  {
   "id": "inferred.users.get_role",
@@ -1271,7 +1340,17 @@
    "file": "discovery/bundles/raw/79408a33fa46e1c2.js",
    "snippet": "Yn=({permissionSetId:e})=>({url:`/assigned-permissions/${e}`,method:\"GET\"}) ... n=(await yr.get(`/assigned-permissions/${e}`)).data"
   },
-  "notes": "Base URL is the literal 'https://user-management-api.brevo.com/user/roles' (permissionSetsApi and the 'yr' axios client). Response has name, privileges, usersCount."
+  "notes": "Base URL is the literal 'https://user-management-api.brevo.com/user/roles' (permissionSetsApi and the 'yr' axios client). Response has name, privileges, usersCount.",
+  "verification": {
+   "result": "skipped",
+   "status": 403,
+   "test": "placeholder role id (role list itself is gated)",
+   "confirmed_by": "",
+   "error": "403 plain-text 'Access Denied'",
+   "diagnosis": "Custom roles not enabled on this plan; also no role id obtainable. account_settings.get_user_management_info reports isUserRoleManagementEnabled=false; sibling endpoints on the same host answer JSON 200",
+   "ts": "2026-12-03T12:01:19+00:00",
+   "file": "verification/probe-04.jsonl"
+  }
  },
  {
   "id": "inferred.users.validate_role_permissions",
@@ -1864,7 +1943,7 @@
     "orgId": "{{orgId}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1872,7 +1951,17 @@
    "file": "discovery/bundles/raw/112563cdb7d5116a.js",
    "snippet": "const d=new URL(\"/api/ecommerce/crawl\",\"https://account-management-backend.brevo.com\");d.searchParams.set(\"domain\",e),d.searchParams.set(\"orgId\",String(t))"
   },
-  "notes": "Plain fetch with Accept: application/json (the code does not set credentials); response has isEcommerce and status. 20 s timeout in the UI."
+  "notes": "Plain fetch with Accept: application/json (the code does not set credentials); response has isEcommerce and status. 20 s timeout in the UI.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "neutral test domain; orgId first as the 24-char organization id from list_my_organizations (400), then numeric organization.mysql_id from account.get_header_info",
+   "confirmed_by": "{original_url, normalized_url, crawled_at, status_code, classification, is_ecommerce, total_score, signal_* ints, has_cart, ...}",
+   "error": "first call 400: orgId must be a numeric organization ID",
+   "diagnosis": "works once orgId is the numeric id; response keys differ from notes (is_ecommerce/classification, not isEcommerce/status). Catalog should say orgId = organization.mysql_id from account.get_header_info",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.push.open_wonderpush_dashboard_sso",
@@ -1929,7 +2018,7 @@
    "method": "GET",
    "url": "https://account-app.brevo.com/account/api/session/organizations"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1937,7 +2026,17 @@
    "file": "discovery/bundles/raw/7f0ebf9a496c5377.js",
    "snippet": "\"hq\",0,()=>(0,a.uE)(\"https://account-app.brevo.com/account\",\"api/session/organizations\",{enableRedirect:!0,redirectCode:401,env:\"production\"})"
   },
-  "notes": "Base is the literal 'https://account-app.brevo.com/account' passed to the shared fetch helper. Response shape not seen (the switcher reads id, name, contactEmail)."
+  "notes": "Base is the literal 'https://account-app.brevo.com/account' passed to the shared fetch helper. Response shape not seen (the switcher reads id, name, contactEmail).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "{organizations:[1 item with id, name, isCorporate, contactEmail, isCurrent], isAgency}",
+   "error": "",
+   "diagnosis": "2xx with the organization list the description promises",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.account.switch_organization",
@@ -2690,7 +2789,17 @@
    "file": "discovery/bundles/raw/29e051368a500f13.js",
    "snippet": "function A(){return e=>l().get(\"https://account-app.brevo.com/account/onboard/pricing/addon/sms\").then(({data:t})=>{e({type:s,response:t})})"
   },
-  "notes": "Literal URL in the older billing micro-frontend (onboarding plan flow); axios GET with credentials. Probably only meaningful for accounts still in the legacy onboarding flow."
+  "notes": "Literal URL in the older billing micro-frontend (onboarding plan flow); axios GET with credentials. Probably only meaningful for accounts still in the legacy onboarding flow.",
+  "verification": {
+   "result": "skipped",
+   "status": 403,
+   "test": "no inputs",
+   "confirmed_by": "{redirect_url} pointing to account billing",
+   "error": "403 with redirect_url",
+   "diagnosis": "legacy onboarding plan flow not available to this account (pricing version redirects to billing)",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.get_onboarding_prepaid_email_pricing",
@@ -2717,7 +2826,17 @@
    "file": "discovery/bundles/raw/29e051368a500f13.js",
    "snippet": "function v(){return e=>l().get(\"https://account-app.brevo.com/account/onboard/pricing/addon/prepaid-email\").then(({data:t})=>{e({type:m,response:t})})"
   },
-  "notes": "Literal URL in the older billing micro-frontend (onboarding plan flow); axios GET with credentials. Legacy flow."
+  "notes": "Literal URL in the older billing micro-frontend (onboarding plan flow); axios GET with credentials. Legacy flow.",
+  "verification": {
+   "result": "skipped",
+   "status": 403,
+   "test": "no inputs",
+   "confirmed_by": "{redirect_url} pointing to account billing",
+   "error": "403 with redirect_url",
+   "diagnosis": "legacy onboarding plan flow not available to this account (pricing version redirects to billing)",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.get_onboarding_email_package_pricing",
@@ -2752,7 +2871,17 @@
    "file": "discovery/bundles/raw/29e051368a500f13.js",
    "snippet": "l().get(`https://account-app.brevo.com/account/onboard/pricing/email/${e}_package`).then(({data:e})=>{t({type:_,response:e})})"
   },
-  "notes": "Literal URL in the older billing micro-frontend (onboarding plan flow); axios GET with credentials. The path ends with the literal suffix '_package'. Allowed plan names not visible."
+  "notes": "Literal URL in the older billing micro-frontend (onboarding plan flow); axios GET with credentials. The path ends with the literal suffix '_package'. Allowed plan names not visible.",
+  "verification": {
+   "result": "skipped",
+   "status": 403,
+   "test": "plan='starter' (404 Not found), then plan='lite' (legacy plan family)",
+   "confirmed_by": "{redirect_url} pointing to account billing",
+   "error": "403 with redirect_url",
+   "diagnosis": "with a valid legacy plan name the endpoint answers 403 redirect to billing: legacy onboarding pricing flow not available to this account (same as sibling onboarding pricing reads)",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.disable_onboarding_plan_flow",
@@ -2806,7 +2935,17 @@
    "file": "discovery/bundles/raw/298ea108a7526d0c.js",
    "snippet": "reducerPath:\"corporateApi\",baseQuery:(0,n.A)(r.jz),endpoints:e=>({getActiveUsers:e.query({query:()=>\"/api/v2/users/active/\",transformResponse:e=>e.data.map((({id:e,email:t,name:a})=>"
   },
-  "notes": "Base is CORPORATE_API_URL (https://corporate-api.brevo.com). Only used when the account is a corporate master (enterprise sub-account feature). Returns data[] with id, email, name."
+  "notes": "Base is CORPORATE_API_URL (https://corporate-api.brevo.com). Only used when the account is a corporate master (enterprise sub-account feature). Returns data[] with id, email, name.",
+  "verification": {
+   "result": "skipped",
+   "status": 403,
+   "test": "no inputs",
+   "confirmed_by": "",
+   "error": "403: interface is only accessible for master accounts",
+   "diagnosis": "Account is not a corporate master account; feature not available to it, as the notes anticipate",
+   "ts": "2026-12-03T12:01:43+00:00",
+   "file": "verification/probe-02.jsonl"
+  }
  },
  {
   "id": "inferred.account.dismiss_notification_banner",
@@ -2865,7 +3004,7 @@
    "method": "GET",
    "url": "https://sidebar-backend.brevo.com/sidebar/api/intercom/widget"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2873,7 +3012,17 @@
    "file": "discovery/bundles/raw/5333713db9222ba1.js",
    "snippet": "c=(t,e)=>{const{HEADER_ACCOUNT_URL:a}=(0,r.E)(t);return s(a,\"intercom/widget\",{env:t,signal:e})}"
   },
-  "notes": "Base is HEADER_ACCOUNT_URL (https://sidebar-backend.brevo.com/sidebar/api). Response shape not seen; may contain user identification data for the chat widget."
+  "notes": "Base is HEADER_ACCOUNT_URL (https://sidebar-backend.brevo.com/sidebar/api). Response shape not seen; may contain user identification data for the chat widget.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with one boolean (showIntercomWidget)",
+   "error": "",
+   "diagnosis": "Widget boot flag as described; no user data in this account's answer.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.account.request_app_permission",
@@ -2927,7 +3076,14 @@
    "properties": {
     "app": {
      "type": "string",
-     "description": "app identifier"
+     "description": "Brevo app identifier as the sidebar backend names it. The only value the web app sends is \"chat\" (the Conversations app; the bundle maps route app \"conversations\" to \"chat\"). Other names such as the route name answer 400 \"validate request: incorrect app\".",
+     "enum": [
+      "chat"
+     ],
+     "default": "chat",
+     "examples": [
+      "chat"
+     ]
     }
    },
    "required": [
@@ -2943,7 +3099,7 @@
     "app": "{{app}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2951,7 +3107,17 @@
    "file": "discovery/bundles/raw/39082b03ea4d2620.js",
    "snippet": "t=await(a=p.KM[e],(0,d.f)(r.A.SIDEBAR_API_URL,`sidebar/api/organization/applicationInfo?app=${a}`)),...g(t?.requiresUpgrade??!1),f(t?.organization)"
   },
-  "notes": "Base is SIDEBAR_API_URL. Response has account.isOwner, organization.pricingVersion, requiresUpgrade."
+  "notes": "Base is SIDEBAR_API_URL. Response has account.isOwner, organization.pricingVersion, requiresUpgrade. Repaired after a fresh-agent probe: the bundle's app map (module KM = {conversations: \"chat\"}) shows \"chat\" is the only accepted 'app' value; added it as enum/default/example. Re-run with app=chat answered 200 with account.isOwner, organization.pricingVersion, isLocked, lockType, requiresUpgrade.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "app set to the only enum value (chat)",
+   "confirmed_by": "object with account{email,isOwner,issuer,name}, organization{pricingVersion,name,email}, isLocked, requiresUpgrade, lockType",
+   "error": "",
+   "diagnosis": "Shape matches description: owner flag, pricing version, upgrade requirement.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.onboarding.complete_dashboard_tour",
@@ -3322,7 +3488,7 @@
    "method": "GET",
    "url": "https://onboarding-backend-api.brevo.com/compliance/campaign/{campaign_id}"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -3330,7 +3496,17 @@
    "file": "discovery/bundles/raw/29e533a79ca662e2.js",
    "snippet": "function D(e){return(0,o.f)(n.A.ONBOARDING_API,`compliance/campaign/${e}`)}"
   },
-  "notes": "Base is ONBOARDING_API (https://onboarding-backend-api.brevo.com), called through the home page's fetch helper (data present means POST with JSON). Response shape not seen."
+  "notes": "Base is ONBOARDING_API (https://onboarding-backend-api.brevo.com), called through the home page's fetch helper (data present means POST with JSON). Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "campaign_id = most recent archived campaign from email_campaigns.list_campaigns status=archive, as a string",
+   "confirmed_by": "object with events (unsubscribe, hard_bounce, complaint, sent, delivered contact_count), subject, suspended_at, timezone, timezone_offset",
+   "error": "",
+   "diagnosis": "2xx JSON with review details of one campaign; the account has no campaign currently held for validation, but the endpoint answers for any campaign of the account",
+   "ts": "2026-12-03T12:06:44Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.account.get_compliance_status",
@@ -3357,7 +3533,17 @@
    "file": "discovery/bundles/raw/29e533a79ca662e2.js",
    "snippet": "function L(){return(0,o.f)(n.A.ONBOARDING_API,\"compliance/get-status\")}"
   },
-  "notes": "Base is ONBOARDING_API (https://onboarding-backend-api.brevo.com), called through the home page's fetch helper (data present means POST with JSON). Response shape not seen."
+  "notes": "Base is ONBOARDING_API (https://onboarding-backend-api.brevo.com), called through the home page's fetch helper (data present means POST with JSON). Response shape not seen. Repaired after a fresh-agent probe: GET with no body works. An account with no compliance issue answers HTTP 400 with {\"error\": \"no Banners found with status ...\"}; treat that as a valid answer meaning the account is not suspended or under review. A success (2xx) shape appears only when a compliance banner exists and has not been seen here.",
+  "verification": {
+   "result": "skipped",
+   "status": 400,
+   "test": "no inputs",
+   "confirmed_by": "400 body {error: string} saying no banner found with a suspension status",
+   "error": "no Banners found with status ...",
+   "diagnosis": "Account has no compliance banner, so the 2xx shape cannot be produced here. The 400 is exactly what the catalog notes predict for an account with no compliance issue; the request template itself is accepted (not a validation or routing error).",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.account.update_compliance_step",
@@ -3592,7 +3778,7 @@
    "method": "GET",
    "url": "https://onboarding-backend-api.brevo.com/organization/connected-organizations"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -3600,7 +3786,17 @@
    "file": "discovery/bundles/raw/29e533a79ca662e2.js",
    "snippet": "(0,n.zD)(\"connectedAccount/fetchInfo\",async(e,{dispatch:t,rejectWithValue:a})=>{try{return await(0,i.f)(s.A.ONBOARDING_API,\"organization/connected-organizations\")"
   },
-  "notes": "Base is ONBOARDING_API (https://onboarding-backend-api.brevo.com), called through the home page's fetch helper (data present means POST with JSON). Response shape not seen."
+  "notes": "Base is ONBOARDING_API (https://onboarding-backend-api.brevo.com), called through the home page's fetch helper (data present means POST with JSON). Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with connectedOrganizations array (1 item: id, name, role, isMyClient, connectedAsAgency) and isAgency bool",
+   "error": "",
+   "diagnosis": "Shape matches 'organizations my user is connected to'.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.profile.get_phone_call_status",
@@ -3619,7 +3815,7 @@
    "method": "GET",
    "url": "https://onboarding-backend-api.brevo.com/phone/call-status"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -3627,7 +3823,17 @@
    "file": "discovery/bundles/raw/a2c3268713a8b76b.js",
    "snippet": "t.fetchPhoneCallStatus=async e=>{try{return await(0,r.apiClient)(e,\"phone/call-status\",{method:\"GET\"})}catch{return null}}"
   },
-  "notes": "Base is goApiBaseUrl = ONBOARDING_API. Response shape not seen."
+  "notes": "Base is goApiBaseUrl = ONBOARDING_API. Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with call_status string",
+   "error": "",
+   "diagnosis": "Small status object as described.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.profile.request_phone_verification_call",
@@ -3855,7 +4061,7 @@
     "status": "{{status}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -3863,7 +4069,17 @@
    "file": "discovery/bundles/raw/29e533a79ca662e2.js",
    "snippet": "sort_order:n});return(0,l.f)(r.A.ONBOARDING_API,`support/tickets${o}`)}({page:e,limit:t,sortOrder:a,status:n}),s={tickets:Array.isArray(o?.tickets)?o.tickets:[],pagination:"
   },
-  "notes": "Base is ONBOARDING_API (https://onboarding-backend-api.brevo.com), called through the home page's fetch helper (data present means POST with JSON). Query string is built from page, limit, sort_order and status (names partly inferred). Response has tickets and pagination."
+  "notes": "Base is ONBOARDING_API (https://onboarding-backend-api.brevo.com), called through the home page's fetch helper (data present means POST with JSON). Query string is built from page, limit, sort_order and status (names partly inferred). Response has tickets and pagination.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1, limit 5",
+   "confirmed_by": "object with tickets array (0 items) and pagination {total, page, limit, has_next}",
+   "error": "",
+   "diagnosis": "Shape matches the notes (tickets + pagination); the echoed page and limit confirm the parameter names. Empty list plausible on a new account.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.onboarding.list_onboarding_spaces",
@@ -3890,7 +4106,7 @@
     "type": "{{type}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -3898,7 +4114,17 @@
    "file": "discovery/bundles/raw/a855849ff78a86c1.js",
    "snippet": "getMySpaces:e.query({query:()=>\"/checklists\",transformResponse:e=>e.data.map(n.mC)...a=await e(`/checklists?type=${s}`)"
   },
-  "notes": "Base is CLIENT_PORTAL_API_URL + '/client-portal/api/v1' (RTK slice portalApi). The onboarding portal is shown to accounts that have a guided onboarding / success plan with Brevo. Response is {data:[...]}."
+  "notes": "Base is CLIENT_PORTAL_API_URL + '/client-portal/api/v1' (RTK slice portalApi). The onboarding portal is shown to accounts that have a guided onboarding / success plan with Brevo. Response is {data:[...]}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs (no type filter)",
+   "confirmed_by": "object data = array (0 items)",
+   "error": "",
+   "diagnosis": "Shape matches notes ({data:[...]}); empty is plausible, the account has no guided onboarding plan (get_onboarding_experience says show=false).",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.onboarding.get_onboarding_space",
@@ -3933,7 +4159,16 @@
    "file": "discovery/bundles/raw/a855849ff78a86c1.js",
    "snippet": "k=async(e,t)=>{const s=await e(`/checklists/${t}`);if(s.error)return{error:s.error};"
   },
-  "notes": "Base is CLIENT_PORTAL_API_URL + '/client-portal/api/v1' (RTK slice portalApi). The onboarding portal is shown to accounts that have a guided onboarding / success plan with Brevo. Response is {data:{id,type,status,content:{phases,goals,settings},progress}}."
+  "notes": "Base is CLIENT_PORTAL_API_URL + '/client-portal/api/v1' (RTK slice portalApi). The onboarding portal is shown to accounts that have a guided onboarding / success plan with Brevo. Response is {data:{id,type,status,content:{phases,goals,settings},progress}}.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs checklist id",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "onboarding.list_onboarding_spaces returned 0 checklists for this account; no id to test with.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.onboarding.set_onboarding_task_done",
@@ -4064,7 +4299,16 @@
    "file": "discovery/bundles/raw/a855849ff78a86c1.js",
    "snippet": "getAssetUrl:e.query({query:e=>{let{space_id:t,asset_id:s}=e;return`/checklists/${t}/assets/${s}/url`},transformResponse:e=>e.data"
   },
-  "notes": "Base is CLIENT_PORTAL_API_URL + '/client-portal/api/v1' (RTK slice portalApi). The onboarding portal is shown to accounts that have a guided onboarding / success plan with Brevo. Cached 10 minutes by the UI."
+  "notes": "Base is CLIENT_PORTAL_API_URL + '/client-portal/api/v1' (RTK slice portalApi). The onboarding portal is shown to accounts that have a guided onboarding / success plan with Brevo. Cached 10 minutes by the UI.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs checklist id and asset id",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "onboarding.list_onboarding_spaces returned 0 checklists for this account, so no checklist or asset id exists to test with.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.onboarding.get_shared_room",
@@ -4099,7 +4343,16 @@
    "file": "discovery/bundles/raw/a855849ff78a86c1.js",
    "snippet": "h=function(e){return`/public/rooms/${e}${arguments.length>1&&void 0!==arguments[1]?arguments[1]:\"\"}`}...getRoom:e.query({query:e=>h(e)"
   },
-  "notes": "Base is CLIENT_PORTAL_API_URL + '/client-portal/api/v1' (RTK slice portalApi). The onboarding portal is shown to accounts that have a guided onboarding / success plan with Brevo. Public route keyed by the room token (no login redirect in the code for /public/rooms/)."
+  "notes": "Base is CLIENT_PORTAL_API_URL + '/client-portal/api/v1' (RTK slice portalApi). The onboarding portal is shown to accounts that have a guided onboarding / success plan with Brevo. Public route keyed by the room token (no login redirect in the code for /public/rooms/).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a shared room token",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Room token comes from a share link sent by the Brevo onboarding team; this account has none.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.onboarding.identify_in_shared_room",
@@ -4175,7 +4428,16 @@
    "file": "discovery/bundles/raw/a855849ff78a86c1.js",
    "snippet": "getRoomConversation:e.query({query:e=>h(e,\"/comments\"),transformResponse:e=>e.data"
   },
-  "notes": "Base is CLIENT_PORTAL_API_URL + '/client-portal/api/v1' (RTK slice portalApi). The onboarding portal is shown to accounts that have a guided onboarding / success plan with Brevo. Response is {data:...}."
+  "notes": "Base is CLIENT_PORTAL_API_URL + '/client-portal/api/v1' (RTK slice portalApi). The onboarding portal is shown to accounts that have a guided onboarding / success plan with Brevo. Response is {data:...}.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a shared room token",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Room token comes from a share link sent by the Brevo onboarding team; this account has none.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.onboarding.post_room_comment",
@@ -4352,7 +4614,16 @@
    "file": "discovery/bundles/raw/a855849ff78a86c1.js",
    "snippet": "getRoomAssetUrl:e.query({query:e=>{let{asset_id:t,room_token:s}=e;return h(s,`/assets/${t}/url`)},transformResponse:e=>e.data"
   },
-  "notes": "Base is CLIENT_PORTAL_API_URL + '/client-portal/api/v1' (RTK slice portalApi). The onboarding portal is shown to accounts that have a guided onboarding / success plan with Brevo. Cached 10 minutes by the UI."
+  "notes": "Base is CLIENT_PORTAL_API_URL + '/client-portal/api/v1' (RTK slice portalApi). The onboarding portal is shown to accounts that have a guided onboarding / success plan with Brevo. Cached 10 minutes by the UI.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a shared room token and asset id",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Room token comes from a share link sent by the Brevo onboarding team; this account has no onboarding spaces and no such token.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.email_campaigns.check_sender_dmarc",
@@ -4393,7 +4664,7 @@
     "ip_domain": "{{ip_domain}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -4401,7 +4672,17 @@
    "file": "discovery/bundles/raw/f3184733ec6bd3c7.js",
    "snippet": "let t=`${g.A.MARKETING_URL}/camp/check-dmarc?issender=true&sender=${e}&ip_domain=${n}`;a(b());const r=await i.z.get(t);return a(D()),r?.data"
   },
-  "notes": "Base is MARKETING_URL (legacy https://my.brevo.com), called cross-origin with the session cookie. Response shape not seen."
+  "notes": "Base is MARKETING_URL (legacy https://my.brevo.com), called cross-origin with the session cookie. Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "issender true, sender = first active sender address from email_campaigns.list_senders, ip_domain omitted",
+   "confirmed_by": "object with result bool and data (blockSender, dmarc_policy, valid_dkim, active, pReject, domain, sender, error_message)",
+   "error": "",
+   "diagnosis": "2xx JSON with the DMARC compatibility verdict as described",
+   "ts": "2026-12-03T12:06:32Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.email_campaigns.download_campaign_pdf_legacy",
@@ -4428,7 +4709,7 @@
    "method": "GET",
    "url": "https://my.brevo.com/camp/downloadcampaign/campid/{campaign_id}"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -4436,7 +4717,17 @@
    "file": "discovery/bundles/raw/f56a817e6105d258.js",
    "snippet": "if(e?.useOldPDFProcess)window.location.replace(`${r.Ay.MARKETING_URL}/camp/downloadcampaign/campid/${e.id}`)"
   },
-  "notes": "Browser navigation returning a file, only when the campaign has useOldPDFProcess; otherwise the listing uses a newer downloadPdf endpoint on another host."
+  "notes": "Browser navigation returning a file, only when the campaign has useOldPDFProcess; otherwise the listing uses a newer downloadPdf endpoint on another host.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "campaign_id = most recent archived (sent) campaign from email_campaigns.list_campaigns status=archive (its useOldPDFProcess is false)",
+   "confirmed_by": "binary application/pdf, about 8 KB, starts with the PDF magic bytes",
+   "error": "",
+   "diagnosis": "2xx file response of PDF type as described; works even though the campaign is not flagged useOldPDFProcess",
+   "ts": "2026-12-03T12:06:38Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.contacts.save_default_unengaged_filter",
@@ -4601,7 +4892,17 @@
    "file": "discovery/bundles/raw/12973c85b6adbce3.js",
    "snippet": "const{data:t}=await a.A.get(`${r.Ny}/cart`);e({type:s.Am,payload:t})"
   },
-  "notes": "Base is the literal 'https://billing-v2.brevo.com/billing/api/v2' (export Ny) of the plans and billing micro-frontend; axios with credentials. Same role as the legacy billing.brevo.com cart, on the v2 host."
+  "notes": "Base is the literal 'https://billing-v2.brevo.com/billing/api/v2' (export Ny) of the plans and billing micro-frontend; axios with credentials. Same role as the legacy billing.brevo.com cart, on the v2 host.",
+  "verification": {
+   "result": "skipped",
+   "status": 400,
+   "test": "no inputs",
+   "confirmed_by": "error {message:'checkout.empty_cart', developer_message:'cart_empty'}",
+   "error": "cart_empty",
+   "diagnosis": "endpoint recognized and answers a domain error: account has no checkout cart; filling one needs a billing write",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.plans_billing.update_cart",
@@ -4988,7 +5289,7 @@
    "method": "GET",
    "url": "https://billing-v2.brevo.com/billing/api/v2/customer/transactions-initiated"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -4996,7 +5297,17 @@
    "file": "discovery/bundles/raw/b96a5e679ffc4547.js",
    "snippet": "n.A.get(`${i.Ny}/customer/transactions-initiated`).then(({data:t={}})=>{e(f(P)),e({type:l.Kr,response:t})})"
   },
-  "notes": "Base is the literal 'https://billing-v2.brevo.com/billing/api/v2' (export Ny) of the plans and billing micro-frontend; axios with credentials. Response shape not seen."
+  "notes": "Base is the literal 'https://billing-v2.brevo.com/billing/api/v2' (export Ny) of the plans and billing micro-frontend; axios with credentials. Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "empty array",
+   "error": "",
+   "diagnosis": "2xx list; account plausibly has no pending transactions (free plan, no payment methods)",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.plans_billing.get_exchange_rate",
@@ -5026,7 +5337,7 @@
     "currency": "{{currency}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -5034,7 +5345,17 @@
    "file": "discovery/bundles/raw/12973c85b6adbce3.js",
    "snippet": "d=await a.A.get(`${r.Ny}/currency/exchange-rate?currency=${e}`),p=d?.data?.exchange_rate"
   },
-  "notes": "Base is the literal 'https://billing-v2.brevo.com/billing/api/v2' (export Ny) of the plans and billing micro-frontend; axios with credentials. Returns exchange_rate."
+  "notes": "Base is the literal 'https://billing-v2.brevo.com/billing/api/v2' (export Ny) of the plans and billing micro-frontend; axios with credentials. Returns exchange_rate.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "currency EUR",
+   "confirmed_by": "{currency_code, exchange_rate, last_updated}",
+   "error": "",
+   "diagnosis": "2xx with exchange_rate as notes say",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.plans_billing.track_upgrade_flow_started",
@@ -5152,7 +5473,7 @@
    "method": "GET",
    "url": "https://billing-v2.brevo.com/billing/api/v2/invoices/list/pending"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -5160,7 +5481,17 @@
    "file": "discovery/bundles/raw/b96a5e679ffc4547.js",
    "snippet": "getUnpaidInvoices:e.query({query:()=>\"/invoices/list/pending\"})"
   },
-  "notes": "RTK slice apiSlice with baseQuery on Ny (billing-v2 /billing/api/v2). Response shape not seen."
+  "notes": "RTK slice apiSlice with baseQuery on Ny (billing-v2 /billing/api/v2). Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "{invoices:[]}",
+   "error": "",
+   "diagnosis": "2xx; empty list plausible for a free account with no invoices",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.plans_billing.get_unpaid_invoices_cart",
@@ -5187,7 +5518,17 @@
    "file": "discovery/bundles/raw/b96a5e679ffc4547.js",
    "snippet": "getInvoiceCart:e.query({query:()=>\"/invoices/pending/cart\"})"
   },
-  "notes": "RTK slice apiSlice with baseQuery on Ny (billing-v2 /billing/api/v2). Response shape not seen."
+  "notes": "RTK slice apiSlice with baseQuery on Ny (billing-v2 /billing/api/v2). Response shape not seen.",
+  "verification": {
+   "result": "skipped",
+   "status": 400,
+   "test": "no inputs",
+   "confirmed_by": "error {message:'checkout.empty_cart', developer_message:'cart_empty'}",
+   "error": "cart_empty",
+   "diagnosis": "endpoint recognized; no unpaid invoices selected for payment on this account (unpaid invoice list is empty)",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.plans_billing.select_unpaid_invoices",
@@ -5278,7 +5619,7 @@
    "method": "GET",
    "url": "https://billing-v2.brevo.com/billing/api/v2/addons/pag"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -5286,7 +5627,17 @@
    "file": "discovery/bundles/raw/b96a5e679ffc4547.js",
    "snippet": "getPAGTiers:e.query({query:()=>\"/addons/pag\"})"
   },
-  "notes": "RTK slice apiSlice with baseQuery on Ny (billing-v2 /billing/api/v2). Response shape not seen."
+  "notes": "RTK slice apiSlice with baseQuery on Ny (billing-v2 /billing/api/v2). Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "{currency_code, id, pricing_model, tier_pricing:[7 x {starting_unit, ending_unit, price}]}",
+   "error": "",
+   "diagnosis": "2xx with prepaid email credit tiers as described",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.plans_billing.list_sms_credit_packs",
@@ -5305,7 +5656,7 @@
    "method": "GET",
    "url": "https://billing-v2.brevo.com/billing/api/v2/addons/sms"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -5313,7 +5664,17 @@
    "file": "discovery/bundles/raw/b96a5e679ffc4547.js",
    "snippet": "getSMSWhatsapp:e.query({queryFn:async(e,t,a,s)=>{const[r,n]=await Promise.all([s(\"/addons/sms\"),s(\"/addons/whatsapp\")])"
   },
-  "notes": "RTK slice apiSlice with baseQuery on Ny (billing-v2 /billing/api/v2). Fetched together with the WhatsApp packs."
+  "notes": "RTK slice apiSlice with baseQuery on Ny (billing-v2 /billing/api/v2). Fetched together with the WhatsApp packs.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "{currency_code, id, pack_price, prices:[212 x {country, price, code, currency_code}]}",
+   "error": "",
+   "diagnosis": "2xx with SMS pack prices per country",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.plans_billing.list_whatsapp_credit_packs",
@@ -5332,7 +5693,7 @@
    "method": "GET",
    "url": "https://billing-v2.brevo.com/billing/api/v2/addons/whatsapp"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -5340,7 +5701,17 @@
    "file": "discovery/bundles/raw/b96a5e679ffc4547.js",
    "snippet": "const[r,n]=await Promise.all([s(\"/addons/sms\"),s(\"/addons/whatsapp\")]);return r.error?{error:r.error}:n.error?{error:n.error}:{data:{sms:r.data,whatsapp:n.data}}"
   },
-  "notes": "RTK slice apiSlice with baseQuery on Ny (billing-v2 /billing/api/v2). Fetched together with the SMS packs."
+  "notes": "RTK slice apiSlice with baseQuery on Ny (billing-v2 /billing/api/v2). Fetched together with the SMS packs.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "{currency_code, id, pack_price, prices:[140 x {country, price, code, currency_code, utility_price}]}",
+   "error": "",
+   "diagnosis": "2xx with WhatsApp pack prices per country",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.plans_billing.estimate_credit_purchase",
@@ -5741,7 +6112,17 @@
    "file": "discovery/bundles/raw/c281c22f95687efe.js",
    "snippet": "myPaymentMethods:{default:`${i}/payment-methods/list`,corporateV2:`${r}/payment-methods/ent/list`},addDirectDebit:{...corporateV2:`${r}/payment-methods/ent/add/direct-debit`}"
   },
-  "notes": "Variant used only when the account is a corporate enterprise (isCorporateEnterpriseV2); literal base billing-v2 /billing/api/v2 (export JP). Same call as the normal list with the corporate URL."
+  "notes": "Variant used only when the account is a corporate enterprise (isCorporateEnterpriseV2); literal base billing-v2 /billing/api/v2 (export JP). Same call as the normal list with the corporate URL.",
+  "verification": {
+   "result": "skipped",
+   "status": 403,
+   "test": "limit 5",
+   "confirmed_by": "error {message:'Forbidden', developer_message:'internal_use'}",
+   "error": "Forbidden internal_use",
+   "diagnosis": "corporate-enterprise-only variant per notes; account is not a corporate enterprise",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.plans_billing.add_enterprise_direct_debit",
@@ -5817,7 +6198,17 @@
    "file": "discovery/bundles/raw/c281c22f95687efe.js",
    "snippet": "invoices:{default:`${i}/invoices/list`,corporateV2:`${r}/invoices/ent/list`}"
   },
-  "notes": "Variant used only when the account is a corporate enterprise (isCorporateEnterpriseV2); literal base billing-v2 /billing/api/v2 (export JP). Same query as the normal invoice list."
+  "notes": "Variant used only when the account is a corporate enterprise (isCorporateEnterpriseV2); literal base billing-v2 /billing/api/v2 (export JP). Same query as the normal invoice list.",
+  "verification": {
+   "result": "skipped",
+   "status": 403,
+   "test": "offset 0, limit 5",
+   "confirmed_by": "error {message:'Forbidden', developer_message:'internal_use'}",
+   "error": "Forbidden internal_use",
+   "diagnosis": "corporate-enterprise-only variant per notes; account is not a corporate enterprise",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.plans_billing.get_enterprise_credit_balance",
@@ -5836,7 +6227,7 @@
    "method": "GET",
    "url": "https://billing-v2.brevo.com/billing/api/v2/organization/credits"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -5844,7 +6235,17 @@
    "file": "discovery/bundles/raw/c281c22f95687efe.js",
    "snippet": "creditNotesUsage:{default:`${s}/organization/credits`,corporateV2:`${r}/organization/credits`}...getOrganizationCredits:e.query({query:()=>(0,i.yP)(\"creditNotesUsage\",a.gP)})"
   },
-  "notes": "Variant used only when the account is a corporate enterprise (isCorporateEnterpriseV2); literal base billing-v2 /billing/api/v2 (export JP). Normal accounts read the same data from pricing-backend."
+  "notes": "Variant used only when the account is a corporate enterprise (isCorporateEnterpriseV2); literal base billing-v2 /billing/api/v2 (export JP). Normal accounts read the same data from pricing-backend.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "{currency_code, promotional_credits, refundable_credits}",
+   "error": "",
+   "diagnosis": "2xx with available credit amounts as described (answers on a non-enterprise account too)",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.plans_billing.update_enterprise_invoice_po_number",
@@ -5966,7 +6367,16 @@
    "file": "discovery/bundles/raw/2027c6ce04cf332d.js",
    "snippet": "const e=`${a.fB}/billing/vban-certificate/${v}`,t=await D.A.get(e,{responseType:\"blob\"});(0,w.Qv)(t.data,`certificate-${v}.pdf`)"
   },
-  "notes": "Base is the literal 'https://pricing-backend.brevo.com/public/pricing/api' (export iR / fB) of the plans and billing micro-frontend. Returns a PDF (binary), not JSON."
+  "notes": "Base is the literal 'https://pricing-backend.brevo.com/public/pricing/api' (export iR / fB) of the plans and billing micro-frontend. Returns a PDF (binary), not JSON.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a VBAN id from account_settings.list_virtual_bank_accounts",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "account_settings.list_virtual_bank_accounts (verified) returned an empty array: the account has no virtual bank account.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.pricing.get_invoice_xml_download_url",
@@ -6006,7 +6416,16 @@
    "file": "discovery/bundles/raw/2027c6ce04cf332d.js",
    "snippet": "const e=`${p.fB}/download-xml/${o}/${t}`;I(!0);const i=await v.A.get(e),{xml_download_url:n}=i&&i.data||{};S(n||null)"
   },
-  "notes": "Base is the literal 'https://pricing-backend.brevo.com/public/pricing/api' (export iR / fB) of the plans and billing micro-frontend. Returns xml_download_url. Shown only where e-invoicing applies."
+  "notes": "Base is the literal 'https://pricing-backend.brevo.com/public/pricing/api' (export iR / fB) of the plans and billing micro-frontend. Returns xml_download_url. Shown only where e-invoicing applies.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a document type and invoice number from account_settings.list_invoices",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "account_settings.list_invoices (verified, limit 5) returned 0 invoices: no invoice number exists on this account.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.pricing.get_mandate_details",
@@ -6210,7 +6629,7 @@
    "method": "GET",
    "url": "https://pricing-backend.brevo.com/public/pricing/api/organization/onboarding-data"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -6218,7 +6637,17 @@
    "file": "discovery/bundles/raw/7cc96e9e6ea2d996.js",
    "snippet": "const a=await Ie.A.get(`${$e.iR}/organization/onboarding-data`),{recurring_addons:o=[],term:i}=a.data"
   },
-  "notes": "Base is the literal 'https://pricing-backend.brevo.com/public/pricing/api' (export iR / fB) of the plans and billing micro-frontend. Returns recurring_addons and term."
+  "notes": "Base is the literal 'https://pricing-backend.brevo.com/public/pricing/api' (export iR / fB) of the plans and billing micro-frontend. Returns recurring_addons and term.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object {vertical, plan_type, term}",
+   "error": "",
+   "diagnosis": "2xx JSON from the right endpoint with term as documented; recurring_addons is absent (the UI defaults it to an empty list), plausibly because no add-on was chosen at sign-up.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.pricing.reinstate_plan",
@@ -6412,7 +6841,7 @@
    "method": "GET",
    "url": "https://pricing-backend.brevo.com/public/pricing/api/organization/experiment"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -6420,7 +6849,17 @@
    "file": "discovery/bundles/raw/b96a5e679ffc4547.js",
    "snippet": "getExperiments:e.query({query:()=>\"/organization/experiment\"})"
   },
-  "notes": "RTK pricing slice with baseQuery on the pricing-backend base (/public/pricing/api). Response shape not seen."
+  "notes": "RTK pricing slice with baseQuery on the pricing-backend base (/public/pricing/api). Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with one boolean flag (eligible_offer_modal)",
+   "error": "",
+   "diagnosis": "Small experiment-flag object, consistent with the description.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.pricing.list_cancellation_reasons",
@@ -6439,7 +6878,7 @@
    "method": "GET",
    "url": "https://pricing-backend.brevo.com/public/pricing/api/cancellation-reasons"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -6447,7 +6886,17 @@
    "file": "discovery/bundles/raw/b96a5e679ffc4547.js",
    "snippet": "getCancellationReasons:e.query({query:()=>\"/cancellation-reasons\"})"
   },
-  "notes": "RTK pricing slice with baseQuery on the pricing-backend base (/public/pricing/api). Response shape not seen."
+  "notes": "RTK pricing slice with baseQuery on the pricing-backend base (/public/pricing/api). Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with reasons array (11 items: id, name, filters{bu_category, plan_category}, actions[])",
+   "error": "",
+   "diagnosis": "List of survey reasons as described.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.pricing.get_cancellation_context",
@@ -6466,7 +6915,7 @@
    "method": "GET",
    "url": "https://pricing-backend.brevo.com/public/pricing/api/cancellation-context"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -6474,7 +6923,17 @@
    "file": "discovery/bundles/raw/b96a5e679ffc4547.js",
    "snippet": "getCancellationContext:e.query({query:()=>\"/cancellation-context\"})"
   },
-  "notes": "RTK pricing slice with baseQuery on the pricing-backend base (/public/pricing/api). Response shape not seen."
+  "notes": "RTK pricing slice with baseQuery on the pricing-backend base (/public/pricing/api). Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object {enabled, in_scope, audience, stats{}, offer{discount_available}, booking}",
+   "error": "",
+   "diagnosis": "Cancellation-flow context object as described.",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  },
  {
   "id": "inferred.pricing.get_account_statement_export",

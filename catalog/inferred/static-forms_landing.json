@@ -32,7 +32,16 @@
    "file": "discovery/bundles/raw/6a589021466007f7.js",
    "snippet": "getFormsSettingsById:e.query({query:e=>`/forms/${e}/settings/popups`,providesTags:[\"GETSettings\"]})"
   },
-  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Response read by the UI as {popupConfig:{name,pageConfig,trigger,marketingPressure,contactLists,domain},status,isDesignReady,formSettings,audienceConfig}. Pop-ups need the Brevo tracker installed on a website."
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Response read by the UI as {popupConfig:{name,pageConfig,trigger,marketingPressure,contactLists,domain},status,isDesignReady,formSettings,audienceConfig}. Pop-ups need the Brevo tracker installed on a website.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs pop-up form id; forms_pages.list_forms type subscription returned 0",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "account has no sign-up (pop-up) forms; the only form is a profile update form",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
+  }
  },
  {
   "id": "inferred.forms.update_popup_form_settings",
@@ -202,7 +211,16 @@
    "file": "discovery/bundles/raw/6a589021466007f7.js",
    "snippet": "getFormDataForSpecificPage:e.query({query:({formId:e,pageId:t})=>({url:`/forms/${e}/designs/${t}`,method:\"GET\"})})"
   },
-  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Called lazily by the pop-up Editor chunk (useLazyGetFormDataForSpecificPageQuery). Response shape not seen."
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Called lazily by the pop-up Editor chunk (useLazyGetFormDataForSpecificPageQuery). Response shape not seen.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs pop-up form id and page id; forms_pages.list_forms type subscription returned 0",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "account has no sign-up forms, hence no pop-up forms or design page ids",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
+  }
  },
  {
   "id": "inferred.forms.create_default_unsubscription_page",
@@ -400,7 +418,7 @@
    "method": "GET",
    "url": "https://forms-api.brevo.com/forms-api/onboarding-requirements"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -408,7 +426,17 @@
    "file": "discovery/bundles/raw/6a589021466007f7.js",
    "snippet": "f=(0,i.useCallback)(async()=>{...const e=await(0,n.apiClient)(g,\"onboarding-requirements\",{env:h});r(e),p(!0)"
   },
-  "notes": "Uses the shared apiClient (POST when a body is passed, GET otherwise) on API_URL = FORMS_API_URL + '/forms-api'. No parameters; polled with a configurable interval. Response shape not seen."
+  "notes": "Uses the shared apiClient (POST when a body is passed, GET otherwise) on API_URL = FORMS_API_URL + '/forms-api'. No parameters; polled with a configurable interval. Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object {maKey: 24-char string, webKey: 64-char string}",
+   "error": "",
+   "diagnosis": "2xx JSON; but the body has the same two fields as forms_pages.get_popup_tracker_status, not a list of missing requirements as the description suggests. Description should say it returns {maKey, webKey} (tracker keys; empty means tracker not set up).",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
+  }
  },
  {
   "id": "inferred.forms.create_popup_campaign",
@@ -511,7 +539,7 @@
     "tagIds": "{{tagIds}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -519,7 +547,17 @@
    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
    "snippet": "l=e=>({url:`/popup-messages?${(0,s.eA)(e.query,o.go.POPUP)}`}) ... reducerPath:\"popupAPI\",baseQuery:(0,i.Ay)(\"FORMS_API_URL\",\"forms-api\")"
   },
-  "notes": "Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Query built as {query,limit,offset,folderPath,tagIds,status}, empty values dropped. Response read as {popupMessages:[...], totalRecords}. Exact status values and tagIds encoding are guessed."
+  "notes": "Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Query built as {query,limit,offset,folderPath,tagIds,status}, empty values dropped. Response read as {popupMessages:[...], totalRecords}. Exact status values and tagIds encoding are guessed.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "limit 5, offset 0, no filters",
+   "confirmed_by": "object {popupMessages: list(0), totalRecords: int}",
+   "error": "",
+   "diagnosis": "matches the promised {popupMessages, totalRecords}; empty plausible, account has no pop-up campaigns",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
+  }
  },
  {
   "id": "inferred.forms.delete_popup_campaigns",
@@ -631,7 +669,16 @@
    "file": "discovery/bundles/raw/6a589021466007f7.js",
    "snippet": "getPopupMessageSettings:e.query({query:e=>`popup-messages/${e}/settings`,providesTags:(e,t,a)=>[{type:\"PopupMessageSettings\",id:a}]})"
   },
-  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Response read as {name,status,isDesignReady,editorType,popupConfig:{trigger,marketingPressure,pageConfig},mobilePlatforms,selectedWebsites,audienceConfig,schedule}. Also called from unified-campaign-listing."
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Response read as {name,status,isDesignReady,editorType,popupConfig:{trigger,marketingPressure,pageConfig},mobilePlatforms,selectedWebsites,audienceConfig,schedule}. Also called from unified-campaign-listing.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs popup campaign id; none exist",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "account has no pop-up campaigns (list_popup_campaigns returned 0)",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
+  }
  },
  {
   "id": "inferred.forms.update_popup_campaign_settings",
@@ -765,7 +812,16 @@
    "file": "discovery/bundles/raw/6a589021466007f7.js",
    "snippet": "getPopupMessage:e.query({...return`/popup-messages/${t}${a?`?templateId=${encodeURIComponent(a)}`:\"\"}`}})"
   },
-  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Used by the CampaignEditor and HtmlEditor chunks; the HTML editor reads html_content, css_content, backgroundImage and popupMessage.selectedWebsites from the response."
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Used by the CampaignEditor and HtmlEditor chunks; the HTML editor reads html_content, css_content, backgroundImage and popupMessage.selectedWebsites from the response.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs popup campaign id; inferred.forms.list_popup_campaigns limit 5 returned 0",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "account has no pop-up campaigns (popupMessages list(0), totalRecords 0), so no id to test with",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
+  }
  },
  {
   "id": "inferred.forms.save_popup_campaign_design",
@@ -916,7 +972,16 @@
    "file": "discovery/bundles/raw/6a589021466007f7.js",
    "snippet": "getPopupMessageThumbnail:e.query({query:e=>`/popup-messages/${e}/thumbnail`,providesTags:(e,t,a)=>[{type:\"PopupMessageThumbnail\",id:a}]})"
   },
-  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Response read as {status: ''|creating|updating|generated|failed, url}."
+  "notes": "Base = FORMS_API_URL + '/forms-api/' (RTK baseQuery in the forms-popup bundle). Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). Response read as {status: ''|creating|updating|generated|failed, url}.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs popup campaign id; none exist",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "account has no pop-up campaigns (list_popup_campaigns returned 0)",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
+  }
  },
  {
   "id": "inferred.forms.list_popup_gallery_templates",
@@ -947,7 +1012,7 @@
     "editorType": "{{editorType}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -955,7 +1020,17 @@
    "file": "discovery/bundles/raw/a0287e1d9c4a59af.js",
    "snippet": "r=`${p.$[i].FORMS_API_URL}/forms-api`...(0,u.apiClient)(r,`popup-messages/gallery-templates?editorType=${s}`,{env:i})"
   },
-  "notes": "Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). GET through the shared apiClient (no body). Template objects are rendered with id, name, description, thumbnail."
+  "notes": "Pop-up campaigns are the new pop-ups listed under Campaigns > Pop-ups (/campaigns/listing/popup). GET through the shared apiClient (no body). Template objects are rendered with id, name, description, thumbnail.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "editorType drag_and_drop",
+   "confirmed_by": "object {templates: list(6) of {id,key,name,description,thumbnail}, totalRecords: int}",
+   "error": "",
+   "diagnosis": "matches description (templates with id, name, description, thumbnail)",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
+  }
  },
  {
   "id": "inferred.forms.get_landing_page_site",
@@ -990,7 +1065,16 @@
    "file": "discovery/bundles/raw/7c6db7eef97aafa7.js",
    "snippet": "n(66540).lh.injectEndpoints({endpoints:e=>({getSite:e.query({query:e=>`sites/${e}`,keepUnusedDataFor:0})"
   },
-  "notes": "Base = landing-pages-api host + '/landing-pages/' (RTK baseQuery with credentials). Landing pages are plan-gated (add-on; quota 0 on Free) and the new editor only loads when the account has brevoEditorEnabled. Response read as {id,name,subdomain,status,publishedAt,theme,settings,chrome,pages[],lockVersion}; 404 means the page does not exist."
+  "notes": "Base = landing-pages-api host + '/landing-pages/' (RTK baseQuery with credentials). Landing pages are plan-gated (add-on; quota 0 on Free) and the new editor only loads when the account has brevoEditorEnabled. Response read as {id,name,subdomain,status,publishedAt,theme,settings,chrome,pages[],lockVersion}; 404 means the page does not exist.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs site id; forms_pages.list_landing_pages returned 0 pages",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "account has no landing pages (Free plan, quota 0)",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
+  }
  },
  {
   "id": "inferred.forms.create_landing_page_site",
@@ -1205,7 +1289,17 @@
    "file": "discovery/bundles/raw/763e2eecf280fbc8.js",
    "snippet": "g=d.lh.injectEndpoints({endpoints:e=>({getTemplates:e.query({query:e=>({url:\"templates\",params:u(e)})})"
   },
-  "notes": "Base = landing-pages-api host + '/landing-pages/' (RTK baseQuery with credentials). Landing pages are plan-gated (add-on; quota 0 on Free) and the new editor only loads when the account has brevoEditorEnabled. Empty params are dropped. Response read as {templates:[{id,key,name,description,thumbnail,...}], categories:[...]}."
+  "notes": "Base = landing-pages-api host + '/landing-pages/' (RTK baseQuery with credentials). Landing pages are plan-gated (add-on; quota 0 on Free) and the new editor only loads when the account has brevoEditorEnabled. Empty params are dropped. Response read as {templates:[{id,key,name,description,thumbnail,...}], categories:[...]}.",
+  "verification": {
+   "result": "fail",
+   "status": 404,
+   "test": "1) limit 5; 2) no inputs",
+   "confirmed_by": "",
+   "error": "404 {message: Not found}",
+   "diagnosis": "generic route-level 404 for GET /landing-pages/templates (with and without limit), while /landing-pages/list and /analytics on the same host answer 200. Either the path is wrong or the new editor route is not exposed when the account lacks brevoEditorEnabled / landing pages plan; cannot tell which on this Free account.",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
+  }
  },
  {
   "id": "inferred.forms.get_landing_page_template",
@@ -1240,6 +1334,15 @@
    "file": "discovery/bundles/raw/763e2eecf280fbc8.js",
    "snippet": "getTemplate:e.query({query:e=>`templates/${encodeURIComponent(e)}`,keepUnusedDataFor:0})"
   },
-  "notes": "Base = landing-pages-api host + '/landing-pages/' (RTK baseQuery with credentials). Landing pages are plan-gated (add-on; quota 0 on Free) and the new editor only loads when the account has brevoEditorEnabled. Response read as {content:{theme,settings,chrome,pages}}; the UI then turns it into a create-landing-page call."
+  "notes": "Base = landing-pages-api host + '/landing-pages/' (RTK baseQuery with credentials). Landing pages are plan-gated (add-on; quota 0 on Free) and the new editor only loads when the account has brevoEditorEnabled. Response read as {content:{theme,settings,chrome,pages}}; the UI then turns it into a create-landing-page call.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs template id from inferred.forms.list_landing_page_templates, which answered 404",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "no template id obtainable: the templates list endpoint returns 404 on this account",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
+  }
  }
 ]

@@ -114,7 +114,17 @@
    "file": "discovery/bundles/raw/13968b318de7592d.js",
    "snippet": "const a=t?.get?.(\"Location\")||`/workflow/ecommerce-onboarding/activations/${n}` ... a=await fa(c,{method:\"GET\",returnResponse:!0},t,...)"
   },
-  "notes": "The URL normally comes from the Location header of the 202 answer of workflow/create; this path is the fallback the code builds. Response has status succeeded/failed, scenario_id, is_active, email_template_ids."
+  "notes": "The URL normally comes from the Location header of the 202 answer of workflow/create; this path is the fallback the code builds. Response has status succeeded/failed, scenario_id, is_active, email_template_ids.",
+  "verification": {
+   "result": "skipped",
+   "status": 400,
+   "test": "premade id taken from automations.list_workflow_templates (first template); ecommerce onboarding state checked with commerce_analytics.get_ecommerce_onboarding",
+   "confirmed_by": "error object {code, message, retryable, premade_id}",
+   "error": "unsupported_premade",
+   "diagnosis": "Endpoint answers from the right service and validates the premade id, but this account never started ecommerce onboarding (get_ecommerce_onboarding: no store connected, not eligible, onboarding null), so no activation exists to poll and the premade ids it accepts are not discoverable with reads.",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.automations.delete_classic_workflow",
@@ -222,7 +232,7 @@
     "phase": "{{phase}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -230,7 +240,17 @@
    "file": "discovery/bundles/raw/2e34072971d3ee80.js",
    "snippet": "const a=e?(0,d.buildUrl)(\"getIncompleteMigrations\",null,{phase:e}):(0,d.buildUrl)(\"getIncompleteMigrations\") ... getIncompleteMigrations:\"incomplete-migrations\""
   },
-  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body). Only relevant for accounts that still have classic-editor automations."
+  "notes": "Relative path resolved against API_MAIN_URL = AUTOMATION_API_URL (https://workflow-apis.brevo.com/v1) by the workflow app's fetch client (credentials: include, JSON body). Only relevant for accounts that still have classic-editor automations.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "first call without phase (400), then phase=pre",
+   "confirmed_by": "{conversion_step: bool, workflows: list(0)}",
+   "error": "without phase: 400 'phase must be pre or post'",
+   "diagnosis": "2xx with the promised shape once phase is given; empty list plausible (no classic-editor automations). Catalog marks phase optional and lists 'migration' in its enum, but the server requires phase and accepts only pre or post.",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.automations.send_workflow_event",
@@ -801,7 +821,7 @@
     "dependent_type": "{{dependent_type}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -809,7 +829,17 @@
    "file": "discovery/bundles/raw/807fdab037d29a65.js",
    "snippet": "baseQuery:(0,o.A)(\"AUTOMATION_ENGINE_URL\") ... url:`/dependency/exists?entity_type=consent-group&dependent_type=${e}`"
   },
-  "notes": "Base AUTOMATION_ENGINE_URL. entity_type is fixed to consent-group in the code; other values are not seen. Response: {exists, count}."
+  "notes": "Base AUTOMATION_ENGINE_URL. entity_type is fixed to consent-group in the code; other values are not seen. Response: {exists, count}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "dependent_type=campaign",
+   "confirmed_by": "{exists: bool, count: int}",
+   "error": "",
+   "diagnosis": "Matches the documented {exists, count}; count 0 plausible.",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.automations.delete_integration_workflow",

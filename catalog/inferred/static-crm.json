@@ -230,7 +230,7 @@
    "method": "GET",
    "url": "https://crm-backend-api.brevo.com/crm/backend/attributes/{attribute}/deals-counts-by-attribute-value"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -238,7 +238,16 @@
    "file": "discovery/bundles/raw/57152a014a5edd9a.js",
    "snippet": "const i=await a(`attributes/${e}/deals-counts-by-attribute-value`)"
   },
-  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend."
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "attribute = a single-select deal attribute internal name taken from inferred.crm.list_import_attributes (types=deal)",
+   "confirmed_by": "object mapping each of the 5 option keys of the attribute to an integer count",
+   "diagnosis": "200 JSON with one count per attribute option, as described",
+   "ts": "2026-12-03T12:04:42.253952+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.get_csrf_token",
@@ -453,7 +462,7 @@
    "method": "GET",
    "url": "https://crm-backend-api.brevo.com/crm/backend/crm-config"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -461,7 +470,16 @@
    "file": "discovery/bundles/raw/57152a014a5edd9a.js",
    "snippet": "const r=await i(\"/crm-config\");...const{createDealFormAttributes:s,dealCurrency:o}=r.data||{}"
   },
-  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend."
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with id, defaultPipeline, dealCurrency, sync flags, reconciliationEntityStatus for company/deal",
+   "diagnosis": "200 JSON CRM config object as described (dealCurrency present)",
+   "ts": "2026-12-03T12:04:17.670053+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.update_deal_form_attributes",
@@ -1005,7 +1023,17 @@
    "file": "discovery/bundles/raw/fd6b75bcaf53046f.js",
    "snippet": "const t=`https://crm-backend-api.brevo.com/crm/backend/files/${e.entity.id}`,n=document.createElement(\"a\");n.href=t,...n.click()"
   },
-  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. The UI navigates to this URL through a link, so the response is the file itself, not JSON."
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. The UI navigates to this URL through a link, so the response is the file itself, not JSON.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "file_id = placeholder id; looked for real CRM files in crm.get_deal_timeline for the only deal (7 items, none a file) and contacts.list_contact_activities for all 5 contacts (no file activities); api.get_all_files needs an API key (401 on public calls)",
+   "confirmed_by": "service-specific 404 from the download-files handler",
+   "error": "404 file not found",
+   "diagnosis": "The CRM backend routed the request to its download-files handler and answered file not found, so host and path look right; the account has no CRM file attached to any contact or deal to test with.",
+   "ts": "2026-12-03T12:06:50.897630+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.delete_file",
@@ -1106,7 +1134,7 @@
    "method": "GET",
    "url": "https://crm-backend-api.brevo.com/crm/backend/available-phone-lines"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1114,7 +1142,16 @@
    "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
    "snippet": "getAvailablePhoneLines:e.query({query:()=>({url:\"/available-phone-lines\",method:\"GET\"})})"
   },
-  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Needs the Phone app."
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Needs the Phone app.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with a single field sender_id_country_list, null",
+   "diagnosis": "200 JSON; the phone-line list field is null, plausible because the account has no Phone app lines configured. Shape is thin, so the populated form is not confirmed.",
+   "ts": "2026-12-03T12:04:27.528138+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.save_push_subscription",
@@ -1311,7 +1348,7 @@
    "method": "GET",
    "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/details/default"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1319,7 +1356,16 @@
    "file": "discovery/bundles/raw/219f5f588148d94f.js",
    "snippet": "const{data:e}=await z.A.get(`${M.tl.COMPANIES_API_URL}/pipeline/details/default`,{withCredentials:!0});return e.pipelines?.[0]||null"
   },
-  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Response has a pipelines array; the UI takes the first item."
+  "notes": "Host from COMPANIES_API_URL = https://crm-backend-api.brevo.com/crm/backend. Response has a pipelines array; the UI takes the first item.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "pipelines array (1 item with id, name, 7 stages) plus config object",
+   "diagnosis": "200 JSON with pipelines array and stages, as described",
+   "ts": "2026-12-03T12:04:21.786869+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.dismiss_import_hub_tips",
@@ -1517,7 +1563,7 @@
     },
     "use_company_identifier": {
      "type": "boolean",
-     "description": "deals: match with the identifier <last 6 characters>"
+     "description": "deals: match on the company identifier"
     },
     "link_entities": {
      "type": "boolean",
@@ -1586,7 +1632,7 @@
    "method": "GET",
    "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/attributes/type/{types}"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1594,7 +1640,16 @@
    "file": "discovery/bundles/raw/219f5f588148d94f.js",
    "snippet": "const{data:t}=await z.A.get(`${M.tl.CRM_IMPORT_EXPORT_API_URL}/attributes/type/${e.join()}`,{withCredentials:!0})"
   },
-  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. types is a comma-separated list; the import page passes one of deal, companies, notes (constant map {deals:'deal', companies:'companies', notes:'notes'})."
+  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. types is a comma-separated list; the import page passes one of deal, companies, notes (constant map {deals:'deal', companies:'companies', notes:'notes'}).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "types=deal",
+   "confirmed_by": "array of 19 attribute objects (internalName, label, attributeTypeName, objectType, attributeOptions)",
+   "diagnosis": "200 JSON list of deal attributes usable for mapping, as described",
+   "ts": "2026-12-03T12:04:33.353905+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.get_import_report",
@@ -1629,7 +1684,17 @@
    "file": "discovery/bundles/raw/8dd3d14786bb3251.js",
    "snippet": "const{data:t}=await o.A.get(`${s.tl.CRM_IMPORT_EXPORT_API_URL}/report/${e}`,{withCredentials:!0});return{...t,entity:r[t?.type]}"
   },
-  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api."
+  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "report_id = placeholder id, because no CRM import report id can be found with catalog reads (contacts.list_process_notifications holds no CRM import jobs; api.get_processes returned 401 without an API key; no CRM import listing action in the catalog)",
+   "confirmed_by": "service-specific 404 text saying the process was not found",
+   "error": "404 process not found",
+   "diagnosis": "The import-export service routed the request to its report handler and answered 'process not found' for the unknown id, so host and path look right; the account has no CRM import report id to test with a real value.",
+   "ts": "2026-12-03T12:06:11.816885+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.download_import_error_file",
@@ -1664,7 +1729,17 @@
    "file": "discovery/bundles/raw/1b6912267ddf9dd2.js",
    "snippet": "errorReportUrl:`${f.tl.CRM_IMPORT_EXPORT_API_URL}/report/download/${r.id}/error`"
   },
-  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. Used as a link target, so GET; the response is a file."
+  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. Used as a link target, so GET; the response is a file.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "report_id = placeholder id, because no CRM import report id can be found with catalog reads (contacts.list_process_notifications holds no CRM import jobs; api.get_processes returned 401 without an API key; no CRM import listing action in the catalog)",
+   "confirmed_by": "service-specific 404 text saying the process was not found",
+   "error": "404 process not found",
+   "diagnosis": "The import-export service routed the request to its report handler and answered 'process not found' for the unknown id, so host and path look right; the account has no CRM import report id to test with a real value.",
+   "ts": "2026-12-03T12:06:11.840061+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.download_import_source_file",
@@ -1699,7 +1774,17 @@
    "file": "discovery/bundles/raw/1b6912267ddf9dd2.js",
    "snippet": "importFilesUrl:`${f.tl.CRM_IMPORT_EXPORT_API_URL}/report/download/${r.id}/full`"
   },
-  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. Used as a link target, so GET; the response is a file."
+  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. Used as a link target, so GET; the response is a file.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "report_id = placeholder id, because no CRM import report id can be found with catalog reads (contacts.list_process_notifications holds no CRM import jobs; api.get_processes returned 401 without an API key; no CRM import listing action in the catalog)",
+   "confirmed_by": "service-specific 404 text saying the process was not found",
+   "error": "404 process not found",
+   "diagnosis": "The import-export service routed the request to its report handler and answered 'process not found' for the unknown id, so host and path look right; the account has no CRM import report id to test with a real value.",
+   "ts": "2026-12-03T12:06:11.863581+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.get_import_progress",
@@ -1726,7 +1811,7 @@
    "method": "GET",
    "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/processes-info/{process_ids}"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1734,7 +1819,16 @@
    "file": "discovery/bundles/raw/9476ad6c90b14c43.js",
    "snippet": "d.A.get(`${f(e)}/processes-info/${t.join()}`,{withCredentials:!0}))(e,t),s=r?.items?.sort((e,t)=>e?.processId-t?.processId) // f(e) = CRM_IMPORT_EXPORT_API_URL"
   },
-  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. process_ids is a comma-separated list."
+  "notes": "Host from CRM_IMPORT_EXPORT_API_URL = https://crm-import-export-backend-api.brevo.com/crm/import-export/api. process_ids is a comma-separated list.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "process_ids = a placeholder id (no CRM import process id is obtainable with catalog reads: contact notifications list no CRM imports, public processes need an API key that returned 401)",
+   "confirmed_by": "object with items field (null)",
+   "diagnosis": "200 JSON with the items envelope the UI sorts by processId; null items is consistent with an unknown process id. Route and envelope confirmed; populated item shape not seen.",
+   "ts": "2026-12-03T12:06:11.793322+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.get_contact_action_summary",
@@ -1761,7 +1855,7 @@
    "method": "GET",
    "url": "https://ai-assistant-backend.brevo.com/{contact_id}/action-summary"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1769,7 +1863,16 @@
    "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
    "snippet": "getContactActionSummary:e.query({query:e=>`/${e}/action-summary`}) // called with the contact id"
   },
-  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. Only requested when the AI sales agent is enabled for the organization."
+  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. Only requested when the AI sales agent is enabled for the organization.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact id from contacts.list_contacts",
+   "confirmed_by": "object with actions array (0 items), pending_actions_count, total",
+   "diagnosis": "200 JSON action-summary envelope; empty is plausible since the account has no AI sales missions (list_missions returned 0)",
+   "ts": "2026-12-03T12:05:34.162582+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.list_missions",
@@ -1811,7 +1914,7 @@
     "status": "{{status}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1819,7 +1922,16 @@
    "file": "discovery/bundles/raw/807fdab037d29a65.js",
    "snippet": "getMissions:e.query({query:(e={})=>({url:\"/missions\",params:s(e)}) // s -> {offset:page*size,limit,search,status}"
   },
-  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. limit is clamped to 1..100 by the UI. The AI sales assistant is a gated feature."
+  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. limit is clamped to 1..100 by the UI. The AI sales assistant is a gated feature.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "offset 0, limit 10",
+   "confirmed_by": "object with missions array (0 items), total, limit, offset",
+   "diagnosis": "200 JSON paged missions envelope; empty is plausible since the AI sales assistant has no missions in this account",
+   "ts": "2026-12-03T12:04:46.701797+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.enroll_contacts_in_mission",
@@ -1927,7 +2039,17 @@
    "file": "discovery/bundles/raw/072c65fb119fe48a.js",
    "snippet": "getObjectSummary:e.query({query:e=>{let{entityType:t,entityId:a}=e;return{url:`${Zd.getAiAssistantBaseUrl()}/${t}/${a}/summary`,method:\"GET\""
   },
-  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. entity_type values handled by the widget: contact, company."
+  "notes": "Host from AI_ASSISTANT_BACKEND_API_URL = https://ai-assistant-backend.brevo.com. entity_type values handled by the widget: contact, company.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "entity_type=contact with two contact ids from contacts.list_contacts; third call with entity_type=contacts. Account has 0 companies (crm.list_companies items empty), so company not testable",
+   "confirmed_by": "JSON error objects from the AI assistant service; no summary body seen",
+   "error": "404 Failed to get summary (contact); 400 entity_type not supported (plural)",
+   "diagnosis": "Route and parameters look right: the service validates entity_type (rejects the plural form, accepts contact) and answers its own handler-level 404 for both contacts. Most likely no AI summary exists for these contacts or the AI summary feature is not active on this account, so a 2xx body could not be obtained.",
+   "ts": "2026-12-03T12:05:34.134387+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.crm.regenerate_ai_summary",

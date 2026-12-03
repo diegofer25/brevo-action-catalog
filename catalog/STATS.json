@@ -1,16 +1,16 @@
 {
- "actions": 2172,
+ "actions": 2164,
  "by_surface": {
   "public": 306,
   "mcp": 10,
-  "private": 1856
+  "private": 1848
  },
  "by_status": {
-  "verified": 722,
+  "verified": 936,
   "documented": 190,
   "captured": 17,
-  "inferred": 1219,
-  "replayed": 24
+  "inferred": 1001,
+  "replayed": 20
  },
  "by_surface_status": {
   "public:verified": 119,
@@ -18,12 +18,12 @@
   "mcp:verified": 7,
   "mcp:documented": 3,
   "private:captured": 17,
-  "private:verified": 596,
-  "private:inferred": 1219,
-  "private:replayed": 24
+  "private:verified": 810,
+  "private:inferred": 1001,
+  "private:replayed": 20
  },
  "by_kind": {
-  "read": 1028,
+  "read": 1020,
   "write": 707,
   "destructive": 183,
   "sends_messages": 60,
@@ -33,37 +33,42 @@
  },
  "lint_problems": {},
  "verification": {
-  "tested": 729,
-  "passed": 722,
-  "failed": 7,
-  "skipped": 319,
-  "results_for_unknown_ids": []
+  "tested": 954,
+  "passed": 940,
+  "failed": 14,
+  "skipped": 488,
+  "results_for_unknown_ids": [
+   "inferred.dedicated_ips.list_available_ips",
+   "inferred.marketing_dashboard.get_client_config",
+   "inferred.phone.list_call_history",
+   "inferred.phone.search_available_phone_numbers"
+  ]
  },
  "by_area": {
   "Account and settings": {
-   "actions": 456,
+   "actions": 454,
    "public:verified": 3,
    "public:documented": 48,
    "private:captured": 2,
-   "private:verified": 60,
-   "private:inferred": 340,
+   "private:verified": 113,
+   "private:inferred": 285,
    "private:replayed": 3
   },
   "Automations": {
    "actions": 92,
    "public:verified": 6,
    "public:documented": 3,
-   "private:verified": 58,
-   "private:inferred": 23,
+   "private:verified": 59,
+   "private:inferred": 22,
    "private:captured": 2
   },
   "Contacts": {
    "actions": 186,
    "public:verified": 32,
    "public:documented": 6,
-   "private:verified": 63,
+   "private:verified": 75,
    "private:captured": 3,
-   "private:inferred": 81,
+   "private:inferred": 69,
    "private:replayed": 1
   },
   "Conversations": {
@@ -74,42 +79,42 @@
    "private:inferred": 2
   },
   "Conversations, meetings and phone": {
-   "actions": 85,
+   "actions": 81,
    "public:documented": 10,
-   "private:inferred": 73,
-   "private:replayed": 2
+   "private:inferred": 49,
+   "private:verified": 22
   },
   "Ecommerce, payments, loyalty & analytics": {
    "actions": 33,
-   "private:verified": 22,
+   "private:verified": 23,
    "private:replayed": 2,
-   "private:inferred": 9
+   "private:inferred": 8
   },
   "Ecommerce, payments, loyalty, analytics": {
-   "actions": 279,
+   "actions": 278,
    "public:documented": 77,
    "public:verified": 1,
    "mcp:verified": 1,
-   "private:inferred": 199,
-   "private:replayed": 1
+   "private:inferred": 169,
+   "private:verified": 30
   },
   "Email campaigns": {
    "actions": 192,
    "public:verified": 7,
    "public:documented": 6,
-   "private:verified": 73,
+   "private:verified": 105,
    "private:captured": 1,
-   "private:inferred": 105
+   "private:inferred": 73
   },
   "Forms and landing pages": {
    "actions": 72,
-   "private:verified": 33,
-   "private:inferred": 39
+   "private:verified": 41,
+   "private:inferred": 31
   },
   "Lists, folders and segments": {
    "actions": 83,
-   "private:verified": 50,
-   "private:inferred": 32,
+   "private:verified": 63,
+   "private:inferred": 19,
    "private:replayed": 1
   },
   "Meetings": {
@@ -119,15 +124,15 @@
   },
   "Phone": {
    "actions": 7,
-   "private:verified": 2,
-   "private:inferred": 5
+   "private:verified": 6,
+   "private:inferred": 1
   },
   "SMS, WhatsApp and push": {
    "actions": 224,
    "public:verified": 11,
    "public:documented": 16,
-   "private:verified": 40,
-   "private:inferred": 149,
+   "private:verified": 55,
+   "private:inferred": 134,
    "private:captured": 2,
    "private:replayed": 6
   },
@@ -135,9 +140,9 @@
    "actions": 155,
    "public:documented": 6,
    "public:verified": 36,
-   "private:verified": 52,
+   "private:verified": 62,
    "private:captured": 5,
-   "private:inferred": 52,
+   "private:inferred": 42,
    "private:replayed": 4
   },
   "Templates, media and brand": {
@@ -145,34 +150,34 @@
    "public:documented": 5,
    "mcp:verified": 6,
    "mcp:documented": 3,
-   "private:verified": 72,
-   "private:inferred": 56
+   "private:verified": 81,
+   "private:inferred": 47
   },
   "Transactional email and developer settings": {
-   "actions": 123,
+   "actions": 122,
    "public:verified": 23,
    "public:documented": 10,
-   "private:verified": 33,
-   "private:replayed": 3,
+   "private:verified": 37,
+   "private:replayed": 2,
    "private:captured": 1,
-   "private:inferred": 53
+   "private:inferred": 49
   }
  },
  "coverage": {
   "feature_map_actions": 1765,
   "covered_any": 1067,
   "by_best_status": {
-   "verified": 450,
+   "verified": 471,
    "missing": 698,
    "captured": 6,
    "variant": 183,
-   "documented": 172,
-   "inferred": 247,
-   "replayed": 9
+   "documented": 170,
+   "inferred": 231,
+   "replayed": 6
   },
   "p0_actions": 873,
   "p0_covered": 598,
-  "p0_executed": 386,
+  "p0_executed": 392,
   "mapping_files": 10
  }
 }

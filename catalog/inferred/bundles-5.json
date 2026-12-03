@@ -6,7 +6,7 @@
   "description": "Lists the saved/archived filters of the contact segmentation engine page by page, optionally filtered by type and searched by name. Use it to find a filter id.",
   "kind": "read",
   "visibility": "private",
-  "status": "inferred",
+  "status": "verified",
   "inputs": {
    "type": "object",
    "properties": {
@@ -48,7 +48,17 @@
    "file": "discovery/bundles/raw/807fdab037d29a65.js",
    "snippet": "getArchivedFilterList:e.query({query:({page:e=1,limit:t=20,search_key:a,type:n=\"\"})=>({url:`/filter/list?type=${n}`+(e?`&page=${e}`:\"\")+(t?`&limit=${t}`:\"\")+(a?`&search_text=..."
   },
-  "notes": "Host from the RTK baseQuery key SEGMENTS_API_URL (https://segments-api.brevo.com/segment), whose sibling endpoints were seen live. The UI always sends type (possibly empty); the valid type values and the response shape ({data, metadata}) are guessed from the transformResponse."
+  "notes": "Host from the RTK baseQuery key SEGMENTS_API_URL (https://segments-api.brevo.com/segment), whose sibling endpoints were seen live. The UI always sends type (possibly empty); the valid type values and the response shape ({data, metadata}) are guessed from the transformResponse.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "type empty (all types), page 1, limit 20",
+   "confirmed_by": "{data[1 x int], metadata{page{total, current, pageCount, limit, totalCount}}}",
+   "error": "",
+   "diagnosis": "{data, metadata} shape as noted; account has no saved filters (totalCount 0)",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.email_campaigns.search_contacts_by_email",
@@ -57,7 +67,7 @@
   "description": "Looks up contacts whose email matches a typed pattern, as the email campaign preview / send-test screen does to pick a contact to preview the campaign as.",
   "kind": "read",
   "visibility": "private",
-  "status": "inferred",
+  "status": "verified",
   "inputs": {
    "type": "object",
    "properties": {
@@ -96,7 +106,17 @@
    "file": "discovery/bundles/raw/ae3b83444bb5547e.js",
    "snippet": "let t=`/contacts/search?email_pattern=${encodeURIComponent(e)}&per_page_records=10&page=1`;n(Z());try{const e=await i.z.get(t);n(Y()),n(ge(e.data?.contacts))}"
   },
-  "notes": "Host from the shared axios instance (baseURL MARKETING_CAMPAIGN_API_URL + /marketing-campaign/api, defined in f3184733ec6bd3c7.js). The UI hard-codes per_page_records=10 and page=1; send them. Response is read as data.contacts."
+  "notes": "Host from the shared axios instance (baseURL MARKETING_CAMPAIGN_API_URL + /marketing-campaign/api, defined in f3184733ec6bd3c7.js). The UI hard-codes per_page_records=10 and page=1; send them. Response is read as data.contacts.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "email_pattern = a generic substring of 5 chars, per_page_records 10, page 1",
+   "confirmed_by": "object with contacts as a map of contact id to email (1 entry)",
+   "error": "",
+   "diagnosis": "2xx with data.contacts as the notes say; note contacts is an object keyed by id, not an array",
+   "ts": "2026-12-03T12:05:49Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.automations.set_email_step_unsubscribe_form",

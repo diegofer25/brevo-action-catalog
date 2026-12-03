@@ -104,7 +104,16 @@
    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
    "snippet": "downloadRcsPdf:e.query({query:({campaignId:e,language:a})=>({url:`/rcs/api/pdf/${e}?language=${a}`,responseHandler:async e=>e.blob(),silentError:!0})"
   },
-  "notes": "Host from REPORTS_API_URL (reports.brevo.com). The response is a binary PDF blob, not JSON. RCS is likely plan/country gated."
+  "notes": "Host from REPORTS_API_URL (reports.brevo.com). The response is a binary PDF blob, not JSON. RCS is likely plan/country gated.",
+  "verification": {
+   "result": "skipped",
+   "test": "none run",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "Needs an RCS campaign id; the only RCS action in the catalog is a write (archive), and the SMS listing has 0 campaigns; no RCS campaign exists in this account",
+   "ts": "2026-12-03T12:07:21+00:00",
+   "file": "verification/probe-14.jsonl"
+  }
  },
  {
   "id": "inferred.sms.export_sms_campaign_report_csv",
@@ -149,7 +158,7 @@
   "description": "Lists recently created email campaigns, paged and searchable, as shown in the campaign builder's design step under 'recent messages' so a previous design can be reused.",
   "kind": "read",
   "visibility": "private",
-  "status": "inferred",
+  "status": "verified",
   "inputs": {
    "type": "object",
    "properties": {
@@ -196,7 +205,17 @@
    "file": "discovery/bundles/raw/f1263b276295d5a8.js",
    "snippet": "l=`/recent/campaigns?page=${e}&perPageRecords=${a}`,t&&(l+=`&sortBy=${t}`),n&&(l+=`&searchText=${n}`),r&&\"all\"!==r&&(l+=`&status=${r}`);try{const e=await o.z.get(l)"
   },
-  "notes": "Host and /marketing-campaign/api prefix from the axios client with baseURL MARKETING_CAMPAIGN_API_URL, the same client behind the captured GET .../senders/active. Status values are not visible."
+  "notes": "Host and /marketing-campaign/api prefix from the axios client with baseURL MARKETING_CAMPAIGN_API_URL, the same client behind the captured GET .../senders/active. Status values are not visible.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1, perPageRecords 5, sortBy id; no search or status",
+   "confirmed_by": "object with campaigns array (5 items: id, camp_name, editor_type, thumblink...), total_records, total_pages",
+   "error": "",
+   "diagnosis": "2xx with a paged campaign list as described; page size honoured",
+   "ts": "2026-12-03T12:05:15Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.forms.create_storefront_popup_campaign",
@@ -294,7 +313,16 @@
    "file": "discovery/bundles/raw/6a589021466007f7.js",
    "snippet": "query:({limit:e,offset:t,query:a,status:n}={})=>{const r=new URLSearchParams({limit:e,offset:t});return a&&r.set(\"query\",a),n&&r.set(\"status\",n),`/storefront-forms/campaigns?${r.toString()}`}"
   },
-  "notes": "Host is a literal in the bundle (production: storefront-forms-api.brevo.com). Response has campaigns[] and totalRecords. Status filter values are inferred from the response mapping."
+  "notes": "Host is a literal in the bundle (production: storefront-forms-api.brevo.com). Response has campaigns[] and totalRecords. Status filter values are inferred from the response mapping.",
+  "verification": {
+   "result": "fail",
+   "test": "limit 5, offset 0",
+   "confirmed_by": "",
+   "error": "browser fetch: TypeError Failed to fetch (no HTTP status)",
+   "diagnosis": "host storefront-forms-api.brevo.com does not resolve in DNS (no A record), while forms-api.brevo.com does; the literal host taken from the bundle is not a production host",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
+  }
  },
  {
   "id": "inferred.push.bulk_delete_wonderpush_campaigns",

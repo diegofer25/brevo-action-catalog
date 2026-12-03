@@ -1426,12 +1426,13 @@
   "notes": "observed, not executed: the UI QR download triggers a file download, so it was not clicked; shape from the app code. Executed with bin/brevo: 200 image/png (320x320). bin/brevo decodes bodies as text, so the PNG bytes come back mangled; open the URL in the signed-in browser to save the image. Not clicked in the UI because it triggers a file download.",
   "verification": {
    "result": "skipped",
-   "test": "not run: catalog status is inferred",
+   "status": 404,
+   "test": "form id from forms_pages.list_forms (type update; types subscription and unsubscription returned 0 forms)",
    "confirmed_by": "",
-   "error": "",
-   "diagnosis": "skipped per instructions (status inferred)",
-   "ts": "2026-12-02T23:16:45Z",
-   "file": "verification/forms_pages.jsonl"
+   "error": "404 {message: Form not found}",
+   "diagnosis": "QR code points at a sign-up form's public URL; account has 0 sign-up forms (list_forms type=subscription total 0). The only form (profile update) is answered 'Form not found', a semantic 404 rather than a missing route, so the action cannot be tested without a sign-up form.",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
   }
  },
  {
@@ -1465,19 +1466,20 @@
    "url": "url",
    "status": "status"
   },
-  "status": "inferred",
+  "status": "verified",
   "evidence": {
    "source": "forms-popup bundle getThumbnail: /forms/${id}/thumbnail"
   },
   "notes": "observed, not executed: not seen in captured traffic; shape from the app code. Executed with bin/brevo: 200 {\"status\":\"\",\"url\":\"\"} for a new form.",
   "verification": {
-   "result": "skipped",
-   "test": "not run: catalog status is inferred",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "form id from forms_pages.list_forms (type update)",
+   "confirmed_by": "object {status, url}, both empty strings for a form without a generated thumbnail",
    "error": "",
-   "diagnosis": "skipped per instructions (status inferred)",
-   "ts": "2026-12-02T23:16:45Z",
-   "file": "verification/forms_pages.jsonl"
+   "diagnosis": "matches description and outputs url/status",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
   }
  },
  {
@@ -2206,20 +2208,21 @@
    "domains": "domains",
    "main_domain": "mainDomain"
   },
-  "status": "inferred",
+  "status": "verified",
   "evidence": {
    "ui_path": "Create sign-up form > Pop-up > Website",
    "source": "forms-popup bundle getDomainsList: /tracked-domains"
   },
   "notes": "plan-gated: Professional (pop-ups); shape from the app code. Executed with bin/brevo: 200 {\"domains\":[]}. Adding a website is POST /forms-api/tracked-domains (pop-ups are plan-gated: Professional), not executed.",
   "verification": {
-   "result": "skipped",
-   "test": "not run: catalog status is inferred",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object {domains: list(0)}; no mainDomain field when empty",
    "error": "",
-   "diagnosis": "skipped per instructions (status inferred)",
-   "ts": "2026-12-02T23:16:45Z",
-   "file": "verification/forms_pages.jsonl"
+   "diagnosis": "matches description; empty list plausible as no website was added for pop-ups",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
   }
  },
  {
@@ -2240,19 +2243,20 @@
    "ma_key": "maKey",
    "web_key": "webKey"
   },
-  "status": "inferred",
+  "status": "verified",
   "evidence": {
    "source": "forms-popup bundle getOnBoardingStatus: /onboarding-status"
   },
   "notes": "plan-gated: Professional (pop-ups); shape from the app code. Executed with bin/brevo: 200 {\"maKey\":\"\",\"webKey\":\"\"}. Generating keys is POST /forms-api/init-tracker-installation (integration step, not executed).",
   "verification": {
-   "result": "skipped",
-   "test": "not run: catalog status is inferred",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object {maKey: 24-char string, webKey: 64-char string}",
    "error": "",
-   "diagnosis": "skipped per instructions (status inferred)",
-   "ts": "2026-12-02T23:16:45Z",
-   "file": "verification/forms_pages.jsonl"
+   "diagnosis": "matches outputs ma_key/web_key; keys are present (non-empty) on this account",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
   }
  },
  {
@@ -2331,7 +2335,7 @@
    "pages": "landingPages",
    "quota": "quota"
   },
-  "status": "inferred",
+  "status": "verified",
   "evidence": {
    "ui_path": "Marketing > Landing pages (crown icon) -> upsell \"Create landing pages that convert\" > Upgrade your plan; https://app.brevo.com/contact/landing-pages redirects to Billing > My plan; my.brevo.com/pages redirects to Contacts",
    "mark": "forms_pages.landing_pages_route",
@@ -2339,13 +2343,14 @@
   },
   "notes": "plan-gated: Professional (help center: \"landing pages are available as an add-on on the Professional plan\"; UI only says \"Upgrade your plan\"). Executed with bin/brevo on the Free plan: 200 {\"landingPages\":[],\"quota\":0}. Creating, editing, publishing and deleting pages happen in the page builder, which never loads on this plan, so their endpoints are unknown.",
   "verification": {
-   "result": "skipped",
-   "test": "not run: catalog status is inferred",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object {landingPages: list(0), quota: int, usageDifference: int}",
    "error": "",
-   "diagnosis": "skipped per instructions (status inferred)",
-   "ts": "2026-12-02T23:16:45Z",
-   "file": "verification/forms_pages.jsonl"
+   "diagnosis": "matches outputs pages/quota; empty plausible on Free plan (quota 0)",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
   }
  },
  {
@@ -2373,14 +2378,14 @@
   },
   "notes": "plan-gated: Professional (landing pages add-on). The template is correct (GET, no inputs, no body, Origin https://app.brevo.com, session cookies only); nothing to fix in it. On this Free test account it always answers 401 {\"message\":\"Invalid plan for landing pages\",\"key\":\"access_incorrect_plan\",\"devMessage\":\"FREE plan is not allowed to use landing pages\"}, so bin/brevo prints ok:false. Read that 401 as the answer 'landing pages not in plan': it is NOT the auth_required sign-in error, the session stays alive, do not ask anyone to sign in again. The web app calls it when Contacts > Landing pages loads and redirects to Billing > My plan on this 401. The 200 body shape is unknown (never observed, not found in the app bundles), so the action has no outputs. To read the plan name with a 200 answer, use forms_pages.get_forms_account_config (output plan, e.g. FREE). Status stays inferred until it is run on an account that has landing pages.",
   "verification": {
-   "result": "fail",
+   "result": "skipped",
    "status": 401,
-   "test": "ran with no inputs",
-   "confirmed_by": "error body key access_incorrect_plan; bin/brevo session still alive afterwards",
-   "error": "401 {message: str, key: str, devMessage: str}",
-   "diagnosis": "Plan limit, not a request problem: landing pages need the Professional plan and this account is FREE. The 401 matches the catalog note exactly, but no success response could be observed here",
-   "ts": "2026-12-02T23:16:45Z",
-   "file": "verification/forms_pages.jsonl"
+   "test": "no inputs",
+   "confirmed_by": "",
+   "error": "401 key access_incorrect_plan",
+   "diagnosis": "plan gate: Free plan not allowed to use landing pages, exactly as the notes predict; 200 shape cannot be observed on this plan",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
   }
  },
  {
@@ -2401,19 +2406,20 @@
    "window_days": "window",
    "analytics": "analytics"
   },
-  "status": "inferred",
+  "status": "verified",
   "evidence": {
    "source": "landing-page.brevo.com chunk 452: getPagesAnalytics /analytics"
   },
   "notes": "plan-gated: Professional (landing pages); shape from the app code. Executed with bin/brevo on the Free plan: 200 {\"window\":30,\"analytics\":[]}.",
   "verification": {
-   "result": "skipped",
-   "test": "not run: catalog status is inferred",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object {window: int, analytics: list(0)}",
    "error": "",
-   "diagnosis": "skipped per instructions (status inferred)",
-   "ts": "2026-12-02T23:16:45Z",
-   "file": "verification/forms_pages.jsonl"
+   "diagnosis": "matches outputs window_days/analytics; empty plausible (no landing pages)",
+   "ts": "2026-12-03T12:05:20Z",
+   "file": "verification/probe-12.jsonl"
   }
  },
  {

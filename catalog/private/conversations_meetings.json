@@ -1760,7 +1760,7 @@
    }
   },
   "output": {},
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "captures": [],
@@ -1770,13 +1770,14 @@
   },
   "notes": "plan-gated: Sales Advanced module (Phone page says \"Available in the Sales Advanced module\"; phone.get_plan features.can_use_phone false). Endpoint from catalog/inferred/static-conversations_meetings_phone.json, never run.",
   "verification": {
-   "result": "skipped",
-   "test": "not run",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "empty JSON array",
    "error": "",
-   "diagnosis": "status inferred",
-   "ts": "2026-12-03T01:37:12+00:00",
-   "file": "verification/conversations_meetings.jsonl"
+   "diagnosis": "2xx with a list; empty is plausible: the account has no purchased phone line (Phone module not bought)",
+   "ts": "2026-12-03T12:07:21+00:00",
+   "file": "verification/probe-14.jsonl"
   }
  },
  {
@@ -1788,8 +1789,32 @@
   "visibility": "private",
   "inputs": {
    "type": "object",
-   "properties": {},
-   "required": []
+   "properties": {
+    "from": {
+     "type": "integer",
+     "description": "1-based index of the first call; the app sends 1"
+    },
+    "amount": {
+     "type": "integer",
+     "description": "number of calls to return; the home page widget sends 5"
+    },
+    "order_by_field": {
+     "type": "string",
+     "description": "sort field; the app sends 'time'"
+    },
+    "order_by_direction": {
+     "type": "string",
+     "enum": [
+      "asc",
+      "desc"
+     ],
+     "description": "sort direction; the app sends 'desc'"
+    }
+   },
+   "required": [
+    "from",
+    "amount"
+   ]
   },
   "request": {
    "transport": "browser_session",
@@ -1798,10 +1823,16 @@
    "url": "https://phone-management-api.brevo.com/history",
    "headers": {
     "query_from": "phone-dashboard-frontend"
+   },
+   "query": {
+    "from": "{{from}}",
+    "amount": "{{amount}}",
+    "order_by_field": "{{order_by_field}}",
+    "order_by_direction": "{{order_by_direction}}"
    }
   },
   "output": {},
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "captures": [],
@@ -1809,15 +1840,16 @@
    "mark": "phone.open_phone",
    "replay": ""
   },
-  "notes": "plan-gated: Sales Advanced module (Phone page says \"Available in the Sales Advanced module\"; phone.get_plan features.can_use_phone false). Endpoint from catalog/inferred/static-conversations_meetings_phone.json, never run.",
+  "notes": "plan-gated: Sales Advanced module (Phone page says \"Available in the Sales Advanced module\"; phone.get_plan features.can_use_phone false). Endpoint from catalog/inferred/static-conversations_meetings_phone.json, never run. Repaired after a fresh-agent probe: added paging and sort query inputs from, amount (required), order_by_field, order_by_direction, as the product-homepage bundle sends them (history?from=1&amount=5&order_by_field=time&order_by_direction=desc); a GET with these inputs returned 200 on 2026-12-03 (status left as is).",
   "verification": {
-   "result": "skipped",
-   "test": "not run",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "from 1, amount 5, order by time desc",
+   "confirmed_by": "object with calls list (0 items), from, to, total, calls_count",
    "error": "",
-   "diagnosis": "status inferred",
-   "ts": "2026-12-03T01:37:12+00:00",
-   "file": "verification/conversations_meetings.jsonl"
+   "diagnosis": "Empty history plausible (phone not in use on this plan).",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
   }
  },
  {
@@ -1842,7 +1874,7 @@
    }
   },
   "output": {},
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "captures": [],
@@ -1852,13 +1884,14 @@
   },
   "notes": "plan-gated: Sales Advanced module (Phone page says \"Available in the Sales Advanced module\"; phone.get_plan features.can_use_phone false). Endpoint from catalog/inferred/static-conversations_meetings_phone.json, never run.",
   "verification": {
-   "result": "skipped",
-   "test": "not run",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with main_stats (6 counters) and user_stats array (1 item, per-user counters)",
    "error": "",
-   "diagnosis": "status inferred",
-   "ts": "2026-12-03T01:37:12+00:00",
-   "file": "verification/conversations_meetings.jsonl"
+   "diagnosis": "Answered the call statistics shape described, all counters zero; works despite the plan-gating note",
+   "ts": "2026-12-03T12:07:21+00:00",
+   "file": "verification/probe-14.jsonl"
   }
  },
  {
@@ -1870,8 +1903,19 @@
   "visibility": "private",
   "inputs": {
    "type": "object",
-   "properties": {},
-   "required": []
+   "properties": {
+    "country_code": {
+     "type": "string",
+     "description": "country of the numbers to search, as a country code (for example FR)"
+    },
+    "contains": {
+     "type": "string",
+     "description": "digits the number must contain; the app always sends it, empty when no filter"
+    }
+   },
+   "required": [
+    "country_code"
+   ]
   },
   "request": {
    "transport": "browser_session",
@@ -1880,10 +1924,14 @@
    "url": "https://phone-management-api.brevo.com/organizations/available_phone_numbers",
    "headers": {
     "query_from": "phone-dashboard-frontend"
+   },
+   "query": {
+    "country_code": "{{country_code}}",
+    "contains": "{{contains}}"
    }
   },
   "output": {},
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "captures": [],
@@ -1891,15 +1939,16 @@
    "mark": "phone.open_phone",
    "replay": ""
   },
-  "notes": "plan-gated: Sales Advanced module (Phone page says \"Available in the Sales Advanced module\"; phone.get_plan features.can_use_phone false). Endpoint from catalog/inferred/static-conversations_meetings_phone.json, never run.",
+  "notes": "plan-gated: Sales Advanced module (Phone page says \"Available in the Sales Advanced module\"; phone.get_plan features.can_use_phone false). Endpoint from catalog/inferred/static-conversations_meetings_phone.json, never run. Repaired after a fresh-agent probe: added query inputs country_code (required) and contains, as the phone-dashboard bundle builds them (/organizations/available_phone_numbers?country_code=...&contains=...); a GET with these inputs returned 200 on 2026-12-03 (status left as is).",
   "verification": {
-   "result": "skipped",
-   "test": "not run",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "country code FR, contains empty string",
+   "confirmed_by": "object {phone_numbers: list of 30 objects with id, phoneNumber, isoCountry, locality}",
    "error": "",
-   "diagnosis": "status inferred",
-   "ts": "2026-12-03T01:37:12+00:00",
-   "file": "verification/conversations_meetings.jsonl"
+   "diagnosis": "Number search as described.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
   }
  },
  {

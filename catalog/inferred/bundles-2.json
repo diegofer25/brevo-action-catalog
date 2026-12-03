@@ -6,7 +6,7 @@
   "description": "Lists the account's web/mobile push notification campaigns page by page, with optional search, status, folder and tag filters.",
   "kind": "read",
   "visibility": "private",
-  "status": "inferred",
+  "status": "verified",
   "inputs": {
    "type": "object",
    "properties": {
@@ -58,7 +58,17 @@
    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
    "snippet": "r=e=>({url:`/campaigns?${(0,s.eA)(e.query,o.go.PUSH)}`}) ... reducerPath:\"pushAPI\",baseQuery:(0,i.Ay)(\"MARKETING_API_PUSH\")"
   },
-  "notes": "Host is the production value of config key MARKETING_API_PUSH; the RTK base query sends cookies (credentials: include) and JSON. Query names come from the shared listing query builder; empty values are omitted. Status values and tagIds format (probably comma-separated) are guessed."
+  "notes": "Host is the production value of config key MARKETING_API_PUSH; the RTK base query sends cookies (credentials: include) and JSON. Query names come from the shared listing query builder; empty values are omitted. Status values and tagIds format (probably comma-separated) are guessed.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "pageNumber 1, pagingLimit 10, no filters",
+   "confirmed_by": "object {count, data[], pagination{next, previous}}, 0 items",
+   "error": "",
+   "diagnosis": "Same listing shape as the verified sms_whatsapp_push.list_push_campaigns; empty list consistent with that action",
+   "ts": "2026-12-03T12:07:21+00:00",
+   "file": "verification/probe-14.jsonl"
+  }
  },
  {
   "id": "inferred.push.send_campaign_now",

@@ -1,9 +1,9 @@
 # Brevo action catalog: index
 
-2172 actions. Columns: id, surface (public = REST API key, private = web-app session, mcp = official MCP server), kind, status (verified > replayed > captured > documented > inferred), name.
+2164 actions. Columns: id, surface (public = REST API key, private = web-app session, mcp = official MCP server), kind, status (verified > replayed > captured > documented > inferred), name.
 Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <words>`.
 
-## Account and settings (456)
+## Account and settings (454)
 
 | id | surface | kind | status | name |
 |---|---|---|---|---|
@@ -83,23 +83,23 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `account_settings.validate_sender` | private | read | verified | Pre-check a sender address |
 | `account_settings.verify_domain_records` | private | read | verified | Check a domain's DNS records |
 | `inferred.account.change_legacy_interface_language` | private | write | inferred | Change the interface language (legacy pages) |
-| `inferred.account.classify_website_as_ecommerce` | private | read | inferred | Check whether a website domain is an ecommerce store |
+| `inferred.account.classify_website_as_ecommerce` | private | read | verified | Check whether a website domain is an ecommerce store |
 | `inferred.account.close_account` | private | destructive | inferred | Close the account |
 | `inferred.account.configure_ai_agents` | private | write | inferred | Turn AI assistants on or off |
 | `inferred.account.dismiss_notification_banner` | private | write | inferred | Dismiss the notification banner |
 | `inferred.account.enable_app` | private | write | inferred | Activate an app on the account |
-| `inferred.account.get_app_access_info` | private | read | inferred | Check whether an app needs an upgrade or a permission |
+| `inferred.account.get_app_access_info` | private | read | verified | Check whether an app needs an upgrade or a permission |
 | `inferred.account.get_close_account_token` | private | account_security | inferred | Get the token needed to close the account |
 | `inferred.account.get_compliance_status` | private | read | inferred | Get my account's compliance status |
 | `inferred.account.get_legacy_plan_status` | private | read | inferred | Get plan type and limits (legacy pages) |
-| `inferred.account.get_onboarding_experience` | private | read | inferred | Check whether the onboarding checklist is shown |
+| `inferred.account.get_onboarding_experience` | private | read | verified | Check whether the onboarding checklist is shown |
 | `inferred.account.get_plan_upgrade_redirect_url` | private | billing | inferred | Get the plan upgrade link for a gated feature |
-| `inferred.account.get_support_chat_widget_settings` | private | read | inferred | Get the support chat (Intercom) widget settings |
+| `inferred.account.get_support_chat_widget_settings` | private | read | verified | Get the support chat (Intercom) widget settings |
 | `inferred.account.leave_organization` | private | destructive | inferred | Leave an organization I am a member of |
 | `inferred.account.list_active_corporate_users` | private | read | inferred | List active users of the corporate (master) account |
-| `inferred.account.list_connected_organizations` | private | read | inferred | List organizations my user is connected to |
-| `inferred.account.list_my_organizations` | private | read | inferred | List the organizations I can switch to |
-| `inferred.account.list_support_tickets` | private | read | inferred | List my support tickets |
+| `inferred.account.list_connected_organizations` | private | read | verified | List organizations my user is connected to |
+| `inferred.account.list_my_organizations` | private | read | verified | List the organizations I can switch to |
+| `inferred.account.list_support_tickets` | private | read | verified | List my support tickets |
 | `inferred.account.log_user_activity` | private | write | inferred | Record a user activity event |
 | `inferred.account.mark_notifications_read` | private | write | inferred | Mark notifications as read |
 | `inferred.account.request_account_validation` | private | write | inferred | Request validation of my account |
@@ -142,23 +142,23 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.billing.estimate_push_credits_purchase_legacy` | private | billing | inferred | Estimate the price of extra web push credits (legacy billing) |
 | `inferred.billing.estimate_seat_addon_downgrade` | private | billing | inferred | Estimate the refund for removing a user seat |
 | `inferred.billing.estimate_seat_purchase` | private | billing | inferred | Estimate the price of extra user seats |
-| `inferred.billing.get_active_plan` | private | read | inferred | Get the active subscription plan |
-| `inferred.billing.get_addon_pricing` | private | read | inferred | Get pricing of an add-on |
-| `inferred.billing.get_addon_usage` | private | read | inferred | Get current usage of an add-on |
+| `inferred.billing.get_active_plan` | private | read | verified | Get the active subscription plan |
+| `inferred.billing.get_addon_pricing` | private | read | verified | Get pricing of an add-on |
+| `inferred.billing.get_addon_usage` | private | read | verified | Get current usage of an add-on |
 | `inferred.billing.get_billing_account_information` | private | read | replayed | Get billing account information |
-| `inferred.billing.get_billing_address` | private | read | inferred | Get billing address and tax details |
+| `inferred.billing.get_billing_address` | private | read | verified | Get billing address and tax details |
 | `inferred.billing.get_billing_currency` | private | read | replayed | Get the account's billing currency |
-| `inferred.billing.get_cart` | private | read | inferred | Get the billing cart |
+| `inferred.billing.get_cart` | private | read | verified | Get the billing cart |
 | `inferred.billing.get_onboarding_email_package_pricing` | private | read | inferred | Get email plan pricing for the onboarding plan flow |
 | `inferred.billing.get_onboarding_prepaid_email_pricing` | private | read | inferred | Get prepaid email credit pricing for the onboarding plan flow |
 | `inferred.billing.get_onboarding_sms_addon_pricing` | private | read | inferred | Get SMS credit pricing for the onboarding plan flow |
 | `inferred.billing.get_plan_estimation` | private | read | inferred | Get price estimation for a plan |
-| `inferred.billing.list_active_addons` | private | read | inferred | List active add-ons |
+| `inferred.billing.list_active_addons` | private | read | verified | List active add-ons |
 | `inferred.billing.list_credit_notes` | private | read | inferred | List credit notes |
-| `inferred.billing.list_invoices` | private | read | inferred | List invoices |
-| `inferred.billing.list_marketing_addon_prices` | private | read | inferred | List marketing add-on prices (web push credits) |
-| `inferred.billing.list_package_plans` | private | read | inferred | List available plans and recurring add-ons |
-| `inferred.billing.list_payment_methods` | private | read | inferred | List saved payment methods |
+| `inferred.billing.list_invoices` | private | read | verified | List invoices |
+| `inferred.billing.list_marketing_addon_prices` | private | read | verified | List marketing add-on prices (web push credits) |
+| `inferred.billing.list_package_plans` | private | read | verified | List available plans and recurring add-ons |
+| `inferred.billing.list_payment_methods` | private | read | verified | List saved payment methods |
 | `inferred.billing.pause_plan` | private | billing | inferred | Pause the subscription plan |
 | `inferred.billing.purchase_push_credits` | private | billing | inferred | Buy extra web push credits with the saved payment method |
 | `inferred.billing.purchase_push_credits_legacy` | private | billing | inferred | Buy extra web push credits (legacy billing) |
@@ -182,12 +182,11 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.dedicated_ips.disassociate_domain` | private | destructive | inferred | Detach the domain from a dedicated IP |
 | `inferred.dedicated_ips.enable_auto_warmup` | private | write | inferred | Turn on automatic warm-up of a dedicated IP |
 | `inferred.dedicated_ips.get_cloudflare_setup_status` | private | read | inferred | Get the status of an automatic DNS setup for a dedicated IP |
-| `inferred.dedicated_ips.list_active_ips` | private | read | inferred | List active dedicated IPs |
-| `inferred.dedicated_ips.list_available_ips` | private | read | inferred | List dedicated IPs available for a domain |
-| `inferred.dedicated_ips.list_ips` | private | read | inferred | List dedicated IPs |
+| `inferred.dedicated_ips.list_active_ips` | private | read | verified | List active dedicated IPs |
+| `inferred.dedicated_ips.list_ips` | private | read | verified | List dedicated IPs |
 | `inferred.dedicated_ips.start_cloudflare_setup_for_ip` | private | integration | inferred | Start automatic DNS setup with Cloudflare for a dedicated IP |
 | `inferred.dedicated_ips.toggle_transactional` | private | write | inferred | Use a dedicated IP for transactional emails or not |
-| `inferred.deliverability.get_recommendations` | private | read | inferred | Get deliverability recommendations |
+| `inferred.deliverability.get_recommendations` | private | read | verified | Get deliverability recommendations |
 | `inferred.domains.add_domain` | private | write | inferred | Add a sending domain |
 | `inferred.domains.assign_dedicated_ip_to_domain` | private | write | inferred | Assign a dedicated IP to a domain |
 | `inferred.domains.authenticate_domain` | private | write | inferred | Authenticate a domain |
@@ -198,17 +197,17 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.domains.check_shared_domain_records` | private | read | inferred | Check the DNS records of a domain from a share link |
 | `inferred.domains.check_shared_domain_records_for_auto_setup` | private | read | inferred | Check shared-domain DNS records before automatic setup |
 | `inferred.domains.delete_domain` | private | destructive | inferred | Delete a sending domain |
-| `inferred.domains.detect_domain_provider` | private | read | inferred | Detect the DNS provider of a domain |
-| `inferred.domains.get_dns_setup_instructions` | private | read | inferred | Get DNS setup instructions for a domain and provider |
+| `inferred.domains.detect_domain_provider` | private | read | verified | Detect the DNS provider of a domain |
+| `inferred.domains.get_dns_setup_instructions` | private | read | verified | Get DNS setup instructions for a domain and provider |
 | `inferred.domains.get_domain_by_name` | private | read | inferred | Look up a domain by name |
-| `inferred.domains.get_domain_config` | private | read | inferred | Get the DNS records expected for a domain |
+| `inferred.domains.get_domain_config` | private | read | verified | Get the DNS records expected for a domain |
 | `inferred.domains.get_entri_token` | private | integration | inferred | Get a token for automatic DNS setup (Entri) |
 | `inferred.domains.get_shared_dns_setup_instructions` | private | read | inferred | Get DNS setup instructions from a share link |
 | `inferred.domains.get_shared_domain_config` | private | read | inferred | Get the DNS records of a domain from a share link |
 | `inferred.domains.get_shared_domain_info` | private | read | inferred | Get the status of a domain from a share link |
-| `inferred.domains.list_authenticated_domains` | private | read | inferred | List authenticated domains |
-| `inferred.domains.list_domain_providers` | private | read | inferred | List known DNS providers |
-| `inferred.domains.list_domains_without_dedicated_ip` | private | read | inferred | List domains not attached to a dedicated IP |
+| `inferred.domains.list_authenticated_domains` | private | read | verified | List authenticated domains |
+| `inferred.domains.list_domain_providers` | private | read | verified | List known DNS providers |
+| `inferred.domains.list_domains_without_dedicated_ip` | private | read | verified | List domains not attached to a dedicated IP |
 | `inferred.domains.list_shared_domains` | private | read | inferred | List domains shared by the parent account |
 | `inferred.domains.log_domain_action` | private | write | inferred | Record a domain re-authentication in the audit trail |
 | `inferred.domains.set_branded_subdomain` | private | write | inferred | Set the branded sub-domain of a domain |
@@ -229,7 +228,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.ingestion.get_connector_specification` | private | read | inferred | Get a connector's configuration form |
 | `inferred.ingestion.get_formula_editor_config` | private | read | inferred | Get the formula editor configuration |
 | `inferred.ingestion.get_integration` | private | read | inferred | Get a data integration |
-| `inferred.ingestion.get_my_ingestion_permissions` | private | read | inferred | Get my permissions for the Data ingestion app |
+| `inferred.ingestion.get_my_ingestion_permissions` | private | read | verified | Get my permissions for the Data ingestion app |
 | `inferred.ingestion.get_source` | private | read | inferred | Get a data source |
 | `inferred.ingestion.get_source_sync` | private | read | inferred | Get a data source sync job |
 | `inferred.ingestion.list_assignable_attributes` | private | read | inferred | List the attributes a field can be mapped to |
@@ -240,27 +239,26 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.ingestion.list_sources` | private | read | inferred | List the sources of a data integration |
 | `inferred.ingestion.list_sync_destination_errors` | private | read | inferred | List the destination errors of a sync |
 | `inferred.ingestion.list_sync_error_samples` | private | read | inferred | List sample records that failed in a sync |
-| `inferred.ingestion.list_target_object_associations` | private | read | inferred | List the associations of a target object |
-| `inferred.ingestion.list_target_object_attributes` | private | read | inferred | List the attributes of a target object |
-| `inferred.ingestion.list_target_object_definitions` | private | read | inferred | List the Brevo objects a source can feed |
+| `inferred.ingestion.list_target_object_associations` | private | read | verified | List the associations of a target object |
+| `inferred.ingestion.list_target_object_attributes` | private | read | verified | List the attributes of a target object |
+| `inferred.ingestion.list_target_object_definitions` | private | read | verified | List the Brevo objects a source can feed |
 | `inferred.ingestion.run_source_sync` | private | write | inferred | Run a data source sync now |
 | `inferred.ingestion.test_connector_configuration` | private | integration | inferred | Test a new integration's connection settings |
 | `inferred.ingestion.test_integration_configuration` | private | integration | inferred | Test an existing integration's connection settings |
 | `inferred.ingestion.update_integration` | private | integration | inferred | Update a data integration |
 | `inferred.ingestion.update_source` | private | write | inferred | Update a data source |
 | `inferred.ingestion.validate_data_preparations` | private | read | inferred | Validate the data preparation formulas of a source |
-| `inferred.marketing_dashboard.get_client_config` | private | read | inferred | Get the dashboard client configuration |
-| `inferred.marketing_dashboard.get_client_info` | private | read | inferred | Get the dashboard client information |
-| `inferred.marketing_dashboard.get_feature_toggles` | private | read | inferred | Get marketing feature toggles |
+| `inferred.marketing_dashboard.get_client_info` | private | read | verified | Get the dashboard client information |
+| `inferred.marketing_dashboard.get_feature_toggles` | private | read | verified | Get marketing feature toggles |
 | `inferred.onboarding.complete_dashboard_tour` | private | write | inferred | Mark the dashboard tour as completed |
 | `inferred.onboarding.dismiss_usage_pricing_alert` | private | write | inferred | Dismiss the usage-pricing alert |
-| `inferred.onboarding.get_brand_profile` | private | read | inferred | Get the AI-generated brand profile of the account |
+| `inferred.onboarding.get_brand_profile` | private | read | verified | Get the AI-generated brand profile of the account |
 | `inferred.onboarding.get_onboarding_asset_url` | private | read | inferred | Get the download URL of an onboarding resource |
 | `inferred.onboarding.get_onboarding_space` | private | read | inferred | Get an onboarding space |
 | `inferred.onboarding.get_room_asset_url` | private | read | inferred | Get the download URL of a resource in a shared onboarding room |
 | `inferred.onboarding.get_shared_room` | private | read | inferred | Open a shared onboarding room |
 | `inferred.onboarding.identify_in_shared_room` | private | write | inferred | Identify myself in a shared onboarding room |
-| `inferred.onboarding.list_onboarding_spaces` | private | read | inferred | List my onboarding spaces |
+| `inferred.onboarding.list_onboarding_spaces` | private | read | verified | List my onboarding spaces |
 | `inferred.onboarding.list_room_comments` | private | read | inferred | List the comments of a shared onboarding room |
 | `inferred.onboarding.post_room_comment` | private | sends_messages | inferred | Post a comment in a shared onboarding room |
 | `inferred.onboarding.resolve_room_comment_thread` | private | write | inferred | Resolve or reopen a comment thread |
@@ -283,16 +281,16 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.plans_billing.estimate_credit_purchase` | private | read | inferred | Estimate a one-off credit purchase |
 | `inferred.plans_billing.estimate_reactivation` | private | read | inferred | Estimate reactivating a cancelled or paused plan |
 | `inferred.plans_billing.get_cart` | private | read | inferred | Get the current plan cart |
-| `inferred.plans_billing.get_enterprise_credit_balance` | private | read | inferred | Get the credit-note balance of the corporate group |
-| `inferred.plans_billing.get_exchange_rate` | private | read | inferred | Get the exchange rate for a currency |
+| `inferred.plans_billing.get_enterprise_credit_balance` | private | read | verified | Get the credit-note balance of the corporate group |
+| `inferred.plans_billing.get_exchange_rate` | private | read | verified | Get the exchange rate for a currency |
 | `inferred.plans_billing.get_unpaid_invoices_cart` | private | read | inferred | Get the cart of unpaid invoices to pay |
 | `inferred.plans_billing.list_enterprise_invoices` | private | read | inferred | List invoices of the corporate group |
 | `inferred.plans_billing.list_enterprise_payment_methods` | private | read | inferred | List payment methods of the corporate group |
-| `inferred.plans_billing.list_initiated_transactions` | private | read | inferred | Check for payments still in progress |
-| `inferred.plans_billing.list_prepaid_email_credit_tiers` | private | read | inferred | List prepaid email credit packs |
-| `inferred.plans_billing.list_sms_credit_packs` | private | read | inferred | List SMS credit packs |
-| `inferred.plans_billing.list_unpaid_invoices` | private | read | inferred | List my unpaid invoices |
-| `inferred.plans_billing.list_whatsapp_credit_packs` | private | read | inferred | List WhatsApp credit packs |
+| `inferred.plans_billing.list_initiated_transactions` | private | read | verified | Check for payments still in progress |
+| `inferred.plans_billing.list_prepaid_email_credit_tiers` | private | read | verified | List prepaid email credit packs |
+| `inferred.plans_billing.list_sms_credit_packs` | private | read | verified | List SMS credit packs |
+| `inferred.plans_billing.list_unpaid_invoices` | private | read | verified | List my unpaid invoices |
+| `inferred.plans_billing.list_whatsapp_credit_packs` | private | read | verified | List WhatsApp credit packs |
 | `inferred.plans_billing.pause_plan` | private | billing | inferred | Pause my plan |
 | `inferred.plans_billing.pay_unpaid_invoices` | private | billing | inferred | Pay my unpaid invoices |
 | `inferred.plans_billing.purchase_non_recurring` | private | billing | inferred | Buy one-off credits (SMS, WhatsApp, prepaid emails) |
@@ -314,12 +312,12 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.pricing.download_vban_certificate` | private | read | inferred | Download a virtual bank account certificate |
 | `inferred.pricing.estimate_subscription` | private | read | inferred | Estimate the price of a plan with add-ons |
 | `inferred.pricing.get_account_statement_export` | private | read | inferred | Check or download an account statement export |
-| `inferred.pricing.get_cancellation_context` | private | read | inferred | Get what I would lose by cancelling |
+| `inferred.pricing.get_cancellation_context` | private | read | verified | Get what I would lose by cancelling |
 | `inferred.pricing.get_invoice_xml_download_url` | private | read | inferred | Get the XML (e-invoice) download link of an invoice or credit note |
 | `inferred.pricing.get_mandate_details` | private | read | inferred | Get the direct debit mandate text for a payment |
-| `inferred.pricing.get_onboarding_plan_selection` | private | read | inferred | Get the plan options chosen during sign-up |
-| `inferred.pricing.get_pricing_experiments` | private | read | inferred | Get the pricing experiments of my account |
-| `inferred.pricing.list_cancellation_reasons` | private | read | inferred | List plan cancellation reasons |
+| `inferred.pricing.get_onboarding_plan_selection` | private | read | verified | Get the plan options chosen during sign-up |
+| `inferred.pricing.get_pricing_experiments` | private | read | verified | Get the pricing experiments of my account |
+| `inferred.pricing.list_cancellation_reasons` | private | read | verified | List plan cancellation reasons |
 | `inferred.pricing.refund_removed_user_seats` | private | billing | inferred | Downgrade paid user seats after removing users |
 | `inferred.pricing.reinstate_plan` | private | billing | inferred | Undo a scheduled plan cancellation |
 | `inferred.pricing.request_account_statement_export` | private | write | inferred | Request an account statement export |
@@ -338,7 +336,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.profile.confirm_phone_change` | private | account_security | inferred | Confirm my new phone number with a code |
 | `inferred.profile.create_password` | private | account_security | inferred | Create a password for my login |
 | `inferred.profile.enable_phone_two_factor` | private | account_security | inferred | Turn on two-factor authentication with my verified phone |
-| `inferred.profile.get_phone_call_status` | private | read | inferred | Get the status of the verification phone call |
+| `inferred.profile.get_phone_call_status` | private | read | verified | Get the status of the verification phone call |
 | `inferred.profile.request_phone_verification_call` | private | sends_messages | inferred | Get my verification code by phone call |
 | `inferred.profile.save_verified_phone` | private | account_security | inferred | Verify and save my phone number |
 | `inferred.profile.send_phone_verification_sms` | private | sends_messages | inferred | Send a phone verification code by SMS |
@@ -368,12 +366,12 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.security.verify_saml_config` | private | account_security | inferred | Test the SAML configuration |
 | `inferred.senders.add_sender` | private | write | inferred | Add a sender |
 | `inferred.senders.check_sender` | private | read | inferred | Check a sender address before saving it |
-| `inferred.senders.check_sender_compliance` | private | read | inferred | Check sender compliance of the account |
+| `inferred.senders.check_sender_compliance` | private | read | verified | Check sender compliance of the account |
 | `inferred.senders.delete_sender` | private | destructive | inferred | Delete a sender |
 | `inferred.senders.disable_email_overload_protection` | private | destructive | inferred | Turn off email overload protection |
-| `inferred.senders.get_email_overload_protection` | private | read | inferred | Get email overload protection setting |
-| `inferred.senders.get_sender` | private | read | inferred | Get a sender |
-| `inferred.senders.list_senders` | private | read | inferred | List senders (Senders page) |
+| `inferred.senders.get_email_overload_protection` | private | read | verified | Get email overload protection setting |
+| `inferred.senders.get_sender` | private | read | verified | Get a sender |
+| `inferred.senders.list_senders` | private | read | verified | List senders (Senders page) |
 | `inferred.senders.save_email_overload_protection` | private | write | inferred | Turn on or change email overload protection |
 | `inferred.senders.send_verification_code` | private | sends_messages | inferred | Send or resend a sender verification code |
 | `inferred.senders.update_sender` | private | write | inferred | Update a sender |
@@ -381,7 +379,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.users.assign_role_to_invitations` | private | account_security | inferred | Assign a role to several pending invitations |
 | `inferred.users.bulk_update_team_memberships` | private | account_security | inferred | Assign users to teams in bulk |
 | `inferred.users.cancel_invitation` | private | account_security | inferred | Cancel a pending user invitation |
-| `inferred.users.check_team_name` | private | read | inferred | Check whether a team name is already used |
+| `inferred.users.check_team_name` | private | read | verified | Check whether a team name is already used |
 | `inferred.users.create_role` | private | account_security | inferred | Create a role |
 | `inferred.users.create_team` | private | account_security | inferred | Create a team |
 | `inferred.users.delete_invitation` | private | account_security | inferred | Delete an invited user |
@@ -393,11 +391,11 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.users.get_user_permissions` | private | read | inferred | Get the permissions of an active user |
 | `inferred.users.invite_client` | private | account_security | inferred | Invite a client (partner program) |
 | `inferred.users.invite_users` | private | account_security | inferred | Invite users to the account |
-| `inferred.users.list_available_permissions` | private | read | inferred | List permissions that can be granted to users |
+| `inferred.users.list_available_permissions` | private | read | verified | List permissions that can be granted to users |
 | `inferred.users.list_client_users` | private | account_security | inferred | List client users of the account |
 | `inferred.users.list_role_available_permissions` | private | read | inferred | List permissions available for roles |
 | `inferred.users.list_roles` | private | read | inferred | List roles (permission sets) |
-| `inferred.users.list_teams` | private | read | inferred | List teams |
+| `inferred.users.list_teams` | private | read | verified | List teams |
 | `inferred.users.list_teams_of_users` | private | read | inferred | List the teams of given users |
 | `inferred.users.list_users_of_teams` | private | read | inferred | List the members of given teams |
 | `inferred.users.remove_client` | private | account_security | inferred | Remove a client account (partner program) |
@@ -540,7 +538,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.automations.dismiss_shared_audience_settings` | private | write | inferred | Dismiss the shared audience settings notice of an automation |
 | `inferred.automations.get_ecommerce_onboarding_activation` | private | read | inferred | Get the status of an ecommerce onboarding automation activation |
 | `inferred.automations.get_workflow_info` | private | read | inferred | Get the names of automations by id |
-| `inferred.automations.list_incomplete_migrations` | private | read | inferred | List automations with an incomplete migration |
+| `inferred.automations.list_incomplete_migrations` | private | read | verified | List automations with an incomplete migration |
 | `inferred.automations.move_step` | private | write | inferred | Move a step inside an automation |
 | `inferred.automations.notify_feature_interest` | private | write | inferred | Ask to be notified about a coming-soon automation feature |
 | `inferred.automations.remove_contact_from_workflow` | private | destructive | inferred | Remove a contact from an automation |
@@ -637,7 +635,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `contacts.validate_paste_import` | private | read | verified | Check pasted contact data |
 | `inferred.contacts.add_attribute_during_import` | private | write | inferred | Create a contact attribute from the import mapping step |
 | `inferred.contacts.bulk_copy_sms_to_whatsapp` | private | write | inferred | Copy SMS numbers to the WhatsApp attribute in bulk |
-| `inferred.contacts.check_consent_group_dependencies` | private | read | inferred | Check whether consent groups are used by campaigns or automations |
+| `inferred.contacts.check_consent_group_dependencies` | private | read | verified | Check whether consent groups are used by campaigns or automations |
 | `inferred.contacts.count_contact_loyalty_records` | private | read | inferred | Count the loyalty records associated with a contact |
 | `inferred.contacts.count_contacts_cached_legacy` | private | read | inferred | Get the cached contact count for a filter (legacy endpoint) |
 | `inferred.contacts.count_contacts_legacy` | private | read | inferred | Count contacts matching a filter (legacy endpoint) |
@@ -662,15 +660,15 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.contacts.get_attribute_grouping_preferences` | private | read | inferred | Get the attribute groups of the contact details page |
 | `inferred.contacts.get_calculated_value_sample_contacts` | private | read | inferred | Get sample contacts to test a calculated value |
 | `inferred.contacts.get_contact_column_preferences` | private | read | replayed | Get the columns shown in the contacts table |
-| `inferred.contacts.get_contact_count_per_channel` | private | read | inferred | Get contact counts per channel |
+| `inferred.contacts.get_contact_count_per_channel` | private | read | verified | Get contact counts per channel |
 | `inferred.contacts.get_contact_export_preferences` | private | read | inferred | Get the saved contact export preferences |
 | `inferred.contacts.get_contact_loyalty_records` | private | read | inferred | Get the loyalty records associated with a contact |
 | `inferred.contacts.hide_view_tab` | private | write | inferred | Hide a saved view tab |
-| `inferred.contacts.list_all_views` | private | read | inferred | List all saved views of the contact listing |
+| `inferred.contacts.list_all_views` | private | read | verified | List all saved views of the contact listing |
 | `inferred.contacts.list_calculated_value_templates` | private | read | inferred | List calculated value templates |
 | `inferred.contacts.list_calculated_values` | private | read | inferred | List calculated values (computed contact attributes) |
-| `inferred.contacts.list_contact_transactions` | private | read | inferred | List the transactions of a contact |
-| `inferred.contacts.list_settings_calculated_values` | private | read | inferred | List calculated values |
+| `inferred.contacts.list_contact_transactions` | private | read | verified | List the transactions of a contact |
+| `inferred.contacts.list_settings_calculated_values` | private | read | verified | List calculated values |
 | `inferred.contacts.query_contacts_legacy` | private | read | inferred | List contacts matching a filter (legacy endpoint) |
 | `inferred.contacts.resubscribe_contact_to_list` | private | write | inferred | Resubscribe a contact to a list |
 | `inferred.contacts.retry_calculated_value_initialization` | private | write | inferred | Retry the initialisation of a calculated value |
@@ -692,19 +690,19 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.objects.associate_records` | private | write | inferred | Link a record to another object record |
 | `inferred.objects.batch_delete_object_records` | private | destructive | inferred | Delete records of an object type |
 | `inferred.objects.confirm_object_records_import` | private | write | inferred | Confirm the import of object records |
-| `inferred.objects.count_object_records` | private | read | inferred | Count the records of an object type |
+| `inferred.objects.count_object_records` | private | read | verified | Count the records of an object type |
 | `inferred.objects.create_object_association` | private | write | inferred | Create an association between two object types |
 | `inferred.objects.create_object_attribute` | private | write | inferred | Add an attribute to an object type |
 | `inferred.objects.create_object_type` | private | write | inferred | Create a custom object type |
 | `inferred.objects.delete_object_association` | private | destructive | inferred | Delete an association between two object types |
 | `inferred.objects.delete_object_attribute` | private | destructive | inferred | Delete an attribute of an object type |
 | `inferred.objects.delete_object_type` | private | destructive | inferred | Delete a custom object type |
-| `inferred.objects.get_attribute_visibility` | private | read | inferred | Get which object attributes are shown in the listing |
-| `inferred.objects.get_record_with_associations` | private | read | inferred | Get a deal or company with its associated object records |
-| `inferred.objects.list_object_associations` | private | read | inferred | List the associations of an object type |
-| `inferred.objects.list_object_attributes` | private | read | inferred | List the attributes of an object type |
-| `inferred.objects.list_object_records` | private | read | inferred | List the records of an object type |
-| `inferred.objects.list_object_types` | private | read | inferred | List object types (custom objects) |
+| `inferred.objects.get_attribute_visibility` | private | read | verified | Get which object attributes are shown in the listing |
+| `inferred.objects.get_record_with_associations` | private | read | verified | Get a deal or company with its associated object records |
+| `inferred.objects.list_object_associations` | private | read | verified | List the associations of an object type |
+| `inferred.objects.list_object_attributes` | private | read | verified | List the attributes of an object type |
+| `inferred.objects.list_object_records` | private | read | verified | List the records of an object type |
+| `inferred.objects.list_object_types` | private | read | verified | List object types (custom objects) |
 | `inferred.objects.remove_record_association` | private | destructive | inferred | Unlink a record from another object record |
 | `inferred.objects.save_organization_metadata` | private | write | inferred | Save the object-setup answers of the organization |
 | `inferred.objects.set_attribute_visibility` | private | write | inferred | Choose which object attributes are shown in the listing |
@@ -774,7 +772,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `conversations.update_support_languages` | private | write | captured | Set the chat support languages |
 | `conversations.update_widget_color` | private | write | verified | Set the chat widget colours |
 
-## Conversations, meetings and phone (85)
+## Conversations, meetings and phone (81)
 
 | id | surface | kind | status | name |
 |---|---|---|---|---|
@@ -784,9 +782,9 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.calendar_sync.start_google_connection` | private | integration | inferred | Connect Google Calendar for calendar sync |
 | `inferred.meetings.add_meeting_guests` | private | sends_messages | inferred | Add guests to a booked meeting |
 | `inferred.meetings.archive_meeting` | private | destructive | inferred | Delete a past or canceled meeting from the list |
-| `inferred.meetings.check_booking_link_available` | private | read | inferred | Check if a booking link is available |
-| `inferred.meetings.check_meeting_can_be_rescheduled` | private | read | inferred | Check if a meeting can be rescheduled |
-| `inferred.meetings.check_team_booking_link_available` | private | read | inferred | Check if a team booking link is available |
+| `inferred.meetings.check_booking_link_available` | private | read | verified | Check if a booking link is available |
+| `inferred.meetings.check_meeting_can_be_rescheduled` | private | read | verified | Check if a meeting can be rescheduled |
+| `inferred.meetings.check_team_booking_link_available` | private | read | verified | Check if a team booking link is available |
 | `inferred.meetings.create_unavailability` | private | write | inferred | Block a time slot in my calendar |
 | `inferred.meetings.delete_legal_documents` | private | destructive | inferred | Remove the booking page legal documents |
 | `inferred.meetings.delete_unavailability` | private | destructive | inferred | Delete a blocked time slot |
@@ -795,18 +793,18 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.meetings.disconnect_sales_google_calendar` | private | destructive | inferred | Disconnect Google Calendar from Sales |
 | `inferred.meetings.disconnect_stripe` | private | destructive | inferred | Disconnect Stripe from Meetings |
 | `inferred.meetings.disconnect_zoom` | private | destructive | inferred | Disconnect Zoom from Meetings |
-| `inferred.meetings.get_google_main_calendar` | private | read | inferred | Get the connected Google calendar |
-| `inferred.meetings.get_google_secondary_calendars` | private | read | inferred | Get the secondary Google calendars |
-| `inferred.meetings.get_legal_documents` | private | read | inferred | Get the booking page legal documents |
-| `inferred.meetings.get_meeting` | private | read | inferred | Get one booked meeting |
+| `inferred.meetings.get_google_main_calendar` | private | read | verified | Get the connected Google calendar |
+| `inferred.meetings.get_google_secondary_calendars` | private | read | verified | Get the secondary Google calendars |
+| `inferred.meetings.get_legal_documents` | private | read | verified | Get the booking page legal documents |
+| `inferred.meetings.get_meeting` | private | read | verified | Get one booked meeting |
 | `inferred.meetings.get_meeting_recordings` | private | read | inferred | Get the recordings of a meeting |
-| `inferred.meetings.get_reschedule_availability` | private | read | inferred | Get the slots available to reschedule a meeting |
-| `inferred.meetings.get_sales_google_calendar` | private | read | inferred | Get the Google Calendar linked to Sales |
-| `inferred.meetings.list_cancellation_policies` | private | read | inferred | List cancellation policy options |
-| `inferred.meetings.list_date_specific_availability` | private | read | inferred | List date-specific availability |
-| `inferred.meetings.list_meeting_type_members` | private | read | inferred | List the team members of a meeting type |
-| `inferred.meetings.list_payment_currencies` | private | read | inferred | List currencies for paid meetings |
-| `inferred.meetings.list_payment_taxes` | private | read | inferred | List tax options for paid meetings |
+| `inferred.meetings.get_reschedule_availability` | private | read | verified | Get the slots available to reschedule a meeting |
+| `inferred.meetings.get_sales_google_calendar` | private | read | verified | Get the Google Calendar linked to Sales |
+| `inferred.meetings.list_cancellation_policies` | private | read | verified | List cancellation policy options |
+| `inferred.meetings.list_date_specific_availability` | private | read | verified | List date-specific availability |
+| `inferred.meetings.list_meeting_type_members` | private | read | verified | List the team members of a meeting type |
+| `inferred.meetings.list_payment_currencies` | private | read | verified | List currencies for paid meetings |
+| `inferred.meetings.list_payment_taxes` | private | read | verified | List tax options for paid meetings |
 | `inferred.meetings.reorder_meeting_types` | private | write | inferred | Reorder meeting types |
 | `inferred.meetings.reschedule_meeting` | private | sends_messages | inferred | Reschedule a booked meeting |
 | `inferred.meetings.set_meeting_recording` | private | write | inferred | Turn recording on or off for a meeting |
@@ -835,22 +833,18 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.phone.export_calls_report` | private | read | inferred | Export the calls report |
 | `inferred.phone.generate_call_transcript` | private | write | inferred | Generate the transcript and summary of a call |
 | `inferred.phone.get_call` | private | read | inferred | Get the details of a call |
-| `inferred.phone.get_calls_report` | private | read | replayed | Get the calls report |
-| `inferred.phone.get_credits` | private | read | inferred | Get the phone credit balance |
+| `inferred.phone.get_credits` | private | read | verified | Get the phone credit balance |
 | `inferred.phone.get_csrf_token` | private | read | inferred | Get a CSRF token for a protected phone action |
 | `inferred.phone.get_phone_line` | private | read | inferred | Get a phone line |
 | `inferred.phone.get_phone_line_documents` | private | read | inferred | Get the regulatory documents of a phone line |
-| `inferred.phone.get_provisioning_bundle` | private | read | inferred | Get the regulatory bundle of the organisation |
+| `inferred.phone.get_provisioning_bundle` | private | read | verified | Get the regulatory bundle of the organisation |
 | `inferred.phone.hide_trial_ended_notice` | private | write | inferred | Dismiss the phone trial ended notice |
-| `inferred.phone.list_call_history` | private | read | inferred | List call history |
-| `inferred.phone.list_call_history_phone_lines` | private | read | inferred | List the phone lines appearing in call history |
-| `inferred.phone.list_call_history_users` | private | read | inferred | List the users appearing in call history |
-| `inferred.phone.list_phone_lines` | private | read | replayed | List phone lines |
-| `inferred.phone.list_provisioning_countries` | private | read | inferred | List the countries where phone numbers can be ordered |
-| `inferred.phone.list_report_phone_lines` | private | read | inferred | List the phone lines available in the calls report |
-| `inferred.phone.list_report_users` | private | read | inferred | List the users available in the calls report |
-| `inferred.phone.list_team_members` | private | read | inferred | List the users who can be assigned to phone lines |
-| `inferred.phone.search_available_phone_numbers` | private | read | inferred | Search phone numbers available to buy |
+| `inferred.phone.list_call_history_phone_lines` | private | read | verified | List the phone lines appearing in call history |
+| `inferred.phone.list_call_history_users` | private | read | verified | List the users appearing in call history |
+| `inferred.phone.list_provisioning_countries` | private | read | verified | List the countries where phone numbers can be ordered |
+| `inferred.phone.list_report_phone_lines` | private | read | verified | List the phone lines available in the calls report |
+| `inferred.phone.list_report_users` | private | read | verified | List the users available in the calls report |
+| `inferred.phone.list_team_members` | private | read | verified | List the users who can be assigned to phone lines |
 | `inferred.phone.update_phone_line` | private | write | inferred | Update a phone line |
 | `inferred.phone.update_phone_line_documents` | private | write | inferred | Submit regulatory documents for a phone line |
 | `api.delete_a_message_sent_by_an_agent` | public | destructive | documented | Delete a message sent by an agent |
@@ -899,10 +893,10 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `commerce_analytics.list_orders` | private | read | inferred | List ecommerce orders |
 | `commerce_analytics.list_products_performance` | private | read | inferred | List product performance |
 | `commerce_analytics.list_store_plugins` | private | read | verified | List ecommerce store plugins |
-| `commerce_analytics.list_wallet_passes` | private | read | inferred | List wallet passes |
+| `commerce_analytics.list_wallet_passes` | private | read | verified | List wallet passes |
 | `commerce_analytics.remove_home_widget` | private | write | replayed | Remove a widget from the home dashboard |
 
-## Ecommerce, payments, loyalty, analytics (279)
+## Ecommerce, payments, loyalty, analytics (278)
 
 | id | surface | kind | status | name |
 |---|---|---|---|---|
@@ -911,7 +905,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.ads.fetch_remote_file` | private | read | inferred | Fetch a remote file through Brevo Ads |
 | `inferred.ads.get_upload_url` | private | write | inferred | Get a signed upload URL for a Brevo Ads media file |
 | `inferred.ads.import_store_product` | private | write | inferred | Import a product into Brevo Ads from a store URL |
-| `inferred.ads.list_upgrade_plans` | private | read | inferred | List Brevo Ads upgrade plans |
+| `inferred.ads.list_upgrade_plans` | private | read | verified | List Brevo Ads upgrade plans |
 | `inferred.analytics.get_analytics_studio_embed_url` | private | read | inferred | Get the Analytics studio embed URL |
 | `inferred.challenges.archive_challenge` | private | write | inferred | Archive a challenge |
 | `inferred.challenges.create_challenge` | private | write | inferred | Create a challenge |
@@ -922,10 +916,10 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.challenges.get_challenge` | private | read | inferred | Get a challenge |
 | `inferred.challenges.get_participation_step_media` | private | read | inferred | Get the media a participant submitted for a step |
 | `inferred.challenges.get_reward` | private | read | inferred | Get a reward available for challenges |
-| `inferred.challenges.get_statistics_summary` | private | read | inferred | Get challenge statistics summary |
+| `inferred.challenges.get_statistics_summary` | private | read | verified | Get challenge statistics summary |
 | `inferred.challenges.list_challenge_steps` | private | read | inferred | List the steps of a challenge |
-| `inferred.challenges.list_challenges` | private | read | inferred | List challenges |
-| `inferred.challenges.list_rewards` | private | read | inferred | List rewards available for challenges |
+| `inferred.challenges.list_challenges` | private | read | verified | List challenges |
+| `inferred.challenges.list_rewards` | private | read | verified | List rewards available for challenges |
 | `inferred.challenges.publish_challenge` | private | write | inferred | Publish a challenge |
 | `inferred.challenges.replace_challenge_steps` | private | write | inferred | Replace all steps of a challenge |
 | `inferred.challenges.set_challenge_branding` | private | write | inferred | Set the branding of a challenge |
@@ -935,7 +929,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.conversions.create_goal` | private | write | inferred | Create a conversion goal |
 | `inferred.conversions.delete_goal` | private | destructive | inferred | Delete a conversion goal |
 | `inferred.conversions.export_goal_report` | private | write | inferred | Export a conversion goal report to CSV |
-| `inferred.conversions.get_event_visibility_configuration` | private | read | inferred | Get the event configuration for conversions |
+| `inferred.conversions.get_event_visibility_configuration` | private | read | verified | Get the event configuration for conversions |
 | `inferred.conversions.get_goal` | private | read | inferred | Get a conversion goal |
 | `inferred.conversions.get_goal_bar_chart` | private | read | inferred | Get the conversions chart of a goal |
 | `inferred.conversions.get_goal_channel_data` | private | read | inferred | Get the channel breakdown of a goal |
@@ -957,7 +951,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.ecommerce.export_revenue_breakdown` | private | write | inferred | Export the revenue breakdown |
 | `inferred.ecommerce.get_back_in_stock_summary` | private | read | inferred | Get the back-in-stock summary |
 | `inferred.ecommerce.get_bfcm_checklist` | private | read | inferred | Get the Black Friday checklist |
-| `inferred.ecommerce.get_catalog_products_metainfo` | private | read | inferred | Get the meta-information keys of catalog products |
+| `inferred.ecommerce.get_catalog_products_metainfo` | private | read | verified | Get the meta-information keys of catalog products |
 | `inferred.ecommerce.get_contact_performance` | private | read | inferred | Get the purchase summary of a customer |
 | `inferred.ecommerce.get_coupon_collection` | private | read | inferred | Get a coupon collection |
 | `inferred.ecommerce.get_dashboard_live_feed` | private | read | inferred | Get the ecommerce live feed |
@@ -976,8 +970,8 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.ecommerce.list_products_performance` | private | read | inferred | List product performance |
 | `inferred.ecommerce.list_retention_cohorts` | private | read | inferred | List retention cohorts |
 | `inferred.ecommerce.list_top_products` | private | read | inferred | List top products |
-| `inferred.ecommerce.search_catalog_categories` | private | read | inferred | Search ecommerce catalog categories |
-| `inferred.ecommerce.search_catalog_products` | private | read | inferred | Search ecommerce catalog products |
+| `inferred.ecommerce.search_catalog_categories` | private | read | verified | Search ecommerce catalog categories |
+| `inferred.ecommerce.search_catalog_products` | private | read | verified | Search ecommerce catalog products |
 | `inferred.ecommerce.search_contacts` | private | read | inferred | Search ecommerce customers |
 | `inferred.ecommerce.search_products` | private | read | inferred | Search ecommerce products |
 | `inferred.ecommerce.start_onboarding` | private | write | inferred | Start the ecommerce onboarding |
@@ -985,7 +979,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.event_logs.export_event_logs` | private | write | inferred | Export event logs |
 | `inferred.insights.ask_agent` | private | write | inferred | Ask the Brevo insights AI agent a question |
 | `inferred.insights.get_agent_chat_thread` | private | read | inferred | Open a past conversation with the Brevo insights AI agent |
-| `inferred.insights.list_agent_suggestions` | private | read | inferred | Get suggested questions for the insights AI agent |
+| `inferred.insights.list_agent_suggestions` | private | read | verified | Get suggested questions for the insights AI agent |
 | `inferred.insights.send_agent_answer_feedback` | private | write | inferred | Rate an answer of the Brevo insights AI agent |
 | `inferred.loyalty.activate_app` | private | write | inferred | Activate the Loyalty app |
 | `inferred.loyalty.create_balance_definition` | private | write | inferred | Create a loyalty balance definition |
@@ -1004,10 +998,10 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.loyalty.delete_tier_group` | private | destructive | inferred | Delete a loyalty tier group |
 | `inferred.loyalty.get_balance_definition` | private | read | inferred | Get a loyalty balance definition |
 | `inferred.loyalty.get_contact_merge_rules` | private | read | inferred | Get loyalty contact-merge rules |
-| `inferred.loyalty.get_event_visibility` | private | read | inferred | List events usable in loyalty rules |
-| `inferred.loyalty.get_expression_reference` | private | read | inferred | Get the rule expression reference |
-| `inferred.loyalty.get_feature_toggles` | private | read | inferred | Get Loyalty feature toggles |
-| `inferred.loyalty.get_operator_matrix` | private | read | inferred | Get the rule operator matrix |
+| `inferred.loyalty.get_event_visibility` | private | read | verified | List events usable in loyalty rules |
+| `inferred.loyalty.get_expression_reference` | private | read | verified | Get the rule expression reference |
+| `inferred.loyalty.get_feature_toggles` | private | read | verified | Get Loyalty feature toggles |
+| `inferred.loyalty.get_operator_matrix` | private | read | verified | Get the rule operator matrix |
 | `inferred.loyalty.get_program` | private | read | inferred | Get a loyalty program |
 | `inferred.loyalty.get_program_diff` | private | read | inferred | Get unpublished changes of a loyalty program |
 | `inferred.loyalty.get_reward` | private | read | inferred | Get a loyalty reward |
@@ -1042,12 +1036,12 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.referral.create_referral_program` | private | write | inferred | Create the referral program |
 | `inferred.referral.create_reward` | private | write | inferred | Create a referral reward |
 | `inferred.referral.delete_reward` | private | destructive | inferred | Delete a referral reward |
-| `inferred.referral.get_event_visibility` | private | read | inferred | List events usable in the referral program |
+| `inferred.referral.get_event_visibility` | private | read | verified | List events usable in the referral program |
 | `inferred.referral.get_referral_program` | private | read | inferred | Get the referral program |
-| `inferred.referral.list_contact_attributes` | private | read | inferred | List contact attributes for the referral program |
-| `inferred.referral.list_products` | private | read | inferred | List products for referral rewards |
+| `inferred.referral.list_contact_attributes` | private | read | verified | List contact attributes for the referral program |
+| `inferred.referral.list_products` | private | read | verified | List products for referral rewards |
 | `inferred.referral.publish_referral_program` | private | write | inferred | Publish the referral program |
-| `inferred.referral.search_products` | private | read | inferred | Search products for referral rewards |
+| `inferred.referral.search_products` | private | read | verified | Search products for referral rewards |
 | `inferred.referral.update_referral_program` | private | write | inferred | Update the referral program |
 | `inferred.referral.update_reward` | private | write | inferred | Update a referral reward |
 | `inferred.rewards.create_catalog` | private | write | inferred | Create a reward catalog |
@@ -1055,28 +1049,28 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.rewards.create_reward_cap` | private | write | inferred | Create a cap on a reward |
 | `inferred.rewards.delete_reward` | private | destructive | inferred | Delete a reward of the library |
 | `inferred.rewards.delete_reward_cap` | private | destructive | inferred | Delete a cap of a reward |
-| `inferred.rewards.get_dashboard_activity` | private | read | inferred | List recent reward activity |
-| `inferred.rewards.get_dashboard_summary` | private | read | inferred | Get the rewards dashboard summary |
+| `inferred.rewards.get_dashboard_activity` | private | read | verified | List recent reward activity |
+| `inferred.rewards.get_dashboard_summary` | private | read | verified | Get the rewards dashboard summary |
 | `inferred.rewards.get_reward` | private | read | inferred | Get a reward of the library |
-| `inferred.rewards.list_catalog_entities` | private | read | inferred | List products or categories for rewards |
-| `inferred.rewards.list_catalogs` | private | read | inferred | List reward catalogs |
+| `inferred.rewards.list_catalog_entities` | private | read | verified | List products or categories for rewards |
+| `inferred.rewards.list_catalogs` | private | read | verified | List reward catalogs |
 | `inferred.rewards.list_reward_caps` | private | read | inferred | List the caps of a reward |
 | `inferred.rewards.list_rewards` | private | read | inferred | List rewards of the library |
 | `inferred.rewards.publish_reward` | private | write | inferred | Publish a reward of the library |
 | `inferred.rewards.schedule_code_pool_import` | private | write | inferred | Import uploaded codes into a reward |
-| `inferred.rewards.search_catalog_entities` | private | read | inferred | Search products or categories for rewards |
+| `inferred.rewards.search_catalog_entities` | private | read | verified | Search products or categories for rewards |
 | `inferred.rewards.update_reward` | private | write | inferred | Update a reward of the library |
 | `inferred.rewards.update_reward_cap` | private | write | inferred | Update a cap of a reward |
 | `inferred.rewards.upload_code_pool` | private | write | inferred | Upload a code file for a reward |
 | `inferred.social.connect_x_account` | private | integration | inferred | Connect an X (Twitter) account to the Social tool |
 | `inferred.social.disconnect_account` | private | integration | inferred | Disconnect a social account |
 | `inferred.social.generate_captions` | private | write | inferred | Generate social post captions with AI |
-| `inferred.social.get_account_info` | private | read | inferred | Get the Social tool account and connected channels |
-| `inferred.social.get_lead_and_sentiment_metrics` | private | read | inferred | Get social lead and sentiment metrics |
-| `inferred.social.list_posts` | private | read | inferred | List social posts with their sentiment |
+| `inferred.social.get_account_info` | private | read | verified | Get the Social tool account and connected channels |
+| `inferred.social.get_lead_and_sentiment_metrics` | private | read | verified | Get social lead and sentiment metrics |
+| `inferred.social.list_posts` | private | read | verified | List social posts with their sentiment |
 | `inferred.social.publish_post` | private | sends_messages | inferred | Publish a post to social networks |
 | `inferred.social.sync_post` | private | write | inferred | Refresh the stats of a social post |
-| `inferred.wallet.count_installations` | private | read | inferred | Count wallet pass installations by vendor |
+| `inferred.wallet.count_installations` | private | read | verified | Count wallet pass installations by vendor |
 | `inferred.wallet.create_certificate` | private | integration | inferred | Add an Apple Wallet certificate |
 | `inferred.wallet.create_location` | private | write | inferred | Create a wallet location |
 | `inferred.wallet.create_manifest` | private | integration | inferred | Add a Google Wallet issuer manifest |
@@ -1087,19 +1081,18 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.wallet.delete_pass` | private | destructive | inferred | Delete a wallet pass |
 | `inferred.wallet.duplicate_pass` | private | write | inferred | Duplicate a wallet pass |
 | `inferred.wallet.export_pass_installations` | private | read | inferred | Export the installations of a wallet pass |
-| `inferred.wallet.get_account_localization` | private | read | inferred | Get wallet localization settings |
-| `inferred.wallet.get_credentials` | private | read | inferred | Get wallet credentials |
+| `inferred.wallet.get_account_localization` | private | read | verified | Get wallet localization settings |
+| `inferred.wallet.get_credentials` | private | read | verified | Get wallet credentials |
 | `inferred.wallet.get_location` | private | read | inferred | Get a wallet location |
 | `inferred.wallet.get_pass_editor` | private | read | inferred | Get a wallet pass for editing |
 | `inferred.wallet.get_pass_install_token` | private | read | inferred | Get a pass installation token for a contact |
-| `inferred.wallet.list_locations` | private | read | inferred | List wallet locations |
-| `inferred.wallet.list_passes` | private | read | replayed | List wallet passes |
+| `inferred.wallet.list_locations` | private | read | verified | List wallet locations |
 | `inferred.wallet.move_pass_contacts` | private | write | inferred | Move contacts from one wallet pass to another |
 | `inferred.wallet.rename_certificate` | private | integration | inferred | Rename an Apple Wallet certificate |
 | `inferred.wallet.rename_manifest` | private | integration | inferred | Rename a wallet issuer manifest |
 | `inferred.wallet.reset_pass_locale` | private | destructive | inferred | Remove a language from a wallet pass |
 | `inferred.wallet.save_pass_design` | private | write | inferred | Save the design of a wallet pass |
-| `inferred.wallet.search_contacts` | private | read | inferred | Search contacts for a wallet pass |
+| `inferred.wallet.search_contacts` | private | read | verified | Search contacts for a wallet pass |
 | `inferred.wallet.translate_pass_locale` | private | write | inferred | Auto-translate a wallet pass into a language |
 | `inferred.wallet.update_certificate` | private | integration | inferred | Replace an Apple Wallet certificate |
 | `inferred.wallet.update_location` | private | write | inferred | Update a wallet location |
@@ -1205,7 +1198,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `email_campaigns.export_marketing_statistics_csv` | private | read | verified | Export email campaign statistics (CSV) |
 | `email_campaigns.export_report_csv` | private | read | verified | Export a campaign report as CSV (emailed) |
 | `email_campaigns.generate_inbox_previews` | private | write | verified | Generate inbox previews across email clients |
-| `email_campaigns.get_ab_test_report` | private | read | inferred | Get A/B test results of a campaign |
+| `email_campaigns.get_ab_test_report` | private | read | verified | Get A/B test results of a campaign |
 | `email_campaigns.get_campaign` | private | read | verified | Get an email campaign |
 | `email_campaigns.get_campaign_calendar` | private | read | verified | Get campaign send-date calendar |
 | `email_campaigns.get_campaign_count` | private | read | verified | Count email campaigns |
@@ -1213,7 +1206,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `email_campaigns.get_campaign_timeline` | private | read | verified | Get a campaign's activity timeline |
 | `email_campaigns.get_campaigns_click_stats` | private | read | verified | Get click statistics for campaigns in the listing |
 | `email_campaigns.get_campaigns_config` | private | read | verified | Get email campaign settings and plan limits |
-| `email_campaigns.get_campaigns_folders` | private | read | inferred | Get folders of campaigns |
+| `email_campaigns.get_campaigns_folders` | private | read | verified | Get folders of campaigns |
 | `email_campaigns.get_campaigns_tags` | private | read | inferred | Get tags of campaigns |
 | `email_campaigns.get_content` | private | read | verified | Get campaign email content (HTML and text) |
 | `email_campaigns.get_default_settings` | private | read | verified | Get default campaign settings |
@@ -1223,16 +1216,16 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `email_campaigns.get_language_settings` | private | read | verified | Get multi-language feature settings |
 | `email_campaigns.get_marketing_statistics` | private | read | verified | Get marketing campaign statistics |
 | `email_campaigns.get_report_bounces` | private | read | verified | Get campaign bounce breakdown (deliverability) |
-| `email_campaigns.get_report_by_browser` | private | read | inferred | Get opens and clicks by browser / email client |
-| `email_campaigns.get_report_by_country` | private | read | inferred | Get campaign statistics by country |
-| `email_campaigns.get_report_by_device` | private | read | inferred | Get opens and clicks by device |
-| `email_campaigns.get_report_by_domain` | private | read | inferred | Get campaign deliverability by recipient domain |
+| `email_campaigns.get_report_by_browser` | private | read | verified | Get opens and clicks by browser / email client |
+| `email_campaigns.get_report_by_country` | private | read | verified | Get campaign statistics by country |
+| `email_campaigns.get_report_by_device` | private | read | verified | Get opens and clicks by device |
+| `email_campaigns.get_report_by_domain` | private | read | verified | Get campaign deliverability by recipient domain |
 | `email_campaigns.get_report_by_list` | private | read | verified | Get campaign statistics per recipient list |
-| `email_campaigns.get_report_click_heatmap` | private | read | inferred | Get the clicks heatmap |
-| `email_campaigns.get_report_conversions` | private | read | inferred | Get campaign conversions |
+| `email_campaigns.get_report_click_heatmap` | private | read | verified | Get the clicks heatmap |
+| `email_campaigns.get_report_conversions` | private | read | verified | Get campaign conversions |
 | `email_campaigns.get_report_details` | private | read | verified | Get campaign report header details |
-| `email_campaigns.get_report_map` | private | read | inferred | Get opens or clicks distribution map |
-| `email_campaigns.get_report_opens_by_hour` | private | read | inferred | Get opens and clicks hour by hour |
+| `email_campaigns.get_report_map` | private | read | verified | Get opens or clicks distribution map |
+| `email_campaigns.get_report_opens_by_hour` | private | read | verified | Get opens and clicks hour by hour |
 | `email_campaigns.get_report_plan` | private | read | verified | Get campaign-report plan limits |
 | `email_campaigns.get_report_stats` | private | read | verified | Get campaign statistics (report overview) |
 | `email_campaigns.get_sending_health` | private | read | verified | Get email sending health verdict |
@@ -1290,12 +1283,12 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `email_campaigns.validate_content` | private | read | verified | Validate campaign content |
 | `email_campaigns.validate_sender` | private | read | verified | Check a sender's deliverability status |
 | `inferred.account.get_campaign_metrics_for_home` | private | read | inferred | Get metrics for recent campaigns on the home page |
-| `inferred.account.get_compliance_campaign` | private | read | inferred | Get the compliance review of a campaign |
+| `inferred.account.get_compliance_campaign` | private | read | verified | Get the compliance review of a campaign |
 | `inferred.email_campaigns.add_test_email` | private | write | inferred | Add a test email recipient |
 | `inferred.email_campaigns.apply_ai_design_modifications` | private | write | inferred | Modify an email design with AI |
 | `inferred.email_campaigns.cancel_campaign` | private | write | inferred | Cancel a scheduled email campaign |
-| `inferred.email_campaigns.check_sender_dmarc` | private | read | inferred | Check a sender's DMARC compatibility |
-| `inferred.email_campaigns.count_items_with_deprecated_categories` | private | read | inferred | Count campaigns or templates still using deprecated categories |
+| `inferred.email_campaigns.check_sender_dmarc` | private | read | verified | Check a sender's DMARC compatibility |
+| `inferred.email_campaigns.count_items_with_deprecated_categories` | private | read | verified | Count campaigns or templates still using deprecated categories |
 | `inferred.email_campaigns.create_ab_campaign_legacy` | private | write | inferred | Create an A/B test email campaign draft (campaign API) |
 | `inferred.email_campaigns.create_cadence_rule` | private | write | inferred | Create an email cadence rule |
 | `inferred.email_campaigns.create_regular_campaign_legacy` | private | write | inferred | Create a regular email campaign draft (campaign API) |
@@ -1304,36 +1297,36 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.email_campaigns.delete_campaigns_legacy` | private | destructive | inferred | Delete email campaigns (campaign API) |
 | `inferred.email_campaigns.delete_test_email` | private | destructive | inferred | Remove a test email recipient |
 | `inferred.email_campaigns.delete_utm_parameter` | private | destructive | inferred | Delete a custom UTM parameter |
-| `inferred.email_campaigns.download_campaign_pdf_legacy` | private | read | inferred | Download a campaign as PDF (legacy) |
+| `inferred.email_campaigns.download_campaign_pdf_legacy` | private | read | verified | Download a campaign as PDF (legacy) |
 | `inferred.email_campaigns.export_carbon_footprint_csv` | private | read | inferred | Export the email carbon footprint report as CSV |
 | `inferred.email_campaigns.generate_ai_design_images` | private | write | inferred | Generate the images of an AI-generated email design |
 | `inferred.email_campaigns.generate_email_content_with_ai` | private | write | inferred | Generate an email design with AI |
 | `inferred.email_campaigns.get_ab_campaign_details` | private | read | inferred | Get A/B test campaign details |
 | `inferred.email_campaigns.get_ab_content_html` | private | read | inferred | Get the HTML of an A/B content version |
 | `inferred.email_campaigns.get_ai_email_generation_status` | private | read | inferred | Get the status of an AI email generation |
-| `inferred.email_campaigns.get_campaign_data_for_contact` | private | read | inferred | Get a campaign as it was sent to a contact |
-| `inferred.email_campaigns.get_campaign_details` | private | read | inferred | Get email campaign details |
-| `inferred.email_campaigns.get_campaign_html` | private | read | inferred | Get the HTML content of an email campaign |
-| `inferred.email_campaigns.get_campaigns_stats_legacy` | private | read | inferred | Get statistics for several email campaigns (campaign API) |
-| `inferred.email_campaigns.get_campaigns_stats_summary` | private | read | inferred | Get email campaign counters (campaign API) |
-| `inferred.email_campaigns.get_carbon_footprint_report` | private | read | inferred | Get the email carbon footprint report |
+| `inferred.email_campaigns.get_campaign_data_for_contact` | private | read | verified | Get a campaign as it was sent to a contact |
+| `inferred.email_campaigns.get_campaign_details` | private | read | verified | Get email campaign details |
+| `inferred.email_campaigns.get_campaign_html` | private | read | verified | Get the HTML content of an email campaign |
+| `inferred.email_campaigns.get_campaigns_stats_legacy` | private | read | verified | Get statistics for several email campaigns (campaign API) |
+| `inferred.email_campaigns.get_campaigns_stats_summary` | private | read | verified | Get email campaign counters (campaign API) |
+| `inferred.email_campaigns.get_carbon_footprint_report` | private | read | verified | Get the email carbon footprint report |
 | `inferred.email_campaigns.get_classic_editor_ab_content` | private | read | inferred | Get the classic editor content of an A/B version |
 | `inferred.email_campaigns.get_design_editor_details` | private | read | inferred | Get the editor details of a campaign design |
-| `inferred.email_campaigns.get_report_conversions` | private | read | inferred | Get the conversions attributed to an email campaign |
-| `inferred.email_campaigns.get_report_list_details` | private | read | inferred | Get details of lists shown in a campaign report |
+| `inferred.email_campaigns.get_report_conversions` | private | read | verified | Get the conversions attributed to an email campaign |
+| `inferred.email_campaigns.get_report_list_details` | private | read | verified | Get details of lists shown in a campaign report |
 | `inferred.email_campaigns.get_report_orders_count` | private | read | inferred | Get the number of orders attributed to an email campaign |
 | `inferred.email_campaigns.get_report_product_details` | private | read | inferred | Get the products sold through an email campaign |
 | `inferred.email_campaigns.get_report_revenue_details` | private | read | inferred | Get the revenue attributed to an email campaign |
 | `inferred.email_campaigns.get_report_segment_details` | private | read | inferred | Get details of segments shown in a campaign report |
-| `inferred.email_campaigns.get_total_conversion_count` | private | read | inferred | Get the number of conversion goals defined |
-| `inferred.email_campaigns.list_cadence_rules` | private | read | inferred | List email cadence rules |
-| `inferred.email_campaigns.list_campaigns_for_conditions` | private | read | inferred | List campaigns for a segment or automation condition |
-| `inferred.email_campaigns.list_clicked_links_by_campaigns` | private | read | inferred | List the links of campaigns for a "clicked link" condition |
-| `inferred.email_campaigns.list_recent_campaigns` | private | read | inferred | List recent email campaigns to reuse their design |
-| `inferred.email_campaigns.list_test_emails` | private | read | inferred | List the saved test email recipients |
+| `inferred.email_campaigns.get_total_conversion_count` | private | read | verified | Get the number of conversion goals defined |
+| `inferred.email_campaigns.list_cadence_rules` | private | read | verified | List email cadence rules |
+| `inferred.email_campaigns.list_campaigns_for_conditions` | private | read | verified | List campaigns for a segment or automation condition |
+| `inferred.email_campaigns.list_clicked_links_by_campaigns` | private | read | verified | List the links of campaigns for a "clicked link" condition |
+| `inferred.email_campaigns.list_recent_campaigns` | private | read | verified | List recent email campaigns to reuse their design |
+| `inferred.email_campaigns.list_test_emails` | private | read | verified | List the saved test email recipients |
 | `inferred.email_campaigns.log_ai_campaign_created` | private | write | inferred | Log an AI-generated campaign creation |
-| `inferred.email_campaigns.preview_ab_version_for_contact` | private | read | inferred | Preview an A/B version of an email campaign as a contact |
-| `inferred.email_campaigns.preview_campaign_for_contact` | private | read | inferred | Preview an email campaign as a contact |
+| `inferred.email_campaigns.preview_ab_version_for_contact` | private | read | verified | Preview an A/B version of an email campaign as a contact |
+| `inferred.email_campaigns.preview_campaign_for_contact` | private | read | verified | Preview an email campaign as a contact |
 | `inferred.email_campaigns.recalculate_global_stats` | private | write | inferred | Recalculate the global calculated values |
 | `inferred.email_campaigns.refresh_carbon_footprint_report` | private | write | inferred | Recompute the email carbon footprint report |
 | `inferred.email_campaigns.rename_campaign_legacy` | private | write | inferred | Rename an email campaign (campaign API) |
@@ -1351,8 +1344,8 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.email_campaigns.save_social_media_details_legacy` | private | write | inferred | Save the social sharing details of an email campaign (campaign API) |
 | `inferred.email_campaigns.schedule_campaign_best_time` | private | sends_messages | inferred | Schedule an email campaign at the best time |
 | `inferred.email_campaigns.schedule_campaign_in_batches` | private | sends_messages | inferred | Schedule an email campaign in batches |
-| `inferred.email_campaigns.search_campaigns_legacy` | private | read | inferred | Search email campaigns (campaign API listing) |
-| `inferred.email_campaigns.search_contacts_by_email` | private | read | inferred | Search contacts by email in the campaign editor |
+| `inferred.email_campaigns.search_campaigns_legacy` | private | read | verified | Search email campaigns (campaign API listing) |
+| `inferred.email_campaigns.search_contacts_by_email` | private | read | verified | Search contacts by email in the campaign editor |
 | `inferred.email_campaigns.send_campaign_now` | private | sends_messages | inferred | Send an email campaign now |
 | `inferred.email_campaigns.send_test_campaign` | private | sends_messages | inferred | Send a test of an email campaign |
 | `inferred.email_campaigns.start_ai_email_generation` | private | write | inferred | Start an asynchronous AI email generation |
@@ -1403,11 +1396,11 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `forms_pages.get_form` | private | read | verified | Get a form with all its configuration |
 | `forms_pages.get_form_qr_code` | private | read | inferred | Get a form's QR code image |
 | `forms_pages.get_form_share_code` | private | read | verified | Get a form's public URL and embed code |
-| `forms_pages.get_form_thumbnail` | private | read | inferred | Get a form's thumbnail status |
+| `forms_pages.get_form_thumbnail` | private | read | verified | Get a form's thumbnail status |
 | `forms_pages.get_forms_account_config` | private | read | verified | Get the forms app account configuration |
 | `forms_pages.get_landing_pages_account` | private | read | inferred | Get landing pages account access |
-| `forms_pages.get_landing_pages_analytics` | private | read | inferred | Get landing pages analytics |
-| `forms_pages.get_popup_tracker_status` | private | read | inferred | Get pop-up tracker onboarding status |
+| `forms_pages.get_landing_pages_analytics` | private | read | verified | Get landing pages analytics |
+| `forms_pages.get_popup_tracker_status` | private | read | verified | Get pop-up tracker onboarding status |
 | `forms_pages.get_unsubscribe_survey_reasons` | private | read | verified | Get unsubscribe survey reasons for a language |
 | `forms_pages.get_unsubscription_page` | private | read | verified | Get an unsubscribe page |
 | `forms_pages.list_consent_groups` | private | read | verified | List consent groups for forms |
@@ -1416,8 +1409,8 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `forms_pages.list_form_contact_lists` | private | read | verified | List contact lists and folders available to forms |
 | `forms_pages.list_form_email_templates` | private | read | verified | List confirmation templates and pages usable by forms |
 | `forms_pages.list_forms` | private | read | verified | List forms |
-| `forms_pages.list_landing_pages` | private | read | inferred | List landing pages |
-| `forms_pages.list_popup_websites` | private | read | inferred | List websites registered for pop-up forms |
+| `forms_pages.list_landing_pages` | private | read | verified | List landing pages |
+| `forms_pages.list_popup_websites` | private | read | verified | List websites registered for pop-up forms |
 | `forms_pages.list_unsubscription_pages` | private | read | verified | List unsubscribe pages |
 | `forms_pages.rename_form` | private | write | verified | Rename a form |
 | `forms_pages.rename_unsubscription_page` | private | write | verified | Rename an unsubscribe page |
@@ -1447,10 +1440,10 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.forms.get_popup_campaign_thumbnail` | private | read | inferred | Get pop-up campaign preview thumbnail |
 | `inferred.forms.get_popup_form_page_design` | private | read | inferred | Get the design of one page of a pop-up form |
 | `inferred.forms.get_popup_form_settings` | private | read | inferred | Get pop-up form display settings |
-| `inferred.forms.get_tracker_onboarding_requirements` | private | read | inferred | Get pop-up / tracker onboarding requirements |
+| `inferred.forms.get_tracker_onboarding_requirements` | private | read | verified | Get pop-up / tracker onboarding requirements |
 | `inferred.forms.list_landing_page_templates` | private | read | inferred | List landing page templates |
-| `inferred.forms.list_popup_campaigns` | private | read | inferred | List pop-up campaigns |
-| `inferred.forms.list_popup_gallery_templates` | private | read | inferred | List pop-up gallery templates |
+| `inferred.forms.list_popup_campaigns` | private | read | verified | List pop-up campaigns |
+| `inferred.forms.list_popup_gallery_templates` | private | read | verified | List pop-up gallery templates |
 | `inferred.forms.list_storefront_popup_campaigns` | private | read | inferred | List storefront popup forms |
 | `inferred.forms.reset_popup_campaign_design` | private | destructive | inferred | Reset pop-up campaign design |
 | `inferred.forms.save_landing_page_site` | private | write | inferred | Save a landing page |
@@ -1469,19 +1462,19 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.lists_segments.create_predictive_lists` | private | write | inferred | Create predictive lists for an email campaign |
 | `inferred.lists_segments.delete_predictive_lists` | private | destructive | inferred | Delete the predictive lists of an email campaign |
 | `inferred.lists_segments.get_event_top_properties_legacy` | private | read | inferred | Suggest values for an event property (contacts-api) |
-| `inferred.lists_segments.get_object_association_paths` | private | read | inferred | List object association paths for segment conditions |
-| `inferred.lists_segments.get_object_properties_for_segments` | private | read | inferred | List attributes of an associated object for segment conditions |
+| `inferred.lists_segments.get_object_association_paths` | private | read | verified | List object association paths for segment conditions |
+| `inferred.lists_segments.get_object_properties_for_segments` | private | read | verified | List attributes of an associated object for segment conditions |
 | `inferred.lists_segments.get_predictive_lists` | private | read | inferred | Get the predictive lists of an email campaign |
-| `inferred.lists_segments.get_predictive_segment_status` | private | read | inferred | Check whether predictive lists are available |
-| `inferred.lists_segments.get_segment_attribute_values` | private | read | inferred | List the options of a category attribute for segment conditions |
-| `inferred.lists_segments.list_contact_owners_for_segments` | private | read | inferred | List contact owners usable in segment conditions |
-| `inferred.lists_segments.list_custom_events_legacy` | private | read | inferred | List custom events available for segmentation (contacts-api) |
-| `inferred.lists_segments.list_lists_for_segments` | private | read | inferred | List contact lists for segment conditions (contacts-api) |
-| `inferred.lists_segments.list_message_tags_for_segments` | private | read | inferred | List campaign tags usable in segment conditions |
-| `inferred.lists_segments.list_saved_filters` | private | read | inferred | List saved (archived) contact filters |
-| `inferred.lists_segments.list_segments_paginated_legacy` | private | read | inferred | List saved segments page by page (contacts-api) |
-| `inferred.lists_segments.list_tags_for_segments` | private | read | inferred | List tags usable in segment conditions |
-| `inferred.lists_segments.list_unified_events_legacy` | private | read | inferred | List event types available for segmentation (contacts-api) |
+| `inferred.lists_segments.get_predictive_segment_status` | private | read | verified | Check whether predictive lists are available |
+| `inferred.lists_segments.get_segment_attribute_values` | private | read | verified | List the options of a category attribute for segment conditions |
+| `inferred.lists_segments.list_contact_owners_for_segments` | private | read | verified | List contact owners usable in segment conditions |
+| `inferred.lists_segments.list_custom_events_legacy` | private | read | verified | List custom events available for segmentation (contacts-api) |
+| `inferred.lists_segments.list_lists_for_segments` | private | read | verified | List contact lists for segment conditions (contacts-api) |
+| `inferred.lists_segments.list_message_tags_for_segments` | private | read | verified | List campaign tags usable in segment conditions |
+| `inferred.lists_segments.list_saved_filters` | private | read | verified | List saved (archived) contact filters |
+| `inferred.lists_segments.list_segments_paginated_legacy` | private | read | verified | List saved segments page by page (contacts-api) |
+| `inferred.lists_segments.list_tags_for_segments` | private | read | verified | List tags usable in segment conditions |
+| `inferred.lists_segments.list_unified_events_legacy` | private | read | verified | List event types available for segmentation (contacts-api) |
 | `inferred.lists_segments.recreate_unengaged_segments` | private | write | inferred | Recreate the default unengaged-contacts segments |
 | `inferred.lists_segments.select_predictive_lists` | private | write | inferred | Choose which predictive lists an email campaign targets |
 | `inferred.lists_segments.split_segment_into_lists_legacy` | private | write | inferred | Split a segment into lists (contacts-api) |
@@ -1491,7 +1484,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.segments.get_saved_filter` | private | read | inferred | Get a saved filter |
 | `inferred.segments.list_custom_events` | private | read | replayed | List custom events for the segment builder |
 | `inferred.segments.list_multi_category_attribute_options` | private | read | inferred | List the options of a multiple-choice contact attribute |
-| `inferred.segments.list_object_attributes_for_segment_builder` | private | read | inferred | List attributes of an associated object for the segment builder |
+| `inferred.segments.list_object_attributes_for_segment_builder` | private | read | verified | List attributes of an associated object for the segment builder |
 | `inferred.segments.list_saved_filter_contacts` | private | read | inferred | List the contacts of a saved filter |
 | `inferred.segments.send_ai_segment_feedback` | private | write | inferred | Send feedback on an AI-generated segment |
 | `lists_segments.add_contacts_to_lists` | private | write | verified | Add contacts to lists |
@@ -1585,11 +1578,11 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 |---|---|---|---|---|
 | `phone.buy_phone_number` | private | billing | inferred | Buy a phone number |
 | `phone.get_account` | private | read | verified | Get the Phone organization and user account |
-| `phone.get_calls_report` | private | read | inferred | Get the calls report |
+| `phone.get_calls_report` | private | read | verified | Get the calls report |
 | `phone.get_plan` | private | read | verified | Get the Phone plan and features |
-| `phone.list_call_history` | private | read | inferred | List call history |
-| `phone.list_phone_lines` | private | read | inferred | List phone lines |
-| `phone.search_available_phone_numbers` | private | read | inferred | Search phone numbers to buy |
+| `phone.list_call_history` | private | read | verified | List call history |
+| `phone.list_phone_lines` | private | read | verified | List phone lines |
+| `phone.search_available_phone_numbers` | private | read | verified | Search phone numbers to buy |
 
 ## SMS, WhatsApp and push (224)
 
@@ -1607,13 +1600,13 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.push.duplicate_campaign` | private | write | inferred | Duplicate a push campaign |
 | `inferred.push.duplicate_push_template` | private | write | inferred | Duplicate a push notification template |
 | `inferred.push.duplicate_wonderpush_campaign` | private | write | inferred | Duplicate a push notification campaign |
-| `inferred.push.get_application` | private | read | inferred | Get a push application by id |
-| `inferred.push.get_application_banner_info` | private | read | inferred | Get push settings banners |
+| `inferred.push.get_application` | private | read | verified | Get a push application by id |
+| `inferred.push.get_application_banner_info` | private | read | verified | Get push settings banners |
 | `inferred.push.get_organization_banner_info` | private | read | replayed | Get push banners for the campaign listing |
 | `inferred.push.get_push_template` | private | read | inferred | Get a push notification template |
-| `inferred.push.get_wonderpush_organization` | private | read | inferred | Get the push organization of the account |
-| `inferred.push.list_campaigns` | private | read | inferred | List push campaigns |
-| `inferred.push.list_push_templates` | private | read | inferred | List push notification templates |
+| `inferred.push.get_wonderpush_organization` | private | read | verified | Get the push organization of the account |
+| `inferred.push.list_campaigns` | private | read | verified | List push campaigns |
+| `inferred.push.list_push_templates` | private | read | verified | List push notification templates |
 | `inferred.push.open_wonderpush_dashboard_sso` | private | integration | inferred | Open the WonderPush dashboard through single sign-on |
 | `inferred.push.query_application_stats_reports` | private | read | inferred | Query statistics of a push application |
 | `inferred.push.query_stats_reports` | private | read | inferred | Query push statistics reports |
@@ -1680,12 +1673,12 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.sms.get_campaign_report_details` | private | read | inferred | Get SMS campaign details for the report |
 | `inferred.sms.get_campaign_report_recipient_lists` | private | read | inferred | Get recipient lists of an SMS campaign report |
 | `inferred.sms.get_campaign_report_stats` | private | read | inferred | Get SMS campaign report statistics |
-| `inferred.sms.get_campaigns_stats` | private | read | inferred | Get statistics of SMS campaigns |
-| `inferred.sms.get_reports_plan_data` | private | read | inferred | Get plan data for SMS reports |
+| `inferred.sms.get_campaigns_stats` | private | read | verified | Get statistics of SMS campaigns |
+| `inferred.sms.get_reports_plan_data` | private | read | verified | Get plan data for SMS reports |
 | `inferred.sms.get_sms_template` | private | read | inferred | Get an SMS template |
-| `inferred.sms.get_transactional_sms_block_info` | private | read | inferred | Check whether a phone number is blocked for transactional SMS |
-| `inferred.sms.list_other_registration_countries` | private | read | inferred | List other countries a sender registration can be reused for |
-| `inferred.sms.list_sms_templates` | private | read | inferred | List SMS templates |
+| `inferred.sms.get_transactional_sms_block_info` | private | read | verified | Check whether a phone number is blocked for transactional SMS |
+| `inferred.sms.list_other_registration_countries` | private | read | verified | List other countries a sender registration can be reused for |
+| `inferred.sms.list_sms_templates` | private | read | verified | List SMS templates |
 | `inferred.sms.mark_campaign_as_sent` | private | write | inferred | Mark an SMS campaign as sent |
 | `inferred.sms.mark_rcs_campaign_as_sent` | private | write | inferred | Mark an RCS campaign as sent |
 | `inferred.sms.requeue_campaign` | private | sends_messages | inferred | Re-queue an SMS campaign |
@@ -1701,10 +1694,10 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.transactional_sms.delete_log` | private | destructive | inferred | Delete a transactional SMS log |
 | `inferred.transactional_sms.delete_log_retention` | private | destructive | inferred | Remove the transactional SMS log retention rule |
 | `inferred.transactional_sms.export_logs_csv` | private | read | inferred | Export transactional SMS logs to CSV |
-| `inferred.transactional_sms.get_log_retention` | private | read | inferred | Get transactional SMS log retention rule |
+| `inferred.transactional_sms.get_log_retention` | private | read | verified | Get transactional SMS log retention rule |
 | `inferred.transactional_sms.get_message_event_history` | private | read | inferred | Get the event history of a transactional SMS |
-| `inferred.transactional_sms.get_realtime_stats_by_minute` | private | read | inferred | Get real-time transactional SMS stats per minute |
-| `inferred.transactional_sms.get_realtime_stats_by_second` | private | read | inferred | Get real-time transactional SMS stats per second |
+| `inferred.transactional_sms.get_realtime_stats_by_minute` | private | read | verified | Get real-time transactional SMS stats per minute |
+| `inferred.transactional_sms.get_realtime_stats_by_second` | private | read | verified | Get real-time transactional SMS stats per second |
 | `inferred.transactional_sms.get_recipient_details` | private | read | inferred | Get a transactional SMS recipient |
 | `inferred.transactional_sms.get_recipient_stats` | private | read | inferred | Get transactional SMS statistics of a recipient |
 | `inferred.transactional_sms.resend_sms` | private | sends_messages | inferred | Resend a transactional SMS |
@@ -1715,7 +1708,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.wallet.bulk_delete_campaigns` | private | destructive | inferred | Delete several wallet campaigns |
 | `inferred.wallet.delete_campaign` | private | destructive | inferred | Delete a wallet campaign |
 | `inferred.wallet.duplicate_campaign` | private | write | inferred | Duplicate a wallet campaign |
-| `inferred.wallet.list_campaigns` | private | read | inferred | List wallet campaigns |
+| `inferred.wallet.list_campaigns` | private | read | verified | List wallet campaigns |
 | `inferred.wallet.send_campaign_now` | private | sends_messages | inferred | Send a wallet campaign now |
 | `inferred.wallet.suspend_campaign` | private | write | inferred | Suspend a wallet campaign |
 | `inferred.whatsapp.connect_business_account` | private | integration | inferred | Connect a WhatsApp Business account with a Facebook token |
@@ -1727,7 +1720,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.whatsapp.duplicate_template` | private | write | inferred | Duplicate a WhatsApp template |
 | `inferred.whatsapp.enable_marketing_messages_lite` | private | write | inferred | Enable Marketing Messages Lite for a WhatsApp business |
 | `inferred.whatsapp.export_campaign_stats_csv` | private | read | inferred | Export WhatsApp campaign statistics to CSV |
-| `inferred.whatsapp.list_campaigns_light` | private | read | inferred | List WhatsApp campaigns (light) |
+| `inferred.whatsapp.list_campaigns_light` | private | read | verified | List WhatsApp campaigns (light) |
 | `inferred.whatsapp.requeue_campaign` | private | sends_messages | inferred | Resume (re-queue) a WhatsApp campaign |
 | `inferred.whatsapp.resend_phone_verification_code` | private | sends_messages | inferred | Send a WhatsApp phone verification code |
 | `inferred.whatsapp.start_phone_verification` | private | sends_messages | inferred | Start WhatsApp phone number verification |
@@ -1885,7 +1878,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.crm.check_crm_database` | private | read | replayed | Check that the CRM database exists |
 | `inferred.crm.complete_company_in_mission` | private | write | inferred | Remove a company from an AI sales mission |
 | `inferred.crm.confirm_import` | private | write | inferred | Start a CRM import |
-| `inferred.crm.count_deals_by_attribute_value` | private | read | inferred | Count deals per value of an attribute |
+| `inferred.crm.count_deals_by_attribute_value` | private | read | verified | Count deals per value of an attribute |
 | `inferred.crm.create_contact_from_crm` | private | write | inferred | Create a contact from a CRM form |
 | `inferred.crm.create_crm_database` | private | write | inferred | Create the CRM database |
 | `inferred.crm.create_deal_attribute_rules` | private | write | inferred | Create deal stage rules |
@@ -1899,19 +1892,19 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.crm.download_import_source_file` | private | read | inferred | Download the file of a CRM import |
 | `inferred.crm.enroll_contacts_in_mission` | private | write | inferred | Enroll contacts in an AI sales mission |
 | `inferred.crm.get_ai_summary` | private | read | inferred | Get the AI summary of a contact or company |
-| `inferred.crm.get_contact_action_summary` | private | read | inferred | Get the AI assistant's planned actions for a contact |
-| `inferred.crm.get_crm_config` | private | read | inferred | Get CRM configuration |
+| `inferred.crm.get_contact_action_summary` | private | read | verified | Get the AI assistant's planned actions for a contact |
+| `inferred.crm.get_crm_config` | private | read | verified | Get CRM configuration |
 | `inferred.crm.get_csrf_token` | private | read | replayed | Get a CSRF token for a CRM form |
-| `inferred.crm.get_default_pipeline` | private | read | inferred | Get the default pipeline |
-| `inferred.crm.get_import_progress` | private | read | inferred | Get the progress of running CRM imports |
+| `inferred.crm.get_default_pipeline` | private | read | verified | Get the default pipeline |
+| `inferred.crm.get_import_progress` | private | read | verified | Get the progress of running CRM imports |
 | `inferred.crm.get_import_report` | private | read | inferred | Get a CRM import report |
 | `inferred.crm.get_user_reminder_settings` | private | read | replayed | Get a user's CRM notification settings |
 | `inferred.crm.link_unlink_company_deals` | private | write | inferred | Link or unlink deals of a company |
 | `inferred.crm.link_unlink_contact_companies` | private | write | inferred | Link or unlink companies on a contact |
-| `inferred.crm.list_available_phone_lines` | private | read | inferred | List phone lines available for calls |
-| `inferred.crm.list_import_attributes` | private | read | inferred | List attributes available for import mapping |
+| `inferred.crm.list_available_phone_lines` | private | read | verified | List phone lines available for calls |
+| `inferred.crm.list_import_attributes` | private | read | verified | List attributes available for import mapping |
 | `inferred.crm.list_minimal_companies` | private | read | inferred | List companies in minimal form |
-| `inferred.crm.list_missions` | private | read | inferred | List AI sales missions |
+| `inferred.crm.list_missions` | private | read | verified | List AI sales missions |
 | `inferred.crm.list_pipeline_templates` | private | read | replayed | List pipeline templates |
 | `inferred.crm.log_crm_event` | private | write | captured | Log a CRM analytics event |
 | `inferred.crm.mark_welcome_done` | private | write | captured | Mark the CRM welcome screen as done |
@@ -1934,8 +1927,8 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.crm.update_pipeline` | private | write | inferred | Update a deal pipeline |
 | `inferred.crm.upload_import_file` | private | write | inferred | Upload a file to import deals, companies or notes |
 | `inferred.sales_crm.get_mailbox_email_template` | private | read | inferred | Get a sales mailbox email template |
-| `inferred.sales_crm.list_connected_mailboxes` | private | read | inferred | List connected mailboxes |
-| `inferred.sales_crm.list_default_mailboxes` | private | read | inferred | List default mailboxes |
+| `inferred.sales_crm.list_connected_mailboxes` | private | read | verified | List connected mailboxes |
+| `inferred.sales_crm.list_default_mailboxes` | private | read | verified | List default mailboxes |
 | `inferred.sales_crm.send_test_mailbox_email` | private | sends_messages | inferred | Send a test one-to-one email from a connected mailbox |
 | `api.batch_delete_object_records` | public | write | documented | Delete multiple object records (up to 1000) asynchronously |
 | `api.create_a_company` | public | write | verified | Create a company |
@@ -1992,22 +1985,22 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.templates.delete_brand_social_icon` | private | destructive | inferred | Delete a custom social media icon of the brand |
 | `inferred.templates.delete_folder` | private | destructive | inferred | Delete a campaign/template folder |
 | `inferred.templates.fetch_brand_from_website` | private | write | inferred | Fetch brand assets from a website |
-| `inferred.templates.get_canva_integration` | private | read | inferred | Get the Canva integration of the media library |
+| `inferred.templates.get_canva_integration` | private | read | verified | Get the Canva integration of the media library |
 | `inferred.templates.get_data_feed_variable_schema` | private | read | inferred | Get the variable schema of data feeds |
-| `inferred.templates.get_event_sample_data` | private | read | inferred | Get the latest data of an event for preview |
+| `inferred.templates.get_event_sample_data` | private | read | verified | Get the latest data of an event for preview |
 | `inferred.templates.get_folder_by_id` | private | read | inferred | Get a folder by id |
 | `inferred.templates.get_remote_image_size` | private | read | inferred | Get the file size of a remote image |
-| `inferred.templates.get_saved_template_html` | private | read | inferred | Get the HTML of a saved email template |
-| `inferred.templates.get_template_preview_html` | private | read | inferred | Get the rendered preview of a basic layout template |
-| `inferred.templates.get_template_translation_status` | private | read | inferred | Get the translation status of an email template |
-| `inferred.templates.get_template_version_preview` | private | read | inferred | Get the preview of an email template |
+| `inferred.templates.get_saved_template_html` | private | read | verified | Get the HTML of a saved email template |
+| `inferred.templates.get_template_preview_html` | private | read | verified | Get the rendered preview of a basic layout template |
+| `inferred.templates.get_template_translation_status` | private | read | verified | Get the translation status of an email template |
+| `inferred.templates.get_template_version_preview` | private | read | verified | Get the preview of an email template |
 | `inferred.templates.import_canva_design` | private | integration | inferred | Import a Canva design into the media library |
 | `inferred.templates.list_canva_design_pages` | private | read | inferred | List the pages of a Canva design |
 | `inferred.templates.list_canva_designs` | private | read | inferred | List Canva designs |
-| `inferred.templates.list_template_tags` | private | read | inferred | List email template categories |
+| `inferred.templates.list_template_tags` | private | read | verified | List email template categories |
 | `inferred.templates.move_folder` | private | write | inferred | Move a folder into another folder |
 | `inferred.templates.move_items_to_folder` | private | write | inferred | Move campaigns or templates to another folder |
-| `inferred.templates.proxy_remote_image` | private | read | inferred | Fetch a remote image through the media library proxy |
+| `inferred.templates.proxy_remote_image` | private | read | verified | Fetch a remote image through the media library proxy |
 | `inferred.templates.register_giphy_download` | private | read | inferred | Register the use of a Giphy GIF |
 | `inferred.templates.register_pexels_download` | private | read | inferred | Register the use of a Pexels stock photo |
 | `inferred.templates.rename_folder` | private | write | inferred | Rename a campaign/template folder |
@@ -2015,7 +2008,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.templates.resolve_tag_ids` | private | read | inferred | Resolve tag names to tag ids |
 | `inferred.templates.run_ai_text_action` | private | read | inferred | Generate or rewrite message text with the AI assistant |
 | `inferred.templates.save_brand_social_icons` | private | write | inferred | Add or update a custom social media icon of the brand |
-| `inferred.templates.search_giphy_gifs` | private | read | inferred | Search GIFs (Giphy) for the media library |
+| `inferred.templates.search_giphy_gifs` | private | read | verified | Search GIFs (Giphy) for the media library |
 | `inferred.templates.translate_template_with_ai` | private | write | inferred | Translate an email template into other languages with AI |
 | `inferred.templates.update_tag` | private | write | inferred | Edit a tag |
 | `inferred.templates.upload_template_attachment` | private | write | inferred | Upload an attachment to an email template |
@@ -2127,7 +2120,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `mcp.email_editor_create_template` | mcp | write | verified | Create a drag-and-drop email template |
 | `mcp.email_editor_update_template` | mcp | write | verified | Update a drag-and-drop email template |
 
-## Transactional email and developer settings (123)
+## Transactional email and developer settings (122)
 
 | id | surface | kind | status | name |
 |---|---|---|---|---|
@@ -2147,8 +2140,8 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.transactional.delete_statistics_tag` | private | destructive | inferred | Delete a tag from transactional email statistics |
 | `inferred.transactional.export_email_statistics_csv` | private | read | inferred | Export transactional email statistics to CSV |
 | `inferred.transactional.get_recipient_details` | private | read | inferred | Look up a transactional email recipient |
-| `inferred.transactional.get_recipient_message_history` | private | read | inferred | Get the transactional emails sent to a recipient |
-| `inferred.transactional.get_transactional_email_sent_info` | private | read | inferred | Get details of a transactional email sent to a contact |
+| `inferred.transactional.get_recipient_message_history` | private | read | verified | Get the transactional emails sent to a recipient |
+| `inferred.transactional.get_transactional_email_sent_info` | private | read | verified | Get details of a transactional email sent to a contact |
 | `inferred.transactional.save_log_retention_settings` | private | write | inferred | Change the transactional email log retention rules |
 | `inferred.transactional.update_log_anonymisation` | private | write | inferred | Turn anonymisation of transactional email logs on or off |
 | `inferred.webhooks.create_inbound_webhook` | private | integration | inferred | Create or rename an inbound webhook |
@@ -2160,8 +2153,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `inferred.webhooks.get_inbound_webhook_logs` | private | read | inferred | Get inbound webhook access logs |
 | `inferred.webhooks.get_inbound_webhook_test_events` | private | read | inferred | Get test events received by an inbound webhook |
 | `inferred.webhooks.get_outbound_webhook` | private | read | inferred | Get an outbound webhook |
-| `inferred.webhooks.list_contact_attributes_for_mapping` | private | read | inferred | List contact attributes available for webhook mapping |
-| `inferred.webhooks.list_inbound_webhooks` | private | read | replayed | List inbound webhooks |
+| `inferred.webhooks.list_contact_attributes_for_mapping` | private | read | verified | List contact attributes available for webhook mapping |
 | `inferred.webhooks.save_inbound_webhook_mapping` | private | integration | inferred | Save the rules of an inbound webhook |
 | `inferred.webhooks.send_outbound_webhook_test` | private | integration | inferred | Send a test request to a webhook URL |
 | `inferred.webhooks.set_inbound_webhook_status` | private | integration | inferred | Enable or disable an inbound webhook |
@@ -2204,7 +2196,7 @@ Details for any action: `bin/brevo describe <id>`. Search: `bin/brevo search <wo
 | `transactional_dev.list_blocked_domains` | private | read | verified | List blocked transactional domains |
 | `transactional_dev.list_email_tags` | private | read | verified | List transactional email tags |
 | `transactional_dev.list_expiring_api_keys` | private | read | verified | List API keys expiring soon |
-| `transactional_dev.list_inbound_webhooks` | private | read | inferred | List inbound webhooks |
+| `transactional_dev.list_inbound_webhooks` | private | read | verified | List inbound webhooks |
 | `transactional_dev.list_outbound_webhooks` | private | read | verified | List outbound webhooks |
 | `transactional_dev.list_smtp_keys` | private | read | verified | List SMTP keys and SMTP settings |
 | `transactional_dev.list_webhook_event_categories` | private | read | verified | List webhook event categories and events |

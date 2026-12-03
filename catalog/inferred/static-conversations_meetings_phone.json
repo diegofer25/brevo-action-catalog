@@ -138,13 +138,17 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/users/slug/",
    "query": {
     "slug": "{{slug}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -152,7 +156,17 @@
    "file": "discovery/bundles/raw/830cba438aa406a7.js",
    "snippet": "(0,o.switchMap)(Y=>this.apiService.request({method:\"get\",url:\"/users/slug/\",params:{slug:Y}})),(0,o.map)(Y=>!0===Y?null:{slugAvailable:!0}"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Answers true when the slug is free."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Answers true when the slug is free. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "an invented, unlikely slug string",
+   "confirmed_by": "bare boolean",
+   "error": "",
+   "diagnosis": "Availability check answers a boolean as described.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.check_team_booking_link_available",
@@ -180,6 +194,10 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/teams/slug/",
    "query": {
@@ -187,7 +205,7 @@
     "team_hash": "{{team_hash}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -195,7 +213,17 @@
    "file": "discovery/bundles/raw/830cba438aa406a7.js",
    "snippet": "this.apiService.request({method:\"get\",url:\"/teams/slug/\",params:{slug:n0,team_hash:Y}})),(0,o.map)(n0=>!0===n0?null:{teamSlugAvailable:!0}"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "invented slug, team hash from meetings.get_my_profile teams[1 x int]",
+   "confirmed_by": "bare boolean",
+   "error": "",
+   "diagnosis": "Same shape as the personal slug check.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.list_meeting_type_members",
@@ -227,6 +255,10 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/teams/meeting_type_members/",
    "query": {
@@ -235,7 +267,7 @@
     "length_hash": "{{length_hash}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -243,7 +275,17 @@
    "file": "discovery/bundles/raw/7707eae0b724a56b.js",
    "snippet": "url:\"/teams/meeting_type_members/\",params:\"new\"!==u?{team_hash:c,meeting_type_id:u}:{team_hash:c}"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "team hash from meetings.get_my_profile teams[1 x int], meeting type omitted (new type)",
+   "confirmed_by": "list of 1 member object (id, team_id, user_id, hash, names, slug, google/zoom flags, checked)",
+   "error": "",
+   "diagnosis": "Team member list as described.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.reorder_meeting_types",
@@ -385,6 +427,10 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/availability/date_schedule/",
    "query": {
@@ -393,7 +439,7 @@
     "length_id": "{{length_id}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -401,7 +447,17 @@
    "file": "discovery/bundles/raw/06c9db331c4ab942.js",
    "snippet": "const G={start:m.startStr,end:m.endStr};this.lengthId&&Object.assign(G,{length_id:this.lengthId}),this.apiService.request({method:\"get\",url:\"/availability/date_schedule/\",params:G})"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "start/end ISO date-times covering the last 30 days, length_id omitted",
+   "confirmed_by": "empty list (0 items)",
+   "error": "",
+   "diagnosis": "Account plausibly has no date overrides.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.update_date_specific_availability",
@@ -613,13 +669,17 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/availability/reschedule/",
    "query": {
     "appointment_hash": "{{appointment_hash}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -627,7 +687,17 @@
    "file": "discovery/bundles/raw/639fb05f8ab95820.js",
    "snippet": "this.apiService.request({method:\"get\",url:\"/availability/reschedule/\",params:{appointment_hash:this.appointment.hash}})"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "appointment hash of a canceled meeting from meetings.list_meetings",
+   "confirmed_by": "object keyed by date (20 dates), each a list of {from,to} slots",
+   "error": "",
+   "diagnosis": "Free slots per date as described.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.get_google_main_calendar",
@@ -643,10 +713,14 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/users/google/main/"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -654,7 +728,17 @@
    "file": "discovery/bundles/raw/06c9db331c4ab942.js",
    "snippet": "m.push(this.apiService.request({method:\"get\",url:\"/users/google/main/\"}))"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "null body",
+   "error": "",
+   "diagnosis": "No Google calendar connected (profile google_enabled is 0), so a null answer is plausible.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.get_google_secondary_calendars",
@@ -670,10 +754,14 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/users/google/secondary/"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -681,7 +769,17 @@
    "file": "discovery/bundles/raw/06c9db331c4ab942.js",
    "snippet": "m.push(this.apiService.request({method:\"get\",url:\"/users/google/secondary/\"}))"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. The answer is an array; the app uses its first item."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. The answer is an array; the app uses its first item. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "empty list (0 items)",
+   "error": "",
+   "diagnosis": "No Google calendar connected; empty list plausible.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.update_google_subcalendars",
@@ -974,10 +1072,14 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/system/currencies/"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -985,7 +1087,17 @@
    "file": "discovery/bundles/raw/efac2fc6f572d952.js",
    "snippet": "o.push(this.apiService.request({method:\"get\",url:\"/system/currencies/\"}))"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "list of 104 objects {code, priority}",
+   "error": "",
+   "diagnosis": "Currency list as described.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.list_payment_taxes",
@@ -1001,10 +1113,14 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/system/taxes/"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1012,7 +1128,17 @@
    "file": "discovery/bundles/raw/efac2fc6f572d952.js",
    "snippet": "o.push(this.apiService.request({method:\"get\",url:\"/system/taxes/\"}))"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "list of 6 objects {id, description, active}",
+   "error": "",
+   "diagnosis": "Tax options as described.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.list_cancellation_policies",
@@ -1028,10 +1154,14 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/system/cancellation-policies/"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1039,7 +1169,17 @@
    "file": "discovery/bundles/raw/efac2fc6f572d952.js",
    "snippet": "o.push(this.apiService.request({method:\"get\",url:\"/system/cancellation-policies/\"}))"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "list of 4 objects, each only {id}",
+   "error": "",
+   "diagnosis": "Policy list returned; items carry only ids (labels presumably resolved client-side).",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.get_legal_documents",
@@ -1055,10 +1195,14 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/documents/"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1066,7 +1210,17 @@
    "file": "discovery/bundles/raw/5e13086a19d64925.js",
    "snippet": "resolve(){const C=[];return C.push(this.apiService.request({method:\"get\",url:\"/documents/\"})),(0,G.forkJoin)(C)}"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "null body",
+   "error": "",
+   "diagnosis": "No terms/data policy documents configured on this account; null is plausible as 'none set'. Non-empty shape not observed.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.update_legal_documents",
@@ -1253,6 +1407,10 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/appointments/",
    "query": {
@@ -1260,7 +1418,7 @@
     "single_appointment": "1"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1268,7 +1426,17 @@
    "file": "discovery/bundles/raw/639fb05f8ab95820.js",
    "snippet": "this.apiService.request({method:\"get\",url:\"/appointments/\",params:{appointment_hash:this.appointment.hash,single_appointment:1}})"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Answers an array with one item."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Answers an array with one item. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "appointment hash of a canceled meeting from meetings.list_meetings",
+   "confirmed_by": "list of 1 appointment object (id, hash, status, start, created, currency_code, price, cancellation fields...)",
+   "error": "",
+   "diagnosis": "Notes say it answers an array with one item; confirmed.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.archive_meeting",
@@ -1460,13 +1628,17 @@
   "request": {
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
+   "headers": {
+    "query_from": "meetings-dashboard-frontend",
+    "application_hash": "Wsw5rKg2f~dEBpyDBP+scLi5rLzbySC(UhXqC0ozIe97<fqpyZsW=fOXy7Xz5_yWUQMaB0d4,svLwP7vA8ypNA"
+   },
    "method": "GET",
    "url": "https://meetings-api.brevo.com/reschedule/can-reschedule/",
    "query": {
     "appointment_hash": "{{appointment_hash}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1474,7 +1646,17 @@
    "file": "discovery/bundles/raw/639fb05f8ab95820.js",
    "snippet": "this.apiService.request({method:\"get\",url:\"/reschedule/can-reschedule/\",params:{appointment_hash:this.appointment.hash}})"
   },
-  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it."
+  "notes": "Host = apiBase of the Meetings app config (meetings.brevo.com main bundle). The app also sends an 'application_hash' header whose constant sits in that config (key appHash, not copied here); the backend may refuse calls without it. Repaired after a fresh-agent probe: added request headers query_from (meetings-dashboard-frontend) and application_hash (the app constant, same as meetings.get_my_profile); without them meetings-api answers 401 with an empty body.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "appointment hash of a canceled meeting from meetings.list_meetings (type canceled, page 1, 5 items)",
+   "confirmed_by": "object with canReschedule, noLengthWithName, interval, advance",
+   "error": "",
+   "diagnosis": "Matches the three fields the description names (plus advance).",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.reschedule_meeting",
@@ -1580,7 +1762,7 @@
    "method": "GET",
    "url": "https://google-calendar-sales-integration.brevo.com/calendar"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1588,7 +1770,16 @@
    "file": "discovery/bundles/raw/e94972120be6ce5a.js",
    "snippet": "t.push(this.apiService.requestExternal({method:\"get\",url:`${p.c.googleApiBase}/calendar`,isGoogleCalendarSalesIntegration:!0}))"
   },
-  "notes": "Host = googleApiBase of the Meetings app config; called with credentials through the app's requestExternal wrapper (flag isGoogleCalendarSalesIntegration). Not one of the meetings-api paths. Answer includes calendar_name."
+  "notes": "Host = googleApiBase of the Meetings app config; called with credentials through the app's requestExternal wrapper (flag isGoogleCalendarSalesIntegration). Not one of the meetings-api paths. Answer includes calendar_name.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with is_connected (bool) and calendar_name (empty string): matches description; not connected on this account",
+   "diagnosis": "2xx with the promised fields",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.meetings.start_sales_google_calendar_connection",
@@ -1669,7 +1860,17 @@
    "file": "discovery/bundles/raw/b7dd4d9ffdcd25fc.js",
    "snippet": "I=\"/connections/google\";...async function B(){try{const n=await A(I);return n.status===S?null:{...n,calendars:"
   },
-  "notes": "Host is a literal in the bundle's fetch wrapper (credentials included, JSON bodies). Screen: /calendar-sync, reached from the app store integrations. 404 means no connection yet. Each calendar has id, name, primary, enabled, initial_sync_status."
+  "notes": "Host is a literal in the bundle's fetch wrapper (credentials included, JSON bodies). Screen: /calendar-sync, reached from the app store integrations. 404 means no connection yet. Each calendar has id, name, primary, enabled, initial_sync_status.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "no inputs",
+   "confirmed_by": "JSON body with a single error string field",
+   "error": "404 provider account not found",
+   "diagnosis": "notes say 404 means no Google Calendar sync connection yet; the account has none, so the success shape cannot be observed. Endpoint and host answered JSON from the expected service",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.calendar_sync.start_google_connection",
@@ -1785,7 +1986,7 @@
    "method": "GET",
    "url": "https://phone-management-api.brevo.com/credits"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1793,65 +1994,16 @@
    "file": "discovery/bundles/raw/29e533a79ca662e2.js",
    "snippet": "function h(){return(0,o.f)(n.A.PHONE_API_URL,\"credits\")}"
   },
-  "notes": "Host = PHONE_API_URL, called by the home page through its generic fetch helper (base + '/' + path)."
- },
- {
-  "id": "inferred.phone.list_call_history",
-  "area": "Conversations, meetings and phone",
-  "name": "List call history",
-  "description": "Lists phone calls (newest first by default), with paging and sorting, as the home page phone widget and the Calls history screen do.",
-  "kind": "read",
-  "visibility": "private",
-  "inputs": {
-   "type": "object",
-   "properties": {
-    "from": {
-     "type": "integer",
-     "description": "1-based index of the first call"
-    },
-    "amount": {
-     "type": "integer",
-     "description": "number of calls to return"
-    },
-    "order_by_field": {
-     "type": "string",
-     "description": "sort field, the app uses 'time'"
-    },
-    "order_by_direction": {
-     "type": "string",
-     "enum": [
-      "asc",
-      "desc"
-     ],
-     "description": "sort direction"
-    }
-   },
-   "required": [
-    "from",
-    "amount"
-   ]
-  },
-  "request": {
-   "transport": "browser_session",
-   "origin": "https://app.brevo.com",
-   "method": "GET",
-   "url": "https://phone-management-api.brevo.com/history",
-   "query": {
-    "from": "{{from}}",
-    "amount": "{{amount}}",
-    "order_by_field": "{{order_by_field}}",
-    "order_by_direction": "{{order_by_direction}}"
-   }
-  },
-  "status": "inferred",
-  "public_equivalent": null,
-  "evidence": {
-   "source": "js-bundle",
-   "bundle": "product-homepage.brevo.com",
-   "file": "discovery/bundles/raw/29e533a79ca662e2.js",
-   "snippet": "function f(e){return(0,o.f)(n.A.PHONE_API_URL,`history?from=1&amount=5&order_by_field=time&order_by_direction=desc&${e?.toString()}`)}"
-  },
-  "notes": "Host = PHONE_API_URL, called by the home page through its generic fetch helper (base + '/' + path). Extra filters are appended from a URLSearchParams object not visible here."
+  "notes": "Host = PHONE_API_URL, called by the home page through its generic fetch helper (base + '/' + path).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with organization_id, credits, credits_limit",
+   "diagnosis": "2xx with credit balance shape",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.phone.list_call_history_users",
@@ -1870,7 +2022,7 @@
    "method": "GET",
    "url": "https://phone-management-api.brevo.com/history/accounts"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1878,7 +2030,16 @@
    "file": "discovery/bundles/raw/29e533a79ca662e2.js",
    "snippet": "function y(){return(0,o.f)(n.A.PHONE_API_URL,\"history/accounts\")}"
   },
-  "notes": "Host = PHONE_API_URL, called by the home page through its generic fetch helper (base + '/' + path)."
+  "notes": "Host = PHONE_API_URL, called by the home page through its generic fetch helper (base + '/' + path).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "empty array",
+   "diagnosis": "2xx; no calls so no users in history",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.phone.list_call_history_phone_lines",
@@ -1897,7 +2058,7 @@
    "method": "GET",
    "url": "https://phone-management-api.brevo.com/history/endpoints"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1905,7 +2066,16 @@
    "file": "discovery/bundles/raw/29e533a79ca662e2.js",
    "snippet": "function b(){return(0,o.f)(n.A.PHONE_API_URL,\"history/endpoints\")}"
   },
-  "notes": "Host = PHONE_API_URL, called by the home page through its generic fetch helper (base + '/' + path)."
+  "notes": "Host = PHONE_API_URL, called by the home page through its generic fetch helper (base + '/' + path).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "empty array",
+   "diagnosis": "2xx; no calls so no lines in history",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.phone.get_call",
@@ -1943,7 +2113,15 @@
    "file": "discovery/bundles/raw/7c774b1ee775990c.js",
    "snippet": "r=`/history/${t}`;return(0,On.useQuery)({queryKey:`history/${t}`,queryFn:async()=>n?kn:xn(e,r),enabled:!1,cacheTime:500})"
   },
-  "notes": "Host = PHONE_API_URL; the call-details helper sends credentials and a 'query_from: phone-dashboard-frontend' header."
+  "notes": "Host = PHONE_API_URL; the call-details helper sends credentials and a 'query_from: phone-dashboard-frontend' header.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs call id; none exist",
+   "confirmed_by": "not run",
+   "diagnosis": "phone call history is empty (inferred.phone.list_call_history total 0) and inferred.phone.list_phone_lines returned 0 lines; the account has no call to use as input",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.phone.delete_calls",
@@ -2060,7 +2238,15 @@
    "file": "discovery/bundles/raw/7c774b1ee775990c.js",
    "snippet": "onClick:()=>{window.open(`${c}/history/${i}/download-recording`)}"
   },
-  "notes": "Host = PHONE_API_URL; opened in a new window, so the answer is an audio file, not JSON."
+  "notes": "Host = PHONE_API_URL; opened in a new window, so the answer is an audio file, not JSON.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs call id; none exist",
+   "confirmed_by": "not run",
+   "diagnosis": "phone call history is empty (inferred.phone.list_call_history total 0) and inferred.phone.list_phone_lines returned 0 lines; the account has no call to use as input",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.phone.get_csrf_token",
@@ -2134,75 +2320,6 @@
    "snippet": "window.open(`https://phone-management-api.brevo.com/history/export?from=${r[0].value}`)"
   },
   "notes": "Literal URL in the bundle, opened in a new window: the answer is a CSV file. The month picker offers every month since the organisation was created; its value is dayjs.utc().date(1) at 00:00 .toISOString()."
- },
- {
-  "id": "inferred.phone.get_calls_report",
-  "area": "Conversations, meetings and phone",
-  "name": "Get the calls report",
-  "description": "Loads the call statistics of the Calls report screen for a period, filtered by call type, user and phone line.",
-  "kind": "read",
-  "visibility": "private",
-  "inputs": {
-   "type": "object",
-   "properties": {
-    "include_types": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     },
-     "description": "call types to include"
-    },
-    "include_sib_account_ids": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     },
-     "description": "Brevo user ids to include"
-    },
-    "include_endpoint_numbers": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     },
-     "description": "phone lines to include"
-    },
-    "timestamp_from": {
-     "type": "string",
-     "description": "start of the period, ISO 8601 timestamp (start of day)"
-    },
-    "timestamp_to": {
-     "type": "string",
-     "description": "end of the period, ISO 8601 timestamp (end of day)"
-    }
-   }
-  },
-  "request": {
-   "transport": "browser_session",
-   "origin": "https://app.brevo.com",
-   "method": "GET",
-   "url": "https://phone-management-api.brevo.com/report",
-   "query": {
-    "include_types[]": "{{include_types}}",
-    "include_sib_account_ids[]": "{{include_sib_account_ids}}",
-    "include_endpoint_numbers[]": "{{include_endpoint_numbers}}",
-    "timestamp_from": "{{timestamp_from}}",
-    "timestamp_to": "{{timestamp_to}}"
-   }
-  },
-  "status": "replayed",
-  "public_equivalent": null,
-  "evidence": {
-   "source": "js-bundle",
-   "bundle": "phone-dashboard.brevo.com",
-   "file": "discovery/bundles/raw/3fedc29ad21da299.js",
-   "snippet": "o=`/report?${M(e)}`;return(0,A.useQuery)([\"report\",a,n,s,l,r],()=>(0,y.S)(o),{keepPreviousData:!0},t)",
-   "captures": [
-    "c195110"
-   ],
-   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
-   "replay": "re-run through bin/brevo with the parameters of capture c195110: HTTP 200"
-  },
-  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET). Timestamps are dayjs toISOString() values."
  },
  {
   "id": "inferred.phone.export_calls_report",
@@ -2294,7 +2411,7 @@
    "method": "GET",
    "url": "https://phone-management-api.brevo.com/report/accounts"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2302,7 +2419,16 @@
    "file": "discovery/bundles/raw/3fedc29ad21da299.js",
    "snippet": "queryKey:\"report/accounts\",queryFn:async()=>(0,y.S)(\"/report/accounts\"),enabled:!1"
   },
-  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "array of 1 item with sib_account_id and sib_account_name {name, email}",
+   "diagnosis": "2xx user filter shape",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.phone.list_report_phone_lines",
@@ -2321,7 +2447,7 @@
    "method": "GET",
    "url": "https://phone-management-api.brevo.com/report/endpoints"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2329,39 +2455,16 @@
    "file": "discovery/bundles/raw/3fedc29ad21da299.js",
    "snippet": "queryKey:\"report/endpoints\",queryFn:async()=>(0,y.S)(\"/report/endpoints\"),enabled:!1"
   },
-  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
- },
- {
-  "id": "inferred.phone.list_phone_lines",
-  "area": "Conversations, meetings and phone",
-  "name": "List phone lines",
-  "description": "Lists the phone numbers (lines) of the organisation with their status (Phone > Phone lines).",
-  "kind": "read",
-  "visibility": "private",
-  "inputs": {
-   "type": "object",
-   "properties": {}
-  },
-  "request": {
-   "transport": "browser_session",
-   "origin": "https://app.brevo.com",
-   "method": "GET",
-   "url": "https://phone-management-api.brevo.com/endpoints"
-  },
-  "status": "replayed",
-  "public_equivalent": null,
-  "evidence": {
-   "source": "js-bundle",
-   "bundle": "phone-dashboard.brevo.com",
-   "file": "discovery/bundles/raw/680148a0f1015df2.js",
-   "snippet": "queryKey:\"endpoints\",queryFn:async()=>(0,i.S)(\"/endpoints\"),enabled:!1",
-   "captures": [
-    "c195019"
-   ],
-   "captured_note": "request template read from the bundle; the same method and path were then seen in live traffic with a 2xx answer",
-   "replay": "re-run through bin/brevo with the parameters of capture c195019: HTTP 200"
-  },
-  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "empty array",
+   "diagnosis": "2xx; account has no phone lines",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.phone.get_phone_line",
@@ -2396,7 +2499,15 @@
    "file": "discovery/bundles/raw/680148a0f1015df2.js",
    "snippet": "function i(e){const t=`/endpoints/${e}`;return(0,n.useQuery)({queryKey:`endpoints/${e}`,queryFn:async()=>(0,s.S)(t)"
   },
-  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs phone line id; none exist",
+   "confirmed_by": "not run",
+   "diagnosis": "phone call history is empty (inferred.phone.list_call_history total 0) and inferred.phone.list_phone_lines returned 0 lines; the account has no phone line to use as input",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.phone.update_phone_line",
@@ -2514,7 +2625,15 @@
    "file": "discovery/bundles/raw/680148a0f1015df2.js",
    "snippet": "const t=`/endpoints/${e}/document_bundle`;return(0,n.useQuery)({queryKey:`endpoints/${e}/document_bundle`,queryFn:async()=>(0,s.S)(t)"
   },
-  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET).",
+  "verification": {
+   "result": "skipped",
+   "test": "needs phone line id; none exist",
+   "confirmed_by": "not run",
+   "diagnosis": "phone call history is empty (inferred.phone.list_call_history total 0) and inferred.phone.list_phone_lines returned 0 lines; the account has no phone line to use as input",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.phone.update_phone_line_documents",
@@ -2575,7 +2694,7 @@
    "method": "GET",
    "url": "https://phone-management-api.brevo.com/organizations/team-members"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2583,50 +2702,16 @@
    "file": "discovery/bundles/raw/680148a0f1015df2.js",
    "snippet": "queryKey:\"organizations/team-members\",queryFn:async()=>(0,s.S)(\"/organizations/team-members\"),enabled:!1"
   },
-  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
- },
- {
-  "id": "inferred.phone.search_available_phone_numbers",
-  "area": "Conversations, meetings and phone",
-  "name": "Search phone numbers available to buy",
-  "description": "Searches the phone numbers that can be bought in a country, optionally containing given digits (Buy phone numbers panel).",
-  "kind": "read",
-  "visibility": "private",
-  "inputs": {
-   "type": "object",
-   "properties": {
-    "country_code": {
-     "type": "string",
-     "description": "country code of the number"
-    },
-    "contains": {
-     "type": "string",
-     "description": "digits the number must contain"
-    }
-   },
-   "required": [
-    "country_code"
-   ]
-  },
-  "request": {
-   "transport": "browser_session",
-   "origin": "https://app.brevo.com",
-   "method": "GET",
-   "url": "https://phone-management-api.brevo.com/organizations/available_phone_numbers",
-   "query": {
-    "country_code": "{{country_code}}",
-    "contains": "{{contains}}"
-   }
-  },
-  "status": "inferred",
-  "public_equivalent": null,
-  "evidence": {
-   "source": "js-bundle",
-   "bundle": "phone-dashboard.brevo.com",
-   "file": "discovery/bundles/raw/680148a0f1015df2.js",
-   "snippet": "const i=`/organizations/available_phone_numbers?country_code=${e}&contains=${encodeURIComponent(t)}`"
-  },
-  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "array of 1 item with id, name, full_name, email",
+   "diagnosis": "2xx team member list shape",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.phone.buy_phone_number",
@@ -2708,7 +2793,7 @@
    "method": "GET",
    "url": "https://phone-management-api.brevo.com/provisioning/available_countries"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2716,7 +2801,16 @@
    "file": "discovery/bundles/raw/0daa3b7b7938e39f.js",
    "snippet": "queryKey:\"provisioning/available_countries\",queryFn:async()=>(0,a.S)(\"/provisioning/available_countries\"),enabled:!0"
   },
-  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET)."
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "array of 6 countries with id, name, code, calling_code, voice_type, enabled, require_bundle, bundle_status...",
+   "diagnosis": "2xx with country list shape",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.phone.get_provisioning_bundle",
@@ -2735,7 +2829,7 @@
    "method": "GET",
    "url": "https://phone-management-api.brevo.com/provisioning/bundle"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2743,7 +2837,16 @@
    "file": "discovery/bundles/raw/0daa3b7b7938e39f.js",
    "snippet": "queryKey:\"provisioning/bundle\",queryFn:async()=>(0,a.S)(\"/provisioning/bundle\"),enabled:!1"
   },
-  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET). Answer has status and, while pending, inquiry_id and inquiry_session_token of the identity check."
+  "notes": "Path seen through the phone dashboard's fetch helper S(path,{data,method}), whose definition is not in the corpus; host taken from the literal phone-management-api URLs of the same micro-frontend and from the identical helper in product-homepage (POST when data is given, else GET). Answer has status and, while pending, inquiry_id and inquiry_session_token of the identity check.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "empty array",
+   "diagnosis": "2xx JSON; account has no regulatory bundle started, so an empty answer is plausible (status fields from notes not observable)",
+   "ts": "2026-12-03T12:03:29+00:00",
+   "file": "verification/probe-06.jsonl"
+  }
  },
  {
   "id": "inferred.phone.create_provisioning_bundle",

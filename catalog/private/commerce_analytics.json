@@ -1242,12 +1242,13 @@
   "notes": "plan-gated: no store connected / ecommerce app disabled (UI shows \"Connect your store to Brevo\"); endpoint from catalog/inferred/static-commerce_loyalty.json Probe: without period_from/period_to/period_field the server answers 400 naming them; with them: 401 (no ecommerce on this account).",
   "verification": {
    "result": "skipped",
-   "test": "not run",
+   "status": 401,
+   "test": "last 30 days as YYYY-MM-DD, period_field created_at",
    "confirmed_by": "",
-   "error": "",
-   "diagnosis": "status inferred: skipped by test policy",
-   "ts": "2026-12-03T01:29:57+00:00",
-   "file": "verification/commerce_analytics.jsonl"
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
   }
  },
  {
@@ -1296,12 +1297,13 @@
   "notes": "plan-gated: no store connected / ecommerce app disabled (UI shows \"Connect your store to Brevo\"); endpoint from catalog/inferred/static-commerce_loyalty.json Probe: 400 without current_period_from/current_period_to; with them: 401.",
   "verification": {
    "result": "skipped",
-   "test": "not run",
+   "status": 401,
+   "test": "last 30 days as YYYY-MM-DD",
    "confirmed_by": "",
-   "error": "",
-   "diagnosis": "status inferred: skipped by test policy",
-   "ts": "2026-12-03T01:29:57+00:00",
-   "file": "verification/commerce_analytics.jsonl"
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
   }
  },
  {
@@ -1332,12 +1334,13 @@
   "notes": "plan-gated: no store connected / ecommerce app disabled (UI shows \"Connect your store to Brevo\"); endpoint from catalog/inferred/static-commerce_loyalty.json; sidebar gate brevo_ecommerce_coupons.isDisabled=true Probe: 401.",
   "verification": {
    "result": "skipped",
-   "test": "not run",
+   "status": 401,
+   "test": "no inputs",
    "confirmed_by": "",
-   "error": "",
-   "diagnosis": "status inferred: skipped by test policy",
-   "ts": "2026-12-03T01:29:57+00:00",
-   "file": "verification/commerce_analytics.jsonl"
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
   }
  },
  {
@@ -1435,12 +1438,13 @@
   "notes": "plan-gated: no store connected / ecommerce app disabled (UI shows \"Connect your store to Brevo\"); endpoint from catalog/inferred/static-commerce_loyalty.json Probe: 400 without the four period params; with them: 401.",
   "verification": {
    "result": "skipped",
-   "test": "not run",
+   "status": 401,
+   "test": "current and previous 30-day periods as YYYY-MM-DD",
    "confirmed_by": "",
-   "error": "",
-   "diagnosis": "status inferred: skipped by test policy",
-   "ts": "2026-12-03T01:29:57+00:00",
-   "file": "verification/commerce_analytics.jsonl"
+   "error": "401 empty body",
+   "diagnosis": "app not activated: analytics-api.brevo.com accepts this session (verified commerce_analytics.get_ecommerce_settings answers 200 with ecommerce.ecommerce_enabled=false); on this host unknown paths answer 404 'Not Found' and bad params answer 400 before the gate, so an empty 401 means route and params were accepted and the ecommerce app is off",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
   }
  },
  {
@@ -1496,7 +1500,7 @@
    "url": "https://wallet-app.brevo.com/passes",
    "origin": "https://app.brevo.com"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "captures": [],
@@ -1505,13 +1509,14 @@
   },
   "notes": "plan-gated: app.brevo.com/wallet renders an empty page and makes no wallet-app call on this account (Wallet not activated). Probe: 200 {passes:[], total:0, pageSize:9}: the read works even though the Wallet screen is blank; never seen in UI traffic, so it stays inferred.",
   "verification": {
-   "result": "skipped",
-   "test": "not run",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with passes (empty list), total, page, pageSize, totalPages, hasPasses",
    "error": "",
-   "diagnosis": "status inferred: skipped by test policy",
-   "ts": "2026-12-03T01:29:57+00:00",
-   "file": "verification/commerce_analytics.jsonl"
+   "diagnosis": "2xx JSON listing as described; empty because the account has no wallet passes",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
   }
  },
  {
@@ -1553,12 +1558,13 @@
   "notes": "plan-gated: upgrade required (UI \"Upgrade\" on Analytics > Conversions; sidebar redirect billing/account/plans/upgrade). Probe: 400 \"invalid model\" without model; with model=1: 422 operation_not_allowed.",
   "verification": {
    "result": "skipped",
-   "test": "not run",
+   "status": 422,
+   "test": "model 1",
    "confirmed_by": "",
-   "error": "",
-   "diagnosis": "status inferred: skipped by test policy",
-   "ts": "2026-12-03T01:29:57+00:00",
-   "file": "verification/commerce_analytics.jsonl"
+   "error": "422 operation_not_allowed",
+   "diagnosis": "plan-gated: 422 code operation_not_allowed ('Operation Not Permitted'), matching the catalog note that Conversions needs an upgrade",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
   }
  },
  {

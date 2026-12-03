@@ -258,7 +258,7 @@
    "method": "GET",
    "url": "https://ads.brevo.com/api/upgrade-modal-plans"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -266,7 +266,17 @@
    "file": "discovery/bundles/raw/6143f4eec15f5017.js",
    "snippet": "a.load(\"/api/upgrade-modal-plans\") ... upgradePlans:a.data.success?{studioMiniPlan:a.data.studioMiniPlan,studioPlan:a.data.studioPlan,...}"
   },
-  "notes": "Relative fetch to the page's own origin (Brevo Ads app served on ads.brevo.com, a Remix app built on PushOwl MagicFit); sibling POST /api/attribution was captured live on this host. Whether the main-app session cookie is accepted there is not verified. Loaded through a Remix fetcher (GET)."
+  "notes": "Relative fetch to the page's own origin (Brevo Ads app served on ads.brevo.com, a Remix app built on PushOwl MagicFit); sibling POST /api/attribution was captured live on this host. Whether the main-app session cookie is accepted there is not verified. Loaded through a Remix fetcher (GET).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "JSON with success flag, studioMiniPlan, studioPlan, studioYearlyPlan, studioMiniYearlyPlan objects (id, name, sku, price, credits, interval, trialDays...) and trialPlans list of 6",
+   "error": "",
+   "diagnosis": "matches description (paid monthly/yearly plans and trial plans); session cookie accepted on ads.brevo.com",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.ads.convert_trial_to_paid",
@@ -463,7 +473,17 @@
    "file": "discovery/bundles/raw/dfe780165a644938.js",
    "snippet": "const s=await fetch(`/api/fetch-file?url=${encodeURIComponent(t)}`);if(!s.ok)throw new Error(\"Failed to fetch file from URL\");const c=await s.blob()"
   },
-  "notes": "Relative fetch to the page's own origin (Brevo Ads app served on ads.brevo.com, a Remix app built on PushOwl MagicFit); sibling POST /api/attribution was captured live on this host. Whether the main-app session cookie is accepted there is not verified. Returns a binary blob, not JSON."
+  "notes": "Relative fetch to the page's own origin (Brevo Ads app served on ads.brevo.com, a Remix app built on PushOwl MagicFit); sibling POST /api/attribution was captured live on this host. Whether the main-app session cookie is accepted there is not verified. Returns a binary blob, not JSON.",
+  "verification": {
+   "result": "fail",
+   "status": 404,
+   "test": "two public image URLs (one per call)",
+   "confirmed_by": "2xx not obtained; HTML 'Page not found' page of the Ad Studio Remix app",
+   "error": "404 HTML page not found",
+   "diagnosis": "ads.brevo.com has no /api/fetch-file route reachable from this session: both calls return the app's generic Remix 404 page, not a fetch error",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.asset_sharing.mark_shared_assets_notified",
@@ -545,7 +565,17 @@
    "file": "discovery/bundles/raw/5f560d1e0af4ae69.js",
    "snippet": "const{ASSET_SHARING_API_URL:a}=(0,v.E)(e);return(0,f.uE)(a,`api/preview-data?asset_type=${t}&receiver_asset_id=${s}`)"
   },
-  "notes": "Base = ASSET_SHARING_API_URL (https://asset-sharing.brevo.com) from the config object; sibling GET /api/notifications was captured live. Only relevant for sub-accounts of an organisation that shares assets; asset_type values seen: email-template, saved-block, automation-workflow."
+  "notes": "Base = ASSET_SHARING_API_URL (https://asset-sharing.brevo.com) from the config object; sibling GET /api/notifications was captured live. Only relevant for sub-accounts of an organisation that shares assets; asset_type values seen: email-template, saved-block, automation-workflow.",
+  "verification": {
+   "result": "skipped",
+   "status": 401,
+   "test": "asset_type email-template, receiver_asset_id = template id from templates_content.list_templates",
+   "confirmed_by": "error body {message, message_key, code}",
+   "error": "401 authorisation_error, message_key not_subaccount",
+   "diagnosis": "Endpoint answers for this session but rejects the call because this account is not a sub-account of an organisation; it has no shared (receiver) assets, so no valid receiver_asset_id exists.",
+   "ts": "2026-12-03T12:07:49Z",
+   "file": "verification/probe-17.jsonl"
+  }
  },
  {
   "id": "inferred.asset_sharing.apply_shared_asset_update",
@@ -639,7 +669,16 @@
    "file": "discovery/bundles/raw/bb47ade9f4b3cb12.js",
    "snippet": "const o=e=>i.z.get(`getCampaignListings?status=${e}`) ... n?.data?.result?.data"
   },
-  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live. Status values in the code: in_process, queued, suspended."
+  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live. Status values in the code: in_process, queued, suspended.",
+  "verification": {
+   "result": "fail",
+   "test": "status suspended",
+   "confirmed_by": "no HTTP response",
+   "error": "browser fetch: TypeError Failed to fetch",
+   "diagnosis": "same host as get_campaign_suspension_message, which returns Cloudflare 525 (origin SSL handshake failed) to an anonymous check; the legacy dashboard backend appears retired",
+   "ts": "2026-12-03T12:06:22Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.marketing_dashboard.get_campaign_suspension_message",
@@ -677,7 +716,16 @@
    "file": "discovery/bundles/raw/bb47ade9f4b3cb12.js",
    "snippet": "c=e=>i.z.get(`getMessage?campaign_id=${e}`) ... t?.data?.message"
   },
-  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live."
+  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live.",
+  "verification": {
+   "result": "fail",
+   "test": "campaign_id = archived campaign from email_campaigns.list_campaigns status=archive",
+   "confirmed_by": "no HTTP response",
+   "error": "browser fetch: TypeError Failed to fetch",
+   "diagnosis": "the request never got an HTTP answer in the session browser; the host resolves, but an anonymous reachability check (no cookies) got Cloudflare 525 (origin SSL handshake failed), so this legacy dashboard backend looks retired or broken",
+   "ts": "2026-12-03T12:06:16Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.marketing_dashboard.requeue_sms_campaign",
@@ -718,37 +766,10 @@
   "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live. The campaign id travels in the query string, no body."
  },
  {
-  "id": "inferred.marketing_dashboard.get_client_config",
-  "area": "Account and settings",
-  "name": "Get the dashboard client configuration",
-  "description": "Campaigns dashboard: returns the account configuration flags used to render the dashboard.",
-  "kind": "read",
-  "visibility": "private",
-  "inputs": {
-   "type": "object",
-   "properties": {}
-  },
-  "request": {
-   "transport": "browser_session",
-   "origin": "https://app.brevo.com",
-   "method": "GET",
-   "url": "https://marketing-dashboard.brevo.com/backend/api/client/config"
-  },
-  "status": "inferred",
-  "public_equivalent": null,
-  "evidence": {
-   "source": "js-bundle",
-   "bundle": "dashboard.brevo.com",
-   "file": "discovery/bundles/raw/ec7e6ff8e44bce3c.js",
-   "snippet": "const o=()=>a.z.get(\"client/config\"),r=()=>a.z.get(\"client/info\"),s=()=>a.z.post(\"update-global-stats\")"
-  },
-  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live."
- },
- {
   "id": "inferred.marketing_dashboard.get_client_info",
   "area": "Account and settings",
   "name": "Get the dashboard client information",
-  "description": "Campaigns dashboard: returns the account information (plan, credits, contact counts) shown on the dashboard.",
+  "description": "Campaigns: returns the signed-in user's identity and channel permissions (user id, account id, name, email, phone, creation date, an auth token, and per-channel crud/send rights for email, SMS and push).",
   "kind": "read",
   "visibility": "private",
   "inputs": {
@@ -759,9 +780,9 @@
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
    "method": "GET",
-   "url": "https://marketing-dashboard.brevo.com/backend/api/client/info"
+   "url": "https://campaign-common-api.brevo.com/client/info"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -769,7 +790,17 @@
    "file": "discovery/bundles/raw/ec7e6ff8e44bce3c.js",
    "snippet": "const o=()=>a.z.get(\"client/config\"),r=()=>a.z.get(\"client/info\"),s=()=>a.z.post(\"update-global-stats\")"
   },
-  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live. Exact response fields not seen."
+  "notes": "Axios baseURL = MARKETING_DASHBOARD_API_URL + '/backend/api' (https://marketing-dashboard.brevo.com/backend/api), withCredentials. Legacy campaigns dashboard micro-frontend; not observed live. Exact response fields not seen. Repaired after a fresh-agent probe: host moved from https://marketing-dashboard.brevo.com/backend/api/client/info to https://campaign-common-api.brevo.com/client/info. marketing-dashboard.brevo.com no longer answers (browser fetch fails, anonymous check gave Cloudflare 525). Its backend moved to campaign-common-api.brevo.com, same paths without the /backend/api prefix: the newer forms bundle (discovery/bundles/raw/86aeb67876474a04.js) runs the same app-activation check against CAMPAIGN_COMMON_API + 'v2/FeatureToggle', both config keys point to the same dev backend (localhost:3002), and campaign-common-api /client/config is captured and verified (sms_whatsapp_push.get_sms_campaign_config). Re-run with no inputs: 200 with keys id, account_id, name, auth_token, email, created_date, phoneNumber, authorized_actions (the old description's plan, credits and contact counts are not in the response). The response carries an auth token and personal data: do not print or store it.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with id, account_id, name, auth_token, email, created_date, phoneNumber, authorized_actions{email,sms,push_notifications with crud/send flags}",
+   "error": "",
+   "diagnosis": "Shape matches the description (identity + per-channel rights). Body contains a token and personal data; only key names were inspected.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.marketing_dashboard.refresh_global_stats",
@@ -821,12 +852,12 @@
    "transport": "browser_session",
    "origin": "https://app.brevo.com",
    "method": "GET",
-   "url": "https://marketing-dashboard.brevo.com/backend/api/v2/FeatureToggle",
+   "url": "https://campaign-common-api.brevo.com/v2/FeatureToggle",
    "query": {
     "feature_toggles": "{{feature_toggles}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -834,7 +865,17 @@
    "file": "discovery/bundles/raw/69bbda9c6bd1a102.js",
    "snippet": "const n=(0,o.E)(e,t)?.MARKETING_DASHBOARD_API_URL;return(await l(n,\"backend/api/v2/FeatureToggle?feature_toggles=all-app-activated\",{env:e})).feature_toggle[\"all-app-activated\"]"
   },
-  "notes": "Base = MARKETING_DASHBOARD_API_URL from the config object; shared apiClient, GET with credentials. Response: {feature_toggle: {name: bool}}. A captured sibling exists on campaign-common-api (/v2/FeatureToggle)."
+  "notes": "Base = MARKETING_DASHBOARD_API_URL from the config object; shared apiClient, GET with credentials. Response: {feature_toggle: {name: bool}}. A captured sibling exists on campaign-common-api (/v2/FeatureToggle). Repaired after a fresh-agent probe: host moved from https://marketing-dashboard.brevo.com/backend/api/v2/FeatureToggle to https://campaign-common-api.brevo.com/v2/FeatureToggle (origin app.brevo.com). marketing-dashboard.brevo.com no longer answers (browser fetch fails, anonymous check gave Cloudflare 525). Its backend moved to campaign-common-api.brevo.com, same paths without the /backend/api prefix: the newer forms bundle (discovery/bundles/raw/86aeb67876474a04.js) runs the same app-activation check against CAMPAIGN_COMMON_API + 'v2/FeatureToggle', both config keys point to the same dev backend (localhost:3002), and campaign-common-api /client/config is captured and verified (sms_whatsapp_push.get_sms_campaign_config). Re-run with feature_toggles=all-app-activated: 200 {feature_toggle: {all-app-activated: bool}}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "feature_toggles set to the one toggle name the description gives",
+   "confirmed_by": "feature_toggle object with one boolean key named as requested",
+   "error": "",
+   "diagnosis": "Template runs as is; shape matches the description.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.marketing_ai.generate_email_subject",
@@ -1014,7 +1055,7 @@
    "method": "GET",
    "url": "https://billing.brevo.com/billing/api/package/active-plan"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1022,7 +1063,17 @@
    "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
    "snippet": "o.A.get(\"/billing/api/package/active-plan\").then(({data:t})=>{e({type:u,response:t})})"
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "{plan:{name, period, price, total_credits, available, credits_consumed, status, next_billing_amount, ...}, currency_code, currency_change_allowed, suggested_plan}",
+   "error": "",
+   "diagnosis": "2xx with current plan, status and renewal data as described",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.list_active_addons",
@@ -1041,7 +1092,7 @@
    "method": "GET",
    "url": "https://billing.brevo.com/billing/api/package/active-addons"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1049,7 +1100,17 @@
    "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
    "snippet": "o.A.get(\"/billing/api/package/active-addons\").then(({data:t})=>{e({type:_,response:t})})"
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "{addons:{sms, ip}, features:{user:{total, used}, landing_page:{total, used}}, advanced_features:[1 item], currency_code}",
+   "error": "",
+   "diagnosis": "2xx with subscribed add-ons and feature quotas as described",
+   "ts": "2026-12-03T12:03:18+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.get_plan_estimation",
@@ -1084,7 +1145,17 @@
    "file": "discovery/bundles/raw/29e051368a500f13.js",
    "snippet": "n.A.get(`/billing/api/package/${e}`).then(({data:e})=>{t({type:i,response:e}); ... e?.active_plan_email_credits"
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Plan type values come from the route /billing/plan/customize/<type> (lite, premium...)."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Plan type values come from the route /billing/plan/customize/<type> (lite, premium...).",
+  "verification": {
+   "result": "fail",
+   "status": 400,
+   "test": "plan_type 'lite' (catalog example) -> 404 plan_not_found; 'starter' -> 400 invalid_plan; 'business' -> 400 invalid_plan",
+   "confirmed_by": "chargebee error objects only",
+   "error": "plan_not_found / invalid_plan",
+   "diagnosis": "endpoint exists (Chargebee errors) but no plan_type value tried is accepted; the catalog's examples (lite, premium) are legacy plan names unknown to this account",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.review_downgrade_to_lite",
@@ -1111,7 +1182,17 @@
    "file": "discovery/bundles/raw/29e051368a500f13.js",
    "snippet": "get(\"/billing/api/package/downgrade/review/lite\").then(({data:t})=>{e({type:o,response:t})})"
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "no inputs",
+   "confirmed_by": "",
+   "error": "404 error.developer_message plan_not_found (chargebee exception)",
+   "diagnosis": "Endpoint exists on the billing backend (structured JSON error), but this account (free plan, newer pricing version) has no Lite plan to downgrade to, so the review cannot be produced on this plan",
+   "ts": "2026-12-03T12:01:43+00:00",
+   "file": "verification/probe-02.jsonl"
+  }
  },
  {
   "id": "inferred.billing.list_package_plans",
@@ -1130,7 +1211,7 @@
    "method": "GET",
    "url": "https://billing.brevo.com/billing/api/pricing/package-plans"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1138,7 +1219,17 @@
    "file": "discovery/bundles/raw/29e051368a500f13.js",
    "snippet": "l.A.get(\"/billing/api/pricing/package-plans\").then(({data:a})=>{ ... e.plans.reduce(...email_credits) ... e.recurring_addons"
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with currency_code, current_plan, plans[] (empty for this account), recurring_addons[1 x int] each with term_price{monthly,yearly} and type, total_credits, pricing_version",
+   "error": "",
+   "diagnosis": "2xx JSON with the plans/recurring add-ons shape described; plans list is empty for this free account",
+   "ts": "2026-12-03T12:01:43+00:00",
+   "file": "verification/probe-02.jsonl"
+  }
  },
  {
   "id": "inferred.billing.apply_pricing_code",
@@ -1203,7 +1294,7 @@
    "method": "GET",
    "url": "https://billing.brevo.com/billing/api/pricing/addon/{addon}"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1211,7 +1302,17 @@
    "file": "discovery/bundles/raw/3c330f6b1ddcf69e.js",
    "snippet": "n.A.get(`/billing/api/pricing/addon/${t}`).then(({data:e})=>e)"
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. The UI maps its own keys to the URL slug: email -> pag, user -> multi-user, lite_plus -> advanced-reporting, any other key with '_' replaced by '-'. The response object is keyed with underscores (addon.multi_user...)."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. The UI maps its own keys to the URL slug: email -> pag, user -> multi-user, lite_plus -> advanced-reporting, any other key with '_' replaced by '-'. The response object is keyed with underscores (addon.multi_user...).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "addon slug multi-user",
+   "confirmed_by": "{addon:{multi_user:{id, price, period, quota}}, currency_code}",
+   "error": "",
+   "diagnosis": "2xx price grid keyed with underscores, as notes say",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.get_addon_usage",
@@ -1238,7 +1339,7 @@
    "method": "GET",
    "url": "https://billing.brevo.com/billing/api/package/usage/addon/{addon}"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1246,7 +1347,17 @@
    "file": "discovery/bundles/raw/3c330f6b1ddcf69e.js",
    "snippet": "-1!==[\"user\",\"inbox\",\"landing_page\"].indexOf(e)?n.A.get(`/billing/api/package/usage/addon/${t}`).then(({data:e})=>e):void 0"
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Only called for the user, inbox and landing_page add-ons; the URL carries the hyphenated slug (multi-user, inbox, landing-page)."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Only called for the user, inbox and landing_page add-ons; the URL carries the hyphenated slug (multi-user, inbox, landing-page).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "addon slug multi-user",
+   "confirmed_by": "{addons:{multi_user:int}}",
+   "error": "",
+   "diagnosis": "2xx usage count as described",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.get_cart",
@@ -1265,7 +1376,7 @@
    "method": "GET",
    "url": "https://billing.brevo.com/billing/api/cart"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1273,7 +1384,17 @@
    "file": "discovery/bundles/raw/1b99c4675dc67cf9.js",
    "snippet": "s.A.get(\"/billing/api/cart\").then(({data:t})=>{const n=Array.isArray(t)?{}:t,{line_items:{plan:{name:a=\"\"}={}}={}}=n"
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "empty array",
+   "error": "",
+   "diagnosis": "2xx; empty cart plausible (no checkout in progress)",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.update_cart",
@@ -1619,7 +1740,7 @@
     "limit": "{{limit}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1627,7 +1748,17 @@
    "file": "discovery/bundles/raw/042f03052fb73eb0.js",
    "snippet": "o.A.get(\"/billing/api/payment-methods/list\",{params:{limit:20}}).then(({data:t})=>{const{default_payment_method_id:n,...r}=t.payment_methods"
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "limit 5",
+   "confirmed_by": "object with payment_methods (empty array)",
+   "error": "",
+   "diagnosis": "2xx JSON with payment_methods key; empty because the account has no saved payment method (free plan). default_payment_method_id not present when empty",
+   "ts": "2026-12-03T12:01:43+00:00",
+   "file": "verification/probe-02.jsonl"
+  }
  },
  {
   "id": "inferred.billing.set_default_payment_method",
@@ -1743,7 +1874,7 @@
    "method": "GET",
    "url": "https://billing.brevo.com/billing/api/address/"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1751,7 +1882,17 @@
    "file": "discovery/bundles/raw/4bf79d28a02914a1.js",
    "snippet": "s.A.get(\"/billing/api/address/\").then(({data:t})=>{e({type:d,response:t})})"
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. The path ends with a slash in the code."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. The path ends with a slash in the code.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "{address:{profile:{name, company, address, city, postal_code, country, email, ...}, vat_consent}}",
+   "error": "",
+   "diagnosis": "2xx billing address object as described",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.update_billing_address",
@@ -1836,7 +1977,7 @@
     "offset": "{{offset}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1844,7 +1985,17 @@
    "file": "discovery/bundles/raw/fc319f9e08031c32.js",
    "snippet": "get(\"/billing/api/invoices/list\",{params:{limit:10,offset:n||null}}).then(({data:t})=>{e({type:I,response:t})})"
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "limit 5 offset 0 (400 'offset : wrong format'), then limit 5 with offset omitted",
+   "confirmed_by": "{invoices:[]}",
+   "error": "first call: offset wrong format",
+   "diagnosis": "works when offset is omitted; offset is a cursor, not a number. Empty list plausible for a free account. Catalog should say offset is a cursor and must be omitted on page 1",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.list_credit_notes",
@@ -1862,7 +2013,7 @@
     },
     "offset": {
      "type": "string",
-     "description": "pagination offset / cursor from the previous page"
+     "description": "opaque pagination cursor: the next_offset value returned by the previous page. Omit it on the first page; never send 0 (the server answers 400 'offset : wrong format')."
     }
    }
   },
@@ -1884,7 +2035,17 @@
    "file": "discovery/bundles/raw/299e4bba00b19d9b.js",
    "snippet": "get(\"/billing/api/credit-notes/list\",{params:{limit:10,offset:r||null}}).then(({data:e})=>{t({type:O,response:e})})"
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Repaired after a fresh-agent probe: offset is documented as an opaque cursor to omit on the first page (the bundle sends offset: cursor || null). Still unresolved: without offset this legacy host answered 400 resource_not_found on a pricing-version v4/v5 account. The current billing app (discovery/bundles/raw/c281c22f95687efe.js, creditNotesList) reads https://pricing-backend.brevo.com/public/pricing/api/credit-notes/list instead: use the verified account_settings.list_credit_notes.",
+  "verification": {
+   "result": "fail",
+   "status": 400,
+   "test": "limit 5 offset 0 (400 'offset : wrong format'); then limit 5 with offset omitted",
+   "confirmed_by": "chargebee error objects only",
+   "error": "offset wrong format; then resource_not_found",
+   "diagnosis": "offset is an opaque cursor, not a number; even without it the server answers 400 resource_not_found (Chargebee) on this account while list_invoices on the same host answers 200",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.download_direct_debit_mandate",
@@ -1919,7 +2080,16 @@
    "file": "discovery/bundles/raw/1b9bdf139fa4cff4.js",
    "snippet": "createElement(\"a\",{href:`https://billing.brevo.com/billing/api/payment-methods/download/mandate/${M.mandate_id}`,target:\"_blank\""
   },
-  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Plain link (browser navigation), returns a file rather than JSON."
+  "notes": "Axios instance with literal baseURL https://billing.brevo.com (withCredentials) in the legacy billing micro-frontend. Accounts on pricing version v4/v5 are redirected to the newer billing-v2 screens, so some of these may answer 403 with a redirect_url. Plain link (browser navigation), returns a file rather than JSON.",
+  "verification": {
+   "result": "skipped",
+   "test": "looked for a direct-debit mandate via account_settings.list_payment_methods (limit 10)",
+   "confirmed_by": "all payment method arrays empty",
+   "error": "",
+   "diagnosis": "account has no direct-debit payment method, no mandate_id available",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
+  }
  },
  {
   "id": "inferred.billing.add_card_payment_method",

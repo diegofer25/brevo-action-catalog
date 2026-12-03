@@ -24,7 +24,7 @@
    "method": "GET",
    "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": "getEmailCampaign",
   "evidence": {
    "source": "js-bundle",
@@ -32,7 +32,17 @@
    "file": "discovery/bundles/raw/d3267f975fc4dd93.js",
    "snippet": "c=e=>({url:`/campaign/${e}`}) ... reducerPath:\"emailAPI\",baseQuery:(0,i.Ay)(\"MARKETING_CAMPAIGN_API_URL\") ... getCampaignDetails:e.query({query:c})"
   },
-  "notes": "Base URL = MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix the bundle's config proxy appends (same base as captured sibling endpoints). Response shape not seen."
+  "notes": "Base URL = MARKETING_CAMPAIGN_API_URL plus the '/marketing-campaign/api' suffix the bundle's config proxy appends (same base as captured sibling endpoints). Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "campaign_id = most recent archived campaign from email_campaigns.list_campaigns status=archive",
+   "confirmed_by": "object with campaign (camp_name, status, process, sender fields, is_ax_testing...), sender_info, list_info array, total_contact_count",
+   "error": "",
+   "diagnosis": "2xx with the full campaign record as described",
+   "ts": "2026-12-03T12:04:41Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.email_campaigns.requeue_campaign",
@@ -210,7 +220,7 @@
    "method": "GET",
    "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{campaign_id}/html"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -218,7 +228,17 @@
    "file": "discovery/bundles/raw/f1263b276295d5a8.js",
    "snippet": "function M(e){return async n=>{let t=`/campaign/${e}/html`;n((0,s.gT)());try{const a=await o.z.get(t);if(a?.data?.html_content){const t=a?.data?.html_content;"
   },
-  "notes": "Host guessed from the shared axios client of the marketing-campaign micro-frontend (baseURL MARKETING_CAMPAIGN_API_URL + '/marketing-campaign/api'), defined in a sibling chunk. Response field: html_content."
+  "notes": "Host guessed from the shared axios client of the marketing-campaign micro-frontend (baseURL MARKETING_CAMPAIGN_API_URL + '/marketing-campaign/api'), defined in a sibling chunk. Response field: html_content.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "campaign_id = most recent archived campaign from email_campaigns.list_campaigns status=archive",
+   "confirmed_by": "object with html_content (an HTML string)",
+   "error": "",
+   "diagnosis": "2xx with html_content as described; size consistent with the campaign body returned by get_campaign_data_for_contact",
+   "ts": "2026-12-03T12:04:47Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.whatsapp.export_campaign_stats_csv",
@@ -828,7 +848,7 @@
    "method": "GET",
    "url": "https://onboarding-client-portal-api.brevo.com/client-portal/api/v1/onboarding-experience"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -836,6 +856,16 @@
    "file": "discovery/bundles/raw/4004e3910e4aa30f.js",
    "snippet": "const t=\"https://onboarding-client-portal-api.brevo.com/client-portal/api/v1/onboarding-experience\" ... return fetch(t,{credentials:\"include\"}).then(e=>e.ok?e.json()"
   },
-  "notes": "Full URL is a literal in the bundle; plain fetch with cookies. Response read as data.show (boolean) and data.checklist."
+  "notes": "Full URL is a literal in the bundle; plain fetch with cookies. Response read as data.show (boolean) and data.checklist.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object data {show bool, checklist null}",
+   "error": "",
+   "diagnosis": "Matches notes (data.show, data.checklist).",
+   "ts": "2026-12-03T12:02:54+00:00",
+   "file": "verification/probe-03.jsonl"
+  }
  }
 ]

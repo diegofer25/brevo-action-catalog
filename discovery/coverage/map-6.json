@@ -136,7 +136,7 @@
  ],
  "integrations.webhooks.list_webhooks": [
   "transactional_dev.list_outbound_webhooks",
-  "inferred.webhooks.list_inbound_webhooks"
+  "transactional_dev.list_inbound_webhooks"
  ],
  "integrations.webhooks.create_an_outbound_webhook": [
   "transactional_dev.create_outbound_webhook"

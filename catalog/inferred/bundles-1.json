@@ -242,7 +242,7 @@
   "description": "Lists the transactional emails sent to one email address in a period.",
   "kind": "read",
   "visibility": "private",
-  "status": "inferred",
+  "status": "verified",
   "inputs": {
    "type": "object",
    "properties": {
@@ -288,7 +288,17 @@
    "file": "discovery/bundles/raw/a3d3f52c5e074841.js",
    "snippet": "const l=new URLSearchParams({email:e,startDate:t,endDate:n});return null!=a&&l.set(\"limit\",String(a)),{url:`api/email/user/message_history?${l"
   },
-  "notes": "Host from config key TRANSACTIONAL_EMAILS_API_URL (same host already observed live for other /api/email/* calls). Date format not visible (probably ISO)."
+  "notes": "Host from config key TRANSACTIONAL_EMAILS_API_URL (same host already observed live for other /api/email/* calls). Date format not visible (probably ISO).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "recipient email of a row from transactional_dev.search_email_logs, ISO 8601 startDate/endDate covering last 30 days, limit 5",
+   "confirmed_by": "object {data: list of 18 events with event, timestamp, subject, senderEmail}",
+   "error": "",
+   "diagnosis": "ISO 8601 dates accepted. limit=5 did not cap the event list (18 returned), so limit likely counts messages, not events.",
+   "ts": "2026-12-03T12:06:21+00:00",
+   "file": "verification/probe-18.jsonl"
+  }
  },
  {
   "id": "inferred.transactional.update_log_anonymisation",
@@ -352,7 +362,17 @@
    "file": "discovery/bundles/raw/807fdab037d29a65.js",
    "snippet": "const s=\"/api/functions\"...listCalculatedValues:e.query({query:()=>({url:s,method:\"GET\"})"
   },
-  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. "
+  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. ",
+  "verification": {
+   "result": "skipped",
+   "status": 403,
+   "test": "no inputs",
+   "confirmed_by": "{code, error}",
+   "error": "feature_not_enabled",
+   "diagnosis": "403 feature_not_enabled: dp-functions is not enabled for this account (plan/add-on gated).",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.contacts.create_calculated_value",
@@ -486,7 +506,17 @@
    "file": "discovery/bundles/raw/807fdab037d29a65.js",
    "snippet": "listTemplates:e.query({query:()=>({url:`${s}/templates`,method:\"GET\"})})"
   },
-  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. "
+  "notes": "Host from config key DP_FUNCTIONS_API_URL; never observed live. The list response carries custom_functions_addon_eligible and plan_status, so the feature looks add-on / plan gated. ",
+  "verification": {
+   "result": "skipped",
+   "status": 403,
+   "test": "no inputs",
+   "confirmed_by": "{code, error}",
+   "error": "feature_not_enabled",
+   "diagnosis": "403 feature_not_enabled: dp-functions is not enabled for this account (plan/add-on gated, as the notes predict).",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.contacts.create_calculated_value_from_template",
@@ -1411,7 +1441,17 @@
    "file": "discovery/bundles/raw/6ad77e1a4a6e1f43.js",
    "snippet": "nt=e=>e.endsWith(\"/api/agent/chat\")?`${e}s`:...;const e=await at(`${n}/${encodeURIComponent(t)}`);return e&&Array.isArray(e.messages)?e:null"
   },
-  "notes": "Host from config AGENT_CHAT_URL=https://agent-insight.brevo.com/api/agent/chat (sibling /chats and /organization observed live). thread_id comes from the chats listing."
+  "notes": "Host from config AGENT_CHAT_URL=https://agent-insight.brevo.com/api/agent/chat (sibling /chats and /organization observed live). thread_id comes from the chats listing.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "placeholder uuid thread id (no chats-listing action exists in the catalog)",
+   "confirmed_by": "",
+   "error": "404 chat not found",
+   "diagnosis": "no real thread id obtainable: the catalog has no action that lists insights agent chats and this agent may not create one; the route is alive (JSON 404 detail 'chat not found' for the placeholder, not a router 404)",
+   "ts": "2026-12-03T12:04:31+00:00",
+   "file": "verification/probe-07.jsonl"
+  }
  },
  {
   "id": "inferred.insights.ask_agent",

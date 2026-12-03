@@ -23781,7 +23781,7 @@
   "id": "api.get_smtp_template",
   "name": "Returns the template information",
   "area": "Transactional email and developer settings",
-  "description": "Retrieve the full details of a specific transactional email template by its numeric ID or custom template identifier <last 6 characters>. The response includes the template name, subject, sender information, HTML content, active status, creation and modification timestamps, reply-to address, tag, and a `doiTemplate` flag indicating whether the template is a double opt-in template (detected by the presence of o",
+  "description": "Retrieve the full details of a specific transactional email template by its numeric ID or custom template identifier string. The response includes the template name, subject, sender information, HTML content, active status, creation and modification timestamps, reply-to address, tag, and a `doiTemplate` flag indicating whether the template is a double opt-in template (detected by the presence of o",
   "kind": "read",
   "visibility": "public",
   "inputs": {
@@ -23797,7 +23797,7 @@
        "type": "string"
       }
      ],
-     "description": "ID of the template. Can be a numeric template ID or a custom template identifier <last 6 characters> (alphanumeric, hyphens, and underscores only, max 64 characters, must start with a letter)."
+     "description": "ID of the template. Can be a numeric template ID or a custom template identifier string (alphanumeric, hyphens, and underscores only, max 64 characters, must start with a letter)."
     }
    },
    "required": [
@@ -23830,7 +23830,7 @@
   "id": "api.update_smtp_template",
   "name": "Update an email template",
   "area": "Transactional email and developer settings",
-  "description": "Update an existing transactional email template by its numeric ID or custom template identifier <last 6 characters>. All fields in the request body are optional; only the provided fields will be updated. You can update the template name, subject, sender, reply-to address, HTML content (via `htmlContent` or `htmlUrl`), active status, tag, attachment URL, and the personalized `toField`. Only one of sender email ",
+  "description": "Update an existing transactional email template by its numeric ID or custom template identifier string. All fields in the request body are optional; only the provided fields will be updated. You can update the template name, subject, sender, reply-to address, HTML content (via `htmlContent` or `htmlUrl`), active status, tag, attachment URL, and the personalized `toField`. Only one of sender email ",
   "kind": "write",
   "visibility": "public",
   "inputs": {
@@ -23846,7 +23846,7 @@
        "type": "string"
       }
      ],
-     "description": "ID of the template. Can be a numeric template ID or a custom template identifier <last 6 characters>."
+     "description": "ID of the template. Can be a numeric template ID or a custom template identifier string."
     },
     "body": {
      "properties": {

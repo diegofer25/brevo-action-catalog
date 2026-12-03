@@ -2846,20 +2846,21 @@
     "variant_id": "{{variantId}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "ui_path": "Campaign report > Opens (and Clicks) > hour-by-hour chart"
   },
   "notes": "plan-gated: Standard (UI shows 'Upgrade to Standard' instead of this section on the Free plan). Endpoint and query from the marketing-reports bundle; not called by the UI on this plan. Direct call on this Free account returned 200 with (empty) data: the gate is enforced by the UI only.",
   "verification": {
-   "result": "skipped",
-   "test": "not run: status inferred (read)",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "archived campaign id from email_campaigns.list_campaigns (status archive; no campaigns with status sent exist) that get_report_stats shows had activity",
+   "confirmed_by": "array of 24 hourly items {dateTime, clicked_cnt, opened_cnt, proxy_open_cnt}",
    "error": "",
-   "diagnosis": "inferred actions are recorded as skipped per the test brief",
-   "ts": "2026-12-02T23:24:24Z",
-   "file": "verification/email_campaigns.early.jsonl"
+   "diagnosis": "Hour-by-hour curve returned (24 buckets, zero counts). Catalog has no output mapping for it.",
+   "ts": "2026-12-03T12:04:45Z",
+   "file": "verification/probe-11.jsonl"
   }
  },
  {
@@ -2904,7 +2905,7 @@
     "event": "{{event}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "ui_path": "Campaign report > Opens/Clicks > distribution map"
@@ -2915,13 +2916,14 @@
    "total": "result.total_unique_count"
   },
   "verification": {
-   "result": "skipped",
-   "test": "not run: status inferred (read)",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "archived campaign id from email_campaigns.list_campaigns (status archive; no campaigns with status sent exist) that get_report_stats shows had activity; event=open",
+   "confirmed_by": "result.latlang (0 items), result.total_unique_count=0",
    "error": "",
-   "diagnosis": "inferred actions are recorded as skipped per the test brief",
-   "ts": "2026-12-02T23:24:24Z",
-   "file": "verification/email_campaigns.early.jsonl"
+   "diagnosis": "Map shape matches the output mapping; empty because 0 delivered.",
+   "ts": "2026-12-03T12:04:45Z",
+   "file": "verification/probe-11.jsonl"
   }
  },
  {
@@ -2959,7 +2961,7 @@
     "variant_id": "{{variantId}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "ui_path": "Campaign report > Opens/Clicks > distribution by country"
@@ -2970,13 +2972,14 @@
    "click": "click"
   },
   "verification": {
-   "result": "skipped",
-   "test": "not run: status inferred (read)",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "archived campaign id from email_campaigns.list_campaigns (status archive; no campaigns with status sent exist) that get_report_stats shows had activity",
+   "confirmed_by": "object with open, click, proxy_open, each {sumresult:0}; no countries since nothing delivered",
    "error": "",
-   "diagnosis": "inferred actions are recorded as skipped per the test brief",
-   "ts": "2026-12-02T23:24:25Z",
-   "file": "verification/email_campaigns.early.jsonl"
+   "diagnosis": "Per-country opens/clicks shape returned; empty because the campaign has 0 delivered.",
+   "ts": "2026-12-03T12:04:45Z",
+   "file": "verification/probe-11.jsonl"
   }
  },
  {
@@ -3014,7 +3017,7 @@
     "variant_id": "{{variantId}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "ui_path": "Campaign report > Opens > breakdown by device"
@@ -3024,13 +3027,14 @@
    "events": "events"
   },
   "verification": {
-   "result": "skipped",
-   "test": "not run: status inferred (read)",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "archived campaign id from email_campaigns.list_campaigns (status archive; no campaigns with status sent exist) that get_report_stats shows had activity",
+   "confirmed_by": "events object with click, open, proxy_open sub-objects (empty)",
    "error": "",
-   "diagnosis": "inferred actions are recorded as skipped per the test brief",
-   "ts": "2026-12-02T23:24:25Z",
-   "file": "verification/email_campaigns.early.jsonl"
+   "diagnosis": "Device breakdown shape returned; empty because 0 delivered.",
+   "ts": "2026-12-03T12:04:45Z",
+   "file": "verification/probe-11.jsonl"
   }
  },
  {
@@ -3068,7 +3072,7 @@
     "variant_id": "{{variantId}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "ui_path": "Campaign report > Opens > breakdown by browser"
@@ -3078,13 +3082,14 @@
    "events": "events"
   },
   "verification": {
-   "result": "skipped",
-   "test": "not run: status inferred (read)",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "campaignId = most recent archived (sent) campaign from email_campaigns.list_campaigns status=archive; variantId omitted",
+   "confirmed_by": "object with events (click, open, proxy_open), each an empty map",
    "error": "",
-   "diagnosis": "inferred actions are recorded as skipped per the test brief",
-   "ts": "2026-12-02T23:24:25Z",
-   "file": "verification/email_campaigns.early.jsonl"
+   "diagnosis": "2xx with the per-event browser breakdown shape; empty maps plausible (no opens/clicks recorded), matching the notes",
+   "ts": "2026-12-03T12:06:56Z",
+   "file": "verification/probe-10.jsonl"
   }
  },
  {
@@ -3128,7 +3133,7 @@
     "version": "{{version}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "ui_path": "Campaign report > Clicks > heatmap / links clicked"
@@ -3139,13 +3144,14 @@
    "message": "message"
   },
   "verification": {
-   "result": "skipped",
-   "test": "not run: status inferred (read)",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "archived campaign id from email_campaigns.list_campaigns (status archive; no campaigns with status sent exist) that get_report_stats shows had activity",
+   "confirmed_by": "header, footer, message (HTML string), linkStats (null), total_links=2, url_total_clicks, total_clicks, unsub_stats",
    "error": "",
-   "diagnosis": "inferred actions are recorded as skipped per the test brief",
-   "ts": "2026-12-02T23:24:25Z",
-   "file": "verification/email_campaigns.early.jsonl"
+   "diagnosis": "Heatmap payload with the email markup and link totals; linkStats null because no clicks.",
+   "ts": "2026-12-03T12:04:45Z",
+   "file": "verification/probe-11.jsonl"
   }
  },
  {
@@ -3183,7 +3189,7 @@
     "variant_id": "{{variantId}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "ui_path": "Campaign report > Deliverability > breakdown by domains"
@@ -3193,13 +3199,14 @@
    "domains": "data.domains"
   },
   "verification": {
-   "result": "skipped",
-   "test": "not run: status inferred (read)",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "archived campaign id from email_campaigns.list_campaigns (status archive; no campaigns with status sent exist) that get_report_stats shows had activity",
+   "confirmed_by": "data.domains (0 items) plus 14 message* counters",
    "error": "",
-   "diagnosis": "inferred actions are recorded as skipped per the test brief",
-   "ts": "2026-12-02T23:24:25Z",
-   "file": "verification/email_campaigns.early.jsonl"
+   "diagnosis": "Domain breakdown shape returned; empty because 0 delivered.",
+   "ts": "2026-12-03T12:04:45Z",
+   "file": "verification/probe-11.jsonl"
   }
  },
  {
@@ -3238,20 +3245,21 @@
     "deliveredCount": "{{deliveredCount}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": "getAttributionMetricsForOneOrMoreBrevoCampaignsOrWorkflows",
   "evidence": {
    "ui_path": "Campaign report > Conversions"
   },
   "notes": "plan-gated: paid plan with conversions (tab shows 'Unlock conversions... Upgrade'; help center says Starter). Endpoint from the marketing-reports bundle.",
   "verification": {
-   "result": "skipped",
-   "test": "not run: status inferred (read)",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "archived campaign id from email_campaigns.list_campaigns (status archive; no campaigns with status sent exist) that get_report_stats shows had activity; deliveredCount=1 (stats show 0 delivered, description requires >0)",
+   "confirmed_by": "is_conversion_setup (bool) and data (empty object)",
    "error": "",
-   "diagnosis": "inferred actions are recorded as skipped per the test brief",
-   "ts": "2026-12-02T23:24:25Z",
-   "file": "verification/email_campaigns.early.jsonl"
+   "diagnosis": "Conversions answer returned; empty data because conversions are not set up on this Free account (get_total_conversion_count = 0).",
+   "ts": "2026-12-03T12:04:45Z",
+   "file": "verification/probe-11.jsonl"
   }
  },
  {
@@ -3283,7 +3291,7 @@
     "campaign_id": "{{campaignId}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": "getAbTestCampaignResult",
   "evidence": {
    "ui_path": "Campaign report of an A/B campaign > A/B testing details"
@@ -3294,13 +3302,14 @@
    "b": "bVersionData"
   },
   "verification": {
-   "result": "skipped",
-   "test": "not run: status inferred (read)",
-   "confirmed_by": "",
+   "result": "pass",
+   "status": 200,
+   "test": "campaignId = most recent archived (sent) campaign from email_campaigns.list_campaigns status=archive (not an A/B campaign; account has none)",
+   "confirmed_by": "object with status, aVersionData, bVersionData, winningVersionData (each: sent, delivered, unique_opens, unique_clicks, bounces...)",
    "error": "",
-   "diagnosis": "inferred actions are recorded as skipped per the test brief",
-   "ts": "2026-12-02T23:24:25Z",
-   "file": "verification/email_campaigns.early.jsonl"
+   "diagnosis": "2xx with the A/B report shape (A, B and winner stats), empty-valued because the campaign is not A/B; matches the notes (gate enforced by UI only)",
+   "ts": "2026-12-03T12:06:50Z",
+   "file": "verification/probe-10.jsonl"
   }
  },
  {
@@ -4170,12 +4179,13 @@
   "notes": "plan-gated: Enterprise (dialog 'Wrong link? No problem!' only offers 'Upgrade to Enterprise'). Endpoint from the campaign-listing bundle.",
   "verification": {
    "result": "skipped",
-   "test": "not run: status inferred (read)",
-   "confirmed_by": "",
-   "error": "",
-   "diagnosis": "inferred actions are recorded as skipped per the test brief",
-   "ts": "2026-12-02T23:24:25Z",
-   "file": "verification/email_campaigns.early.jsonl"
+   "status": 400,
+   "test": "campaignId = most recent archived (sent) campaign from email_campaigns.list_campaigns status=archive",
+   "confirmed_by": "JSON error object",
+   "error": "400 USER_PLAN_ACTION_NOT_ALLOWED",
+   "diagnosis": "plan-gated as the notes say (Enterprise feature); the server refuses on this plan",
+   "ts": "2026-12-03T12:04:23Z",
+   "file": "verification/probe-10.jsonl"
   }
  },
  {
@@ -5516,12 +5526,22 @@
     "ids": "{{ids}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "unified-campaign-listing 14500.125b639176232386b205.js (RTK folderAPI/tagsMarketingAPI): getCampaignsFolders url /folders/get-details?service=..&type=..&ids=.."
   },
-  "notes": "not triggered by the UI on this account (no folders: plan-gated); a direct bin/brevo call with ids=21 returned 200 []"
+  "notes": "not triggered by the UI on this account (no folders: plan-gated); a direct bin/brevo call with ids=21 returned 200 []",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "ids = two archived campaign ids from email_campaigns.list_campaigns status=archive",
+   "confirmed_by": "JSON array, empty",
+   "error": "",
+   "diagnosis": "2xx with an array of folder memberships; empty is plausible since the account has no campaign folders (notes say folders are plan-gated here)",
+   "ts": "2026-12-03T12:04:32Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "area": "Email campaigns",

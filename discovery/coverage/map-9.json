@@ -141,7 +141,7 @@
   "inferred.wallet.update_certificate"
  ],
  "wallet.wallet_passes.list_wallet_passes": [
-  "inferred.wallet.list_passes"
+  "commerce_analytics.list_wallet_passes"
  ],
  "wallet.wallet_passes.create_a_wallet_pass": [
   "inferred.wallet.create_pass"
@@ -188,14 +188,14 @@
  ],
  "phone.phone_lines.get_phone_number": [
   "inferred.phone.buy_phone_number",
-  "inferred.phone.search_available_phone_numbers"
+  "phone.search_available_phone_numbers"
  ],
  "phone.phone_lines.submit_number_regulatory_info": [
   "inferred.phone.create_provisioning_bundle",
   "inferred.phone.update_phone_line_documents"
  ],
  "phone.phone_lines.list_phone_lines": [
-  "inferred.phone.list_phone_lines"
+  "phone.list_phone_lines"
  ],
  "phone.phone_lines.rename_phone_line": [
   "inferred.phone.update_phone_line"
@@ -210,7 +210,7 @@
   "contacts.create_contact"
  ],
  "phone.call_history.view_call_history": [
-  "inferred.phone.list_call_history"
+  "phone.list_call_history"
  ],
  "phone.call_history.listen_call_recording": [
   "inferred.phone.download_call_recording"
@@ -219,7 +219,7 @@
   "inferred.phone.export_call_history"
  ],
  "phone.call_history.view_call_reports": [
-  "inferred.phone.get_calls_report"
+  "phone.get_calls_report"
  ],
  "phone.call_history.export_call_reports": [
   "inferred.phone.export_calls_report"

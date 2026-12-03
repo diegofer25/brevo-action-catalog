@@ -246,7 +246,16 @@
    "file": "discovery/bundles/raw/807fdab037d29a65.js",
    "snippet": "getContactsCountPerSegment:e.mutation({query:({segmentId:e,requestId:t})=>({url:`/segment/${e}/count?requestId=${t}`,method:\"GET\"})})"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). requestId is a client-generated id used to correlate the asynchronous count."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). requestId is a client-generated id used to correlate the asynchronous count.",
+  "verification": {
+   "result": "skipped",
+   "test": "needs a segment id; looked with lists_segments.list_segments (page 1, limit 20) and lists_segments.list_lists_and_segments",
+   "confirmed_by": "none",
+   "error": "",
+   "diagnosis": "account has 0 saved segments (segment listing totalCount 0, lists_and_segments.segment is an empty list), so no segment id can be provided",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.lists_segments.split_segment_into_lists_legacy",
@@ -361,7 +370,7 @@
     "sort_order": "{{sort_order}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": "getSegments",
   "evidence": {
    "source": "js-bundle",
@@ -369,7 +378,17 @@
    "file": "discovery/bundles/raw/807fdab037d29a65.js",
    "snippet": "getPaginatedSegmentsList:e.query({query:({page:e=1,limit:t=20,folder_id:a,search_key:n,sort_key:o=\"updated\",sort_order:s=\"desc\"})=>({url:`${(\"all\"===a?\"/segment/listing?\":`/segment/listing?category="
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Defaults in code: page 1, limit 20, sort_key updated, sort_order desc; category is omitted for all folders. The same listing was captured on segments-api /segment/listing."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Defaults in code: page 1, limit 20, sort_key updated, sort_order desc; category is omitted for all folders. The same listing was captured on segments-api /segment/listing.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page 1, limit 20, sort_key updated, sort_order desc, all folders",
+   "confirmed_by": "{data[1 x int], metadata{page{total, current, pageCount, limit, totalCount}}}",
+   "error": "",
+   "diagnosis": "paginated segment listing shape; empty because the account has 0 segments (same total on segments-api listing). Note: the newer segments-api listing rejected limit 5 ('invalid query parameter: limit'); limit 20 works",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.sms.get_transactional_sms_block_info",
@@ -396,7 +415,7 @@
    "method": "GET",
    "url": "https://contacts-api.brevo.com/contact/backend/transactional/sms/{phone_number}"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -404,7 +423,17 @@
    "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
    "snippet": "getTransactionalSmsInfo:e.query({query:e=>`/transactional/sms/${e}`})"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Returns an array of block records (reason, ts); empty when the number is not blocked."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Returns an array of block records (reason, ts); empty when the number is not blocked.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "SMS attribute of a contact from contacts.list_contacts, digits with country code",
+   "confirmed_by": "empty JSON array",
+   "error": "",
+   "diagnosis": "2xx array; empty means the number is not blocked, as the notes say. (First call sent an empty number by my own mistake and got 404 'no route', not a catalog fault)",
+   "ts": "2026-12-03T12:07:21+00:00",
+   "file": "verification/probe-14.jsonl"
+  }
  },
  {
   "id": "inferred.sms.block_transactional_sms",
@@ -540,7 +569,7 @@
    "method": "GET",
    "url": "https://contacts-api.brevo.com/contact/backend/transactional/emails/{uuid}"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": "getTransacEmailContent",
   "evidence": {
    "source": "js-bundle",
@@ -548,7 +577,17 @@
    "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
    "snippet": "getTransactionalEmailCampaignSentInfo:e.query({query:({uuid:e})=>`/transactional/emails/${e}`})"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). uuid comes from a timeline activity. Response shape not seen."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). uuid comes from a timeline activity. Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "uuid of the most recent row from transactional_dev.search_email_logs (last 30 days, limit 5)",
+   "confirmed_by": "object with counters (8 event counters), items (list of 3 activity entries: activityType, entity, date, monthYear) and templateContent (HTML string)",
+   "error": "",
+   "diagnosis": "Template works as cataloged on contacts-api host; response shape now known: {counters, items, templateContent}.",
+   "ts": "2026-12-03T12:06:21+00:00",
+   "file": "verification/probe-18.jsonl"
+  }
  },
  {
   "id": "inferred.email_campaigns.get_campaign_data_for_contact",
@@ -580,7 +619,7 @@
    "method": "GET",
    "url": "https://contacts-api.brevo.com/contact/backend/campaign/{msg_id}/contact/{contact_id}"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -588,7 +627,17 @@
    "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
    "snippet": "getCampaignData:e.query({query:({msg_id:e,contact_id:t})=>`/campaign/${e}/contact/${t}`})"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Response shape not seen."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "msg_id = most recent archived (sent) campaign from email_campaigns.list_campaigns status=archive; contact_id from contacts.list_contacts",
+   "confirmed_by": "object with campaign (id, name, subject, sender fields, message html, listMessage) and details (counters.delivered, items array)",
+   "error": "",
+   "diagnosis": "2xx with campaign data and per-contact event details as described",
+   "ts": "2026-12-03T12:03:43Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.contacts.resubscribe_contact_to_list",
@@ -665,7 +714,7 @@
    "method": "GET",
    "url": "https://contacts-api.brevo.com/contact/backend/contacts/{contact_id}/transactions"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -673,7 +722,17 @@
    "file": "discovery/bundles/raw/e9d5444e13f3cdac.js",
    "snippet": "async function C(e,t){const a=`/contacts/${t}/transactions`;try{const{data:t}=await n.A.get(a,e);return t}"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Response: {attributes, transactions, dateFormat}. Transactions exist only when transactional attributes are defined."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Response: {attributes, transactions, dateFormat}. Transactions exist only when transactional attributes are defined.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "contact id from contacts.list_contacts (page 1, limit 20, empty filter)",
+   "confirmed_by": "{transactions: list(0), attributes: list(0), dateFormat: str, contactInfo: list(0)}",
+   "error": "",
+   "diagnosis": "Documented keys present (plus contactInfo); empty plausible since no transactional attributes have records.",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.contacts.create_contact_transaction",
@@ -856,7 +915,7 @@
     "include_objects": "{{include_objects}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -864,7 +923,17 @@
    "file": "discovery/bundles/raw/bd13b2e4a27000b2.js",
    "snippet": "reducerPath:\"unifiedEventAPI\",baseQuery:(0,r.Su)(i.NY),endpoints:e=>({getUnifiedEvent:e.query({query:()=>({url:\"/events/unified\",method:\"GET\"})})"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). i.NY is CONTACTS_API_URL in the loyalty bundle; the older segment builder (crm, sms-campaign) adds ?include_objects=true. Newer builds read segments-api /segment/events/unified."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). i.NY is CONTACTS_API_URL in the loyalty bundle; the older segment builder (crm, sms-campaign) adds ?include_objects=true. Newer builds read segments-api /segment/events/unified.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "include_objects true",
+   "confirmed_by": "data[1 x int]{source, object, events[]}",
+   "error": "",
+   "diagnosis": "event catalog grouped by source/object",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.lists_segments.list_custom_events_legacy",
@@ -883,7 +952,7 @@
    "method": "GET",
    "url": "https://contacts-api.brevo.com/contact/backend/events/custom"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -891,7 +960,17 @@
    "file": "discovery/bundles/raw/11d02c4d2d5a1812.js",
    "snippet": "la=(e,t,n)=>{const{...CONTACTS_API_URL:o,...}...default:return o}} ... sa(n,\"events/custom\")"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build (crm, sms-campaign, marketing-reports bundles); the fetch helper uses GET when no data is passed. Newer builds call segments-api /segment/events/custom."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build (crm, sms-campaign, marketing-reports bundles); the fetch helper uses GET when no data is passed. Newer builds call segments-api /segment/events/custom.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "{data: null}",
+   "error": "",
+   "diagnosis": "2xx JSON; account has no custom events, confirmed by the newer inferred.segments.list_custom_events which returns data[] with 0 items. Note: this legacy endpoint returns data null rather than an empty list when there are none",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.lists_segments.get_event_top_properties_legacy",
@@ -940,7 +1019,7 @@
   "id": "inferred.lists_segments.list_message_tags_for_segments",
   "area": "Lists, folders and segments",
   "name": "List campaign tags usable in segment conditions",
-  "description": "Returns the tags of sent messages of a given type, to filter contacts by campaign tag in the segment builder.",
+  "description": "Returns the tags of sent emails of a given category (any, marketing or transactional), to filter contacts by email tag in the segment builder.",
   "kind": "read",
   "visibility": "private",
   "inputs": {
@@ -948,11 +1027,18 @@
    "properties": {
     "type": {
      "type": "string",
-     "description": "message type/channel, e.g. email or sms"
+     "enum": [
+      "any",
+      "marketing",
+      "transactional"
+     ],
+     "default": "any",
+     "description": "email message category the segment condition filters on: any (all emails), marketing (campaigns) or transactional. The values email and campaign are rejected with 400 'Invalid Request!!'."
     },
     "name": {
      "type": "string",
-     "description": "tag name search, may be empty"
+     "default": "",
+     "description": "tag name search text; empty string lists all tags"
     }
    },
    "required": [
@@ -969,7 +1055,7 @@
     "name": "{{name}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -977,7 +1063,17 @@
    "file": "discovery/bundles/raw/80a481a88e6d6814.js",
    "snippet": "const a=`segment/message/tags?type=${e}&name=${n}`;return await(0,o.uE)(t,a)"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build (sms-campaign, marketing-reports); GET because no data is passed. type is the message channel, name an optional search text."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build (sms-campaign, marketing-reports); GET because no data is passed. type is the message channel, name an optional search text. Repaired after a fresh-agent probe: type is the email event category from the segment condition (segment builder maps the email channel to 'any'; tags are only offered for email conditions), not the channel; inputs.type is now an enum any|marketing|transactional with default any, name defaults to empty. type=marketing and type=any answered 200 ({data:[...]}); email and campaign answer 400; transactional comes from the bundle's email category list and was not probed.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "type any (enum default), name empty string",
+   "confirmed_by": "object {data: list of 4 strings}",
+   "error": "",
+   "diagnosis": "Tag list as described.",
+   "ts": "2026-12-03T12:26:43+00:00",
+   "file": "verification/probe-rerun-1.attempt2.jsonl"
+  }
  },
  {
   "id": "inferred.lists_segments.list_contact_owners_for_segments",
@@ -996,7 +1092,7 @@
    "method": "GET",
    "url": "https://contacts-api.brevo.com/contact/backend/segment/contact-owners"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1004,7 +1100,17 @@
    "file": "discovery/bundles/raw/80a481a88e6d6814.js",
    "snippet": "l=async(e,n)=>{const t=r(e,n);try{return await(0,o.uE)(t,\"segment/contact-owners\")}"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; newer builds call segments-api /segment/all-contact-owners."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; newer builds call segments-api /segment/all-contact-owners.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "data[1 x int]{id, display_name}",
+   "error": "",
+   "diagnosis": "list of users usable as contact owner",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.lists_segments.list_lists_for_segments",
@@ -1023,7 +1129,7 @@
    "method": "GET",
    "url": "https://contacts-api.brevo.com/contact/backend/lists"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": "getLists",
   "evidence": {
    "source": "js-bundle",
@@ -1031,7 +1137,17 @@
    "file": "discovery/bundles/raw/80a481a88e6d6814.js",
    "snippet": "p=async(e,n)=>{const t=r(e,n);try{return await(0,o.uE)(t,\"lists\")}"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; GET because no data is passed. Newer builds call segments-api /segment/lists."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; GET because no data is passed. Newer builds call segments-api /segment/lists.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "data[1 x int]{folderName, lists[]{id, name}} with 7 lists in total",
+   "error": "",
+   "diagnosis": "lists grouped by folder; counts match lists_segments.list_lists_and_segments (4 folders, 7 lists)",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.lists_segments.get_segment_attribute_values",
@@ -1065,7 +1181,7 @@
     "type": "{{type}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1073,7 +1189,17 @@
    "file": "discovery/bundles/raw/80a481a88e6d6814.js",
    "snippet": "return await(0,o.uE)(t,`segment/properties/attributes/${e}?type=${n}`)"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; type defaults to the multi-category constant in code. Same path was captured on segments-api."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; type defaults to the multi-category constant in code. Same path was captured on segments-api.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "category attribute key from contacts.list_contact_attributes, type category, then type multi_category",
+   "confirmed_by": "data[] (0 items) for both types",
+   "error": "",
+   "diagnosis": "2xx with the data-list shape; empty is plausible: the account has no multi-category attributes (attribute types seen: text, category, date, boolean)",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.lists_segments.get_object_association_paths",
@@ -1100,7 +1226,7 @@
    "method": "GET",
    "url": "https://contacts-api.brevo.com/contact/backend/segment/unified_object/paths/{object_type}/contacts"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1108,7 +1234,17 @@
    "file": "discovery/bundles/raw/80a481a88e6d6814.js",
    "snippet": "return await(0,o.uE)(t,`segment/unified_object/paths/${n}/contacts`)"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; object_type defaults to \"contact\". Custom objects are plan-gated."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; object_type defaults to \"contact\". Custom objects are plan-gated.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "object_type contact (the default named in the description)",
+   "confirmed_by": "data{object_type, associations[1 x int]{object_type, cardinality, associations, singular_label, plural_label, attributes}, singular_label, plural_label}",
+   "error": "",
+   "diagnosis": "association paths returned as described",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.lists_segments.get_object_properties_for_segments",
@@ -1135,7 +1271,7 @@
    "method": "GET",
    "url": "https://contacts-api.brevo.com/contact/backend/segment/unified_object/properties/{object_type}/contacts"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1143,7 +1279,17 @@
    "file": "discovery/bundles/raw/11d02c4d2d5a1812.js",
    "snippet": "da=async(e,t)=>{const n=la(e,!0);try{return await sa(n,`segment/unified_object/properties/${t}/contacts`)}"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; response has data.attributes. Custom objects are plan-gated."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Older segment-builder build; response has data.attributes. Custom objects are plan-gated.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "object_type company, taken from the associations of get_object_association_paths",
+   "confirmed_by": "data{attributes[1 x int]}",
+   "error": "",
+   "diagnosis": "matches the notes (data.attributes)",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  },
  {
   "id": "inferred.email_campaigns.list_campaigns_for_conditions",
@@ -1193,7 +1339,7 @@
     "campaignIds": "{{campaignIds}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1201,7 +1347,17 @@
    "file": "discovery/bundles/raw/2e34072971d3ee80.js",
    "snippet": "getCampaignsList:`${i.A?.CONTACTS_API_URL}/campaigns/list` ... (0,c.buildUrl)(\"getCampaignsList\",null,{pageNumber:1,limit:100,type:\"all\",campaignIds:t})"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Query from the workflow editor and the older segment builder: pageNumber, limit, type, optional name and campaignIds (comma separated)."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Query from the workflow editor and the older segment builder: pageNumber, limit, type, optional name and campaignIds (comma separated).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "pageNumber 1, limit 10, type all",
+   "confirmed_by": "object with data array (10 items: id, name, type) and metadata.count",
+   "error": "",
+   "diagnosis": "2xx with campaign id/name/type list as described",
+   "ts": "2026-12-03T12:03:47Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.email_campaigns.list_clicked_links_by_campaigns",
@@ -1236,7 +1392,7 @@
     "campaignType": "{{campaignType}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1244,7 +1400,17 @@
    "file": "discovery/bundles/raw/36489a7373c236c7.js",
    "snippet": "p=\"campaign/clicked-links-by-campaigns\" ... baseQuery:(0,n.B)(\"contacts\") ... getMarketingCampaigns:...url:T(p,{campaignIds:t,...r&&{campaignType:\"sms\"}})"
   },
-  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Current segment-builder build (destination \"contacts\"). campaignType=sms is added only for SMS campaigns."
+  "notes": "Base = CONTACTS_API_URL ('https://contacts-api.brevo.com/contact/backend'). Current segment-builder build (destination \"contacts\"). campaignType=sms is added only for SMS campaigns.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "campaignIds = two archived (sent) campaign ids from email_campaigns.list_campaigns status=archive; campaignType omitted",
+   "confirmed_by": "object with data array (2 items: id, name, clicked_link_data array, empty)",
+   "error": "",
+   "diagnosis": "2xx, one entry per campaign; no clicked links recorded, plausible for this account",
+   "ts": "2026-12-03T12:03:52Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.contacts.update_attribute_migration_status",
@@ -1721,7 +1887,7 @@
     "include_associations_count": "{{include_associations_count}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1729,7 +1895,17 @@
    "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
    "snippet": "getObjectConfigurations:...r.append(\"attribute_count\",t),...append(\"object_records_count\",a),...append(\"include_associations_count\",o),{url:`/app/objects/schema?${r.toString()}`"
   },
-  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). The three query flags are optional; without them the call returns labels only (objects[].object_type, singular_label, plural_label, is_system)."
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). The three query flags are optional; without them the call returns labels only (objects[].object_type, singular_label, plural_label, is_system).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "all three count flags true",
+   "confirmed_by": "{objects: list(11) of {id, object_type, is_system, labels, attribute_count, associations_count, object_records_count (when non-zero), attributes_config, description, application_name}}",
+   "error": "",
+   "diagnosis": "Object types with requested counts; all 11 are system objects (no custom objects on this account).",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.objects.create_object_type",
@@ -1873,7 +2049,7 @@
    "method": "GET",
    "url": "https://unified-objects.brevo.com/app/objects/{object_type}/attributes"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1881,7 +2057,17 @@
    "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
    "snippet": "reducerPath:\"attributesApi\",baseQuery:(0,r.A)(\"UNIFIED_OBJECTS_APP_DOMAIN\"),...getAttributes:...url:`/app/objects/${t}/attributes`,method:\"GET\""
   },
-  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Response has an attributes array. Contact attributes use the contacts-api-v2 host instead."
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Response has an attributes array. Contact attributes use the contacts-api-v2 host instead.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "object_type=deal (from list_object_types)",
+   "confirmed_by": "{attributes: list(17) of {id, key, label, type, object_type, options, is_system, timestamps, modification_metadata}}",
+   "error": "",
+   "diagnosis": "Matches documented attributes array.",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.objects.create_object_attribute",
@@ -2035,7 +2221,7 @@
    "method": "GET",
    "url": "https://unified-objects.brevo.com/app/objects/{object_type}/views/listing/attribute_visibility"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2043,7 +2229,17 @@
    "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
    "snippet": "getAttributesVisibility:e.query({query:e=>{let{objectType:t}=e;return{url:`/app/objects/${t}/views/listing/attribute_visibility`,method:\"GET\"}}"
   },
-  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Response shape not seen."
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "object_type=deal (from list_object_types)",
+   "confirmed_by": "{primary_attribute: str, data: null}",
+   "error": "",
+   "diagnosis": "2xx JSON from the right service; data null plausibly means no visibility customization saved (shape was not documented).",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.objects.set_attribute_visibility",
@@ -2219,7 +2415,7 @@
     "last_seen_record": "{{last_seen_record}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": "getrecords",
   "evidence": {
    "source": "js-bundle",
@@ -2227,7 +2423,17 @@
    "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
    "snippet": "getObjectRecordList:...i.append(\"limit\",a),...(\"page_num\",o),...(\"search\",r),...(\"last_seen_record\",s),{url:`/app/objects/${t}/records?${i.toString()}`,method:\"GET\"}"
   },
-  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). The contact details page calls it with limit=1000&page_num=1 when no page is given."
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). The contact details page calls it with limit=1000&page_num=1 when no page is given.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "object_type=deal, limit 10, page_num 1",
+   "confirmed_by": "{id, singular_label, plural_label, records: list(1) of {id, createdAt, updatedAt, identifiers, attributes, associations}, primary_attribute}",
+   "error": "",
+   "diagnosis": "Page of records as described.",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.objects.count_object_records",
@@ -2276,7 +2482,7 @@
     "last_seen_record": "{{last_seen_record}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2284,7 +2490,17 @@
    "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
    "snippet": "getObjectRecordCount:...{url:`/app/objects/${t}/records/count?${i.toString()}`,method:\"GET\"}"
   },
-  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Same optional query parameters as the records list."
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Same optional query parameters as the records list.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "object_type=deal (from list_object_types), limit 10, page_num 1",
+   "confirmed_by": "{total_count: int}",
+   "error": "",
+   "diagnosis": "Count is consistent with list_object_records (1 record).",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.objects.upsert_object_records",
@@ -2400,7 +2616,7 @@
    "method": "GET",
    "url": "https://unified-objects.brevo.com/app/objects/{object_type}/associations/schema"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2408,7 +2624,17 @@
    "file": "discovery/bundles/raw/d68c0083fc2aa23b.js",
    "snippet": "getObjectsAssociations:e.query({query:e=>{let{objectType:t}=e;return{url:`/app/objects/${t}/associations/schema`,method:\"GET\"}}"
   },
-  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Response: associations[] with object_type, labels, is_system, cardinality, association_key."
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). Custom objects are plan-gated (/app/objects/plan: Professional/Enterprise or the custom objects add-on). Response: associations[] with object_type, labels, is_system, cardinality, association_key.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "object_type=deal (from list_object_types)",
+   "confirmed_by": "{associations: list(2) of {object_type, labels, cardinality, is_system}}",
+   "error": "",
+   "diagnosis": "Matches documented associations[]; association_key not present in these system items.",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.objects.create_object_association",
@@ -2678,7 +2904,7 @@
     "include_association_attributes": "{{include_association_attributes}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2686,7 +2912,17 @@
    "file": "discovery/bundles/raw/79c9b855afa54dd4.js",
    "snippet": "await(0,Ne.lx)(Ie,`app/objects/deal/${e}/${t}?include_association_attributes=all`,{enableRedirect:!0})"
   },
-  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). GET is inferred from the helper, which is the one that reads /app/objects/plan (captured live as GET). Seen for deal (crm bundle) and company (companies bundle), identifier_type ext_id by default, always with include_association_attributes=all; the contact variant (contact/object_id/{id}) was captured live and is not covered here. Custom objects are plan-gated."
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN ('https://unified-objects.brevo.com'). GET is inferred from the helper, which is the one that reads /app/objects/plan (captured live as GET). Seen for deal (crm bundle) and company (companies bundle), identifier_type ext_id by default, always with include_association_attributes=all; the contact variant (contact/object_id/{id}) was captured live and is not covered here. Custom objects are plan-gated.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "object_type=deal, identifier_type=ext_id, record id from list_object_records, include_association_attributes=all",
+   "confirmed_by": "record object {organization_id, id, object_type, labels, timestamps, attributes (16 deal fields), associations list(2), is_system}",
+   "error": "",
+   "diagnosis": "Deal record with its associations array, as described.",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.contacts.get_attribute_grouping_preferences",
@@ -2713,7 +2949,17 @@
    "file": "discovery/bundles/raw/f9a73c5c0766d4e7.js",
    "snippet": "getMetadata:e.query({query:()=>({method:\"GET\",url:\"/app/objects/contact/metadata/preferences_attribute_grouping\"})"
   },
-  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN. Response {id, owner, data:{attribute_groups:[...]}}; same metadata store as preferences_show_order / preferences_export."
+  "notes": "Base = UNIFIED_OBJECTS_APP_DOMAIN. Response {id, owner, data:{attribute_groups:[...]}}; same metadata store as preferences_show_order / preferences_export.",
+  "verification": {
+   "result": "fail",
+   "status": 404,
+   "test": "no inputs",
+   "confirmed_by": "{error: str}",
+   "error": "Object metadata not found",
+   "diagnosis": "JSON 404 from the unified-objects service: no attribute-grouping metadata record exists for this account. The sibling preferences_show_order key on the same store answers 200, so the host and path pattern are right and this is most likely 'nothing saved yet', but a 2xx with the promised shape was not observed.",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.contacts.get_contact_loyalty_records",
@@ -2852,7 +3098,7 @@
     "resource": "{{resource}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2860,7 +3106,17 @@
    "file": "discovery/bundles/raw/2cae97f4d9ab84f5.js",
    "snippet": "reducerPath:\"viewListingApi\",baseQuery:o.D,...getViewsList:...r=`objectType=${t}`;return n&&(r+=`&resource=${n}`),`view/listing?${r}`"
   },
-  "notes": "Base = OBJECT_VIEWS_API_URL ('https://views-manager-service.brevo.com'), resolved by the saved-views library of the contacts app. objectType is \"contact\" in the contacts app; resource is optional."
+  "notes": "Base = OBJECT_VIEWS_API_URL ('https://views-manager-service.brevo.com'), resolved by the saved-views library of the contacts app. objectType is \"contact\" in the contacts app; resource is optional.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "objectType=contact, no resource",
+   "confirmed_by": "{data: list(0)}",
+   "error": "",
+   "diagnosis": "2xx JSON list; empty plausible (no saved views on the contact listing).",
+   "ts": "2026-12-03T12:02:03+00:00",
+   "file": "verification/probe-05.jsonl"
+  }
  },
  {
   "id": "inferred.contacts.create_view",
@@ -3311,7 +3567,16 @@
    "file": "discovery/bundles/raw/0b41b8be6dd26abf.js",
    "snippet": "FETCH_FOLDER_CONTENT:\"folders/name\" ... i=`${r._x.FETCH_FOLDER_CONTENT}?folder_id=${t}`;...uE)(n,i,{method:\"GET\"})"
   },
-  "notes": "Base = FOLDER_API_URL ('https://folder-engine.brevo.com'), shared folder library of the campaign and template listings; folders need a paid plan (UI shows an upgrade prompt). Response shape not seen."
+  "notes": "Base = FOLDER_API_URL ('https://folder-engine.brevo.com'), shared folder library of the campaign and template listings; folders need a paid plan (UI shows an upgrade prompt). Response shape not seen.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: needs folder_id",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "email_campaigns.list_folders (folder-engine /folders/layers) answered 204 with no body: the account has no campaign/template folders (folders need a paid plan), so no folder id exists.",
+   "ts": "2026-12-03T12:07:49Z",
+   "file": "verification/probe-17.jsonl"
+  }
  },
  {
   "id": "inferred.templates.update_tag",
@@ -3421,7 +3686,7 @@
     "type": "{{type}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -3429,6 +3694,16 @@
    "file": "discovery/bundles/raw/36489a7373c236c7.js",
    "snippet": "f=\"v1/tags\" ... reducerPath:\"tagsApi\",baseQuery:(0,n.B)(\"tags_api\"),...getTagsByEventType:...return{url:T(f,r?{type:r}:{})}"
   },
-  "notes": "Base = TAG_API_URL ('https://tag-engine.brevo.com'). type is omitted when the condition applies to any event type. Response is an array or {data:[...]}."
+  "notes": "Base = TAG_API_URL ('https://tag-engine.brevo.com'). type is omitted when the condition applies to any event type. Response is an array or {data:[...]}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "type omitted (all event types)",
+   "confirmed_by": "data[1 x int]{name, key, tag_id}",
+   "error": "",
+   "diagnosis": "tag list in the {data:[...]} form named in the notes",
+   "ts": "2026-12-03T12:06:52+00:00",
+   "file": "verification/probe-13.jsonl"
+  }
  }
 ]

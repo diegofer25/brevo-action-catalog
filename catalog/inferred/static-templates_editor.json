@@ -70,7 +70,7 @@
     "source": "{{source}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -78,7 +78,17 @@
    "file": "discovery/bundles/raw/4285b112a186bea1.js",
    "snippet": "reducerPath:\"editorAPI\",baseQuery:(0,r.A)(s.RW),endpoints:e=>({getEventTime:e.query({query:({event:e,source:t})=>`/editor-api/events/${e}?source=${t}`})})"
   },
-  "notes": "Base is the EDITOR_API_URL export of the bundle config; path and query come from the RTK endpoint. What exactly the response holds (payload vs timestamp) is a guess from the names getEventTime / PREVIEW_WITH_EVENTS_DATA."
+  "notes": "Base is the EDITOR_API_URL export of the bundle config; path and query come from the RTK endpoint. What exactly the response holds (payload vs timestamp) is a guess from the names getEventTime / PREVIEW_WITH_EVENTS_DATA.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "event and source names from automations.list_unified_events (tried a Conversations event, then a contacts event)",
+   "confirmed_by": "object {entries: []}",
+   "error": "",
+   "diagnosis": "2xx JSON with entries list; empty for both events tried, plausible since the account has little or no event history for them.",
+   "ts": "2026-12-03T12:07:49Z",
+   "file": "verification/probe-17.jsonl"
+  }
  },
  {
   "id": "inferred.automations.create_automation_email_template",
@@ -233,7 +243,7 @@
    "method": "GET",
    "url": "https://editor-api.brevo.com/editor-api/templates/{template_id}/preview"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -241,7 +251,17 @@
    "file": "discovery/bundles/raw/3d52d98df6e8d4a8.js",
    "snippet": "switch(e){case bt.BASIC:a=`editor-api/templates/${r}/preview`,o=ba;break;case bt.CAMPAIGN:a=`marketing-campaign/api/campaign/${r}/html`;break;...}return o(n,a,{env:t})"
   },
-  "notes": "The workflow bundle maps the same path as editorTemplatePreview on EDITOR_API_URL for its Brevo layouts tab. No body is passed, so the 'ba' fetch wrapper sends GET; it returns text when the response is text/html, JSON otherwise. The id format is taken from the captured sibling editor-api/templates/{id}."
+  "notes": "The workflow bundle maps the same path as editorTemplatePreview on EDITOR_API_URL for its Brevo layouts tab. No body is passed, so the 'ba' fetch wrapper sends GET; it returns text when the response is text/html, JSON otherwise. The id format is taken from the captured sibling editor-api/templates/{id}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "template_id = first layout template id from templates_content.list_layout_templates",
+   "confirmed_by": "text/html body (~20 KB, XHTML email layout with tables), no login markers",
+   "error": "",
+   "diagnosis": "Returns the rendered layout HTML as promised.",
+   "ts": "2026-12-03T12:07:49Z",
+   "file": "verification/probe-17.jsonl"
+  }
  },
  {
   "id": "inferred.templates.get_template_translation_status",
@@ -268,7 +288,7 @@
    "method": "GET",
    "url": "https://editor-api.brevo.com/editor-api/templates/{template_id}/translation-details"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -276,7 +296,17 @@
    "file": "discovery/bundles/raw/1f5e97cbefe382d5.js",
    "snippet": "await(0,Xt.uE)(`${Zt[e].EDITOR_API_URL}`,`editor-api/templates/${t}/translation-details`,{method:\"GET\"});n({languagesGenerated:a?.translation_status?.languages_generated,...})"
   },
-  "notes": "Base = EDITOR_API_URL (https://editor-api.brevo.com) plus the 'editor-api/' prefix written in the code. Response keys read by the code: translation_status.languages_generated, translation_status.last_generated_at. Multi-language content is a plan-gated feature (see localization settings)."
+  "notes": "Base = EDITOR_API_URL (https://editor-api.brevo.com) plus the 'editor-api/' prefix written in the code. Response keys read by the code: translation_status.languages_generated, translation_status.last_generated_at. Multi-language content is a plan-gated feature (see localization settings).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "template_id = first template from templates_content.list_templates (page 1, 5 per page)",
+   "confirmed_by": "object {translation_status: null}",
+   "error": "",
+   "diagnosis": "2xx JSON with the translation_status key the code reads; null because the template was never translated.",
+   "ts": "2026-12-03T12:07:49Z",
+   "file": "verification/probe-17.jsonl"
+  }
  },
  {
   "id": "inferred.templates.translate_template_with_ai",
@@ -600,7 +630,17 @@
    "file": "discovery/bundles/raw/7f267d2d02244ed1.js",
    "snippet": "getEmailContentAsyncStatus:e.query({query:e=>`ai/generate-email-content-async/${e}`})"
   },
-  "notes": "Base export H$ = `${EDITOR_API_URL}/editor-api/` in the same bundle (RTK slice generateCampaignApi). AI campaign generation is probably behind a feature flag / plan and consumes AI quota. The id is whatever the start call returns (field name not visible)."
+  "notes": "Base export H$ = `${EDITOR_API_URL}/editor-api/` in the same bundle (RTK slice generateCampaignApi). AI campaign generation is probably behind a feature flag / plan and consumes AI quota. The id is whatever the start call returns (field name not visible).",
+  "verification": {
+   "result": "skipped",
+   "status": 200,
+   "test": "placeholder all-zero UUID as job_id (no real job: the only source is the AI generation start, a write)",
+   "confirmed_by": "object with a single null id field",
+   "error": "",
+   "diagnosis": "a real job_id can only come from starting an AI generation (write, not allowed here); the route answers 2xx for an unknown id with an empty record, so the host/path look right but the status/result shape could not be checked",
+   "ts": "2026-12-03T12:04:02Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.email_campaigns.apply_ai_design_modifications",
@@ -838,7 +878,17 @@
    "file": "discovery/bundles/raw/74d29732c6640b5a.js",
    "snippet": "reducerPath:\"languagesAPI\",baseQuery:(0,V.Su)(V.oO),endpoints:e=>({getLanguages:e.query({query:()=>\"localization/languages\"}),getLanguagesByType:e.query({query:({id:e})=>`campaign/${e}/details`})})"
   },
-  "notes": "Base V.oO = `${EDITOR_API_URL}/editor-api/`. Only the editorTypes key of the response is read by the code."
+  "notes": "Base V.oO = `${EDITOR_API_URL}/editor-api/`. Only the editorTypes key of the response is read by the code.",
+  "verification": {
+   "result": "skipped",
+   "status": 400,
+   "test": "campaign_id = archived campaign from email_campaigns.list_campaigns status=archive",
+   "confirmed_by": "JSON error object with message",
+   "error": "400 Campaign is not multi-language",
+   "diagnosis": "the endpoint exists and only answers for multi-language campaigns; the account has none (all 7 campaigns have isMultilingual false)",
+   "ts": "2026-12-03T12:04:18Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.email_campaigns.get_classic_editor_ab_content",
@@ -885,7 +935,17 @@
    "file": "discovery/bundles/raw/74d29732c6640b5a.js",
    "snippet": "EditorContentAPI:e.query({query:({id:e,ab:t,language:a})=>{const n=a?`?language=${a}`:\"\";return t?`content/${e}/${t}${n}`:`content/${e}${n}`}})"
   },
-  "notes": "Base V.Ay = `${EDITOR_API_URL}/editor-api/classic`. The variant without the A/B segment is already catalogued from live captures; ab_version comes from the editor route parameter (a / b assumed)."
+  "notes": "Base V.Ay = `${EDITOR_API_URL}/editor-api/classic`. The variant without the A/B segment is already catalogued from live captures; ab_version comes from the editor route parameter (a / b assumed).",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "campaign_id = archived campaign from email_campaigns.list_campaigns status=archive, ab_version a",
+   "confirmed_by": "plain-text 404 page not found",
+   "error": "404 page not found",
+   "diagnosis": "the account has no A/B campaign (all 7 campaigns listed have isAbTesting false); the call on a non-A/B campaign returned a router-style 404, so whether the path is right for a real A/B campaign cannot be told here",
+   "ts": "2026-12-03T12:04:12Z",
+   "file": "verification/probe-10.jsonl"
+  }
  },
  {
   "id": "inferred.email_campaigns.save_classic_editor_content_legacy",
@@ -997,7 +1057,7 @@
     "url": "{{url}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1005,7 +1065,17 @@
    "file": "discovery/bundles/raw/d8633e4857bcc094.js",
    "snippet": "t.open(\"GET\",`${A.Ay.CONTENT_LIBRARY_URL}/content-library-v2/files/get-image?url=${e.src}`),t.withCredentials=!0,t.responseType=\"blob\",t.send()"
   },
-  "notes": "Sent with XMLHttpRequest and credentials; the response is a binary blob, not JSON."
+  "notes": "Sent with XMLHttpRequest and credentials; the response is a binary blob, not JSON.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "url = a public Giphy still-image URL taken from search_giphy_gifs",
+   "confirmed_by": "binary body, ~15 KB, saved with --out; file identifies as a GIF image",
+   "error": "",
+   "diagnosis": "Proxy returns the image bytes as the description says. Executor quirk: the binary envelope shows the byte count in contentType instead of the MIME type.",
+   "ts": "2026-12-03T12:07:49Z",
+   "file": "verification/probe-17.jsonl"
+  }
  },
  {
   "id": "inferred.templates.search_giphy_gifs",
@@ -1047,7 +1117,7 @@
     "lang": "{{lang}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1055,7 +1125,17 @@
    "file": "discovery/bundles/raw/782c2bb4b1e93b00.js",
    "snippet": "o=`query=${e}&limit=${n}&offset=${r}&lang=${i}`;return this.http.get(`${Pt.b.getApiBaseUri()}/giphy/files?${o}`,{withCredentials:!0})"
   },
-  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). Without query the UI lists random/trending GIFs (limit and offset only). Response follows Giphy's shape (data[], pagination.total_count); the UI caps results at 1980."
+  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). Without query the UI lists random/trending GIFs (limit and offset only). Response follows Giphy's shape (data[], pagination.total_count); the UI caps results at 1980.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "query text, limit 40, offset 0, lang en (first try with limit 5 gave 400)",
+   "confirmed_by": "object {data[1 x int], meta, pagination{total_count,count,offset}}",
+   "error": "first call with limit 5: 400 Invalid pagination options",
+   "diagnosis": "Works with the UI page size; small limits are rejected. Description should say limit must be 40 (or a value the backend accepts; 5 is rejected).",
+   "ts": "2026-12-03T12:07:49Z",
+   "file": "verification/probe-17.jsonl"
+  }
  },
  {
   "id": "inferred.templates.register_giphy_download",
@@ -1147,7 +1227,7 @@
     "application-name": "Content Hub"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1155,7 +1235,17 @@
    "file": "discovery/bundles/raw/782c2bb4b1e93b00.js",
    "snippet": "getCanvaAccount(){return this.http.get(`${Pt.b.getApiBaseUri()}/canva/integration`,{withCredentials:!0,headers:{\"Application-Name\":this.userService.integrationName}})}"
   },
-  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). The Application-Name header carries the embedding app's integration name; 'Content Hub' is the value seen on captured sibling calls. The Canva connection itself is made in the app store (integration id 87 in the React content hub)."
+  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). The Application-Name header carries the embedding app's integration name; 'Content Hub' is the value seen on captured sibling calls. The Canva connection itself is made in the app store (integration id 87 in the React content hub).",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with keys connection, id, status; status reports not found (no Canva account connected)",
+   "error": "",
+   "diagnosis": "2xx JSON with the integration lookup shape; empty because the account has no Canva connection.",
+   "ts": "2026-12-03T12:07:49Z",
+   "file": "verification/probe-17.jsonl"
+  }
  },
  {
   "id": "inferred.templates.list_canva_designs",
@@ -1215,7 +1305,16 @@
    "file": "discovery/bundles/raw/782c2bb4b1e93b00.js",
    "snippet": "const i={query:t,sortField:n.sortField,orderDir:n.sort,pageKey:r||\"\"};return this.http.get(`${Pt.b.getApiBaseUri()}/thirdparty/canva/${e}/designs`,{params:i,withCredentials:!0,...})"
   },
-  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). Requires a connected Canva account. Response: items[] and a continuation key to pass back as pageKey."
+  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). Requires a connected Canva account. Response: items[] and a continuation key to pass back as pageKey.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: needs integration_id",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "get_canva_integration returned an empty id with status not_found: no Canva integration is connected, so no integration id exists.",
+   "ts": "2026-12-03T12:07:49Z",
+   "file": "verification/probe-17.jsonl"
+  }
  },
  {
   "id": "inferred.templates.list_canva_design_pages",
@@ -1270,7 +1369,16 @@
    "file": "discovery/bundles/raw/782c2bb4b1e93b00.js",
    "snippet": "getDesignPages(e,t,n=0,r=10){const i={offset:n.toString(),limit:r.toString()};return this.http.get(`${Pt.b.getApiBaseUri()}/thirdparty/canva/${e}/design/${t}/pages`,{params:i,...})"
   },
-  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). Requires a connected Canva account."
+  "notes": "Base = <content-library-api host> + '/content-library-v2' (getApiBaseUri in the media library bundle). Requires a connected Canva account.",
+  "verification": {
+   "result": "skipped",
+   "test": "not run: needs integration_id and design_id",
+   "confirmed_by": "",
+   "error": "",
+   "diagnosis": "get_canva_integration returned an empty id with status not_found: no Canva integration is connected, so no integration or design id exists.",
+   "ts": "2026-12-03T12:07:49Z",
+   "file": "verification/probe-17.jsonl"
+  }
  },
  {
   "id": "inferred.templates.import_canva_design",
@@ -1608,7 +1716,7 @@
     "version": "{{version}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1616,7 +1724,17 @@
    "file": "discovery/bundles/raw/0c6da82c81b2be4a.js",
    "snippet": "const a=t?`?version=${t}`:\"\";return(await H.Ay.get(`${P.Ay.SMS_TEMPLATE_API_URL}/email/templates/preview/${e}${a}`)).data"
   },
-  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. version is only sent when it is not the default one. Response shape not seen."
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. version is only sent when it is not the default one. Response shape not seen.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "template_id = first template from templates_content.list_templates, no version",
+   "confirmed_by": "object {html, subject, editorType, fromName, fromEmail}",
+   "error": "",
+   "diagnosis": "Returns template preview data as promised.",
+   "ts": "2026-12-03T12:07:49Z",
+   "file": "verification/probe-17.jsonl"
+  }
  },
  {
   "id": "inferred.sms.list_sms_templates",
@@ -1673,7 +1791,7 @@
     "sort_order": "{{sort_order}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1681,7 +1799,17 @@
    "file": "discovery/bundles/raw/e723f45c737123b3.js",
    "snippet": "const a={page_number:e.page||1,paging_limit:e.limit||25,search:e.searchTerm,folderPath:e.folderPath,tag_ids:e.tag_ids};...const r=`sms/templates?${i}`,l=await(0,s.uE)(n.Ay.SMS_TEMPLATE_API_URL,r)"
   },
-  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. The template picker also sends sort_by / sort_order (default modified / desc). Response: templates[], total_records, total_pages."
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. The template picker also sends sort_by / sort_order (default modified / desc). Response: templates[], total_records, total_pages.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page_number 1, paging_limit 5",
+   "confirmed_by": "{templates, total_pages, total_records}; templates null, total_records 0",
+   "error": "",
+   "diagnosis": "2xx JSON with the promised fields; empty is plausible (account has never used SMS).",
+   "ts": "2026-12-03T12:06:00+00:00",
+   "file": "verification/probe-15.jsonl"
+  }
  },
  {
   "id": "inferred.sms.get_sms_template",
@@ -1723,7 +1851,17 @@
    "file": "discovery/bundles/raw/e723f45c737123b3.js",
    "snippet": "w=e=>async t=>{try{t(L(!0));return await(0,s.uE)(n.Ay.SMS_TEMPLATE_API_URL,`sms/templates/${e}`)}catch(e){...}}"
   },
-  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. GET is the client default. The workflow bundle maps the same path with ?type=automation for automation SMS templates."
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. GET is the client default. The workflow bundle maps the same path with ?type=automation for automation SMS templates.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "placeholder template id after inferred.sms.list_sms_templates returned 0 templates",
+   "confirmed_by": "endpoint reachable: JSON error",
+   "error": "404 not found",
+   "diagnosis": "Account has no SMS templates (list_sms_templates: 200, templates null, total_records 0). One diagnostic call with a placeholder id got JSON 404 'not found'.",
+   "ts": "2026-12-03T12:06:00+00:00",
+   "file": "verification/probe-15.jsonl"
+  }
  },
  {
   "id": "inferred.sms.delete_sms_template",
@@ -1845,7 +1983,7 @@
     "type": "{{type}}"
    }
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -1853,7 +1991,17 @@
    "file": "discovery/bundles/raw/e723f45c737123b3.js",
    "snippet": "const a={page_number:e.page||1,paging_limit:e.limit||25,search:e.searchTerm,folderPath:e.folderPath};...const r=`push/templates?${i}`,l=await(0,s.uE)(n.Ay.SMS_TEMPLATE_API_URL,r)"
   },
-  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. The template picker sends sort=desc and type=automation in addition. Response: templates[], total_records, total_pages. Push is an add-on feature."
+  "notes": "Base = SMS_TEMPLATE_API_URL (https://unified-templates.brevo.com), no extra prefix. The template picker sends sort=desc and type=automation in addition. Response: templates[], total_records, total_pages. Push is an add-on feature.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "page_number 1, paging_limit 5",
+   "confirmed_by": "{templates, total_pages, total_records}; templates null, total_records 0",
+   "error": "",
+   "diagnosis": "2xx JSON with the promised fields; empty is plausible (push is an add-on, account has none).",
+   "ts": "2026-12-03T12:06:00+00:00",
+   "file": "verification/probe-15.jsonl"
+  }
  },
  {
   "id": "inferred.push.get_push_template",
@@ -1888,7 +2036,17 @@
    "file": "discovery/bundles/raw/2e34072971d3ee80.js",
    "snippet": "getPushTemplate:`${i.A?.SMS_TEMPLATE_API_URL}/push/templates/:id`,createPushTemplate:`${i.A?.SMS_TEMPLATE_API_URL}/push/templates`"
   },
-  "notes": "Host and path come from the workflow URL map; the call site is in a chunk that was not downloaded, so GET is inferred from the key name getPushTemplate (and from the SMS sibling, which is an explicit GET)."
+  "notes": "Host and path come from the workflow URL map; the call site is in a chunk that was not downloaded, so GET is inferred from the key name getPushTemplate (and from the SMS sibling, which is an explicit GET).",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "placeholder template id after inferred.push.list_push_templates returned 0 templates",
+   "confirmed_by": "endpoint reachable: JSON NOT_FOUND error from the templates service",
+   "error": "404 template not found",
+   "diagnosis": "Account has no push templates (list_push_templates: 200, templates null, total_records 0). One diagnostic call with a placeholder id got a JSON 404 NOT_FOUND from the push template store, so GET on this path resolves.",
+   "ts": "2026-12-03T12:06:00+00:00",
+   "file": "verification/probe-15.jsonl"
+  }
  },
  {
   "id": "inferred.push.delete_push_template",
@@ -1993,7 +2151,17 @@
    "file": "discovery/bundles/raw/2e34072971d3ee80.js",
    "snippet": "t=`${(0,A.buildUrl)(\"salesMailboxTemplatesUrl\")}/templates/${s}`,o=await(0,r.client)(t,{method:\"GET\"}),{htmlContent:n,subject:i}=o.template"
   },
-  "notes": "Base = SALES_MAILBOX_TEMPLATES_URL (https://mailbox-templates-api.brevo.com), no extra prefix. Response: {template: {htmlContent, subject, ...}}. Needs the Sales / connected-mailbox features."
+  "notes": "Base = SALES_MAILBOX_TEMPLATES_URL (https://mailbox-templates-api.brevo.com), no extra prefix. Response: {template: {htmlContent, subject, ...}}. Needs the Sales / connected-mailbox features.",
+  "verification": {
+   "result": "skipped",
+   "status": 404,
+   "test": "template_id = placeholder ids (a 24-hex string, then a small integer); the catalog has no action that lists sales mailbox templates and the account has no connected mailbox (list_connected_mailboxes returned 0)",
+   "confirmed_by": "service JSON errors only",
+   "error": "400 template_id is mandatory (hex id); 404 not found (numeric id)",
+   "diagnosis": "The mailbox-templates service answered on this path: a non-numeric id is rejected as if missing, a numeric id gives a handler 404, so the template id appears to be numeric and the route right. No real sales template id is obtainable with catalog reads.",
+   "ts": "2026-12-03T12:07:17.503055+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.sales_crm.list_default_mailboxes",
@@ -2012,7 +2180,7 @@
    "method": "GET",
    "url": "https://mailbox-templates-api.brevo.com/defaultMailboxes"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2020,7 +2188,16 @@
    "file": "discovery/bundles/raw/220c27af7d630021.js",
    "snippet": "buildUrl)(\"salesMailboxTemplatesUrl\"),t=await(0,Et.client)(`${e}/defaultMailboxes`);let n=null;if(\"string\"==typeof d&&\"contact_owner_default_mailbox\"!==d){"
   },
-  "notes": "Base = SALES_MAILBOX_TEMPLATES_URL (https://mailbox-templates-api.brevo.com), no extra prefix. GET is the client default (no options passed). Response shape not fully visible."
+  "notes": "Base = SALES_MAILBOX_TEMPLATES_URL (https://mailbox-templates-api.brevo.com), no extra prefix. GET is the client default (no options passed). Response shape not fully visible.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with mailboxIds map (empty) and defaultMailboxId (null)",
+   "diagnosis": "200 JSON mapping of users to default mailboxes; empty is plausible since no mailbox is connected (list_connected_mailboxes returned 0)",
+   "ts": "2026-12-03T12:07:01.695584+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.sales_crm.list_connected_mailboxes",
@@ -2039,7 +2216,7 @@
    "method": "GET",
    "url": "https://mailbox-templates-api.brevo.com/mailboxes"
   },
-  "status": "inferred",
+  "status": "verified",
   "public_equivalent": null,
   "evidence": {
    "source": "js-bundle",
@@ -2047,7 +2224,16 @@
    "file": "discovery/bundles/raw/220c27af7d630021.js",
    "snippet": "if(\"string\"==typeof d&&\"contact_owner_default_mailbox\"!==d){const t=await(0,Et.client)(`${e}/mailboxes`),o=t."
   },
-  "notes": "Base = SALES_MAILBOX_TEMPLATES_URL (https://mailbox-templates-api.brevo.com), no extra prefix. GET is the client default. Response: {mailboxes: [{id, email...}]}."
+  "notes": "Base = SALES_MAILBOX_TEMPLATES_URL (https://mailbox-templates-api.brevo.com), no extra prefix. GET is the client default. Response: {mailboxes: [{id, email...}]}.",
+  "verification": {
+   "result": "pass",
+   "status": 200,
+   "test": "no inputs",
+   "confirmed_by": "object with mailboxes array (0 items) and fallback_mailbox (null)",
+   "diagnosis": "200 JSON with the mailboxes array the description promises; empty is plausible since no Gmail/Outlook/IMAP mailbox is connected",
+   "ts": "2026-12-03T12:06:57.035726+00:00",
+   "file": "verification/probe-16.jsonl"
+  }
  },
  {
   "id": "inferred.sales_crm.send_test_mailbox_email",
@@ -2170,6 +2356,16 @@
    "file": "discovery/bundles/raw/242b9a2ad0926d0c.js",
    "snippet": "const{EXTERNAL_FEEDS_API_URL:o}=(0,r.E)(e);try{return await s(o,`feeds/schema?containsArray=true&category=object&offset=${n}&limit=${t}`,{env:e})}"
   },
-  "notes": "Base = EXTERNAL_FEEDS_API_URL (https://external-feeds-api.brevo.com). GET is the client default. Query flags are combined differently per caller (field=<name> to expand one field; category / excludeCategory=object; containsArray=true). The code hides feeds on Free/Starter plans (hideFeedsFreeStarterPlan)."
+  "notes": "Base = EXTERNAL_FEEDS_API_URL (https://external-feeds-api.brevo.com). GET is the client default. Query flags are combined differently per caller (field=<name> to expand one field; category / excludeCategory=object; containsArray=true). The code hides feeds on Free/Starter plans (hideFeedsFreeStarterPlan).",
+  "verification": {
+   "result": "skipped",
+   "status": 403,
+   "test": "offset 0, limit 20",
+   "confirmed_by": "error body {code, message}",
+   "error": "403 permission_denied (Enterprise plan only)",
+   "diagnosis": "Data feeds are plan-gated to Enterprise; the endpoint answers 403 with the Enterprise-only message on this plan.",
+   "ts": "2026-12-03T12:07:49Z",
+   "file": "verification/probe-17.jsonl"
+  }
  }
 ]

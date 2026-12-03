@@ -3988,12 +3988,13 @@
   "visibility": "private",
   "verification": {
    "result": "skipped",
-   "test": "not run",
-   "confirmed_by": "",
-   "error": "",
-   "diagnosis": "status inferred (kind read); skipped per instructions",
-   "ts": "2026-12-03T01:43:34+00:00",
-   "file": "verification/account_settings.jsonl"
+   "status": 403,
+   "test": "no inputs",
+   "confirmed_by": "error object {message, developer_message}",
+   "error": "Access Denied / access_denied",
+   "diagnosis": "SAML is Enterprise-gated per notes; account has no SAML access, 403 access_denied",
+   "ts": "2026-12-03T12:03:11+00:00",
+   "file": "verification/probe-01.jsonl"
   }
  }
 ]
